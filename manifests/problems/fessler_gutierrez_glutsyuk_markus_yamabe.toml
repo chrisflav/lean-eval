@@ -1,0 +1,27 @@
+id = "fessler_gutierrez_glutsyuk_markus_yamabe"
+title = "Planar Markus–Yamabe global stability theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.PlanarMarkusYamabe"
+holes = ["fessler_gutierrez_glutsyuk_markus_yamabe_two"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "R. Feßler, \"A proof of the two-dimensional Markus–Yamabe Stability Conjecture and a generalization\", Annales Polonici Mathematici 62 (1995), no. 1, 45–74, DOI: 10.4064/ap-62-1-45-74; C. Gutiérrez, \"A solution to the bidimensional Global Asymptotic Stability Conjecture\", Annales de l'Institut Henri Poincaré C, Analyse non linéaire 12 (1995), no. 6, 627–671, DOI: 10.1016/S0294-1449(16)30147-0; A. A. Glutsyuk, \"Asymptotic stability of linearizations of a planar vector field with a singular point implies global stability\", Funktsional. Anal. i Prilozhen. 29 (1995), no. 4, 17–30 (announcement: Uspekhi Mat. Nauk 49 (1994), no. 3, 179–180)."
+notes = """
+Formalizes the two-dimensional Markus–Yamabe global asymptotic stability theorem proved independently by Glutsyuk (1994/1995), Feßler (1995), and Gutiérrez (1995) in coordinate-free form on any two-dimensional real normed vector space `E` (`Module.finrank ℝ E = 2`).
+
+Uses Mathlib's `ContDiff`, `fderiv`, `LinearMap.charpoly`, `Polynomial.aeval`, `IsIntegralCurveOn`, and `Filter.Tendsto`. Five concise local predicates live in the module namespace: `IsHurwitzStable` (every complex root of the characteristic polynomial has strictly negative real part), `IsLocalForwardODESol`, `IsGlobalForwardODESol`, `IsLyapunovStable`, and `IsGloballyAsymptoticallyStable`. The conclusion asserts both forward completeness from every initial state `x₀ : E` and global asymptotic stability (Lyapunov stability plus convergence of every global forward trajectory to `x_star`).
+"""
+informal_solution = """
+Choosing a linear isomorphism `E ≃ ℝ²` and translating `x_star` to the origin reduces the theorem to a `C¹` vector field `f : ℝ² → ℝ²` with `f(0) = 0` whose Jacobian `Df(x)` is everywhere Hurwitz stable (equivalently, `tr Df(x) < 0` and `det Df(x) > 0` for all `x ∈ ℝ²`).
+
+1. **Local asymptotic and Lyapunov stability**: Since `Df(0)` is Hurwitz, the Lyapunov equation `Df(0)ᵀ P + P Df(0) = -I` has a symmetric positive-definite solution `P`, giving a local quadratic Lyapunov function `V(x) = ⟨Px, x⟩` that strictly decreases along nonzero trajectories near `0`. This establishes Lyapunov stability and local exponential attraction of `0`.
+2. **Absence of periodic orbits**: Since `div f = tr Df < 0` everywhere on the simply connected plane `ℝ²`, the Bendixson–Dulac theorem rules out any non-constant periodic orbit.
+3. **Global injectivity and boundedness of forward trajectories** (the core step):
+   - *Via Olech's reduction and Gutiérrez's injectivity theorem*: C. Olech (1963) proved that for a `C¹` planar vector field with `f(0) = 0`, `tr Df < 0`, and `det Df > 0` everywhere, **global injectivity of `f` implies global asymptotic stability of `0`** (and in particular boundedness and forward completeness of every trajectory), leaving global injectivity open. C. Gutiérrez (1995) proved global injectivity itself (under the weaker condition that `Df(x)` has no eigenvalue in `[0, ∞)`): if `f` were not injective, the foliations associated to the components of `f` would admit a half-Reeb component at infinity, whose geometry forces a point `x ∈ ℝ²` where `Df(x)` has a nonnegative real eigenvalue, contradicting the everywhere-Hurwitz hypothesis. Combined with Olech's reduction, this gives uniqueness of the equilibrium `0`, boundedness of all forward orbits, and global asymptotic stability.
+   - *Direct orbit-bounding approach (Feßler 1995; Glutsyuk 1994/1995)*: Alternatively, Feßler and Glutsyuk directly rule out escaping trajectories without establishing global injectivity beforehand, by constructing a large closed Jordan curve from orbit arcs and segments across zero-isoclines (or using scaling/index arguments) whose Poincaré index / winding number contradicts `tr Df < 0` and `det Df > 0` everywhere. Global stability for every shifted field `f - c` with a zero then yields global injectivity as a consequence.
+4. **Forward completeness and global convergence**: Because every maximal forward trajectory remains in a compact subset of `ℝ²`, the compact-exit theorem implies that every initial point admits a global forward solution on `[0, ∞)`. By the Poincaré–Bendixson theorem, the nonempty compact ω-limit set of each bounded forward trajectory contains either a periodic orbit (ruled out by Bendixson–Dulac) or an equilibrium. Since `0` is the unique equilibrium and is locally asymptotically stable, every forward trajectory enters its basin of attraction and converges to `0` as `t → +∞`.
+"""
