@@ -1,0 +1,50 @@
+id = "bourgain_exponent_pair"
+title = "Bourgain's Exponent Pair (13/84 + ε, 55/84 + ε)"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.BourgainExponentPair"
+holes = ["bourgain_exponent_pair"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "J. Bourgain, Decoupling, exponential sums and the Riemann zeta function, J. Amer. Math. Soc. 30 (2017), no. 1, 205–224, Theorem 6, doi:10.1090/jams/860"
+notes = """
+Formalizes Theorem 6 of Bourgain (2017): for every 0 < ε ≤ 29 / 84, the pair
+(13 / 84 + ε, 55 / 84 + ε) is a finite-order Graham–Kolesnik exponent pair (note that
+ε = 29 / 84 is the exact sharp upper bound where both 13 / 84 + ε ≤ 1 / 2 and
+55 / 84 + ε ≤ 1 hold simultaneously).
+
+Uses `TauCeti.intervalExpSum` (built on `TauCeti.expTwoPiI`) from
+`TauCeti.NumberTheory.ExponentialSum.Interval` for the exponential sum over integers in
+`[B, B + h]` (which differs from the half-open sum over `(B, B + h]` by at most 1 ≤ A^κ B^λ + A⁻¹),
+and Mathlib's `ContDiffOn` and `iteratedDeriv`. Defines two concise local predicates:
+`HasMonomialSmoothScaleOrder` (the Graham–Kolesnik finite-order s-monomial phase class
+on `[B, B + h]`, following Graham–Kolesnik, *Van der Corput's Method of Exponential Sums*,
+Section 3.2) and `IsGKExponentPair`.
+"""
+informal_solution = """
+Bourgain's proof combines the Bombieri–Iwaniec method (in the refined form due to Huxley and Watt)
+with l²-decoupling inequalities for curves and higher-dimensional manifolds developed by Bourgain
+and Demeter.
+
+Given a smooth s-monomial phase g on [B, B + h] with derivative scale A (where A ≤ 1 is already
+handled unconditionally by the Kusmin–Landau first-derivative bound and van der Corput's (1/2, 1/2)
+second-derivative bound), one partitions the summation interval into short subintervals on which g
+is approximated by low-degree Taylor polynomials (of degree up to 4 or 5, requiring a finite
+derivative order P = P(s, ε)). Following the Bombieri–Iwaniec–Huxley framework, Poisson summation
+and Cauchy–Schwarz reduce the exponential sum bound to estimating:
+1. A spacing / coincidence problem for pairs of dual major-arc parameters (the First and Second
+   Spacing Problems of Bombieri–Iwaniec–Huxley), which is bounded via integer-point counting near
+   smooth curves using the large sieve and Huxley's resonance-curve arguments; and
+2. High-order mean-value estimates for short exponential sums of polynomial phases (a Vinogradov-type
+   or generalized sixth-moment estimate over well-spaced frequencies).
+
+Bourgain establishes sharp L^p decoupling estimates for non-degenerate curves and manifolds (building
+on Bourgain–Demeter decoupling) to obtain essentially optimal bounds for the relevant sixth-moment
+and bilinear mean-value expressions in the Bombieri–Iwaniec–Huxley machinery. Optimizing the
+subinterval length against the decoupling mean-value estimate and the Huxley spacing bounds yields
+the bound ≪ (A^{13/84 + ε} B^{55/84 + ε} + A⁻¹), establishing that (13/84 + ε, 55/84 + ε) is an
+exponent pair for every 0 < ε ≤ 29/84.
+"""
