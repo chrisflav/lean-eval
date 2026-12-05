@@ -1,0 +1,57 @@
+id = "weierstrass_mock_modular_correction"
+title = "Existence of Pole-Canceling Modular Functions for Weierstrass Mock Modular Forms"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.WeierstrassMockModularCorrection"
+holes = ["exists_meromorphic_weierstrass_correction"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "C. Alfes, M. Griffin, K. Ono, and L. Rolen, Weierstrass mock modular forms and elliptic curves, Research in Number Theory 1 (2015), Paper No. 24, Theorem 1.1, doi:10.1007/s40993-015-0026-2."
+notes = """
+Formalizes the existence of an algebraic-q-coefficient meromorphic modular function M on the
+compactified modular curve X₀(N) canceling all upper-half-plane poles of the holomorphic part
+Z_f^+(τ) = ζ_L(ℰ_f(τ)) - S(L) ℰ_f(τ) of the Weierstrass mock modular form attached to a rational
+weight-2 newform f ∈ S₂(Γ₀(N)) and a positively oriented period lattice L containing the closed-loop
+Eichler periods of f.
+
+Reuses canonical Mathlib and TauCeti definitions throughout: `HeckeRing.GL2.Newform`,
+`TauCeti.CoefficientField`, `TauCeti.eichlerIntegral`, `PeriodPair`, `PeriodPair.weierstrassZeta`,
+`PeriodPair.quasiPeriod`, `CongruenceSubgroup.Gamma0`, `Subgroup.CompactifiedQuotient`,
+`TauCeti.RiemannSurface.MeromorphicFunction`, `TauCeti.cuspDatumGamma0`,
+`Subgroup.CompactifiedQuotient.laurentQExpansion`, `IsAlgebraic`, and `MDiff`. Only two short local
+definitions (`orientedArea` and `eisensteinS`) are introduced.
+"""
+informal_solution = """
+Let f ∈ S₂(Γ₀(N)) be a normalized weight-2 newform with trivial nebentypus and rational Fourier
+coefficients, and let ℰ_f(τ) = ∑_{n ≥ 1} (a_n / n) q^n = 2πi ∫_{i∞}^τ f(z) dz be its Eichler
+integral. By Eichler–Shimura theory, the closed-loop periods Λ_f = {ℰ_f(γτ) - ℰ_f(τ) : γ ∈ Γ₀(N)}
+form a rank-2 lattice in ℂ corresponding to the strong Weil elliptic curve E_f = ℂ / Λ_f over ℚ,
+with modular parameterization φ₀ : X₀(N) → E_f defined over ℚ pulling back the invariant
+differential dz to 2πi f(τ) dτ = f(q) dq / q.
+
+Since L is a rank-2 lattice containing Λ_f, the index [L : Λ_f] is finite, so E = ℂ / L is the
+quotient of E_f by a finite torsion subgroup and is therefore defined over Q̄, together with the
+composite modular parameterization φ : X₀(N) → E and its pullback φ*(dz) = f(q) dq / q. The
+upper-half-plane poles of Z_f^+(τ) = ζ_L(ℰ_f(τ)) - S(L) ℰ_f(τ) occur precisely on the
+Γ₀(N)-invariant locus {τ ∈ ℍ : ℰ_f(τ) ∈ L}, whose image in Y₀(N) = X₀(N) \\ {cusps} is the finite
+set of Q̄-points φ⁻¹(O_E) ∩ Y₀(N).
+
+At each interior pole P = [τ₀] ∈ φ⁻¹(O_E) ∩ Y₀(N) (including any elliptic point, since
+ℰ_f(γτ) - ℰ_f(τ) is constant on ℍ and vanishes at fixed points τ₀ of γ), let t ∈ Q̄(X₀(N)) be a
+Q̄-rational uniformizer at P. Because dℰ_f = f(q) dq / q ∈ H⁰(X₀(N)_ℚ, Ω¹) is a global regular
+1-form defined over ℚ, expanding w(t) = ℰ_f(τ) - ℰ_f(τ₀) in t yields a nonzero power series in
+t Q̄[[t]]. Since ζ_L(z) = 1 / z + O(1) at z = 0 and -S(L) ℰ_f(τ) is holomorphic on ℍ, the principal
+part of Z_f^+ at P coincides with the polar part of 1 / w(t), which lies in t⁻¹ Q̄[t⁻¹].
+
+Let D_poles = ∑_{P ∈ φ⁻¹(O_E) ∩ Y₀(N)} ord_P(w) · P be the effective pole divisor on Y₀(N). For
+sufficiently large m > 2g(X₀(N)) - 2, Riemann–Roch on the smooth projective curve X₀(N)_{Q̄} gives
+H¹(X₀(N)_{Q̄}, O(m [∞])) = 0, so the map from H⁰(X₀(N)_{Q̄}, O(D_poles + m [∞])) to the direct sum
+of principal-part spaces at P ∈ supp(D_poles) is surjective. This yields a rational function
+M ∈ Q̄(X₀(N)) whose poles on Y₀(N) lie solely in φ⁻¹(O_E) ∩ Y₀(N) with the exact principal parts of
+Z_f^+. By the q-expansion principle (since ∞ and its uniformizer q = e^{2πiτ} are defined over ℚ),
+the Laurent q-expansion of M at ∞ has coefficients in Q̄. Finally, Z_f^+ - M has only removable
+singularities on ℍ and therefore extends to a holomorphic function H_hol : ℍ → ℂ.
+"""
