@@ -1,0 +1,30 @@
+id = "hurst_mertens_oscillation_bounds"
+title = "Hurst's oscillation bounds for the Mertens function"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.HurstMertensOscillation"
+holes = ["hurst_mertens_oscillation_bounds"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "G. Hurst, 'Computations of the Mertens function and improved bounds on the Mertens conjecture', Math. Comp. 87 (2018), no. 310, 1013–1028, DOI: 10.1090/mcom/3275, Theorem 1.1."
+notes = """
+Formalizes Greg Hurst's unconditional asymptotic oscillation bounds for the normalized Mertens function `M(x) / √x` (Hurst 2018, Theorem 1.1): `limsup_{x → ∞} M(x) / √x > 1.826054` and `liminf_{x → ∞} M(x) / √x < -1.837625`, stated cleanly as the cofinal attainment of `1826054 / 10^6 ≤ M(x) / √x` and `M(x) / √x ≤ -(1837625 / 10^6)` at positive real numbers `x ≥ X` for every `X : ℝ`.
+
+The statement reuses TauCeti's canonical Mertens function `TauCeti.moebiusSum` (from `TauCeti.NumberTheory.Explicit.MultiplicativeFunctions.Moebius.Basic`, defined as `∑ n ∈ Finset.Icc 1 ⌊x⌋₊, (μ n : ℝ)`) and Mathlib's `Real.sqrt`, requiring no custom local definitions. Stating cofinal attainment directly (rather than `Filter.limsup`/`Filter.liminf` in `ℝ`) avoids the real-valued `limsup`/`liminf` unboundedness totalization trap (since `M(x) / √x` is not known to be bounded), and requiring `0 < x` explicitly guards `Real.sqrt x` and division by `Real.sqrt x` against nonpositive inputs.
+"""
+informal_solution = """
+Hurst's proof (2018, Theorem 1.1) builds on the analytic disproof framework of Ingham (1942), Jurkat–Peyerimhoff (1976), Odlyzko–te Riele (1985), and Kotnik–te Riele (2006):
+
+1. **Reduction to simple critical-line zeros**: By Landau's theorem on Dirichlet series with nonnegative coefficients applied to `1 / ζ(s) = ∑_{n=1}^∞ μ(n) n^{-s}` (and its Mellin representation `∫_1^∞ M(x) x^{-s-1} dx = 1 / (s ζ(s))` for `Re(s) > 1`), if either the Riemann Hypothesis fails or the Riemann zeta function has a nontrivial zero of multiplicity at least `2` on the critical line, then `M(x) / √x` is unbounded both above and below as `x → ∞`, so the desired oscillation bounds hold trivially.
+
+2. **Ingham–Odlyzko–te Riele kernel inequality**: Assuming all nontrivial zeros `ρ = 1/2 + i γ` of `ζ(s)` lie on the critical line and are simple, let `K(t)` be a nonnegative, even, integrable kernel on `ℝ` whose Fourier transform `k(u)` is supported on `[-T, T]` with `k(0) = 1` (Odlyzko–te Riele and Hurst use the Fejér-like kernel `k_T(u) = (1 - |u|/T) cos(π u / T) + π^{-1} sin(π |u| / T)` for `|u| ≤ T`, which maximizes the smoothing decay among compactly supported kernels with `K ≥ 0`). Convolving `q(e^y) = M(e^y) e^{-y/2}` with `K` and applying the explicit formula / Mellin inversion for `1 / (s ζ(s))` yields, for every real `y`,
+   `liminf_{x → ∞} M(x)/√x ≤ h_T(y) ≤ limsup_{x → ∞} M(x)/√x`,
+   where
+   `h_T(y) = 2 ∑_{0 < γ < T} k_T(γ) Re(e^{i γ y} / (ρ ζ'(ρ)))`
+   is an explicit finite trigonometric sum over the nontrivial zeros `ρ = 1/2 + i γ` with `0 < γ < T` (up to an explicit tiny error bound from the numerical approximation of `γ` and `1 / (ρ ζ'(ρ))`).
+
+3. **Inhomogeneous Diophantine approximation via lattice reduction**: To make `h_T(y)` large and positive (or large and negative), one seeks real `y` for which the phases `γ_j y - ψ_j` (where `1 / (ρ_j ζ'(ρ_j)) = |1 / (ρ_j ζ'(ρ_j))| e^{-i ψ_j}`) are simultaneously close to `0 (mod 2π)` (or `π (mod 2π)`) for the leading zeros `γ_1, ..., γ_m`. Using high-precision computations of the first `15,000+` zeros of `ζ(s)` and their residues `1 / (ρ ζ'(ρ))`, Hurst sets up an inhomogeneous lattice problem for the leading ~100–140 zeros and applies LLL/BKZ lattice basis reduction (combined with local search / Babai nearest-plane and enumeration refinements) to exhibit explicit values `y_+` and `y_-` together with rigorous error bounds certifying `h_T(y_+) > 1.826054` and `h_T(y_-) < -1.837625`. Combining this with Step 2 yields `limsup_{x → ∞} M(x) / √x > 1.826054` and `liminf_{x → ∞} M(x) / √x < -1.837625`, whence the cofinal attainment bounds follow immediately.
+"""
