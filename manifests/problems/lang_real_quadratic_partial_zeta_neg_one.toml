@@ -1,0 +1,44 @@
+id = "lang_real_quadratic_partial_zeta_neg_one"
+title = "Lang's Formula for Real Quadratic Partial Dedekind Zeta Values at s = -1"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.LangRealQuadraticPartialZeta"
+holes = ["partialDedekindZetaC_neg_one_eq_lang"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "H. Lang, 'Über eine Gattung elementar-arithmetischer Klasseninvarianten reell-quadratischer Zahlkörper', J. Reine Angew. Math. 233 (1968), 123–175, Satz on p. 159. DOI: 10.1515/crll.1968.233.123"
+notes = """
+Formalizes Heinrich Lang's (1968) closed-form rational evaluation of the partial Dedekind zeta
+value ζ_K(-1, A) for an arbitrary real quadratic number field K and ideal class A in terms of
+generalized Apostol–Carlitz Dedekind sums attached to the multiplication matrix of a fundamental
+unit ε on a ℤ-basis of an integral ideal 𝔞 ∈ A⁻¹.
+
+Uses TauCeti's canonical meromorphic normal-form continuation `TauCeti.meromorphicContinuation`,
+norm-regrouped Dirichlet coefficients `TauCeti.normCoeff`, and trivial-modulus ray-class indicators
+`TauCeti.LFunctions.rayClassCoeff` / `TauCeti.GlobalNumberFields.oneEquivClassGroup` to define
+`partialDedekindZetaC`, together with Mathlib's `Polynomial.bernoulli`, `ClassGroup`, `IsTotallyReal`,
+`NumberField.Units.torsion`, and `Ideal.absNorm`. Local helper definitions introduce the rational
+periodic Bernoulli function `periodicBernoulli`, the weight-(i, j) Apostol–Carlitz generalized
+Dedekind sum `apostolCarlitzDedekindSum`, presentation-free trace conjugation `quadraticTraceConj`,
+the skew-conjugate basis determinant `quadraticBasisDelta`, the integral multiplication matrix
+`unitBasisMatrix`, the rational sign `realSignRat`, and Lang's invariant `langPartialZetaFormula`.
+"""
+informal_solution = """
+Let K be a real quadratic number field with real embedding ι : K ↪ ℝ, fundamental unit ε satisfying
+|ι(ε)| > 1, ideal class A ∈ Cl(𝒪_K), and nonzero integral ideal 𝔞 ∈ A⁻¹ with ordered ℤ-basis
+b = (r₁, r₂). Multiplication by ε on 𝔞 is represented in the row convention by a matrix
+M = [[a, b'], [c, d]] ∈ GL₂(ℤ) with det M = N_{K/ℚ}(ε) = ±1 and c ≠ 0.
+
+Using Hecke's integral representation and functional equation for the partial Dedekind zeta
+function ζ_K(s, A), the value ζ_K(-1, A) is expressed via a hyperbolic period integral of weight-4
+Eisenstein / generalized Lambert series (equivalently, via Hecke's cone decomposition for the action
+of ⟨ε⟩ on 𝔞 and evaluation of the associated Shintani/Eisenstein values at s = -1 or s = 2).
+Applying the modular transformation law of the weight-4 Lambert series under M ∈ GL₂(ℤ) (following
+C. Meyer and H. Lang) evaluates the period integral as a finite rational combination of the trace
+a + d, the unit norm N(ε), the norms N(r₂) and N(𝔞), the orientation sign sgn(ι(r₁ r₂' - r₁' r₂)),
+and the weight-4 generalized Dedekind sums s_{1,3}(a, c), s_{2,2}(a, c), s_{1,3}(d, c), and
+s_{2,2}(d, c), yielding Lang's formula ζ_K(-1, A) = ℒ_K(ι, ε, 𝔞, b).
+"""
