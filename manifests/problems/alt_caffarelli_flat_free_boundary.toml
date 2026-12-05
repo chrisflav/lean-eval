@@ -1,0 +1,46 @@
+id = "alt_caffarelli_flat_free_boundary"
+title = "Alt–Caffarelli C^{1,α} Regularity of the Reduced Free Boundary"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.AltCaffarelliFlatFreeBoundary"
+holes = ["alt_caffarelli_flat_free_boundary"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "H. W. Alt and L. A. Caffarelli, Existence and regularity for a minimum problem with free boundary, J. Reine Angew. Math. 325 (1981), 105–144, Theorems 4.8 and 8.1, DOI 10.1515/crll.1981.325.105."
+notes = """
+Formalizes the Alt–Caffarelli flatness-implies-C^{1,α} regularity theorem for the reduced free
+boundary of local minimizers of the one-phase Bernoulli functional J_Q(u; Ω) = ∫_Ω (‖∇u‖² + Q² 1_{u > 0}) dx
+with constant positive weight Q > 0 on a ball B_R(0) in a finite-dimensional real inner product
+space E of dimension at least 2.
+
+Uses TauCeti's weak Sobolev spaces `TauCeti.W1p` and `TauCeti.w1p0Submodule` to define the
+Bernoulli energy `altCaffarelliFunctional` and the local minimizer predicate
+`IsAltCaffarelliMinimizer`, Mathlib's `HarmonicOnNhd`, `ContDiff`, `gradient`, and `HolderOnWith`
+for harmonicity and C^{1,α} regularity, and `TauCeti.reducedBoundary` for De Giorgi's reduced
+boundary ∂*{u > 0} in B_r(0).
+"""
+informal_solution = """
+Let u be a local minimizer of J_Q on B_R(0) with Q > 0 and let x₀ ∈ ∂*{u > 0} ∩ B_r(0).
+1. Local Lipschitz continuity and non-degeneracy (Alt–Caffarelli Sections 2–3, Theorem 3.2 and
+   Lemma 3.4): comparing u with its harmonic replacement on small balls yields local Lipschitz
+   bounds on closed balls inside B_R(0) and linear growth from the free boundary, together with
+   linear non-degeneracy sup_{B_ρ(x)} u ≥ c ρ for x ∈ ∂{u > 0}.
+2. Measure-theoretic structure and blow-up at reduced boundary points (Section 4, Theorems 4.5
+   and 4.8): the positivity set {u > 0} has locally finite perimeter in B_R(0) and its free
+   boundary satisfies the weak Bernoulli condition Δu = Q ℋ^{n-1}⌞∂*{u > 0}. At any point
+   x₀ ∈ ∂*{u > 0}, compactness of the rescalings u_λ(y) = λ⁻¹ u(x₀ + λy) and monotonicity of
+   blow-up limits identify the unique blow-up limit as the half-space solution
+   Q max(⟪y, ν⟫, 0), where ν = -ν_{{u > 0}}(x₀) is the inward unit normal.
+3. Flatness implies C^{1,α} regularity (Sections 7–8, Theorem 8.1): because the blow-up at x₀
+   is a half-space solution, u becomes arbitrarily flat in the Alt–Caffarelli sense in B_ρ(x₀)
+   for small ρ > 0. An inhomogeneous blow-up / Campanato flatness-improvement iteration shows
+   that the free boundary is locally a C^{1,α} graph {⟪x - x₀, ν⟫ = g((x - x₀) - ⟪x - x₀, ν⟫ ν)}
+   with g(0) = 0, ∇g(0) = 0, and {u > 0} coinciding with the strict epigraph inside B_ρ(x₀).
+4. Boundary gradient limit: by boundary Schauder regularity for the harmonic function u vanishing
+   on the C^{1,α} hypersurface ∂{u > 0} ∩ B_ρ(x₀), u extends to C^{1,α} up to the free boundary
+   near x₀, and the free-boundary condition (or the half-space blow-up limit) forces
+   ‖∇u(x)‖ → Q as x → x₀ from {u > 0}.
+"""
