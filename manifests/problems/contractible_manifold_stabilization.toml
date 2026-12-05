@@ -1,0 +1,22 @@
+id = "contractible_manifold_stabilization"
+title = "Smooth Euclidean stabilization of contractible manifolds (n ≠ 3)"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Topology.ContractibleManifoldStabilization"
+holes = ["contractible_manifold_stabilization"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "J. Stallings, The Piecewise-Linear Structure of Euclidean Space, Math. Proc. Cambridge Philos. Soc. 58 (1962), 481–488, Corollary 5.2, doi:10.1017/S0305004100036756; J. Munkres, Obstructions to the Smoothing of Piecewise-Differentiable Homeomorphisms, Ann. of Math. (2) 72 (1960), 521–554, doi:10.2307/1970228; M. W. Hirsch and B. Mazur, Smoothings of Piecewise Linear Manifolds, Ann. of Math. Stud. 80, Princeton Univ. Press (1974), doi:10.1515/9781400881499; T. Radó, Über den Begriff der Riemannschen Fläche, Acta Litt. Sci. Szeged 2 (1925), 101–121; J. H. C. Whitehead, On C^1-complexes, Ann. of Math. (2) 41 (1940), 809–824, doi:10.2307/1968861."
+notes = """
+States directly using canonical Mathlib manifold and homotopy definitions (`ChartedSpace`, `IsManifold (𝓡 n) ∞`, `T2Space`, `SecondCountableTopology`, `ContractibleSpace`, and `Diffeomorph`) that for every dimension `n ≠ 3` and every contractible Hausdorff second-countable smooth `n`-manifold `M` without boundary, the product `M × ℝ` is smoothly diffeomorphic to `ℝⁿ⁺¹`. No custom definitions are needed. Dimension `n = 3` is excluded because whether every contractible open smooth 3-manifold satisfies `M³ × ℝ ≃ₘ^∞ ℝ⁴` (equivalently, whether an exotic `ℝ⁴` can split smoothly as `M³ × ℝ`) is an open problem (Freedman's 1982 theorem yields only a topological homeomorphism `(M³ × ℝ) ≃ₜ ℝ⁴`, while McMillan's 1961 result assumes `M³` is a monotone union of handlebodies).
+"""
+informal_solution = """
+The proof splits by dimension `n ≠ 3`:
+- For `n = 0`, a contractible `0`-manifold is nonempty, connected, and discrete, hence a single point, so `M × ℝ ≃ₘ^∞ ℝ¹`.
+- For `n = 1`, a contractible Hausdorff second-countable smooth `1`-manifold without boundary is connected and noncompact (since `S¹` is not contractible), hence smoothly diffeomorphic to `ℝ` (e.g., via a complete Riemannian metric and unit-speed geodesic), giving `M × ℝ ≃ₘ^∞ ℝ²`.
+- For `n = 2`, a contractible Hausdorff second-countable smooth `2`-manifold without boundary is orientable, simply connected, and noncompact; equipping `M` with a Riemannian metric induces a conformal (Riemann surface) structure compatible with its smooth structure, and the uniformization theorem (or Radó's triangulation theorem, classification of open surfaces, and Munkres's smoothing theorem) yields a smooth diffeomorphism `M ≃ₘ^∞ ℝ²`, hence `M × ℝ ≃ₘ^∞ ℝ³`.
+- For `n ≥ 4`, every contractible smooth `n`-manifold `M` without boundary is noncompact and orientable, and by Poincaré duality `H¹_c(M; ℤ) ≅ H_{n-1}(M; ℤ) = 0`, so `M` has one end. Consequently, for every compact `K ⊂ M` there is a compact `K' ⊇ K` with `M \\ K'` path-connected, and writing `(M × ℝ) \\ (K' × [-R, R])` as the union of two open contractible sets `((M \\ K') × ℝ) ∪ (M × (R, ∞))` and `((M \\ K') × ℝ) ∪ (M × (-∞, -R))` intersecting in the path-connected set `(M \\ K') × ℝ` shows via Seifert–van Kampen that `M × ℝ` is 1-connected at infinity. By the Cairns–Whitehead triangulation theorem (Whitehead 1940), `M` admits a smooth triangulation giving a compatible PL manifold structure on `M` and `M × ℝ`. Since `dim(M × ℝ) = n + 1 ≥ 5`, Stallings's theorem (1962, Theorem 5.1 and Corollary 5.2) implies that `M × ℝ` is PL-homeomorphic to `ℝⁿ⁺¹`. Finally, by smoothing theory (Munkres 1960; Hirsch–Mazur 1974), smooth structures compatible with the PL structure on `ℝⁿ⁺¹` (`n + 1 ≥ 5`) are classified up to isotopy by `[ℝⁿ⁺¹, PL/O]`, which is trivial since `ℝⁿ⁺¹` is contractible; hence `M × ℝ` is smoothly diffeomorphic to `ℝⁿ⁺¹`.
+"""
