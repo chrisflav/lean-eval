@@ -1,0 +1,60 @@
+id = "gay_kirby_balanced_trisection_existence"
+title = "Gay–Kirby balanced trisection existence theorem for closed smooth 4-manifolds"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Topology.GayKirbyBalancedTrisection"
+holes = ["gay_kirby_balanced_trisection_existence"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "D. Gay and R. Kirby, Trisecting 4-manifolds, Geom. Topol. 20 (2016), no. 6, 3097–3132, Theorem 1, DOI: 10.2140/gt.2016.20.3097."
+notes = """
+Every closed (compact, boundaryless), connected, orientable smooth (C^∞) 4-manifold X admits a
+balanced (g; k, k, k)-trisection with k ≤ g.
+
+The statement reuses Mathlib's smooth manifold API (ChartedSpace (EuclideanSpace ℝ (Fin 4)) X,
+IsManifold (𝓡 4) ∞ X, CompactSpace, T2Space, ConnectedSpace) together with TauCeti's manifold
+orientability class TauCeti.Orientable and standard 3-dimensional genus-g handlebody model
+TauCeti.handlebody (the product of a closed disc with g holes and [-1, 1] inside ℂ × ℝ). Two
+minimal local definitions are introduced:
+- fourDimOneHandlebody k: the standard 4-dimensional orientable 1-handlebody ♮^k (S¹ × B³),
+  modeled as TauCeti.handlebody k ×ˢ Set.Icc (-1) 1 inside (ℂ × ℝ) × ℝ.
+- GayKirbyTrisection X g k₁ k₂ k₃: a cover X = X₀ ∪ X₁ ∪ X₂ by three subspaces with pairwise
+  disjoint interiors such that each Xᵢ ≃ₜ fourDimOneHandlebody kᵢ, each pairwise intersection
+  Xᵢ ∩ Xⱼ (i ≠ j) is homeomorphic to TauCeti.handlebody g, and the triple intersection
+  X₀ ∩ X₁ ∩ X₂ is homeomorphic to the closed genus-g surface frontier (TauCeti.handlebody g).
+
+Note that compactness and Hausdorffness of X automatically imply second countability, and by
+invariance of domain in dimensions 4, 3, and 2, the conditions in GayKirbyTrisection automatically
+force each ∂Xᵢ ≅ #^k (S¹ × S²) to split as a genus-g Heegaard splitting
+(Xᵢ ∩ Xⱼ) ∪_Σ (Xᵢ ∩ Xₗ) along the central surface Σ = X₀ ∩ X₁ ∩ X₂.
+"""
+informal_solution = """
+Gay and Kirby (2016) prove Theorem 1 via two approaches (Morse 2-functions and handlebody/Kirby
+calculus); the Morse 2-function proof proceeds as follows:
+
+1. Start with a generic smooth map (Morse 2-function) F : X → ℝ² on the closed, connected,
+   oriented smooth 4-manifold X. Its singular locus is a 1-dimensional submanifold consisting of
+   definite folds, indefinite folds, and isolated cusp points.
+2. Using the homotopy theory of Morse 2-functions (Baykur–Saeki / Gay–Kirby Cerf-theoretic moves
+   for homotopies of maps to ℝ²), deform F so that the image F(X) is a closed disk D² ⊂ ℝ², the
+   definite fold locus maps onto ∂D², and all indefinite folds are arranged concentrically around
+   the origin in D², directed outward (increasing fiber genus toward the center).
+3. Partition D² into three radial sectors D₀, D₁, D₂ meeting at the origin 0 and along three rays
+   R₀₁, R₁₂, R₂₀. By performing fold/cusp moves (birth/death, flips, and R₂-type moves to push
+   cusps and crossings into the interiors of sectors), arrange that each ray Rᵢⱼ crosses only
+   definite/indefinite folds transversely with no cusps or crossings, and that in each sector Dᵢ
+   the indefinite folds have at most a single nested family of cusps contributing 3-dimensional
+   2-handles that cancel appropriately (so that Xᵢ = F⁻¹(Dᵢ) is a 4-dimensional 1-handlebody
+   ♮^{kᵢ} (S¹ × B³)).
+4. Over the origin 0, the regular fiber Σ = F⁻¹(0) is a closed orientable surface of genus g, and
+   over each ray Rᵢⱼ, the preimage Hᵢⱼ = F⁻¹(Rᵢⱼ) is obtained from Σ × I by attaching g
+   3-dimensional 2-handles along vanishing cycles, yielding a 3-dimensional genus-g handlebody
+   bounding Σ.
+5. Finally, apply balanced/unbalanced trisection stabilizations (interior connected sum with the
+   standard genus-1 trisection of S⁴, or equivalently introducing a swallowtail/cusp pair in a
+   sector) to equalize the three sector genera k₁, k₂, k₃ to a common value k ≤ g, yielding a
+   balanced (g; k, k, k)-trisection of X.
+"""
