@@ -1,0 +1,82 @@
+id = "abgkm_chromatic_threshold_spectrum"
+title = "Allen–Böttcher–Griffiths–Kohayakawa–Morris chromatic-threshold spectrum theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.ChromaticThresholdSpectrum"
+holes = ["abgkm_chromatic_threshold_spectrum"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Peter Allen, Julia Böttcher, Simon Griffiths, Yoshiharu Kohayakawa, and Robert Morris, \"The chromatic thresholds of graphs\", Advances in Mathematics 235 (2013), 261–295, DOI: 10.1016/j.aim.2012.11.016."
+notes = """
+Formalizes the Allen–Böttcher–Griffiths–Kohayakawa–Morris chromatic-threshold spectrum theorem
+for every integer `r ≥ 3`, stating that the set of chromatic thresholds `δ_χ(H)` attained by
+finite `r`-chromatic simple graphs `H` equals
+`{(r - 3) / (r - 2), (2 * r - 5) / (2 * r - 3), (r - 2) / (r - 1)}`.
+
+Uses Mathlib's `SimpleGraph.Free` (`Mathlib.Combinatorics.SimpleGraph.Copy`),
+`SimpleGraph.minDegree` (`Mathlib.Combinatorics.SimpleGraph.Finite`), and
+`SimpleGraph.Colorable` / `SimpleGraph.chromaticNumber`
+(`Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex`), with three concise local definitions:
+`IsChromaticAdmissible`, `chromaticThreshold`, and `chromaticThresholdSpectrum`.
+
+Every finite simple graph is isomorphic to a graph on `Fin n`, so quantifying over `Fin n` in both
+`IsChromaticAdmissible` and `chromaticThresholdSpectrum` captures all finite simple graphs without
+universe issues. For every graph `H`, the admissible set `{α : ℝ | 0 ≤ α ∧ IsChromaticAdmissible H α}`
+is bounded below by `0` and nonempty (it contains `α = 1`, since any nonempty simple graph on
+`Fin n` has `minDegree < n`, while the empty graph on `Fin 0` is `0`-colorable), avoiding `sInf`
+default-value traps. The hypothesis `3 ≤ r` guarantees that all three denominators `r - 2`,
+`2 * r - 3`, and `r - 1` are strictly positive.
+"""
+informal_solution = """
+Let H be a finite simple graph with chromatic number χ(H) = r ≥ 3. Define the decomposition family
+M(H) to be the collection of all bipartite graphs obtainable from H by deleting r - 2 color classes
+of some proper r-coloring of H. A 3-chromatic graph is called near-acyclic if its vertex set can be
+partitioned into a forest F and an independent set S such that every odd cycle contains at least two
+vertices of S; more generally, an r-chromatic graph H is r-near-acyclic if deleting r - 3
+independent sets yields a near-acyclic 3-chromatic graph.
+
+Allen, Böttcher, Griffiths, Kohayakawa, and Morris (2013) completely determine δ_χ(H) for every
+r-chromatic graph H (r ≥ 3):
+  1. δ_χ(H) = (r - 3) / (r - 2) if H is r-near-acyclic;
+  2. δ_χ(H) = (2r - 5) / (2r - 3) if H is not r-near-acyclic, yet M(H) contains a forest;
+  3. δ_χ(H) = (r - 2) / (r - 1) if M(H) contains no forest.
+
+In particular, δ_χ(H) always lies in {(r - 3) / (r - 2), (2r - 5) / (2r - 3), (r - 2) / (r - 1)},
+and all three values are attained for every r ≥ 3:
+  - The join of C_5 with K_{r-3} (just C_5 for r = 3) is r-chromatic and r-near-acyclic, giving
+    δ_χ = (r - 3) / (r - 2) (Thomassen 2007 for r = 3).
+  - The clique K_r is r-chromatic, has K_2 ∈ M(K_r), and is not r-near-acyclic, giving
+    δ_χ(K_r) = (2r - 5) / (2r - 3) (Erdős–Simonovits 1973 and Thomassen 2002 for r = 3;
+    Goddard–Lyle 2011 and Nikiforov 2010 for general r).
+  - The complete r-partite graph K_{2,...,2} has a unique r-coloring up to permutation of parts, so
+    M(K_{2,...,2}) = {C_4} contains no forest, giving δ_χ(K_{2,...,2}) = (r - 2) / (r - 1).
+
+Outline of the proof of the trichotomy:
+  - Lower bounds:
+    * For any r-chromatic H, joining a balanced complete (r - 3)-partite graph with an empty-looking
+      or sparse high-chromatic graph (of arbitrarily large girth and chromatic number, via Erdős's
+      probabilistic construction) yields H-free graphs of minimum degree ((r - 3)/(r - 2) - ε)n and
+      unbounded chromatic number, so δ_χ(H) ≥ (r - 3)/(r - 2).
+    * When H is not r-near-acyclic, joining r - 3 balanced independent sets with a Borsuk–Hajnal /
+      Kneser-type triangle-free (or odd-cycle-controlled) graph of minimum degree (1/3 - ε)m and
+      arbitrarily large chromatic number avoids H and yields δ_χ(H) ≥ (2r - 5)/(2r - 3).
+    * When M(H) contains no forest, placing a graph of arbitrarily high girth and chromatic number
+      inside one part of a balanced complete (r - 1)-partite graph avoids H (since any copy of H
+      would induce a member of M(H), and hence a cycle, in a bipartite-plus-high-girth pair), giving
+      δ_χ(H) ≥ (r - 2)/(r - 1).
+  - Upper bounds:
+    * By the Erdős–Stone–Simonovits theorem, any graph G on n vertices with δ(G) ≥ ((r - 2)/(r - 1)
+      + ε)n contains a large balanced blow-up of K_r (hence a copy of H) once n is sufficiently
+      large, so δ_χ(H) ≤ (r - 2)/(r - 1).
+    * When M(H) contains a forest F and δ(G) ≥ ((2r - 5)/(2r - 3) + ε)n, Szemerédi's regularity
+      lemma and minimum-degree stability for K_r-free / F-embedding reduced graphs (extending
+      Thomassen 2002 and Goddard–Lyle 2011) show that either G contains H or G can be partitioned
+      into boundedly many low-chromatic-number pieces, giving δ_χ(H) ≤ (2r - 5)/(2r - 3).
+    * When H is r-near-acyclic and δ(G) ≥ ((r - 3)/(r - 2) + ε)n, combining the regularity lemma
+      with the Łuczak–Thomassé (2010) bounded-VC-dimension / Haussler packing method for near-acyclic
+      3-chromatic graphs bounds χ(G) by a constant depending only on H and ε, giving
+      δ_χ(H) ≤ (r - 3)/(r - 2).
+"""
