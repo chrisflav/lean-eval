@@ -1,0 +1,31 @@
+id = "forstneric_noncritical_runge"
+title = "Forstnerič's Non-Critical Runge Approximation Theorem on Open Riemann Surfaces"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.ForstnericNoncriticalRunge"
+holes = ["forstneric_noncritical_runge"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Franc Forstnerič, \"Noncritical holomorphic functions on Stein manifolds\", Acta Mathematica 191(2) (2003), 143–189, Theorem 2.1, DOI: 10.1007/BF02392963; R. C. Gunning and Raghavan Narasimhan, \"Immersion of open Riemann surfaces\", Mathematische Annalen 174(2) (1967), 103–108, DOI: 10.1007/BF01360812."
+notes = """
+Formalizes Forstnerič's non-critical Runge approximation theorem specialized to open Riemann surfaces (1-dimensional Stein manifolds). An open Riemann surface is modeled using Mathlib's manifold API as a connected, noncompact, Hausdorff, second-countable 1-dimensional complex manifold (`[ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X]`, `¬ CompactSpace X`).
+
+Local helper definitions:
+- `holes E`: points in `Eᶜ` whose connected component in `Eᶜ` has compact closure. On an open Riemann surface, `holes K = ∅` characterizes compact holomorphically convex (Runge) subsets by the Behnke–Stein theorem.
+- `IsNonCriticalAt`, `IsNonCriticalOn`, `IsNonCritical`, `IsNonCriticalOnNhd`: complex differentiability (`MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ)`) together with nonvanishing manifold derivative (`mfderiv 𝓘(ℂ) 𝓘(ℂ) f p ≠ 0`).
+
+The empty-set specialization `K = ∅` recovers the Gunning–Narasimhan theorem that every open Riemann surface admits a holomorphic immersion into `ℂ`.
+"""
+informal_solution = """
+Let `X` be an open Riemann surface and `K ⊆ X` a compact set with `holes K = ∅` (so `K` is `𝒪(X)`-convex / Runge by the Behnke–Stein theorem). Let `f` be a holomorphic function without critical points on an open neighborhood `U` of `K`.
+
+1. **Exhaustion by Runge domains:** Exhaust `X` by an increasing sequence of compact subsets `K = K₀ ⊂ K₁ ⊂ K₂ ⊂ ...` with `Kₙ ⊂ int(Kₙ₊₁)` and `holes Kₙ = ∅` (for instance, sublevel sets of a smooth strongly subharmonic exhaustion function with Morse critical points, or compact exhaustions whose complementary components are all noncompact).
+2. **Global nonvanishing holomorphic 1-form:** Since `X` is an open Riemann surface, its canonical line bundle is holomorphically trivial (by Behnke–Stein / Grauert–Röhrl / Gunning–Narasimhan), so there exists a nowhere-vanishing holomorphic 1-form `θ` on `X`. On `U`, write `df = h · θ` for a nowhere-vanishing holomorphic function `h : U → ℂ*`.
+3. **Inductive approximation and period killing (Gunning–Narasimhan / Forstnerič method):** To extend and approximate `f` by a non-critical holomorphic function from `Kₙ` to `Kₙ₊₁`, one needs a nowhere-vanishing holomorphic 1-form `ω = e^g · θ` (or `H · θ` where `H : X → ℂ*` approximates `h` on `Kₙ`) that is exact (all periods `∫_γ ω = 0` for a basis of `H₁(Kₙ₊₁, ℤ)`).
+   - Because `holes Kₙ = ∅`, the restriction map `H¹(Kₙ₊₁, ℤ) → H¹(Kₙ, ℤ)` is surjective, so the topological obstruction to extending `h : Kₙ → ℂ*` continuously to `Kₙ₊₁ → ℂ*` vanishes. By the Oka–Grauert / Behnke–Stein approximation theorem for maps into `ℂ*`, `h` can be approximated on `Kₙ` by a nowhere-vanishing holomorphic function on a neighborhood of `Kₙ₊₁`.
+   - To make the 1-form exact while preserving `df ≈ ω` on `Kₙ` and keeping `ω` nowhere vanishing, one adjusts the multiplier by factors of the form `exp(u)` (Gunning–Narasimhan period-killing via Runge approximation on curves/handles, or Forstnerič's spray / convex-integration / bump-attaching method in Theorem 2.1 of Forstnerič 2003). Choosing a basepoint on each component of `Kₙ` and integrating the resulting exact nowhere-vanishing 1-form produces a non-critical holomorphic function `fₙ₊₁` on a neighborhood of `Kₙ₊₁` approximating `fₙ` within `ε / 2^(n+1)` on `Kₙ`.
+4. **Passage to the limit:** Choosing the approximation errors `εₙ > 0` small enough at each step so that `∑ εₙ < ε` and so that `inf_{Kₙ} |dfₙ / θ|` remains bounded away from `0` (via Cauchy estimates on `Kₙ₋₁`), the sequence `(fₙ)` converges uniformly on compact subsets of `X` to a global holomorphic function `F : X → ℂ` with `‖F - f‖ < ε` on `K` and `dF ≠ 0` everywhere on `X`.
+"""
