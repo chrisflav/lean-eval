@@ -1,0 +1,86 @@
+id = "borel_serre_corner_compactification"
+title = "Borel–Serre compactification of arithmetic locally symmetric spaces"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.BorelSerreCornerCompactification"
+holes = ["borel_serre_corner_compactification"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "A. Borel and J.-P. Serre, Corners and arithmetic groups, Comment. Math. Helv. 48 (1973), 436–491, Theorem 9.3, DOI: 10.1007/BF02566134."
+notes = """
+States the Borel–Serre compactification theorem (Borel–Serre 1973, Theorem 9.3) for arithmetic
+locally symmetric spaces attached to connected semisimple linear algebraic Q-groups: for a smooth,
+geometrically connected, semisimple Q-group G <= GL_{n,Q} cut out by a Hopf ideal I, a maximal
+compact subgroup K_inf <= G(R), and a torsion-free arithmetic subgroup Gamma <= G(R)
+(commensurable with G(R) cap GL_n(Z)), the locally symmetric space Gamma \\ G(R) / K_inf embeds
+as an open dense subset—and in fact as the manifold interior—of a compact Hausdorff smooth (C^infty)
+manifold with corners Z modeled on the Euclidean quadrant [0, infty)^d such that the inclusion
+Gamma \\ G(R) / K_inf -> Z is a homotopy equivalence.
+
+The formalization reuses TauCeti's algebraic group and Hopf-ideal infrastructure
+(`TauCeti.HopfIdeal`, `TauCeti.GeneralLinear.coordinateHopfAlgebra`,
+`TauCeti.GeneralLinear.finiteTypeCoordinateHopfAlgebra`,
+`TauCeti.GeneralLinear.hopfIdealPointsSubgroup`, `TauCeti.FiniteTypeCommHopfAlgCat.quotient`,
+`TauCeti.semisimpleCommHopfAlgProperty`) together with Mathlib's manifold-with-corners API
+(`EuclideanQuadrant`, `modelWithCornersEuclideanQuadrant` (`𝓡c`), `ChartedSpace`, `IsManifold`,
+`ModelWithCorners.interior`), `Subgroup.Commensurable`, `DoubleCoset.Quotient`, `IsOfFinOrder`,
+and `ContinuousMap.HomotopyEquiv`.
+
+Local helper definitions are kept minimal:
+- `realPointsSubgroup`: abbrev for `TauCeti.GeneralLinear.hopfIdealPointsSubgroup n I ℝ`;
+- `integralSubgroup`: G(R) cap GL_n(Z) inside G(R);
+- `IsArithmeticSubgroupOf`: commensurability with `integralSubgroup`;
+- `IsMaximalCompactSubgroup`: compactness and maximality among compact subgroups;
+- `LocallySymmetricQuotient` and its quotient `TopologicalSpace` instance: `DoubleCoset.Quotient`
+  representing Gamma \\ G(R) / K_inf.
+"""
+informal_solution = """
+Let G <= GL_{n,Q} be a connected semisimple algebraic Q-group, K_inf <= G(R) a maximal compact
+subgroup, and Gamma <= G(R) a torsion-free subgroup commensurable with G(Z) = G(R) cap GL_n(Z).
+
+1. Reduction to the adjoint noncompact quotient: Let G_c be the product of the Q-simple normal
+   subgroups of G whose real points are compact, G_nc the product of the remaining Q-simple
+   factors, and H = Ad(G_nc) = G / (Z(G) * G_c). The kernel of pi : G(R) -> H(R) is a compact
+   normal subgroup of G(R), hence contained in K_inf by maximality, and pi(G(R)) is an open
+   finite-index subgroup of H(R) containing H(R)^0. Thus X = G(R) / K_inf is diffeomorphic to the
+   symmetric space H(R) / K_H of dimension d = dim(X) (a Euclidean space R^d). Since Gamma is
+   discrete and torsion-free, Gamma cap ker(pi) = {1}, so Delta = pi(Gamma) is a torsion-free
+   subgroup of H(R) commensurable with H(Z) with Gamma \\ G(R) / K_inf homeomorphic to Delta \\ X.
+   Because H has no Q-simple R-anisotropic factors, Delta cap H(Z) is Zariski-dense in H (by
+   Borel's density theorem), and conjugation by any element of Delta preserves Q-rationality on a
+   finite-index Zariski-dense subgroup, forcing Delta <= H(Q) since H is adjoint. (If H is trivial,
+   X is a point and Z = EuclideanQuadrant 0 gives the result immediately.)
+
+2. Geodesic action and corners attached to Q-parabolic subgroups (Borel–Serre 1973, Sections 3–7):
+   For each Q-parabolic subgroup P of H, let A_P be the connected component of the real points of
+   the maximal Q-split torus in the center of the Levi quotient P / R_u(P). The geodesic action of
+   A_P on X is free and commutes with P(R), giving a canonical fibration X -> e(P) = X / A_P with
+   fiber A_P ~ (R_{>0})^{r(P)}, where r(P) is the Q-rank of P / R_u(P). Identifying A_P with
+   (0, infty)^{r(P)} via the simple Q-roots of P and adjoining 0 in each coordinate yields the
+   corner X(P) = X times_{A_P} [0, infty)^{r(P)}, a smooth manifold with corners of dimension d
+   containing X as an open dense subset (its interior) and e(P) as the deepest boundary face.
+
+3. Gluing to the Borel–Serre manifold with corners X_bar (Borel–Serre 1973, Section 7):
+   For Q-parabolic subgroups P <= Q, X(Q) embeds canonically as an open submanifold with corners of
+   X(P). Gluing the corners X(P) over all Q-parabolic subgroups P produces a Hausdorff smooth
+   (C^infty) manifold with corners X_bar of dimension d whose interior is X = X(H), which is open
+   and dense in X_bar, and whose boundary faces are the e(P) for proper Q-parabolic subgroups P.
+   Because every corner X(P) deformation retracts onto X (and X_bar is locally collared along its
+   boundary), the inclusion X -> X_bar is a homotopy equivalence; in fact X_bar is contractible.
+
+4. Properness, compactness, and quotient by Delta (Borel–Serre 1973, Sections 8–9, Theorem 9.3):
+   The action of H(Q) on X extends smoothly to X_bar, permuting the boundary faces by conjugation
+   of Q-parabolic subgroups. Using Siegel sets from reduction theory (Borel–Harish-Chandra), one
+   shows that the action of any arithmetic subgroup Delta <= H(Q) on X_bar is proper and has a
+   compact quotient Z = Delta \\ X_bar (essentially because there are only finitely many
+   Delta-conjugacy classes of Q-parabolic subgroups and each Siegel set has compact closure in the
+   corresponding corner X(P)). Since Delta is torsion-free and acts properly on X_bar, every point
+   stabilizer is finite and hence trivial, so Delta acts freely on X_bar. Therefore Z = Delta \\ X_bar
+   inherits a compact Hausdorff smooth (C^infty) manifold-with-corners structure modeled on
+   EuclideanQuadrant d, with interior Delta \\ X = Gamma \\ G(R) / K_inf. The open dense inclusion
+   Delta \\ X -> Delta \\ X_bar is a homotopy equivalence (being the inclusion of the interior of a
+   smooth manifold with corners into itself, via a collar neighborhood of the boundary).
+"""
