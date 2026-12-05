@@ -1,0 +1,46 @@
+id = "aharoni_infinite_konig"
+title = "Aharoni's infinite König duality theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.AharoniInfiniteKonig"
+holes = ["aharoni_infinite_konig"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Ron Aharoni, \"König's Duality Theorem for Infinite Bipartite Graphs\", Journal of the London Mathematical Society (2) 29 (1984), no. 1, 1–12, DOI: 10.1112/jlms/s2-29.1.1."
+notes = """
+Formalizes Aharoni's infinite König duality theorem (Erdős's infinite König conjecture) using only
+canonical Mathlib definitions (`SimpleGraph`, `SimpleGraph.IsBipartite`, `SimpleGraph.Subgraph`,
+`SimpleGraph.Subgraph.IsMatching`, `SimpleGraph.IsVertexCover`), with no local helper definitions
+or TauCeti dependencies. Because `M.IsMatching` requires every vertex of `M.verts` to be incident
+to a unique edge of `M`, the conditions `C ⊆ M.verts` and `∀ ⦃u v : V⦄, M.Adj u v → (u ∈ C ↔ v ∉ C)`
+assert precisely that `C` consists of one endpoint chosen from each edge of `M` (which in
+particular yields a bijection between `C` and `M.edgeSet`). The vertex type `V` is universe-
+polymorphic and may have arbitrary cardinality.
+"""
+informal_solution = """
+Fix a bipartition (A, B) of the bipartite graph G. Define a wave on the A-side to be a pair (X, W)
+consisting of a subset X <= A and a matching W of G whose B-endpoints are exactly N_G(X) and whose
+A-endpoints lie in X (so W saturates N_G(X) into X). Waves are closed under taking unions along
+increasing chains (where both X and W grow by inclusion) and under sequential composition: if
+(X_0, W_0) is a wave in G and (X_1, W_1) is a wave in G - (X_0 U N_G(X_0)), then
+(X_0 U X_1, W_0 U W_1) is again a wave in G.
+
+By Zorn's lemma (or transfinite recursion), G admits an inclusion-maximal wave (X, W). Deleting
+X U N_G(X) produces an induced bipartite subgraph G' = (A', B') that contains no nonempty wave.
+The core of Aharoni's proof (1984; streamlined via wave and hindrance theory in Aharoni 1991,
+Discrete Mathematics 95) shows that every bipartite graph G' = (A', B') with no nonempty wave admits
+a matching M' covering all of A': this is established by transfinite induction on |A'| (in the
+countable case via alternating-path augmentation and Podewski-Steffens-style criteria, and in the
+uncountable case by decomposing G' along a continuous chain of smaller wave-free/unhindered
+subgraphs and applying the Aharoni-Nash-Williams-Shelah marriage machinery to avoid hindrances).
+
+Finally, set M = W U M' and C = N_G(X) U A'. Because X U N_G(X) and A' U B' are disjoint, M is a
+matching of G. Every edge of G incident to X has its B-endpoint in N_G(X) <= C, every edge inside
+G' has its A-endpoint in A' <= C, and every edge between A' and N_G(X) meets N_G(X) <= C, so C is
+a vertex cover of G. Moreover, every edge of W meets C in its unique B-endpoint (in N_G(X)), every
+edge of M' meets C in its unique A-endpoint (in A'), and C <= V(W) U V(M') = V(M), so C consists
+of precisely one endpoint chosen from each edge of M.
+"""
