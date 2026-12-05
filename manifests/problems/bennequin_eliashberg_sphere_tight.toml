@@ -1,0 +1,58 @@
+id = "bennequin_eliashberg_sphere_tight"
+title = "Bennequin–Eliashberg tightness of the standard contact 3-sphere"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Geometry.BennequinEliashbergSphereTight"
+holes = ["bennequin_eliashberg_isTight_sphereContactForm"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "D. Bennequin, Entrelacements et équations de Pfaff, Astérisque 107–108 (1983), 87–161, Théorème 1; Y. Eliashberg, Classification of overtwisted contact structures on 3-manifolds, Invent. Math. 98(3) (1989), 623–637, DOI: 10.1007/BF01393840; Y. Eliashberg, Contact 3-manifolds twenty years since J. Martinet's work, Ann. Inst. Fourier (Grenoble) 42(1–2) (1992), 165–192, Theorem 2.1.1, DOI: 10.5802/aif.1288; H. Geiges, An Introduction to Contact Topology, Cambridge Studies in Advanced Mathematics 109, Cambridge University Press (2008), Theorem 4.6.30 and Corollary 6.5.10, ISBN: 978-0-521-86585-2."
+notes = """
+For any 4-dimensional real inner product space E and any linear symplectic form σ on E, the unit
+sphere S³ = Metric.sphere (0 : E) 1 inherits a contact one-form σ.sphereContactForm 3 by
+restricting the radial Liouville primitive λ_x(v) = σ(x, v) / 2. Because radial rescaling along
+rays from the origin identifies any two star-shaped hypersurfaces in (E, σ) by a contactomorphism,
+this contact structure is contactomorphic to the standard contact structure ξ_std on S³ regardless
+of whether σ is compatible with the inner product on E.
+
+The formalization directly reuses TauCeti's symplectic and contact geometry API
+(TauCeti.SymplecticForm, TauCeti.SymplecticForm.sphereContactForm, TauCeti.SmoothForm,
+TauCeti.SmoothForm.IsContactForm, TauCeti.SmoothForm.kerDistribution) and Mathlib's smooth sphere
+manifold API. Three concise local predicates define the standard radial-foliation overtwisted disk
+(IsOvertwistedDisk), overtwisted contact 3-manifolds (IsOvertwisted), and tight contact 3-manifolds
+(IsTight). The overtwisted-disk model agrees with the standard Eliashberg–Geiges overtwisted disk
+(realized concretely on ℝ³ by the polynomial overtwisted contact form
+(1 - 2(x² + y²)) dz + (1 - (x² + y²))(x dy - y dx) on the planar unit disk).
+"""
+informal_solution = """
+1. First reduce to the standard contact 3-sphere (S³, ξ_std) ⊂ (ℂ², ω_std). Choose a linear complex
+   structure J on E compatible with σ, giving an inner product g_J(u, v) = σ(u, Jv) whose unit
+   sphere S_J is isometrically and symplectically identified with the standard unit sphere S³ ⊂ ℂ².
+   The radial projection Φ : S → S_J, Φ(x) = x / ‖x‖_{g_J}, is a smooth diffeomorphism satisfying
+   Φ*(λ|_{S_J}) = ‖x‖_{g_J}⁻² (λ|_S) because σ(x, x) = 0, so Φ is a contactomorphism preserving
+   the contact distribution. Since tightness is invariant under contactomorphisms, it suffices to
+   prove that (S³, ξ_std) admits no overtwisted disk.
+2. Suppose for contradiction that f : D² → (S³, ξ_std) is an overtwisted disk, i.e., a smoothly
+   embedded closed 2-disk whose tangent plane equals ξ_std along ∂D² and at 0, and whose
+   characteristic foliation on 0 < r < 1 is nonsingular and radial.
+3. Along the Legendrian unknot L = f(∂D²), the contact plane field ξ_std coincides with T(f(D²)),
+   so the contact framing of L equals the surface framing induced by the embedded spanning disk
+   Δ = f(D²). Hence the Thurston–Bennequin number satisfies tb(L) = 0.
+4. By Bennequin's inequality (Bennequin 1983, Théorème 1; Eliashberg 1992, Theorem 2.2.1; Geiges
+   2008, Theorem 4.6.36), every Legendrian knot L in (S³, ξ_std) bounding an embedded orientable
+   Seifert surface Σ satisfies tb(L) + |rot(L)| ≤ -χ(Σ). For a disk Δ we have χ(Δ) = 1, giving
+   tb(L) ≤ -1, which contradicts tb(L) = 0.
+   - Bennequin's original proof (1983) uses Markov's theorem and Alexander's theorem to braid a
+     transverse push-off of L around the Hopf fibration, analyzes the singular foliation induced
+     on the Seifert surface Σ by the pages of the open book decomposition, and bounds the self-
+     linking number via the Euler characteristic of Σ.
+   - Eliashberg's symplectic-filling proof (Eliashberg 1990/1992; Gromov 1985; Geiges 2008,
+     Chapter 6) regards (S³, ξ_std) as the strongly symplectically fillable boundary of the unit
+     4-ball (B⁴, ω_std) and fills the embedded disk Δ by a 1-parameter family of pseudoholomorphic
+     disks (Bishop family) emerging from the elliptic singularity at 0; compactness (Gromov
+     compactness) and positivity of intersections prevent the family from reaching a closed
+     Legendrian leaf or boundary of singularities, yielding a contradiction.
+"""
