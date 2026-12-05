@@ -1,0 +1,35 @@
+id = "dallard_k23_induced_minor_in_p"
+title = "Polynomial-time detection of K_{2,3} as an induced minor"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.K23InducedMinorInP"
+holes = ["dallard_k23_induced_minor_in_p"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "C. Dallard, M. Dumas, C. Hilaire, M. Milanič, A. Perez, and N. Trotignon, Detecting K_{2,3} as an Induced Minor, Combinatorial Algorithms (IWOCA 2024), Lecture Notes in Computer Science 14764, Springer, 2024, pp. 151-164, DOI: 10.1007/978-3-031-63021-7_12; N. Bousquet, C. Dallard, M. Dumas, C. Hilaire, M. Milanič, A. Perez, and N. Trotignon, Induced Minor Models. I. Structural Properties and Algorithmic Consequences, Journal of Computer and System Sciences 157 (2026), 103738, DOI: 10.1016/j.jcss.2025.103738"
+notes = """
+Formalizes the polynomial-time decidability of testing whether a finite simple graph contains the
+complete bipartite graph K_{2,3} as an induced minor. Uses Mathlib's `SimpleGraph`,
+`completeBipartiteGraph`, `SimpleGraph.Connected`, `Turing.TM2ComputableInPolyTime`, and
+`Computability.encodeBool`. Local definitions specify induced minor models (`IsInducedMinorModel`,
+`IsInducedMinor`), finite simple graphs on `Fin n` (`FinGraph`) with their canonical row-major
+n x n adjacency-matrix bit encoding (`encodeFinGraph`), and the deterministic polynomial-time
+classes `ComputableInPolyTime` and `InP` on Mathlib's multi-stack Turing machine model.
+"""
+informal_solution = """
+A finite simple graph G contains K_{2,3} as an induced minor if and only if G contains a minimal
+vertex separator with independence number at least 3, or equivalently (via a structural
+characterization of Dallard, Dumas, Hilaire, Milanič, Perez, and Trotignon) if and only if G
+contains an induced subgraph from a specific family of Truemper configurations—namely a theta, a
+pyramid, a long prism, or a broken wheel (and its variants with an anticomplete triad in a minimal
+separator). Using shortest-path detectors and three-in-a-tree / induced-path subroutines (in the
+spirit of Chudnovsky–Seymour's algorithms for detecting pyramids and Truemper configurations), one
+can test for each forbidden induced substructure—and directly detect a K_{2,3} induced minor
+model—in deterministic polynomial time in the number of vertices n (and hence in the n^2-bit
+adjacency-matrix encoding length). Implementing this polynomial-time decision procedure on
+Mathlib's multi-stack Turing machine model (`Turing.FinTM2`) yields membership of
+`k23InducedMinorLanguage` in `InP encodeFinGraph`.
+"""
