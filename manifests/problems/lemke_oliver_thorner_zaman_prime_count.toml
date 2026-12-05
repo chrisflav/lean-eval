@@ -1,0 +1,48 @@
+id = "lemke_oliver_thorner_zaman_prime_count"
+title = "Lemke Oliver–Thorner–Zaman Prime-Counting Lower Bound in Degree-d Families"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.LemkeOliverThornerZamanPrimeCount"
+holes = ["lemkeOliverThornerZaman_primeCount"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "R. J. Lemke Oliver, J. Thorner, and A. Zaman, An approximate form of Artin's holomorphy conjecture and non-vanishing of Artin L-functions, Inventiones mathematicae 235 (2024), no. 3, 893–971, proof of Theorem 2.4, DOI: 10.1007/s00222-023-01232-2."
+notes = """
+Formalizes the Chebyshev-order prime-counting lower bound at polylogarithmic scales across dyadic
+discriminant windows of degree-d number field families established by Lemke Oliver, Thorner, and
+Zaman (2024).
+
+Uses Mathlib's `IntermediateField`, `IntermediateField.normalClosure`, `NumberField.discr`, and
+`MulAction.IsPretransitive`, together with TauCeti's prime-ideal counting function
+`TauCeti.primeCount` from `TauCeti.NumberTheory.ArithmeticDirichletSeries.Counting`. Defines three
+lightweight local helpers (`extFamily`, `galoisGroupFamily`, and `dyadicDiscrWindow`) plus scoped
+`FiniteDimensional` and `NumberField` instances on bundled finite intermediate fields. The
+hypothesis `2 ≤ d` guarantees `|d_K| ≥ 3` by Minkowski's theorem, so `log |d_K| > 1` and
+`x ≥ (log |d_K|)^{42 (d!)^2 / ε} > 2`, ensuring `log x > 0` throughout.
+"""
+informal_solution = """
+Fix a base number field k, degree d ≥ 2, and permutation group G ≤ S_d (either G = S_d or d prime
+with G transitive). For a finite extension K / k in the family with Galois closure K̃ / k of group
+G, the Dedekind zeta function ζ_K(s) factors as ζ_k(s) times a product of Artin L-functions
+L(s, ρ, K̃/k) attached to nontrivial irreducible representations ρ of G, so
+ζ_K(s) / ζ_k(s) = ∏_{ρ ≠ 1} L(s, ρ, K̃/k)^{m_ρ}. Using Brauer induction adapted to S_d and
+transitive groups of prime degree, each such Artin L-function is expressed as a quotient of
+products of Hecke L-functions over subfields of K̃.
+
+Lemke Oliver, Thorner, and Zaman combine this group-theoretic factorization with a large-sieve /
+log-free zero-density estimate across the dyadic discriminant family F(Q) = {K : Q < |d_K| ≤ 2Q}
+for the relevant Hecke L-functions. For any 0 < ε ≤ 1/2, this yields an approximate form of Artin's
+holomorphy conjecture and a wide zero-free region of constant width δ ≍ ε / |G|^2 up to height
+polylogarithmic in Q for the quotient ζ_K(s) / ζ_k(s) (equivalently, for the nontrivial Artin
+L-functions L(s, ρ, K̃/k)) for all K ∈ F(Q) outside an exceptional subset E of cardinality
+O_ε(Q^ε); in particular, ζ_K(s) / ζ_k(s) has no Siegel zero. Meanwhile, the base Dedekind zeta
+function ζ_k(s) is fixed and contributes ψ_k(x) ~ x unconditionally by the Prime Ideal Theorem for
+k. Absorbing small Q < Q_0(k, d, ε) into E via Hermite–Minkowski finiteness, applying the explicit
+formula to -(ζ_K/ζ_k)'/(ζ_K/ζ_k) over the zero-free rectangle in the polylogarithmic range (with
+the classical Lagarias–Odlyzko zero-free region without a Siegel zero taking over for very large x)
+bounds the nontrivial contribution as o(x), yielding ψ_K(x) ~ x and hence π_K(x) ≥ c x / log x
+uniformly for all x ≥ (log |d_K|)^{42 (d!)^2 / ε}.
+"""
