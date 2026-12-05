@@ -1,0 +1,20 @@
+id = "murphy_petridis_pham_rudnev_stevens_isosceles_triples"
+title = "Murphy–Petridis–Pham–Rudnev–Stevens bound on planar nonzero-distance isosceles triples over prime fields"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.FiniteFieldIsoscelesTriples"
+holes = ["murphy_petridis_pham_rudnev_stevens_nonzeroIsoscelesTriples"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "B. Murphy, G. Petridis, T. Pham, M. Rudnev, S. Stevens, 'On the pinned distances problem in positive characteristic', Journal of the London Mathematical Society (2) 105 (2022), no. 1, 469–499, Theorem 4. DOI: 10.1112/jlms.12524."
+notes = """
+Formalizes the prime-field upper bound on planar nonzero-distance isosceles triples from Murphy–Petridis–Pham–Rudnev–Stevens (2022, Theorem 4). Uses standard Mathlib structures (`Field`, `Fintype`, `Finset`, `Nat.Prime`, `Real.rpow`) together with two concise local definitions: `planarDistSq` for the squared Euclidean distance `(x.1 - y.1)^2 + (x.2 - y.2)^2` on `F × F`, and `nonzeroIsoscelesTriples` for the finset of ordered triples `(a, b, c) ∈ Z³` with `planarDistSq a b = planarDistSq a c ≠ 0`. Above the threshold `|Z| ≳ |F|^(5/4)`, the bound yields `O(|Z|³ / |F|)`, which via Cauchy–Schwarz drives the pinned distance theorem over prime fields.
+"""
+informal_solution = """
+The case `|F| = 2` (and any bounded prime) is absorbed into the absolute constant `C` via the trivial bound `|Z|³ ≤ 4 |Z|²`, and the small-set regime `|Z| ≤ |F|^(1/2)` follows immediately from `|Z|³ ≤ |F|^(2/3) |Z|^(5/3)`. For large sets `|Z| > |F|^(4/3)`, the bound reduces to the `|Z| ≤ |F|^(4/3)` case by averaging over `⌊|F|^(4/3)⌋`-element subsets (or, for `|Z| ≥ |F|^(3/2)`, directly from Vinh's spectral/perpendicular-bisector incidence bound).
+
+For an odd prime `p` and `|Z| ≤ p^(4/3)`, one excludes diagonal triples `b = c` (contributing at most `|Z|²`) and observes that `planarDistSq a b = planarDistSq a c ≠ 0` forces `b - c` to be non-isotropic as well (since the perpendicular bisector of a nonzero isotropic segment is that same isotropic line). Each remaining triple `(a, b, c)` corresponds to an incidence between the point `a ∈ Z` and the perpendicular bisector `ℓ(b, c)`. Grouping bisectors by multiplicity via dyadic decomposition and applying the Stevens–de Zeeuw point-line incidence theorem together with a bound on the bisector energy (the number of quadruples `(b, c, b', c') ∈ Z⁴` sharing a perpendicular bisector, controlled via the Blaschke–Grünwald kinematic mapping and Rudnev's point-plane incidence theorem in `𝔽_p³`, using primality of `p` to rule out proper subfields) bounds the total count by `O(|Z|³ / p + p^(2/3) |Z|^(5/3) + p^(1/4) |Z|²)`.
+"""
