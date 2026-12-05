@@ -1,0 +1,18 @@
+id = "generalized_fermat_two_four_n"
+title = "Generalized Fermat equation of signature (2, 4, n)"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.GeneralizedFermatTwoFourN"
+holes = ["sq_add_pow_four_ne_pow"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "M. A. Bennett, J. S. Ellenberg, and N. C. Ng, The Diophantine equation A^4 + 2^δ B^2 = C^n, Int. J. Number Theory 6 (2010), no. 2, 311–338, Theorem 1.1, DOI: 10.1142/S1793042110002971; J. S. Ellenberg, Galois representations attached to Q-curves and the generalized Fermat equation A^4 + B^2 = C^p, Amer. J. Math. 126 (2004), no. 4, 763–787, DOI: 10.1353/ajm.2004.0029; N. Bruin, The Diophantine equations x^2 ± y^4 = ±z^6 and x^2 + y^8 = z^3, Compositio Math. 118 (1999), no. 3, 305–321, DOI: 10.1023/A:1001529706709; N. Bruin, Chabauty methods using elliptic curves, J. Reine Angew. Math. 562 (2003), 27–49, DOI: 10.1515/crll.2003.076."
+notes = """
+Unconditional resolution of the generalized Fermat equation a^2 + b^4 = c^n for all exponents n ≥ 4 and nonzero coprime integers a, b (equivalently, coprime triples (a, b, c) with abc ≠ 0, since pairwise coprimality of (a, b) is equivalent to gcd(a, b, c) = 1 on solutions and a^2 + b^4 > 0 forces c ≠ 0). Uses only standard Mathlib definitions (`ℤ`, `ℕ`, and `IsCoprime` from `Mathlib.RingTheory.Coprime.Basic`) with no local helper definitions or TauCeti dependencies.
+"""
+informal_solution = """
+Every integer n ≥ 4 is divisible by 4, 6, 9, or a prime p ≥ 5, so replacing c by an appropriate power reduces the equation a^2 + b^4 = c^n to those minimal exponents. The case n = 4 reduces to c^4 - b^4 = a^2 and is ruled out by Fermat's infinite descent. Bruin resolved n = 6 (1999) and n = 5 (2003) using covering collections and elliptic Chabauty methods over number fields. For prime exponents p ≥ 7, Ellenberg (2004) attached a Frey Q-curve over Q(i) to a putative primitive solution, applied modularity of Q-curves and level lowering to relate its mod-p Galois representation to a weight-2 newform of level 32 or 256, and combined this with analytic lower bounds on twisted L-functions (via the Petersson trace formula and averaging) to prove surjectivity of the mod-p representation and rule out all primes p ≥ 211. Bennett, Ellenberg, and Ng (2010) refined the analytic estimates, modularity and level-lowering arguments, and explicit curve/Chabauty computations to eliminate all remaining small prime exponents 7 ≤ p < 211 as well as n = 9, completing the unconditional proof for all n ≥ 4.
+"""
