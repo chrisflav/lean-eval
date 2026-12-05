@@ -1,0 +1,39 @@
+id = "bary_soroker_koukoulopoulos_kozma_alternating_galois"
+title = "Bary-Soroker–Koukoulopoulos–Kozma large Galois group theorem for random box polynomials"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.FieldTheory.BarySorokerKoukoulopoulosKozma"
+holes = ["bkk_containsAlternating_of_const_ne_zero"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "L. Bary-Soroker, D. Koukoulopoulos, and G. Kozma, 'Irreducibility of random polynomials: general measures', Inventiones mathematicae 233(3) (2023), 1041–1120, Theorem 1(a) and Theorem 8. DOI: 10.1007/s00222-023-01193-6"
+notes = """
+Formalizes the analytic range (interval length L ≥ 33730) of the Bary-Soroker–Koukoulopoulos–Kozma
+theorem (Invent. Math. 2023, Theorem 1(a) and Theorem 8): for monic degree-n integral polynomials
+with coefficients drawn uniformly from an integer interval (a, a + L] ∩ ℤ contained in
+[-exp(n^(1/3)), exp(n^(1/3))], the proportion of polynomials with nonzero constant term whose
+Galois group over ℚ fails to contain the alternating group A_n is bounded by C * n^(-c) for
+absolute constants C, c > 0.
+
+The monic polynomial attached to a coefficient tuple v : Fin n → ℤ uses the canonical TauCeti
+definition TauCeti.Polynomial.monicOfCoeff, and Galois group containment of the alternating group
+is formalized locally via ContainsAlternatingGaloisGroup in terms of Mathlib's Polynomial.Separable,
+alternatingGroup, and Polynomial.Gal.galActionHom. Note that requiring nonzero constant term is
+necessary: when 0 ∈ (a, a + L], a 1/L fraction of box polynomials have 0 as a rational root and
+hence cannot have Galois group containing A_n for n ≥ 3.
+"""
+informal_solution = """
+In Bary-Soroker, Koukoulopoulos, and Kozma (Invent. Math. 233(3), 2023), the result is deduced from
+their general-measure criterion (Theorem 8). For a uniform distribution μ on an interval of L ≥ 33730
+consecutive integers, one checks a Fourier-analytic equidistribution condition modulo a product P of
+four distinct primes (in the analytic range L ≥ 33730, explicit trigonometric-sum bounds on Dirichlet
+kernels establish the hypothesis without computer assistance). Using p-adic Fourier analysis and
+sieve/mixing estimates for random polynomials modulo products of primes, the authors control the
+distribution of factorizations of the random polynomial A(x) modulo primes and show that with
+probability 1 - O(n^(-c)), A(x) is irreducible (conditioned on A(0) ≠ 0) and its Frobenius elements
+generate a transitive subgroup of S_n containing cycles forcing the Galois group to contain A_n
+(via Jordan's theorem and classification of primitive permutation groups / cycle-type criteria).
+"""
