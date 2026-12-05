@@ -1,0 +1,54 @@
+id = "jones_primitive_cycle"
+title = "Jones's primitive-cycle theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.GroupTheory.JonesPrimitiveCycle"
+holes = ["jones_primitive_cycle"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Gareth A. Jones, Primitive permutation groups containing a cycle, Bulletin of the Australian Mathematical Society 89(1) (2014), 159-165, Corollary 1.3. DOI: 10.1017/S000497271300049X (arXiv:1209.5169). Classical prime-length precursor in H. Wielandt, Finite Permutation Groups (Academic Press, 1964, ISBN: 978-0-12-749650-4), Theorem 13.9, and J. D. Dixon and B. Mortimer, Permutation Groups (Springer GTM 163, 1996, DOI: 10.1007/978-1-4612-0731-3), Theorem 3.3E."
+notes = """
+States Gareth A. Jones's primitive-cycle theorem (2014, Corollary 1.3): any finite primitive
+permutation group `G ≤ Equiv.Perm α` containing a nontrivial cycle `γ` with at least `3` fixed
+points contains the alternating group `alternatingGroup α`.
+
+The statement uses only standard Mathlib definitions (`MulAction.IsPreprimitive`, `Equiv.Perm`,
+`Equiv.Perm.IsCycle`, `Equiv.Perm.support`, `alternatingGroup`, and `Fintype.card`), with no local
+helper definitions or TauCeti imports required. Because `γ.IsCycle` guarantees `2 ≤ γ.support.card`,
+the condition `γ.support.card + 3 ≤ Fintype.card α` avoids natural-number subtraction and is
+equivalent to `γ` fixing at least `3` points (forcing `5 ≤ Fintype.card α`).
+
+Both hypotheses are sharp: `PGL₂(5)` on `ℙ¹(𝔽₅)` (degree `6`) is primitive and contains a `4`-cycle
+with `2` fixed points without containing `A₆`, and `S₂ ≀ S₃` on `6` points is transitive (but
+imprimitive) and contains a transposition with `4` fixed points without containing `A₆`.
+"""
+informal_solution = """
+Let `G ≤ Sₙ` be a finite primitive permutation group containing a cycle `γ` of length `m ≥ 2` with
+`k = n - m ≥ 3` fixed points.
+
+1. Reduction to `2`-transitive groups (Jordan, 1871; Wielandt, Theorem 13.1): the pointwise
+   stabilizer `G_{(Δ)}` of the set `Δ` of `k ≥ 1` fixed points of `γ` contains `⟨γ⟩`, which acts
+   transitively on the complement of size `m ≥ 2`. Since `G` is primitive, Jordan's theorem implies
+   that `G` is `2`-transitive.
+
+2. Classification of finite `2`-transitive groups (via CFSG and the O'Nan–Scott theorem): every
+   finite `2`-transitive group `G ≤ Sₙ` not containing `Aₙ` is either of affine type
+   (`V ◁ G ≤ AGL_d(p)` with `n = p^d`) or of almost simple type (`T ◁ G ≤ Aut(T)` with socle `T`
+   in the CFSG list: `PSL_d(q)` on `ℙ^{d-1}(𝔽_q)`, `PSU_3(q)`, `Sz(q)`, `Ree(q)`, `Sp_{2d}(2)`,
+   `PSL_2(11)`, `A_7`, `M_{11}`, `M_{12}`, `M_{22}`, `M_{23}`, `M_{24}`, `HS`, `Co_3`).
+
+3. Elimination of affine groups: conjugating so that `γ` fixes `0 ∈ V` puts `γ ∈ GL_d(p)`, so
+   `Fix(γ) = ker(γ - I)` is a subspace of size `k = p^r` with `1 ≤ r < d` and `p^r ≥ 3`. Every
+   orbit of `γ` lies inside a single coset of `im(γ - I)`, which has size `p^{d-r}`. A single cycle
+   of length `p^d - p^r` therefore requires `p^d - p^r ≤ p^{d-r}`, i.e. `(p^r - 1) p^{d-r} ≤ p^r`.
+   Since `p^{d-r} ≥ p`, this yields `(p - 1) p^r ≤ p`, which fails whenever `p^r ≥ 3`.
+
+4. Elimination of almost simple groups: checking each almost simple `2`-transitive family using
+   element-order bounds, fixed-point counts for linear and semilinear maps, Zsigmondy's theorem for
+   `PΓL_d(q)`, and the cycle structures of the sporadic and isolated actions shows that no such
+   group (other than `Aₙ` and `Sₙ`) contains a nontrivial cycle fixing `k ≥ 3` points (exceptions
+   for `k ≥ 1` occur only when `k = 1` or `k = 2`). Hence `Aₙ ≤ G`.
+"""
