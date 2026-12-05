@@ -1,0 +1,38 @@
+id = "yamanoi_higher_deriv_zeros"
+title = "Yamanoi's theorem on zeros of higher derivatives"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.YamanoiHigherDerivZeros"
+holes = ["yamanoi_higher_deriv_zeros"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "K. Yamanoi, Zeros of higher derivatives of meromorphic functions in the complex plane, Proceedings of the London Mathematical Society (3) 106 (2013), no. 4, 703–780, Theorem 1.1, DOI: 10.1112/plms/pds051."
+notes = """
+Formalizes Theorem 1.1 of Yamanoi (2013), which bounds k times the reduced pole counting function
+plus the finite-target ramification sum over A by the zero counting function of the (k + 1)-th
+derivative plus ε times the Nevanlinna characteristic, outside an exceptional set in (e, ∞) of
+zero logarithmic density. As immediate consequences, this resolves Gol'dberg's conjecture (A = ∅)
+and implies Mues' conjecture.
+
+Uses Mathlib's ValueDistribution.characteristic, ValueDistribution.logCounting,
+ValueDistribution.truncatedLogCounting, Meromorphic, and iteratedDeriv, together with three
+minimal local definitions: IsTranscendental (meromorphic with T(r, f) > 0 eventually and
+log r / T(r, f) → 0), logMeasure (outer logarithmic measure on [1, ∞)), and HasZeroLogDensity.
+"""
+informal_solution = """
+Yamanoi proves Theorem 1.1 by developing a deep second main theorem for meromorphic functions and
+their higher derivatives using Ahlfors' theory of covering surfaces and geometric value
+distribution theory. First, using a Cartan-type covering and hyperbolic/spherical length-area
+estimates on good discs (constructed via a refined Ahlfors covering argument and a potential-
+theoretic / Bloch-type clustering analysis of poles and multiple a-points), one isolates the
+local clusters where f has poles or high-multiplicity a-points. On each well-separated cluster
+disk, one compares the degree of f and its (k + 1)-th derivative using Rouché-type and
+logarithmic-derivative estimates (in particular controlling the Wronskian/jet behavior of
+f^(k+1)/f and its logarithmic derivatives on the boundary circles of the cluster domains).
+Summing over the clusters and integrating with respect to the logarithmic measure over radii r
+outside a small exceptional set of zero logarithmic density yields the lower bound
+k * N̄(r, f) + ∑_{a ∈ A} (N(r, 1/(f - a)) - N̄(r, 1/(f - a))) ≤ N(r, 1/f^(k+1)) + ε * T(r, f).
+"""
