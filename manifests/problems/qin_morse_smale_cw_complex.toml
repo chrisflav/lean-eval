@@ -1,0 +1,55 @@
+id = "qin_morse_smale_cw_complex"
+title = "Qin's Morse–Smale CW complex decomposition theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Geometry.QinMorseSmaleCWComplex"
+holes = ["exists_finite_cwComplex_unstableSet"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "L. Qin, On moduli spaces and CW structures arising from Morse theory on Hilbert manifolds, J. Topol. Anal. 2(4) (2010), 469–526, DOI: 10.1142/S1793525310000409, Theorems 3.7 and 3.8; L. Qin, An application of topological equivalence to Morse theory, J. Fixed Point Theory Appl. 23(1) (2021), Paper No. 10, DOI: 10.1007/s11784-020-00843-z, Theorem B; F. Laudenbach, On the Thom–Smale complex, appendix to J.-M. Bismut and W. Zhang, Astérisque 205 (1992), 219–233, Proposition 2 and Remark 3."
+notes = """
+For a smooth (C^∞) Morse function f : M → ℝ on a compact Hausdorff boundaryless smooth manifold M
+modelled on a finite-dimensional real normed space E, and a smooth adapted pseudo-gradient vector
+field X satisfying the Morse–Smale transversality condition, M admits a finite CW complex
+structure whose n-cells correspond bijectively to the critical points of f of Morse index n, with
+open cells given precisely by the unstable manifolds hX.flow.unstableSet p.
+
+No custom helper definitions are introduced: the statement directly reuses Mathlib's
+Topology.CWComplex, Topology.CWComplex.Finite, Topology.CWComplex.cell, Topology.CWComplex.openCell,
+and smooth manifold library together with TauCeti's TauCeti.IsMorse, TauCeti.criticalPoints,
+TauCeti.manifoldMorseIndex, TauCeti.IsAdaptedPseudoGradient,
+TauCeti.IsAdaptedPseudoGradient.IsMorseSmale, TauCeti.IsAdaptedPseudoGradient.flow, and
+Flow.unstableSet. Note that TauCeti.IsAdaptedPseudoGradient already incorporates the local
+Morse-chart linear normal form near each critical point used in Laudenbach (1992) and Qin (2010).
+"""
+informal_solution = """
+1. Since M is compact and f is Morse, f has finitely many critical points, each with Morse index
+   0 ≤ ind(p) ≤ dim M. The global flow of the adapted pseudo-gradient X decreases f strictly along
+   nonconstant orbits, so every orbit converges forward and backward to critical points, and M is
+   partitioned into the pairwise disjoint embedded open disks W^u(p) ≅ ℝ^{ind(p)}.
+2. By Morse–Smale transversality, the moduli spaces of unparametrized flow lines
+   ℳ(p, q) = (W^u(p) ∩ W^s(q)) / ℝ are smooth manifolds of dimension ind(p) - ind(q) - 1, and
+   compactness/gluing of broken trajectories shows that closure(W^u(p)) ∖ W^u(p) is the union of
+   W^u(q) over critical points q reachable from p by broken trajectories, all having ind(q) < ind(p).
+3. Compactify each unstable manifold W^u(p) by adjoining broken half-trajectories starting at p to
+   obtain a compact Hausdorff space Ū(p) with a continuous evaluation map ev_p : Ū(p) → M sending
+   the interior U(p) homeomorphically onto W^u(p) and the boundary ∂Ū(p) into
+   ⋃_{ind(q) < ind(p)} W^u(q).
+4. Using the linear normal form of X in Morse charts around critical points, construct smooth
+   gluing charts near broken trajectories giving Ū(p) the structure of a compact smooth manifold
+   with corners whose boundary strata are products of compactified trajectory spaces and lower-index
+   compactified unstable manifolds ℳ̄(p, q) × Ū(q).
+5. By induction on the Morse index k = ind(p) (using collar neighborhoods of the boundary strata
+   and smoothing corners / radial projection from the Morse chart at p), show that the compact
+   k-manifold with corners Ū(p) is homeomorphic to the closed k-disk D^k (equivalently
+   Metric.closedBall (0 : Fin k → ℝ) 1), mapping the open interior onto U(p) and the boundary
+   sphere onto ∂Ū(p).
+6. Composing this homeomorphism D^k ≃ₜ Ū(p) with ev_p : Ū(p) → M yields the characteristic map of
+   the k-cell associated to p, restricting to a homeomorphism from the open ball onto W^u(p) and
+   sending the boundary sphere into the (k - 1)-skeleton. Because there are only finitely many
+   critical points, closure-finiteness and the weak topology hold automatically, giving a finite
+   CW complex structure on M.
+"""
