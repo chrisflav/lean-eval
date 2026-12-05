@@ -1,0 +1,60 @@
+id = "savin_tangent_section_localization"
+title = "Savin Tangent-Section Ellipsoid Localization for the Monge-Ampère Equation"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.SavinTangentSectionLocalization"
+holes = ["savin_tangent_section_localization"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "O. Savin, Pointwise C^{2,α} estimates at the boundary for the Monge-Ampère equation, J. Amer. Math. Soc. 26 (2013), no. 1, 63–99, DOI 10.1090/s0894-0347-2012-00747-4; O. Savin, Global W^{2,p} estimates for the Monge-Ampère equation, Proc. Amer. Math. Soc. 141 (2013), no. 10, 3573–3578, DOI 10.1090/s0002-9939-2013-11748-x; N. Q. Le and O. Savin, Boundary regularity for solutions to the linearized Monge-Ampère equations, Arch. Ration. Mech. Anal. 210 (2013), no. 3, 813–836, Proposition 3.2, DOI 10.1007/s00205-013-0653-5; N. S. Trudinger and X.-J. Wang, Boundary regularity for the Monge-Ampère and affine maximal surface equations, Ann. of Math. (2) 167 (2008), no. 3, 993–1028, DOI 10.4007/annals.2008.167.993"
+notes = """
+Formalizes Savin's tangent-section ellipsoid localization theorem for classical convex solutions of
+the real Monge-Ampère equation `lam ≤ det D²u ≤ Lam` on bounded uniformly convex `C³` domains in
+`EuclideanSpace ℝ (Fin n)` (`n ≥ 1`) with `C³` Dirichlet boundary data whose third Fréchet
+derivative has a uniform modulus of continuity `ωφ`.
+
+Reuses `TauCeti.convexSection` from `TauCeti.Analysis.Convex.Section.Basic` together with
+Mathlib's `EuclideanSpace`, `ContDiffOn`, `ConvexOn`, `gradient`, `fderiv`, `iteratedFDeriv`,
+`LinearMap.det`, and `Metric.infDist`. Local helper definitions are kept minimal:
+`IsUniformlyConvexDomainOfClass` (bounded uniformly convex `C^k` domain via a uniformly convex
+defining function), `mongeAmpereDet` (`det (fderiv ℝ (∇ u) x)`), and the `Prop`-valued structure
+`TangentSectionLocalization` packaging the height comparison `h ≍ dist(y, ∂Ω)²`, tangency to
+`frontier Ω`, strict interior containment for `0 < h' < h`, unimodularity `det A = 1`, logarithmic
+shear bounds `‖A‖, ‖A⁻¹‖ ≤ K₀ * (1 + |log h|)`, and normalized ball sandwiching.
+"""
+informal_solution = """
+The proof combines quadratic boundary separation under `C³` data, Savin's boundary localization
+theorem for boundary sections, and the interior-to-boundary comparison of Le–Savin (Proposition 3.2):
+
+1. Uniform quadratic separation on `∂Ω`: Because `Ω` is a bounded uniformly convex `C³` domain and
+   `φ` is `C³` with uniform `C³` bound `Mφ` and third-derivative modulus `ωφ`, upper and lower
+   quadratic barrier constructions (Trudinger–Wang 2008; Savin 2013, JAMS) show that at every
+   boundary point `x₀ ∈ ∂Ω`, after subtracting a boundary supporting hyperplane `L`, the solution
+   satisfies `ρ |x - x₀|² ≤ u(x) - L(x) ≤ ρ⁻¹ |x - x₀|²` on `∂Ω` for a universal constant `ρ > 0`.
+
+2. Boundary localization theorem (Savin 2012, 2013 JAMS): At any boundary point `x₀ ∈ ∂Ω` (placed
+   at the origin with inner unit normal `eₙ`), for all sufficiently small heights `h ≤ c₀`, the
+   boundary section `S_h(x₀) = {x ∈ Ω | u(x) < L(x) + h}` is trapped between universal multiples of
+   `E_h ∩ Ω`, where `E_h = h^{1/2} A_h⁻¹(B₁)` and `A_h(x', xₙ) = (x' - ν xₙ, xₙ)` is a unimodular
+   shear (`det A_h = 1`) whose tilt satisfies the logarithmic bound `|ν| ≤ K (1 + |log h|)`. This
+   is proved by a dyadic sliding/iteration argument comparing rescaled solutions on dyadic sections
+   to affine-invariant barriers and ruling out excessive tilting at each scale.
+
+3. Maximal interior sections tangent to `∂Ω` (Le–Savin 2013, Proposition 3.2; Savin 2013, PAMS):
+   For any `y ∈ Ω`, strict convexity of `u` on `Ω` ensures the minimal value
+   `h = min_{z ∈ ∂Ω} (u(z) - u(y) - ⟪∇u(y), z - y⟫)` is strictly positive, attained at some
+   `x₀ ∈ ∂Ω`, with `closure (S_u(y, h')) ⊆ Ω` for all `0 < h' < h` and `x₀ ∈ closure (S_u(y, h))`.
+   - When `h` is small (`y` near `∂Ω`), comparing `S_u(y, h)` with the boundary section `S_{Ch}(x₀)`
+     at the touching point `x₀` via the engulfing and volume properties of Monge–Ampère sections
+     yields `k₀ E_h ⊆ S_u(y, h) - y ⊆ k₀⁻¹ E_h` with `A = A_h`, which gives `det A = 1`,
+     `‖A‖, ‖A⁻¹‖ ≤ K₀ (1 + |log h|)`, normalized ball inclusions `B_{r₁} ⊆ h^{-1/2} A (S_u(y, h) - y) ⊆ B_{r₂}`,
+     and `dist(y, ∂Ω) ≍ yₙ ≍ h^{1/2}` (since `|y'| ≤ C h^{1/2} |log h|` makes the boundary
+     curvature correction `O(|y'|²) = o(h^{1/2})`).
+   - When `h` is bounded away from `0` (`y` in the compact interior), `h` and `dist(y, ∂Ω)²` are
+     uniformly bounded above and below, and Caffarelli's interior volume and centering estimates
+     imply `S_u(y, h) - y` is already comparable to a Euclidean ball of radius `h^{1/2}`, so `A = id`
+     satisfies all conclusions.
+"""
