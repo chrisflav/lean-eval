@@ -1,0 +1,22 @@
+id = "doerrer_et_al_selection_complexity_fifteen_eight"
+title = "Exact Comparison Lower Bound for Selecting the Median of 15 Elements"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Order.SelectionComplexityFifteenEight"
+holes = ["doerrer_et_al_posetSelectionComplexity_fifteen_eight"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "J. Dörrer, K. Gendle, J. Betz, J. von Smercek, A. Steding, and F. Stober, 'Exact Lower Bounds for the Number of Comparisons in Selection', 23rd International Symposium on Experimental Algorithms (SEA 2025), LIPIcs vol. 338, pp. 16:1-16:15, Table 3, 2025, DOI: 10.4230/LIPIcs.SEA.2025.16."
+notes = """
+Formalizes the exact comparison-tree lower bound V_8(15) >= 27 for selecting the median (8th smallest element) of a 15-element antichain poset (unstructured 15-element set).
+
+Uses Mathlib's `Fintype`, `PartialOrder`, `IsAntichain`, and `sInf` on `ℕ`, together with concise standalone local definitions for linear extensions (`IsLinearExtension`), finite binary comparison trees (`ComparisonTree`, `ComparisonTree.eval`, `ComparisonTree.depth`), rank-selection correctness (`ComparisonTree.SelectsRank`), and worst-case poset selection complexity (`posetSelectionComplexity`). Because the set of depths of valid rank-8 selection trees on a 15-element poset is nonempty, `27 <= posetSelectionComplexity P 8` is equivalent to every valid comparison tree having depth at least 27.
+"""
+informal_solution = """
+The selection problem asks for the minimum worst-case number V_i(n) of pairwise comparisons required to identify the i-th smallest element of an n-element set (equivalently, an n-element antichain poset). For n = 15 and i = 8 (median selection), an upper bound of 27 comparisons was previously known, while the exact value of V_8(15) remained open.
+
+Dörrer et al. (SEA 2025) model the selection game as a two-player game between an algorithm (choosing a pair of incomparable elements in the current poset P to compare) and an adversary (choosing one of the two consistent orientations, extending P to a refined poset P' with one additional relation and its transitive closure). A state (P, i) is solved iff some element of P is forced to occupy rank i in every linear extension of P. To prove V_8(15) >= 27, the authors perform an exhaustive game-tree search with poset canonicalization (identifying isomorphic posets and rank-dual posets), transposition tables, element-elimination reductions (removing elements proven strictly smaller or larger than the i-th element while adjusting i), and analytical lower bounds (such as adversary / information-theoretic / linear-extension counting bounds) to prune branches where no algorithm can finish within the remaining comparison budget. This certifies an adversary strategy forcing at least 27 comparisons against every comparison tree for selecting the 8th smallest of 15 elements, settling V_8(15) = 27.
+"""
