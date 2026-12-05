@@ -1,0 +1,43 @@
+id = "zhu_one_five_choosable"
+title = "Zhu's (1, 5)-choosability theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.ZhuOneFiveChoosable"
+holes = ["zhu_one_five_choosable"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Xuding Zhu, \"Every nice graph is (1,5)-choosable\", Journal of Combinatorial Theory, Series B 157 (2022), 524–551, DOI: 10.1016/j.jctb.2022.08.006; total-weight choosability introduced by Tsai-Lien Wong and Xuding Zhu, \"Total weight choosability of graphs\", Journal of Graph Theory 66 (2011), 198–212, DOI: 10.1002/jgt.20500."
+notes = """
+Formalizes Zhu's `(1, 5)`-choosability theorem directly over Mathlib's `SimpleGraph`,
+`SimpleGraph.EdgeLabeling`, `SimpleGraph.ConnectedComponent`, `SimpleGraph.Iso` (`≃g`),
+and `ℝ`, with no TauCeti dependencies. Seven lightweight local definitions specify
+`TotalWeighting` (a pair of vertex and edge weight functions), `TotalWeighting.weightedDegree`
+(vertex weight plus sum of incident edge weights), `TotalWeighting.IsVertexColoring`
+(adjacent vertices receive distinct total weighted degrees), `TotalWeighting.IsFromLists`
+(all vertex and edge weights belong to their assigned finite lists), `HasTotalListWeighting`
+(existence of a vertex-coloring total weighting from given lists, phrased instance-independently
+over `[Finite V]`), `IsTotalListChoosable` (total-weight `(a, b)`-choosability), and
+`HasNoIsolatedEdge` (no connected component is isomorphic to `K₂`).
+"""
+informal_solution = """
+It suffices to prove the theorem separately for each connected component of `G`; isolated
+vertices are trivial since their lists are nonempty and they have no incident edges, so we may
+assume `G` is a connected finite simple graph on at least `3` vertices.
+
+Zhu (2022) proves that every nice graph is `(1, 5)`-choosable by combining structural graph
+decompositions with an inductive list-weighting framework (building on L. Cao's breakthrough
+for `(1, 17)`-choosability) and algebraic tools centered on Alon's Combinatorial Nullstellensatz
+and permanent non-vanishing criteria. Given any assignment of real lists with `|L(v)| >= 1` for
+all vertices and `|L(e)| >= 5` for all edges, one fixes the vertex weights from `L(v)` and reduces
+the existence of a proper edge weighting from the edge lists to constructing an ordered
+decomposition of `G` into manageable local pieces (such as stars, paths, and small subgraphs)
+whose edges can be weighted sequentially. At each step, the interaction between previously
+weighted vertices and the current block is encoded via a multivariate graph polynomial (or an
+associated incidence/permanent system), and careful control of list sizes (`5` per edge) together
+with the Combinatorial Nullstellensatz and real-order / permanent arguments ensures that a
+non-vanishing weight choice always exists without creating equal total weighted degrees across
+any edge.
+"""
