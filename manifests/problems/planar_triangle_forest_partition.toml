@@ -1,0 +1,48 @@
+id = "planar_triangle_forest_partition"
+title = "Planar triangle-forest vertex-partition theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.PlanarTriangleForest"
+holes = ["planar_triangle_forest_partition"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Carsten Thomassen, \"Decomposing a Planar Graph into Degenerate Graphs\", Journal of Combinatorial Theory, Series B 65(2) (1995), 305–314, Theorem 4.1, DOI: 10.1006/jctb.1995.1057; Klaus Wagner, \"Über eine Eigenschaft der ebenen Komplexe\", Mathematische Annalen 114(1) (1937), 570–590, DOI: 10.1007/bf01594196. See also W. T. Tutte (1956, DOI: 10.1090/S0002-9947-1956-0081471-8), F. Harary and C. St. J. A. Nash-Williams (1965, DOI: 10.4153/CMB-1965-051-3), C. Thomassen (1983, DOI: 10.1002/jgt.3190070205), R. Thomas and X. Yu (1994, DOI: 10.1006/jctb.1994.1058), and K. B. Knauer, C. Rambaud, and T. Ueckerdt (2024, arXiv:2401.15394)."
+notes = """
+Formalizes the planar triangle-forest vertex-partition theorem on top of Mathlib's `SimpleGraph`,
+`SimpleGraph.induce`, `SimpleGraph.Connected`, `SimpleGraph.completeGraph`,
+`SimpleGraph.completeBipartiteGraph`, and `SimpleGraph.Walk.IsCycle`, with no TauCeti dependencies.
+Four concise local predicates define connected branch-set graph minor models (`IsMinorModel`), the
+graph minor relation (`IsMinor`), Wagner planarity (`IsWagnerPlanar`, excluding `K_5` and
+`K_{3,3}` as minors), and triangle-forests (`IsTriangleForest`, every simple cycle has length `3`).
+"""
+informal_solution = """
+By Wagner's theorem (1937), every finite Wagner-planar simple graph G (excluding K_5 and K_{3,3}
+as minors) admits a planar embedding. Since the property of admitting a vertex partition into two
+induced triangle-forests is closed under passing to spanning subgraphs, we may assume |V| >= 4
+and extend G to a finite maximal planar graph (a planar triangulation).
+
+For a 4-connected planar triangulation G (having no separating triangles), the planar dual G* is a
+cyclically 4-edge-connected cubic planar graph. Its line graph L(G*) is therefore 4-connected and
+planar (replacing each degree-3 vertex of G* by a triangle preserves planarity, and any 3-edge cut
+of G* isolates at most a single vertex since every tree on k >= 2 vertices in a cubic graph has
+k + 2 >= 4 incident cut edges). By Tutte's theorem (1956) and its refinements on Tutte paths and
+cycles with prescribed boundary conditions (Thomassen 1983; Thomas and Yu 1994), L(G*) admits a
+Hamiltonian cycle. By the Harary-Nash-Williams (1965) correspondence—where every closed trail in
+the cubic graph G* is automatically a simple cycle—this yields a dominating cycle C* in G*, i.e. a
+simple cycle such that V(G*) \\ V(C*) is an independent set.
+
+By the Jordan curve theorem, C* partitions the faces of G* (the vertices of G) into an interior
+set V_1 and an exterior set V_2. Inside C*, every edge of G* is either a chord of C* (dual to a
+cut-edge of G[V_1]) or part of a 3-star centered at an isolated interior vertex w not on C* (dual
+to a triangle in G[V_1]); because the interior vertices outside C* form an independent set, no two
+such triangles share an edge and every biconnected block of G[V_1] (and symmetrically G[V_2]) has
+at most 3 vertices. Thus every simple cycle in G[V_1] and G[V_2] has length 3.
+
+For general triangulations with separating triangles, one strengthens the induction hypothesis on
+planar triangulations (with prescribed outer facial triangle coloring and edge-triangle avoidance
+via Tutte cycles, as in Thomassen 1995, Theorem 4.1, and Knauer-Rambaud-Ueckerdt 2024) and glues
+partitions across separating triangles without creating any cycle of length >= 4.
+"""
