@@ -1,0 +1,42 @@
+id = "keusch_one_two_three"
+title = "Keusch's 1–2–3 theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.KeuschOneTwoThree"
+holes = ["keusch_one_two_three"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Ralph Keusch, \"A solution to the 1-2-3 conjecture\", Journal of Combinatorial Theory, Series B 166 (2024), 183–202, DOI: 10.1016/j.jctb.2024.01.002; originally conjectured by Michał Karoński, Tomasz Łuczak, and Andrew Thomason, \"Edge weights and vertex colours\", Journal of Combinatorial Theory, Series B 91 (2004), 151–157, DOI: 10.1016/j.jctb.2003.12.001."
+notes = """
+Formalizes Keusch's 1–2–3 theorem directly over Mathlib's `SimpleGraph`,
+`SimpleGraph.EdgeLabeling`, `SimpleGraph.ConnectedComponent`, and `SimpleGraph.Iso`
+(`≃g`), with no TauCeti dependencies. Five lightweight local helper definitions specify
+`weightedDegree` (sum of incident edge weights), `IsVertexColoring` (adjacent vertices
+have distinct weighted degrees), `IsKWeighting` (edge weights lie in `{1, ..., k}`),
+`HasVertexColoringWeighting` (existence of a vertex-coloring `k`-weighting, phrased
+instance-independently over `[Finite V]`), and `HasNoIsolatedEdge` (no connected
+component is isomorphic to `K₂`).
+"""
+informal_solution = """
+It suffices to prove the theorem for each connected component separately; isolated
+vertices have no incident edges and are trivial, so we may assume G is a connected
+finite simple graph on at least 3 vertices.
+
+Keusch (2024) resolves the 1–2–3 conjecture by combining a vertex-partition / parity
+control framework with an iterative Kalkowski-style edge-weighting procedure. First, one
+decomposes the vertex set of a connected graph G (|V(G)| >= 3) into structural parts
+(handling leaves, bridges, and maximal independent sets carefully) to obtain a red–blue
+partition V = R ∪ B (and refined vertex ordering) in which edges between R and B
+automatically separate the parities of weighted degrees—ensuring vertices in R receive
+even weighted degrees while vertices in B receive odd weighted degrees, or separating
+color classes via targeted residue constraints. Inside each part, vertices are processed
+sequentially along an appropriate ordering and spanning structure, maintaining for each
+processed vertex a small set of admissible weighted degrees while adjusting incident
+edges within {1, 2, 3} (with local switchings to avoid conflicts on remaining edges and
+leaves). Controlling the parity of the number of odd-degree vertices in components and
+exploiting the three available edge weights {1, 2, 3} yields a globally proper coloring
+by weighted degrees for every connected graph of order at least 3.
+"""
