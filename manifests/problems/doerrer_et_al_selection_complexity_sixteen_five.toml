@@ -1,0 +1,71 @@
+id = "doerrer_et_al_selection_complexity_sixteen_five"
+title = "Dörrer et al. lower bound V₅(16) ≥ 26"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Order.SelectionComplexitySixteenFive"
+holes = ["doerrer_et_al_posetSelectionComplexity_sixteen_five"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Josua Dörrer, Konrad Gendle, Johanna Betz, Julius von Smercek, Andreas Steding, and Florian Stober, \"Exact Lower Bounds for the Number of Comparisons in Selection\", 23rd International Symposium on Experimental Algorithms (SEA 2025), LIPIcs vol. 338 (2025), pp. 16:1–16:15, Table 3, DOI: 10.4230/LIPIcs.SEA.2025.16. See also Donald E. Knuth, The Art of Computer Programming, Volume 3: Sorting and Searching, 2nd ed., Addison-Wesley (1998), ISBN 978-0-201-89685-5, Section 5.3.3."
+notes = """
+Formalizes the exact comparison-complexity lower bound `26 ≤ V_5(P)` for selecting the 5th
+smallest element on any 16-element antichain poset `(α, P)`, established by Dörrer et al.
+(SEA 2025, Table 3). Combined with a 26-comparison algorithm, this settles `V_5(16) = 26`.
+
+Since neither Mathlib nor TauCeti (`177c994b`) provides pairwise-comparison decision trees or
+selection complexity on finite posets, the file defines concise, sorry-free local helpers built on
+Mathlib's `Fintype`, `PartialOrder`, `IsAntichain`, and `sInf` on `ℕ`:
+- `IsLinearExtension`: predicate that a bijection `e : Fin |α| ≃ α` reflects `P.le` (equivalently,
+  `e.symm` is monotone into `Fin |α|`);
+- `ComparisonTree`, `ComparisonTree.eval`, `ComparisonTree.depth`: finite binary
+  pairwise-comparison decision trees, evaluation against a Boolean strict-comparison oracle, and
+  worst-case root-to-leaf height;
+- `ComparisonTree.SelectsRank`: predicate that `T` outputs `e ⟨i - 1, _⟩` for every linear
+  extension `e` of `P`;
+- `posetSelectionComplexity`: `sInf {d : ℕ | ∃ T, T.SelectsRank P i ∧ T.depth ≤ d}`.
+Unreachable branches can always be pruned without increasing depth, so minimizing tree depth
+agrees with minimizing worst-case comparison count over all linear extensions of `P`, and the
+feasible set is nonempty for `1 ≤ i ≤ |α|`.
+"""
+informal_solution = """
+In Knuth's comparison-tree model of selection, a deterministic selection algorithm for rank `i`
+on a finite partially ordered set `P` (starting from the 16-element antichain `P_0` for `n = 16`,
+`i = 5`) corresponds to a two-player zero-sum game between the Algorithm (which chooses a pair of
+currently incomparable elements `x, y` to compare) and an Adversary (which chooses the outcome
+`x < y` or `y < x`, updating the known partial order `P` to the transitive closure `P ∪ {(x, y)}`
+or `P ∪ {(y, x)}`). The game ends when the poset `P` uniquely determines the `i`-th smallest
+element — i.e., there is an element `u` with at least `i - 1` predecessors and at least `n - i`
+successors in `P` (in fact, exactly `i - 1` strictly smaller elements and `n - i` strictly larger
+elements across all linear extensions).
+
+Proving `V_5(16) ≥ 26` is equivalent to constructing a winning strategy (adversary certificate)
+for the Adversary that forces at least 26 comparisons against every possible comparison algorithm.
+Dörrer et al. (SEA 2025) establish `V_5(16) ≥ 26` by combining poset-theoretic reduction rules,
+analytical lower-bound heuristics, and large-scale exhaustive game-tree search:
+
+1. Poset canonicalization and pruning of irrelevant elements: Whenever an element `x` in the
+   current poset `P` has at least `i` predecessors (for `i = 5`, at least 5 elements strictly
+   smaller than `x`), `x` cannot be the `i`-th smallest element and can be pruned from `P` while
+   keeping `i` fixed; symmetrically, any element with at least `n - i + 1` successors can be
+   pruned while decrementing `i` by 1. Equivalent posets (up to poset isomorphism, and order
+   duality swapping `i` with `n + 1 - i`) are identified by canonical labeling and cached in a
+   transposition table.
+
+2. Analytical lower bounds on intermediate posets: At each search state `(P, i)`, fast
+   combinatorial lower bounds — including Fussenegger–Gabow / information-theoretic bounds based
+   on the number of linear extensions and valid candidate configurations, as well as component-wise
+   and precomputed exact bounds for smaller `(n', i')` — prune branches where the Adversary is
+   already guaranteed to force the remaining required number of comparisons.
+
+3. Adversary-guided AND/OR (minimax / alpha-beta) search: To prove a lower bound of `d = 26` from
+   the 16-element antichain, the search verifies that for every valid first comparison (which by
+   symmetry is unique on an antichain) and recursively for every non-redundant comparison `(x, y)`
+   available to the Algorithm at a poset `P`, at least one of the two resulting posets
+   `P + (x < y)` or `P + (y < x)` requires at least `d' - 1` further comparisons. By ordering
+   moves with strong adversary heuristics and verifying the resulting finite AND/OR strategy tree
+   (every Algorithm move has an Adversary response leading either to a proven analytical lower
+   bound or a recursively verified sub-poset), the authors certify `V_5(16) ≥ 26`.
+"""
