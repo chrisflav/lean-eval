@@ -1,0 +1,50 @@
+id = "thompson_ngroup_classification"
+title = "Thompson's Classification of Finite Nonabelian Simple N-Groups"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.GroupTheory.ThompsonNGroupClassification"
+holes = ["thompson_ngroup_classification"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "J. G. Thompson, Nonsolvable finite groups all of whose local subgroups are solvable (I–VI): Bull. Amer. Math. Soc. 74 (1968), 383–437, doi:10.1090/S0002-9904-1968-11953-6; Pacific J. Math. 33 (1970), 451–536, doi:10.2140/pjm.1970.33.451; 39 (1971), 483–534, doi:10.2140/pjm.1971.39.483; 48 (1973), 511–592, doi:10.2140/pjm.1973.48.511; 50 (1974), 215–297, doi:10.2140/pjm.1974.50.215; 51 (1974), 573–630, doi:10.2140/pjm.1974.51.573."
+notes = """
+Formalizes J. G. Thompson's classification of finite nonabelian simple N-groups on top of Mathlib
+(`IsSimpleGroup`, `IsMulCommutative`, `Group.IsSolvable`, `Subgroup.normalizer`) and the Tau Ceti
+classification carriers (`TauCeti.CFSGIndex` and `TauCeti.CFSGIndex.Group`). Introduces two concise
+local predicates: `IsNGroup` (finiteness plus solvability of normalizers of all nontrivial solvable
+subgroups, which for finite groups is equivalent to solvability of all p-local subgroups) and
+`IsThompsonNGroupIndex` (selecting Thompson's seven families on `TauCeti.CFSGIndex`: PSL₂(q) for
+q ≥ 4 with q ∈ {4, 5} carried by A₅ and q = 9 by A₆, Sz(2^(2m+1)) for m ≥ 1, PSL₃(3), PSU₃(3),
+A₇, the Tits group ²F₄(2)', and the Mathieu group M₁₁).
+"""
+informal_solution = """
+Thompson's proof (spanning six papers, 1968–1974) analyzes a finite nonabelian simple N-group G
+according to the structure of its maximal 2-local subgroups and the maximal odd-order subgroups
+normalized by a nontrivial 2-subgroup, parameterized by the invariant e = e(G), the maximum rank
+of an elementary abelian p-subgroup (for odd primes p) normalized by a nontrivial 2-subgroup (or,
+more specifically, the 2-local p-rank):
+
+1. Preliminary local analysis (Part I): establish the transitivity theorem, weak closure and
+   factorization theorems (Thompson's A × B lemma, replacement theorem, and Glauberman-type
+   factorizations), and classify the possible structures of solvable 2-local subgroups and
+   uniqueness subgroups. By Feit–Thompson, |G| is even, so G has nontrivial 2-local subgroups.
+
+2. Large odd rank case e ≥ 3 (Part II): using solvable signalizer functors and transitivity
+   theorems, show that for e ≥ 3 no nonabelian simple N-group exists (this was the prototype for
+   the generic odd-type / signalizer-functor phase of CFSG).
+
+3. Case e = 2 (Parts III–IV): detailed analysis of pairs of primes {2, p} with a 2-local
+   elementary abelian p-subgroup of rank 2 yields the characteristic-3 and related configurations
+   leading to PSL₃(3), PSU₃(3), A₇, M₁₁, and PSL₂(q) for specific q, using involution centralizers,
+   weak closure in Sylow 2-subgroups, and character-theoretic / transfer arguments.
+
+4. Case e = 1 (Parts V–VI): every odd-order subgroup normalized by a nontrivial 2-subgroup has
+   cyclic Sylow subgroups. Analyzing strongly embedded subgroups (Bender–Suzuki), dihedral and
+   semidihedral Sylow 2-subgroups (Gorenstein–Walter / Alperin–Brauer–Gorenstein), and the
+   characteristic-2-type configurations with no odd-order 2-signalizers identifies the remaining
+   groups: PSL₂(q), the Suzuki groups Sz(2^(2m+1)) (m ≥ 1), and (in Part VI) the Tits group
+   ²F₄(2)'.
+"""
