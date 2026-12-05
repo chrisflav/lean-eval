@@ -1,0 +1,78 @@
+id = "kac_quiver_indecomposable_dim_vector"
+title = "Kac's Theorem on Dimension Vectors of Indecomposable Quiver Representations"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.RepresentationTheory.KacQuiverTheorem"
+holes = ["kac_indecomposable_dimVector_iff_isKacPositiveRoot"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "V. G. Kac, Infinite root systems, representations of graphs and invariant theory, Inventiones Mathematicae 56 (1980), 57-92, DOI: 10.1007/BF01403155; V. G. Kac, Infinite root systems, representations of graphs and invariant theory, II, Journal of Algebra 78 (1982), 141-162, DOI: 10.1016/0021-8693(82)90105-3"
+notes = """
+Formalizes Kac's theorem characterizing the dimension vectors of finite-dimensional
+indecomposable representations of an arbitrary finite quiver `Q` (possibly with loops and
+multiple arrows) over an algebraically closed field `k` as precisely the positive roots of the
+associated symmetric Kac-Moody root system.
+
+Uses canonical Mathlib and TauCeti definitions throughout:
+- `TauCeti.QuiverRep` for quiver representations (`Paths Q ⥤ ModuleCat k`),
+- `CategoryTheory.Indecomposable` for indecomposability,
+- `TauCeti.IsFinDim` for pointwise finite-dimensionality (which eliminates `Module.finrank`
+  totalization on infinite-dimensional spaces),
+- `TauCeti.dimVector` for the dimension vector `Q → ℕ`,
+- `TauCeti.Quiver.underlyingGraph` for the underlying simple graph of `Q`,
+- `TauCeti.titsPolarForm` for the symmetrized Euler/Tits bilinear form, and
+- `TauCeti.vertexPreReflection` for simple reflections at loop-free vertices.
+
+Six concise local definitions (`InKacWeylOrbit`, `HasConnectedSupport`, `InKacFundamentalSet`,
+`IsKacPositiveRealRoot`, `IsKacPositiveImaginaryRoot`, and `IsKacPositiveRoot`) define Kac's
+Weyl group orbit, fundamental set `K(Q)`, and positive real/imaginary roots on top of these
+TauCeti primitives.
+"""
+informal_solution = """
+Let `Q = (Q₀, Q₁)` be a finite quiver and `k` an algebraically closed field.
+
+1. **Reduction to finite fields and orientation independence (Kac 1980, 1982)**:
+   For any finite field `𝔽_q` and dimension vector `d ∈ ℕ^{Q₀}`, let `A_Q(d, q)` count the number
+   of isomorphism classes of absolutely indecomposable representations of `Q` over `𝔽_q` of
+   dimension vector `d`. Using Burnside's lemma on the action of `GL(d, 𝔽_q)` on the
+   representation space `Rep(Q, d)(𝔽_q)` and a Krull-Schmidt / generating-function inversion
+   (analogous to Hua's formula), one shows that `A_Q(d, q)` is a polynomial in `q` with integer
+   coefficients that depends only on the underlying undirected multigraph of `Q` (independent of
+   the orientation of arrows). Moreover, `A_Q(d, q)` is invariant under every simple reflection
+   `s_i` at a loop-free vertex `i`, via Bernstein-Gelfand-Ponomarev reflection functors after
+   reorienting `Q` so that `i` is a sink or source.
+
+2. **From `𝔽_q` to an arbitrary algebraically closed field `k`**:
+   By Chevalley's theorem on constructible sets and spreading out over finitely generated
+   `ℤ`-algebras (or over `𝔽_p` in characteristic `p > 0`), there exists an indecomposable
+   representation of `Q` over `k` of dimension vector `d` if and only if the polynomial
+   `A_Q(d, q)` is not identically zero (equivalently, `A_Q(d, q) > 0` for infinitely many prime
+   powers `q`).
+
+3. **Real roots (`d ∈ Δ₊^{re}(Q)`)**:
+   If `d = w(α_i)` for a loop-free vertex `i`, then `A_Q(d, q) = A_Q(α_i, q) = 1` by Weyl-group
+   invariance and the uniqueness of the simple representation at `i`. Hence a unique indecomposable
+   representation of dimension vector `d` exists.
+
+4. **Imaginary roots (`d ∈ Δ₊^{im}(Q)`)**:
+   By Weyl-group invariance, it suffices to consider `d ∈ K(Q)` in Kac's fundamental set (nonempty
+   connected support and `(d, α_i) ≤ 0` for all `i`). For `d ∈ K(Q)`, one shows directly (via
+   schurian/general representations or the geometric dimension count of the space of
+   decomposable representations inside `Rep(Q, d)`) that the complement of the decomposable locus
+   is dense (in fact open and nonempty) in `Rep(Q, d)`, using the inequality `q_Q(d) < q_Q(d') +
+   q_Q(d'')` whenever `d = d' + d''` with `d', d'' > 0` and `d` not proportional to an isotropic
+   root (with the isotropic / affine cases handled directly via regular/Jordan families).
+
+5. **Necessity (`∃` indecomposable of dimension `d` `⇒ d ∈ Δ₊(Q)`)**:
+   Given an indecomposable representation of dimension vector `d`, apply simple reflections at
+   loop-free vertices `i` with `(d, α_i) > 0` (which strictly decrease the coordinate sum
+   `∑_v d_v` while preserving the existence of an indecomposable representation, via reorientation
+   and BGP reflection functors, unless `d = α_i` is already a simple real root). By induction on
+   `∑_v d_v`, this terminates either at a simple root `α_i` (so `d ∈ Δ₊^{re}(Q)`) or at a
+   dimension vector `β > 0` admitting an indecomposable representation with `(β, α_i) ≤ 0` for all
+   loop-free `i`. Because an indecomposable representation has connected support, `β ∈ K(Q)`, and
+   hence `d ∈ W(Q) · K(Q) = Δ₊^{im}(Q)`.
+"""
