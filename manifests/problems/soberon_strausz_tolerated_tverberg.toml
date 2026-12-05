@@ -1,0 +1,24 @@
+id = "soberon_strausz_tolerated_tverberg"
+title = "Soberón–Strausz Tolerated Tverberg Theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Geometry.SoberonStrauszToleratedTverberg"
+holes = ["soberon_strausz_tolerated_tverberg"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "P. Soberón and R. Strausz, A generalisation of Tverberg's theorem, Discrete & Computational Geometry 47 (2012), no. 3, 455–460, Theorem 1, DOI: 10.1007/s00454-011-9379-z"
+notes = """
+Formalizes Theorem 1 of Soberón and Strausz (2012) directly on finite subsets `X : Finset (EuclideanSpace ℝ (Fin d))` using Mathlib's `EuclideanSpace` and `convexHull`.
+Local helper definitions `IsTolerantPartition` and `HasTolerantPartition` define a `t`-tolerant `r`-partition of a finite set in a real vector space: pairwise disjoint parts covering `X` whose convex hulls remain intersecting after deleting any subset `Y ⊆ X` of cardinality at most `t`.
+Stating the universal partition existence directly (rather than bounding an `sInf`-defined tolerated Tverberg number) avoids `sInf` totalization issues, and retains the full published hypothesis `2 ≤ r` (all integers `r ≥ 2`, not only prime powers) together with the necessary dimension condition `1 ≤ d`.
+"""
+informal_solution = """
+The theorem generalizes Tverberg's theorem (`t = 0`) and resolves a conjecture of Natalia García-Colín (2007), itself extending Larman's theorem (`r = 2, t = 1`).
+Soberón and Strausz adapt Sarkaria's tensor-product reduction of Tverberg's theorem to the colorful Carathéodory setting.
+Given `N = (r - 1)(t + 1)(d + 1) + 1` points `x_1, ..., x_N ∈ ℝ^d`, lift each `x_i` to `x̃_i = (x_i, 1) ∈ ℝ^{d+1}` and fix `r` vectors `v_1, ..., v_r ∈ ℝ^{r-1}` forming the vertices of a simplex centered at the origin (`∑ v_j = 0`, any `r - 1` linearly independent).
+In `ℝ^{(d+1)(r-1)}`, each point `x_i` defines a color class `P_i = {x̃_i ⊗ v_j : 1 ≤ j ≤ r}` whose convex hull contains `0`, and a rainbow selection `y_i = x̃_i ⊗ v_{j(i)}` corresponds to an `r`-partition `A_1, ..., A_r` of `X` such that `0 ∈ conv({y_i : i ∉ Y})` if and only if `⋂_j conv(A_j \\ Y) ≠ ∅`.
+Using a tolerance extension of Sarkaria's / Bárány's colorful Carathéodory / Gale-duality argument for `N = (t + 1)(r - 1)(d + 1) + 1` color classes in dimension `(r - 1)(d + 1)` (handling both general-position sets and passing to arbitrary configurations by perturbation and compactness), one obtains a partition `A_1, ..., A_r` that remains a Tverberg partition after deleting any subset `Y ⊆ X` of size at most `t`.
+"""
