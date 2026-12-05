@@ -1,0 +1,41 @@
+id = "scheinberg_boivin_pole_carleman_approx"
+title = "Scheinberg–Gauthier–Boivin Localized Carleman Approximation with Prescribed Poles"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.ScheinbergBoivinPoleCarleman"
+holes = ["pole_carleman_approx_iff"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Errett Bishop, \"Subalgebras of functions on a Riemann surface\", Pacific Journal of Mathematics 8(1) (1958), 29–50, Theorems 5–6, DOI: 10.2140/pjm.1958.8.29; Stephen Scheinberg, \"Uniform approximation by functions analytic on a Riemann surface\", Annals of Mathematics (2) 108(2) (1978), 257–298, DOI: 10.2307/1971167; Stephen Scheinberg, \"Uniform approximation by meromorphic functions having prescribed poles\", Mathematische Annalen 243(1) (1979), 83–93, DOI: 10.1007/BF01420209; André Boivin, \"Carleman approximation on Riemann surfaces\", Mathematische Annalen 275(1) (1986), 57–70, Theorems 1–2, DOI: 10.1007/BF01458583."
+notes = """
+Formalizes the unified Scheinberg–Gauthier–Boivin characterization of localized Carleman approximation with prescribed poles on open Riemann surfaces. An open Riemann surface is modeled using Mathlib's manifold API as a connected, noncompact, Hausdorff, second-countable 1-dimensional complex manifold (`[ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X]`, `¬ CompactSpace X`).
+
+Local helper definitions (using only Mathlib topology and complex manifold differentiability):
+- `holes E`: points in `Eᶜ` whose connected component in `Eᶜ` has compact closure.
+- `holesAvoiding E P`: points in `holes E` whose connected component in `Eᶜ` is disjoint from `P`.
+- `HasBEHPropertyAvoiding E P`: the bounded exhaustion hull (BEH) property relative to `P`, requiring that for every compact `K`, `closure (holesAvoiding (E ∪ K) P)` is compact.
+- `HasConditionG E`: Gauthier's condition `(G)` (no long islands), requiring that every compact `K` is contained in a compact `Q` such that no connected component of `interior E` meets both `K` and `Qᶜ`.
+- `IsLocallyHolomorphicApproxOn f E`: `f` is continuous on `E` and locally uniformly approximable on `E ∩ N` by functions holomorphic (`MDifferentiableOn 𝓘(ℂ) 𝓘(ℂ)`) on open neighborhoods of `E ∩ N`.
+- `IsPoleCarlemanApproxSet E P`: every locally holomorphically approximable `f` on `E` and positive continuous error function `ε` on `E` admit an open neighborhood `Ω ⊇ E` with `Ωᶜ ⊆ P` and a holomorphic function `h` on `Ω` with `‖h p - f p‖ < ε p` on `E`.
+
+Both noncompactness (`¬ CompactSpace X`) and properness (`E ≠ Set.univ`) are sharp hypotheses. Specializing to `P = ∅` recovers Boivin's characterization of holomorphic Carleman approximation sets; specializing to `P = Eᶜ` recovers localized neighborhood holomorphization (including Bishop's local Mergelyan theorem).
+"""
+informal_solution = """
+Let `X` be an open Riemann surface, `E ⊊ X` a proper closed subset, and `P ⊆ Eᶜ` a prescribed pole set.
+
+### Necessity (`→`)
+Assume `IsPoleCarlemanApproxSet E P`.
+1. **No holes avoiding `P` (`holesAvoiding E P = ∅`):** Suppose `x₀ ∈ holesAvoiding E P`, with relatively compact component `V = connectedComponentIn Eᶜ x₀` disjoint from `P`. By the Behnke–Stein / Florack theorem, pick a meromorphic function `f` on `X` holomorphic on `X \\ {x₀}` with a simple pole at `x₀`, and a holomorphic function `g : X → ℂ` with a simple zero at `x₀`. Since `f` is holomorphic on the open neighborhood `X \\ {x₀}` of `E`, `IsLocallyHolomorphicApproxOn f E` holds. Approximating `f` on `E` within `1/k` by `hₖ` holomorphic on `Ωₖ ⊇ E` with `Ωₖᶜ ⊆ P` forces `closure V ⊆ Ωₖ` (since `V ∩ P = ∅` and `frontier V ⊆ E`). By the maximum modulus principle on `V`, `(hₖ)` converges uniformly on `closure V` to a function `H` continuous on `closure V`, holomorphic on `V`, and agreeing with `f` on `frontier V`. Then `g · (H - f)` extends holomorphically across `x₀` with nonzero value at `x₀` while vanishing identically on `frontier V`, contradicting the maximum modulus principle.
+2. **Relative BEH property (`HasBEHPropertyAvoiding E P`):** Suppose for some compact `K` that `closure (holesAvoiding (E ∪ K) P)` is noncompact. Then there exist infinitely many distinct relatively compact components `Vₙ` of `(E ∪ K)ᶜ` disjoint from `P` that escape every compact subset of `X`, each with boundary meeting `K` (since `holesAvoiding E P = ∅`). Using a Cauchy–Behnke–Stein kernel on `X` to construct a meromorphic function `f` holomorphic on a neighborhood of `E` with suitably chosen poles `aₙ ∈ Vₙ` escaping to infinity (with rapidly growing residues relative to the harmonic measure / boundary length on `K`), any approximation `h` holomorphic on `Ω ⊇ E` with `Ωᶜ ⊆ P` satisfies `Vₙ ⊆ Ω` and is bounded on `K ∩ Ω` (while only finitely many `Vₙ` can attach exclusively to the compact set `K ∩ Ωᶜ` disjoint from `E`). Choosing a rapidly decaying Carleman error `ε` on `E` contradicts the Cauchy residue / maximum modulus estimate on `Vₙ` for large `n`.
+3. **Gauthier's condition `(G)` (`HasConditionG E`):** Suppose `HasConditionG E` fails. Either some connected component `U` of `interior E` is not relatively compact, or infinitely many distinct components `Uₙ` of `interior E` meet a compact set `K` while escaping every compact set `Q`. Using harmonic measure / Hadamard three-circles estimates along chains of coordinate discs escaping to infinity in `U` (or `Uₙ`), one chooses a positive continuous Carleman weight `ε` on `E` decaying so rapidly at infinity that any holomorphic function `g` on `U` with `|g| < ε` must vanish identically (or be super-exponentially small at accumulation points `pₙ → w₀ ∈ frontier E`). Thus every `f` in the Banach algebra of uniform limits on `E` of neighborhood-holomorphic functions must extend holomorphically across `w₀ ∈ frontier E`, contradicting the Baire category theorem applied to functions with simple poles at points `qₖ ∈ Eᶜ` approaching `w₀`.
+
+### Sufficiency (`←`)
+Assume `holesAvoiding E P = ∅`, `HasBEHPropertyAvoiding E P`, and `HasConditionG E`, and let `f` be locally holomorphically approximable on `E` with positive continuous error `ε` on `E`.
+1. **Exhaustion adapted to `E`, `P`, and `(G)`:** Exhaust `X` by an increasing sequence of compact sets `K₁ ⊂ K₂ ⊂ ...` (`Kₙ ⊂ int(Kₙ₊₁)`). Using `HasBEHPropertyAvoiding E P` and `HasConditionG E`, enlarge each `Kₙ` to a compact set `Lₙ` so that `Lₙ` contains both `closure (holesAvoiding (E ∪ Kₙ) P)` and every connected component of `interior E` meeting `Kₙ`. Passing to a subsequence gives an exhaustion `L₁ ⊂ L₂ ⊂ ...` such that no component of `interior E` meets both `Lₙ` and `Lₙ₊₁ᶜ`, and every hole of `E ∪ Lₙ` avoiding `P` is contained in `Lₙ₊₁`.
+2. **Bishop localization and local neighborhood holomorphization:** Using `IsLocallyHolomorphicApproxOn f E` and Bishop's localization / Vitushkin–Scheinberg fusion on compact pieces `E ∩ (Lₙ₊₁ \\ int(Lₙ))` (which have compact local neighborhoods and finite genus), approximate `f` locally on open neighborhoods `Uₙ` of `E ∩ Lₙ` with errors smaller than `ε / 2ⁿ⁺²`. Because `E ∩ Lₙ` is compact and `Uₙ` is open, only finitely many connected components of `(E ∪ Lₙ)ᶜ` meet `Lₙ₊₁ \\ Uₙ`.
+3. **Runge–Scheinberg pole-pushing induction:** Inductively construct holomorphic functions `hₙ` on open neighborhoods of `Lₙ` minus a finite pole set `Fₙ ⊆ P \\ Lₙ₋₁` (selected by picking one point of `P` in each of the finitely many holes of `E ∪ Lₙ` meeting `P` that are needed at stage `n`, ensuring `F = ⋃ Fₙ` is closed and discrete in `X` and disjoint from `E`). At each step, apply the Scheinberg–Behnke–Stein Runge theorem with prescribed poles (moving poles out of holes via `holesAvoiding E P = ∅` and `HasBEHPropertyAvoiding E P`) and Bishop's fusion lemma on the collars `Lₙ₊₁ \\ int(Lₙ)` (using `HasConditionG E` so that components of `interior E` do not bridge across collars) to obtain `‖hₙ₊₁ - hₙ‖ < δₙ` on `Lₙ` and `‖hₙ₊₁ - f‖ < ε / 2` on `E ∩ Lₙ₊₁`.
+4. **Passage to the limit:** Choosing `δₙ` summable and smaller than `inf_{E ∩ Lₙ} ε / 2ⁿ⁺²`, the sequence `(hₙ)` converges uniformly on compact subsets of `Ω := X \\ F` (an open neighborhood of `E` with `Ωᶜ = F ⊆ P`) to a holomorphic function `h` on `Ω` satisfying `‖h p - f p‖ < ε p` for all `p ∈ E`.
+"""
