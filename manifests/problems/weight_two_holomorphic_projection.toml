@@ -1,0 +1,58 @@
+id = "weight_two_holomorphic_projection"
+title = "Weight-Two Holomorphic Projection Theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.WeightTwoHolomorphicProjection"
+holes = ["holomorphicProjection_weightTwo_mem_quasiModular"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Jacob Sturm, Projections of C^∞ automorphic forms, Bulletin of the American Mathematical Society (N.S.) 2 (1980), no. 3, 435–439, doi:10.1090/S0273-0979-1980-14757-6; Benedict H. Gross and Don B. Zagier, Heegner points and derivatives of L-series, Inventiones Mathematicae 84 (1986), no. 2, 225–320, doi:10.1007/BF01388809; Özlem Imamoğlu, Martin Raum, and Olav K. Richter, Holomorphic projections and Ramanujan's mock theta functions, Proceedings of the National Academy of Sciences 111 (2014), no. 11, 3961–3967, doi:10.1073/pnas.1311621111"
+notes = """
+Formalizes the scalar-valued weight-2 holomorphic projection theorem for continuous moderate-growth
+automorphic forms on finite-index subgroups `Γ ≤ SL(2, ℤ)` directly on top of Mathlib's
+`ModularForm`, `SlashAction`, `EisensteinSeries.E2`, and `UpperHalfPlane.qExpansion`.
+
+Local helper definitions define the horizontal Fourier coefficients `fourierCoeffAtHeight`, the
+Mellin-regularized coefficients `holProjCoeff` and constant term `holProjConstTerm`, the
+holomorphic projection operator `holomorphicProjection`, the moderate-growth predicate
+`HasModerateWeightTwoGrowth`, and Ramanujan's completed Eisenstein series `E2Star`.
+"""
+informal_solution = """
+Let `Γ ≤ SL(2, ℤ)` have finite index, `T^N ∈ Γ` (`N > 0`), and let `f : ℍ → ℂ` satisfy
+`HasModerateWeightTwoGrowth Γ N f`.
+
+1. Matching cusp constant terms: At each cusp `a = γ∞` of `Γ`, `(f |_2 γ)(τ) = c_a + O((Im τ)^(-α))`
+   as `Im τ → ∞`. The space of holomorphic weight-2 Eisenstein series `E_2(Γ) ⊆ M_2(Γ)` maps onto
+   the codimension-1 hyperplane of cusp-value tuples whose width-weighted sum vanishes (by the
+   residue theorem on the compact modular curve `X(Γ)`), whereas `E_2^*` is `SL(2, ℤ)`-invariant
+   with constant term `1` at every cusp. Hence there exist a unique `c ∈ ℂ` and an Eisenstein form
+   `g_E ∈ M_2(Γ)` such that `f_0 := f - (g_E + c E_2^*)` decays as `O((Im τ)^(-min(α, 1)))` at
+   every cusp of `Γ`.
+
+2. Holomorphic projection of the cuspidally decaying remainder `f_0`: For each `n ≥ 1` and
+   `Re(s) > 0`, consider the weight-2 non-holomorphic Poincaré series
+   `P_{2, n}^{Γ, N}(τ, s) = ∑_{γ ∈ Γ_{∞, N} ∖ Γ} (exp(2π i n τ / N) (Im τ)^s) |_2 γ`.
+   For `Re(s)` sufficiently large, unfolding the Petersson inner product gives
+   `⟨f_0, P_{2, n}^{Γ, N}(·, s̄)⟩_Γ = ∫_0^∞ c(f_0; n / N; y) exp(-4π n y / N) y^s dy`.
+   The moderate-growth bound `c(f; n / N; y) = O(y^(ε - 1))` as `y → 0⁺` continues the right-hand
+   side holomorphically across `s = 0`. Meanwhile, the lowering operator `L_2` maps
+   `P_{2, n}^{Γ, N}(·, s)` to `s` times a weight-0 Poincaré series orthogonal to constants, which
+   has no pole at `s = 0` by the spectral gap of the hyperbolic Laplacian on `L^2(Γ ∖ ℍ)`. Thus
+   `P_{2, n}^{Γ, N}(·, 0) := lim_{s → 0⁺} P_{2, n}^{Γ, N}(·, s)` lies in `S_2(Γ)` and represents the
+   `n`-th Fourier coefficient functional on `S_2(Γ)`. Because `f_0` decays as `O(y^(-min(α, 1)))` at
+   all cusps and the constant term of `P_{2, n}^{Γ, N}(·, s)` is `O(s y^(-1 - s))`, the cusp tail
+   contribution vanishes as `s → 0⁺`, so `holProjCoeff 2 N f_0 n` equals the `n`-th Fourier
+   coefficient of the unique cusp form `h_0 ∈ S_2(Γ)` satisfying `⟨h_0, h⟩_Γ = ⟨f_0, h⟩_Γ` for all
+   `h ∈ S_2(Γ)`.
+
+3. Combining the pieces: Since `holomorphicProjection 2 N` fixes `g_E` and maps `E_2^*` to `E_2`,
+   setting `g = h_0 + g_E ∈ M_2(Γ)` gives `holomorphicProjection 2 N f = g + c E_2`, whose
+   `q`-expansion coefficients match `holProjConstTerm N f` and `holProjCoeff 2 N f n`. Finally, for
+   any `γ ∈ SL(2, ℤ)` and finite-index `Γ'` with `f |_2 γ` of moderate growth, uniqueness of the
+   projection on the finite-index intersection `γ⁻¹ Γ γ ∩ Γ'` (matching cusp constants and
+   Petersson inner products with cusp forms via the trace map) yields
+   `((g + c E_2^*) |_2 γ) = g' + c' E_2^*`.
+"""
