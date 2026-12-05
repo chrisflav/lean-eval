@@ -1,0 +1,50 @@
+id = "blass_hirst_simpson_hindman_omega_plus_one"
+title = "Blass–Hirst–Simpson (ω + 1)-Jump Upper Bound for Hindman's Theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Computability.BlassHirstSimpsonHindman"
+holes = ["blassHirstSimpson_omegaPlusOne_upperBound"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Andreas R. Blass, Jeffry L. Hirst, and Stephen G. Simpson, Logical analysis of some theorems of combinatorics and topological dynamics, Contemporary Mathematics, vol. 65, American Mathematical Society, 1987, pp. 125–156, DOI: 10.1090/conm/065/891245."
+notes = """
+Formalizes the Blass–Hirst–Simpson (1987) computability upper bound for Hindman's Finite Sums Theorem:
+every finite coloring `c : ℕ → Fin r` admits an infinite set `H ⊆ ℕ` of strictly positive integers
+whose finite-sums set `FS(H)` is monochromatic for `c` and satisfies `H ≤ᵀ c⁽ω⁺¹⁾`.
+
+Uses Mathlib's `TuringReducible` (`≤ᵀ`), `Function.graph`, and `Nat.unpair`, together with TauCeti's
+canonical characteristic oracle `Set.oracle` and Turing jump `Set.jump` from
+`TauCeti.Computability.Jump.Basic` (where `Nat.unpair ⁻¹' Function.graph g` is TauCeti's canonical
+graph coding, Turing equivalent to `g` via `Function.turingEquivalent_oracle_preimage_unpair_graph`).
+Defines three minimal local helpers: `finiteSums`, `IsHindmanSolution`, and `omegaJump`.
+"""
+informal_solution = """
+Effectivize Hindman's original 1974 combinatorial proof of the Finite Sums Theorem (N. Hindman,
+*Finite sums from sequences within cells of a partition of N*, J. Combin. Theory Ser. A **17**,
+1974, pp. 1–11), following Blass, Hirst, and Simpson (1987). (The cases `r ≤ 1` are immediate:
+`r = 0` is vacuous, and for `r = 1` one takes `H = {x : ℕ | 0 < x}`, which is computable.)
+
+First, pass from finite sums of positive integers to finite unions of pairwise disjoint nonempty
+finite subsets of `ℕ` via binary representations: identifying each positive integer `x` with its
+finite set of binary bit indices, sums of binary-apart positive integers correspond to disjoint
+unions of their index sets, so a monochromatic finite-unions sequence yields a monochromatic
+finite-sums sequence.
+
+Next, carry out Hindman's iterative partition-and-shift construction across levels `n ∈ ℕ`. At each
+level `n`, Hindman's combinatorial step refines the coloring / family of finite-union sets and
+evaluates arithmetical conditions (quantifying over finite blocks and finite unions to detect
+extendable configurations and shift witnesses) using only a bounded number of Turing jumps beyond
+the preceding level. Because the reduction from level `n` to level `n + 1` is uniform in `n`, the
+entire countable sequence of levels and its decision predicates are uniformly encoded in the
+`ω`-jump `c⁽ω⁾ = {⟨n, x⟩ | x ∈ c⁽ⁿ⁾}`.
+
+Finally, using one additional Turing jump — `c⁽ω⁺¹⁾ = (c⁽ω⁾)'` — one recursively selects a strictly
+increasing sequence `h₀ < h₁ < h₂ < ...` of positive integers (corresponding to pairwise disjoint
+nonempty finite sets with increasing supports) whose finite-sums set `FS({hₖ})` is monochromatic
+for `c`. Because `(hₖ)` is strictly increasing and computable in `c⁽ω⁺¹⁾`, membership in its range
+`H = {hₖ | k ∈ ℕ}` is decidable relative to `c⁽ω⁺¹⁾`, yielding an infinite Hindman solution
+`H ⊆ ℕ⁺` with `H ≤ᵀ c⁽ω⁺¹⁾`.
+"""
