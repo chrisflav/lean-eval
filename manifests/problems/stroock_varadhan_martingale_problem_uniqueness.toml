@@ -1,0 +1,66 @@
+id = "stroock_varadhan_martingale_problem_uniqueness"
+title = "Stroock–Varadhan Uniqueness for the Multidimensional Martingale Problem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Probability.StroockVaradhanMartingaleUniqueness"
+holes = ["stroock_varadhan_martingale_problem_uniqueness"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "D. W. Stroock and S. R. S. Varadhan, 'Diffusion processes with continuous coefficients, I & II', Communications on Pure and Applied Mathematics 22 (1969), 345–400 & 479–530, DOI: 10.1002/cpa.3160220304 & 10.1002/cpa.3160220404; D. W. Stroock and S. R. S. Varadhan, Multidimensional Diffusion Processes, Grundlehren der mathematischen Wissenschaften 233, Springer-Verlag, Berlin–New York, 1979, ISBN: 978-3-540-90353-6 (Theorem 7.2.1, Corollary 6.2.4, Theorem 6.3.2)."
+notes = """
+Formalizes the Stroock–Varadhan uniqueness theorem for the multidimensional martingale problem
+for a uniformly elliptic second-order diffusion generator on `Fin n → ℝ` with bounded Borel
+measurable drift `b` and bounded, symmetric, entrywise continuous, uniformly elliptic diffusion
+matrix `A`.
+
+Built directly on Mathlib's `lineDeriv`, `ContDiff`, `HasCompactSupport`, `Matrix.IsSymm`,
+`Filtration`, `Adapted`, `Martingale`, `IntervalIntegrable`, `intervalIntegral`, and the Borel
+`MeasurableSpace` on `C(ℝ≥0, Fin n → ℝ)`, with seven concise local helper definitions:
+`coordPartial`, `multivariateDiffusionGenerator`, `CompactSupportC2Domain`, `continuousPathOf`,
+`IsUniformlyEllipticBoundedDiffusion`, `dynkinProcess`, and `IsMartingaleProblemSolution`.
+"""
+informal_solution = """
+1. **Reduction to canonical path space and deterministic initial points**:
+   For each `i ∈ {1, 2}`, adaptedness and almost-sure path continuity imply that
+   `continuousPathOf X_i : Ω_i → C([0, ∞), ℝ^n)` is `P_i`-a.e. measurable, and its pushforward
+   `Q_i = P_i.map (continuousPathOf X_i)` is a Borel probability measure on `C([0, ∞), ℝ^n)`
+   solving the canonical martingale problem for `(L_{b, A}, C^2_c(ℝ^n))` with respect to the
+   canonical filtration `𝒢_t = σ(w(s) : s ≤ t)` and having time-`0` marginal
+   `μ = P_1.map (X_1 0) = P_2.map (X_2 0)`. Disintegrating `Q_i` with respect to `w(0)` on the
+   Polish space `C([0, ∞), ℝ^n)` reduces the problem to showing that for every deterministic
+   starting point `x ∈ ℝ^n`, there is a unique solution `P_x` to the canonical martingale problem
+   for `(L_{b, A}, C^2_c(ℝ^n))` starting from `x` (`P_x(w(0) = x) = 1`).
+
+2. **Elimination of bounded measurable drift via Girsanov transformation**:
+   Because `A(x)` is uniformly elliptic and bounded, `σ(x) = A(x)^{1/2}` is invertible with
+   uniformly bounded inverse, and `θ(x) = A(x)^{-1} b(x)` is bounded and Borel measurable.
+   By Cameron–Martin–Girsanov's theorem (Stroock–Varadhan 1979, Theorem 6.4.2), any solution for
+   `(b, A)` is mutually absolutely continuous on every finite time horizon `[0, T]` with a
+   solution for `(0, A)` via the exponential martingale Radon–Nikodym density
+   `exp(∫_0^T ⟨θ(w_s), dM_s⟩ - (1/2) ∫_0^T ⟨θ(w_s), A(w_s) θ(w_s)⟩ ds)`. Thus uniqueness for
+   `(b, A)` reduces to uniqueness for zero drift `(0, A)`.
+
+3. **Small-oscillation uniqueness via parabolic Calderón–Zygmund `L^p` estimates**:
+   Suppose first that `A(x)` is a small perturbation of a constant symmetric positive-definite
+   matrix `A_0`, i.e. `sup_x ‖A(x) - A_0‖ ≤ ε` for a small `ε > 0` depending only on `n` and the
+   ellipticity constants. Writing `L_A = L_{A_0} + (L_A - L_{A_0})`, the resolvent / Duhamel
+   identity for the constant-coefficient heat semigroup `R_λ^0 = (λ - L_{A_0})^{-1}` together
+   with Calderón–Zygmund singular integral bounds for `∂_i ∂_j R_λ^0` on `L^p(ℝ^n)` (`p > n + 1`,
+   Stroock–Varadhan 1979, Appendix & Theorem 7.1.6) shows that `I - (L_A - L_{A_0}) R_λ^0` is
+   invertible on `L^p` for small `ε`. Evaluating the resolvent functional `E^P[∫_0^∞ e^{-λ t} f(w_t) dt]`
+   for every `f ∈ C_c^∞(ℝ^n)` uniquely determines all one-dimensional marginals of `P`, and hence
+   (via regular conditional probabilities and the Markov property, Stroock–Varadhan Theorem 6.2.3)
+   uniquely determines the entire path law `P_x`.
+
+4. **Localization and global patching**:
+   Since `A` is continuous, for each point `x_0 ∈ ℝ^n` there is a radius `r(x_0) > 0` on which
+   `‖A(x) - A(x_0)‖ ≤ ε`, allowing `A` to be modified outside `B(x_0, r(x_0))` to a globally
+   small-oscillation matrix `A^{x_0}` for which uniqueness holds by Step 3. By the localization
+   principle for martingale problems (Stroock–Varadhan 1979, Theorem 6.6.1), uniqueness holds up
+   to the exit time from every small ball, and patching along the sequence of successive exit
+   times (which diverges a.s. because `A` is bounded) yields global uniqueness of `P_x` for every
+   `x ∈ ℝ^n`, and hence `Q_1 = Q_2`.
+"""
