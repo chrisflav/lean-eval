@@ -1,0 +1,39 @@
+id = "poor_rinot_shelah_group"
+title = "Poór–Rinot ZFC Shelah-Group Existence Theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Topology.PoorRinotShelahGroup"
+holes = ["exists_poor_rinot_shelah_group"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "M. Poór and A. Rinot, 'A Shelah group in ZFC', Forum of Mathematics, Pi 13 (2025), e13, DOI: 10.1017/fmp.2025.5 (Main Theorem / Theorem A and Lemma 5.11; arXiv:2305.11155)"
+notes = """
+Formalizes the ZFC existence of a 10120-Shelah group of cardinality ℵ₁ with the additional
+malnormal-conjugate and Zariski non-isolation properties from Poór–Rinot (2025), Main Theorem and
+Lemma 5.11.
+
+Uses Mathlib's `Group`, `Cardinal.aleph`, `Subgroup`, `MulAut.conj`, and pointwise subset powers
+`A ^ n` (`open scoped Pointwise`). Introduces only two lightweight local definitions:
+`IsShelahGroup` (asserting `0 < n` and `A ^ n = Set.univ` for every `A ⊆ G` with `#A = #G`) and
+`GroupPolynomial` / `GroupPolynomial.eval` (one-variable group words
+`a₀ * x^(±1) * a₁ * ⋯ * x^(±1) * a_k`).
+"""
+informal_solution = """
+Construct G of cardinality ℵ₁ in ZFC as the union of a continuous increasing chain
+⟨G_γ : γ < ω₁⟩ of countable groups using transfinite recursion driven by a ZFC combinatorial
+principle (a strongly unbounded subadditive coloring / negative square-bracket partition relation
+on ω₁) together with a small-cancellation amalgamation lemma extending Hesse's method.
+
+At successor stages, carefully selected relations force every uncountable subset A ⊆ G to satisfy
+A^{10120} = G (making G a 10120-Shelah group), while maintaining that each G_γ is malnormal in G
+(so any countable subgroup H ≤ G lies inside some G_γ, and any g ∈ G \\ G_γ satisfies
+H ∩ g H g⁻¹ ⊆ G_γ ∩ g G_γ g⁻¹ = {1}). Together with the 10120-Shelah property, this forces every
+T₁ group topology on G to be discrete. Furthermore, the small-cancellation structure ensures that
+no finite collection of group polynomials p_i over G with p_i(1) ≠ 1 can have union of zero-sets
+covering G \\ {1} (Lemma 5.11), so every such finite family admits a non-identity common non-root
+(i.e., G \\ {1} is a nonalgebraic unconditionally closed set). Finally, lifting G along a bijection
+to any universe u preserves all stated properties.
+"""
