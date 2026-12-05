@@ -1,0 +1,61 @@
+id = "banach_spectral_band_linearization"
+title = "Equivariant Banach-space spectral-band smooth and Hölder linearization"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Dynamics.SpectralBandLinearization"
+holes = ["banach_spectral_band_linearization"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "W. M. Zhang, W. N. Zhang, and W. Jarczyk, 'Sharp regularity of linearization for C^{1,1} hyperbolic diffeomorphisms', Math. Ann. 358 (2014), 69–113, Theorem 1 (DOI: 10.1007/s00208-013-0954-x); H. M. Rodrigues and J. Solà-Morales, 'Smooth linearization for a saddle on Banach spaces', J. Dynam. Differential Equations 16 (2004), 767–793 (DOI: 10.1007/s10884-004-6116-9); D. Dragičević, W. Zhang, and W. Zhang, 'Smooth linearization of nonautonomous difference equations with a nonuniform dichotomy', Math. Z. 292 (2019), 1175–1193, Theorem 2 and Appendix (DOI: 10.1007/s00209-018-2134-x); D. Dragičević, W. N. Zhang, and W. M. Zhang, 'Smooth linearization of nonautonomous differential equations with a nonuniform dichotomy', Proc. London Math. Soc. 121 (2020), 32–50, Lemma 4 (DOI: 10.1112/plms.12315)."
+notes = """
+Standalone formalization of the equivariant Banach-space spectral-band linearization theorem for
+global `C^{1,1}` perturbations of hyperbolic continuous linear equivalences on arbitrary real Banach
+spaces. It uses `ContinuousLinearMap.complexify` from
+`TauCeti.Analysis.Normed.Module.Complexification` together with Mathlib's `spectrum`, `ContDiff`,
+`fderiv`, `Homeomorph`, `Function.Semiconj`, and `Asymptotics.IsLittleO`. Four concise local helper
+definitions specify the complexification modulus spectrum (`complexModulusSpectrum`), ordered
+hyperbolic spectral bands (`IsSpectralBandFamily`), the Zhang–Zhang–Jarczyk band-narrowness
+condition (`HasNarrowSpectralBands`), and the critical Hölder/gap threshold (`spectralHolderBound`).
+The projection equivariance `Φ ∘ P i = P i ∘ Φ` encodes simultaneous invariance under any family of
+contractive projections intertwined along a bijection `σ`, enabling direct specialization to
+nonautonomous weighted shift operators on `ℓ^∞(ℤ, X)` as well as classical autonomous Banach-space
+linearization (when `ℐ = Empty`).
+"""
+informal_solution = """
+The proof proceeds in four main stages on the real Banach space `Y`:
+1. **Riesz spectral decomposition and adapted Lyapunov norms:** Since the complexification modulus
+   spectrum of `A` decomposes into finitely many disjoint closed annuli `[a_i, b_i]` separated by
+   the unit circle (`b_{k-1} < 1 < a_k`), holomorphic functional calculus produces real Riesz
+   spectral projections `Q_0, ..., Q_{r-1}` splitting `Y = Y_s ⊕ Y_u` into stable (`i < k`) and
+   unstable (`i ≥ k`) band subspaces. Because `A^m ∘ P_i = P_{σ^m(i)} ∘ A^m` for all `m ∈ ℤ` and
+   `‖P_j‖ ≤ 1`, each `P_i` preserves exponential growth rates of `A`-orbits, hence preserves every
+   band subspace and commutes with all `Q_j`. Moreover, the adapted bandwise Lyapunov norm built
+   from iterates of `A` remains contractive under every `P_i`.
+2. **Global invariant manifolds and foliations (decoupling `Y_s` and `Y_u`):** For sufficiently
+   small global derivative bound `η ≤ η₀` and `L`-Lipschitz `Dg`, the Lyapunov–Perron / graph
+   transform method constructs global `C^1` stable and unstable manifolds `W^s(0), W^u(0)` and
+   global stable and unstable invariant foliations `ℱ^s, ℱ^u` without cut-off functions (relying only
+   on the global Lipschitz bound `‖Dg‖ ≤ η`). Uniqueness of leaves via exponential orbit separation
+   ensures every `P_i` maps `W^s(0)`, `W^u(0)`, and leaves of `ℱ^s, ℱ^u` into themselves, so the
+   holonomy projections `π_s : Y → W^s(0)` and `π_u : Y → W^u(0)` satisfy `π_s ∘ P_i = P_i ∘ π_s`
+   and `π_u ∘ P_i = P_i ∘ π_u`. Interpolating `‖Dg(u) - Dg(v)‖ ≤ min(2η, L ‖u - v‖)` along
+   backward/forward orbits yields local `α₁`-Hölder regularity of the decoupling holonomies for all
+   `α₁ < spectralHolderBound`, tangency to the identity of order `1 + ϱ` at `0`, and global `C^1`
+   regularity by fiber contraction when `1 < spectralHolderBound` (the Belitskii/center gap
+   condition `max(b_{r-1}, a_0⁻¹) < a_k / b_{k-1}`).
+3. **Smooth linearization of the decoupled contraction and expansion:** On `W^s(0)` (and
+   symmetrically via `F⁻¹` on `W^u(0)`), the narrow-band condition `b_i / a_i < b_{k-1}⁻¹`
+   (resp. `b_j / a_j < a_k`) permits successive invariant sub-foliation decoupling and contraction
+   mapping linearization (Rodrigues–Solà-Morales 2004; Zhang–Zhang–Jarczyk 2014) in spaces of maps
+   tangent to the identity to order `1 + ϱ`. The closed subspace of `P`-equivariant maps is
+   preserved by the contraction operator, so the unique fixed point is `P`-equivariant.
+4. **Global extension and composition:** Using `Φ_s(x) = A_s^{-N} Φ_s^{loc}(F_s^N(x))` (and
+   symmetrically for `Φ_u`), the local `C^1` linearizations on `W^s(0)` and `W^u(0)` extend
+   globally while preserving `P`-equivariance (since `‖P_j‖ ≤ 1` keeps `P_i`-images inside the same
+   adapted balls). Composing `(Φ_s × Φ_u)` with the decoupling map `(π_s, π_u)` produces the global
+   `P`-equivariant conjugacy `Φ : Y ≃ₜ Y` with all claimed tangency, local `α₁`-Hölder, and
+   conditional global `C^1` properties.
+"""
