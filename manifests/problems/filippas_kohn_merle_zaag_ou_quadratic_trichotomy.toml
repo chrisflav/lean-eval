@@ -1,0 +1,52 @@
+id = "filippas_kohn_merle_zaag_ou_quadratic_trichotomy"
+title = "Filippas–Kohn–Merle–Zaag Ornstein–Uhlenbeck Quadratic Trichotomy"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.FilippasKohnMerleZaagOUQuadraticTrichotomy"
+holes = ["filippasKohnMerleZaag_ou_quadratic_trichotomy"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "S. Filippas and R. V. Kohn, Comm. Pure Appl. Math. 45 (1992), no. 7, 821–869 (DOI: 10.1002/cpa.3160450703); S. Filippas and W. X. Liu, Ann. Inst. H. Poincaré Anal. Non Linéaire 10 (1993), no. 3, 313–344, Theorem 1.1 (DOI: 10.1016/s0294-1449(16)30215-3); J. J. L. Velázquez, Trans. Amer. Math. Soc. 338 (1993), no. 1, 441–464, Theorem 1 (DOI: 10.1090/s0002-9947-1993-1134760-2); F. Merle and H. Zaag, Duke Math. J. 86 (1997), no. 1, 143–195, Appendix B (DOI: 10.1215/s0012-7094-97-08605-1); V. T. Nguyen, Discrete Contin. Dyn. Syst. 35 (2015), no. 8, 3585–3626, Section 3 (DOI: 10.3934/dcds.2015.35.3585)"
+notes = """
+Formalizes the non-autonomous quadratic Ornstein–Uhlenbeck center-manifold trichotomy and
+eventual interior smoothness for bounded decaying classical solutions of
+`∂_s V = ℒ V + F_bar(s, V)` on `ℝⁿ × [s₀, ∞)`.
+
+Reuses `TauCeti.heatKernel 1` for the normalized Ornstein–Uhlenbeck Gaussian weight
+`ρ(y) = (4π)^{-n/2} exp(-‖y‖² / 4)`, `TauCeti.hermiteℝ` for the rescaled Hermite polynomials,
+and Mathlib's `Laplacian.laplacian`, `gradient`, `iteratedFDeriv`, and `ContDiffOn`. Local helper
+definitions (`ornsteinUhlenbeckShiftOp`, `rescaledHermite`, `mvRescaledHermite`,
+`quadraticNeutralMode`, `higherHermiteMode`, `gaussianL2Norm`, `ckHolderNormOn`) are concise and
+sorry-free. Joint continuity of `F_bar` on `[s₀, ∞) × [-M_V, M_V]` is included explicitly so the
+pointwise PDE solution is canonically linked to its Duhamel integral representation across the full
+slab, and the smoothness/derivative bounds on `F_bar` are stated on the open strip
+`(s₀, ∞) × (-δ₀, δ₀)` to avoid boundary ambiguity in `iteratedFDeriv`.
+"""
+informal_solution = """
+Under the change of variables `t = 1 - e^{-s}`, `U(x, t) = (1 - t) V(x / √(1 - t), -log(1 - t))`,
+the equation `∂_s V = ℒ V + F_bar(s, V)` transforms to a semilinear heat equation
+`∂_t U = Δ U + F_bar(-log(1 - t), U / (1 - t))`. Because `V(·, s) → 0` locally uniformly, for any
+ball `B_{2R}(0)` one has `|V| < δ₀` for all large `s`, where `F_bar` is `C^∞` with uniformly
+bounded derivatives; parabolic Schauder bootstrapping then yields eventual `C^∞` regularity on
+`B_R(0)` and upgrades `L²_ρ` asymptotics to `C^{k, γ}_{loc}` asymptotics.
+
+Decomposing `V` in the orthogonal `L²_ρ(ℝⁿ)` eigenbasis of `ℒ = Δ - (1/2) y · ∇ + 1` (given by
+multivariate rescaled Hermite polynomials `H̃_α` with eigenvalues `1 - |α|/2`) splits `V = V_+ + V_0 + V_-`
+into unstable (`|α| ≤ 1`), neutral (`|α| = 2`), and stable (`|α| ≥ 3`) components. Applying the
+Filippas–Kohn / Merle–Zaag / Nguyen dynamical-systems reduction (a finite-dimensional ODE lemma on
+the projections `‖V_+‖, ‖V_0‖, ‖V_-‖` driven by the quadratic nonlinearity `c_0 V² + O(V²/s^a + |V|³)`):
+- Either the neutral component dominates (`‖V_±‖ = o(‖V_0‖)`), in which case the symmetric matrix
+  `M(s)` of degree-2 Hermite coefficients satisfies `M'(s) = 8 c_0 M(s)² + O(s^{-a} ‖M‖² + ‖M‖³)`.
+  Diagonalizing and integrating the Riccati matrix ODE shows that `l` eigenvalues (`1 ≤ l ≤ n`)
+  behave as `-1 / (8 c_0 s) + O(s^{-(a+1)} + s^{-2} log s)` while the remaining `n - l` eigenvalues
+  and the orthogonal frame error are `O(s^{-(a+1)} + s^{-2} log s)`, yielding regime (2).
+- Or the stable component dominates (`‖V_+‖ + ‖V_0‖ = o(‖V_-‖)`), in which case `V` decays at least
+  exponentially (`O(e^{-s/2})`) in `L²_ρ`. If `V` does not vanish to infinite order as `s → ∞`,
+  the dominant eigenspace of degree `m ≥ 3` yields `V(·, s) = H_{m, c}(·, s) + o(e^{(1 - m/2) s})`
+  (regime (3)).
+- Finally, if `V` decays faster than every exponential `e^{-Ms}`, parabolic backward uniqueness
+  (using `|F_bar(s, V)| ≤ K |V|`) forces `V ≡ 0` on `ℝⁿ × [s₀, ∞)` (regime (1)).
+"""
