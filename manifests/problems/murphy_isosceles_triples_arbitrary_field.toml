@@ -1,0 +1,20 @@
+id = "murphy_isosceles_triples_arbitrary_field"
+title = "Murphy–Petridis–Pham–Rudnev–Stevens arbitrary-field bound on planar non-isotropic isosceles triples"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.ArbitraryFieldIsoscelesTriples"
+holes = ["murphy_isoscelesTriples_arbitrary_field"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "B. Murphy, G. Petridis, T. Pham, M. Rudnev, S. Stevens, 'On the pinned distances problem in positive characteristic', Journal of the London Mathematical Society (2) 105 (2022), no. 1, 469–499, Theorem 4. DOI: 10.1112/jlms.12524."
+notes = """
+Formalizes the arbitrary-field small-set upper bound on planar non-isotropic isosceles triples from Murphy–Petridis–Pham–Rudnev–Stevens (2022, Theorem 4). Uses standard Mathlib structures (`Field`, `ringChar`, `Finset`, `Real.rpow`) together with two concise local definitions: `planarDistSq` for the squared Euclidean distance `(x.1 - y.1)^2 + (x.2 - y.2)^2` on `F × F`, and `nonIsotropicIsoscelesTriples` for the finset of ordered triples `(a, b, c) ∈ E³` satisfying `planarDistSq a b = planarDistSq a c` and `planarDistSq b c ≠ 0`. Unlike the prime-field asymptotic bound (`O(|E|³ / p + p^(2/3)|E|^(5/3) + p^(1/4)|E|²)`), this theorem holds over arbitrary fields `F` (including characteristic `0` with no size restriction and arbitrary positive-characteristic fields below the `|E| ≤ (ringChar F)^(4/3)` threshold) and yields the characteristic-independent `O(|E|^(7/3))` upper bound.
+"""
+informal_solution = """
+In characteristic `2`, the identity `(x₁ + x₂)² = x₁² + x₂²` implies that `planarDistSq a b = planarDistSq a c` forces `planarDistSq b c = 0`, so `nonIsotropicIsoscelesTriples E` is empty and the bound is trivial. Over any field `F` of characteristic `≠ 2`, each non-isotropic pair `(b, c) ∈ E × E` determines a unique perpendicular bisector line `ℓ(b, c)` such that `a ∈ ℓ(b, c)` if and only if `planarDistSq a b = planarDistSq a c`. Thus `|nonIsotropicIsoscelesTriples E|` equals the weighted point–line incidence sum `∑ ℓ, m(ℓ) |E ∩ ℓ|`, where `m(ℓ)` is the multiplicity of `ℓ` as a perpendicular bisector of non-isotropic pairs in `E × E`.
+
+Partitioning lines by dyadic multiplicity ranges `2^j ≤ m(ℓ) < 2^(j+1)` and bounding the number of `k`-rich perpendicular bisectors reduces the problem to estimating the bisector energy (the number of quadruples `(b, c, b', c') ∈ E⁴` sharing a perpendicular bisector) together with point–line incidences. Via the Blaschke–Grünwald kinematic mapping of planar rigid motions (reflections and rotations) into projective `3`-space `ℙ³(F)`, bisector energy and the rich-bisector counts are controlled by Rudnev's point–plane incidence theorem over arbitrary fields of characteristic `≠ 2` (and the Stevens–de Zeeuw point–line incidence theorem). The positive-characteristic restriction `|E| ≤ (ringChar F)^(4/3)` ensures that the resulting point–plane incidence configurations remain below the `p²` size threshold required by Rudnev's theorem (while in characteristic `0` no size restriction is needed, and by partitioning `E` into `O(1)` subsets any constant factor in the threshold is absorbed into `K`). Combining the dyadic bisector-multiplicity bounds with the point–line incidence estimate yields `|nonIsotropicIsoscelesTriples E| ≤ K * |E|^(7/3)`.
+"""
