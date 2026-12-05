@@ -1,0 +1,40 @@
+id = "machado_oliveira_filho_kissing_sixteen"
+title = "Machado–de Oliveira Filho upper bound for the 16-dimensional kissing number"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Geometry.MachadoOliveiraFilhoKissingSixteen"
+holes = ["machadoOliveiraFilho_kissingNumber_sixteen_le"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "F. C. Machado and F. M. de Oliveira Filho, 'Improving the Semidefinite Programming Bound for the Kissing Number by Exploiting Polynomial Symmetry', Experimental Mathematics 27 (2018), no. 3, 362–369, doi:10.1080/10586458.2017.1286273; building on C. Bachoc and F. Vallentin, 'New upper bounds for kissing numbers from semidefinite programming', J. Amer. Math. Soc. 21 (2008), no. 3, 909–924, doi:10.1090/S0894-0347-07-00589-9."
+notes = """
+States the Machado–de Oliveira Filho (2018) upper bound `τ_16 ≤ 7332` on the 16-dimensional
+Euclidean kissing number (for arbitrary, not necessarily lattice, unit-sphere configurations
+in `ℝ¹⁶`; the Barnes–Wall lattice gives the lower bound `τ_16 ≥ 4320`).
+
+Uses Mathlib's `EuclideanSpace ℝ (Fin d)` and `Set.ncard`, with three self-contained local
+definitions: `IsSpherePacking`, `IsKissingConfiguration`, and `kissingNumber`. Note that
+`TauCeti.IntegralLattice.kissingNumber` applies specifically to integral lattices rather than
+arbitrary Euclidean sphere configurations, so the general Euclidean kissing number is defined
+directly here. Because every kissing configuration in `ℝ^d` has cardinality at most `3 ^ d`,
+the set in `sSup` is nonempty and bounded above, so `kissingNumber d` is the genuine maximum.
+"""
+informal_solution = """
+A unit-radius kissing configuration around `0` in `ℝ¹⁶` rescales to a spherical code
+`C ⊆ S¹⁵` with pairwise inner products `⟪x, y⟫ ≤ 1/2` (minimum angular separation `π/3`).
+Bachoc and Vallentin (2008) strengthened Delsarte's two-point linear programming bound to a
+three-point semidefinite programming (SDP) hierarchy by expanding `O(n)`-invariant three-point
+functions on `S^{n-1}` into positive-semidefinite matrices `S_k^n(u, v, t)` built from
+Gegenbauer polynomials and orthogonal invariants of triples of unit vectors.
+
+Machado and de Oliveira Filho (2018) exploited the full `S₃` permutation symmetry of triples
+of points on the sphere to block-diagonalize the polynomial constraints in the Bachoc–Vallentin
+SDP, dramatically reducing the problem size and allowing higher-degree polynomial relaxations
+to be solved. Solving the resulting symmetry-reduced SDP for `n = 16` and rounding the dual
+solution to exact rational positive-semidefinite matrices (verified rigorously via exact
+rational arithmetic / Cholesky-type certificates) yields a valid dual certificate proving
+`|C| ≤ 7332`, hence `τ_16 ≤ 7332`.
+"""
