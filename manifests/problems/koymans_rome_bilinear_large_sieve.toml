@@ -1,0 +1,78 @@
+id = "koymans_rome_bilinear_large_sieve"
+title = "Koymans–Rome Bilinear Large Sieve for Power-Residue Kernels"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.KoymansRomeBilinearLargeSieve"
+holes = ["koymans_rome_bilinear_large_sieve"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "P. Koymans and N. Rome, Weak approximation on the norm one torus, Compositio Math. 160 (2024), no. 6, 1304–1348, Proposition 4.3, DOI: 10.1112/s0010437x24007103; building on P. Koymans and D. Milovic, On the 16-rank of class groups of Q(sqrt(-2p)) for primes p ≡ 1 mod 4, Int. Math. Res. Not. IMRN 2019 (2019), no. 23, 7406–7427, Section 3.3, DOI: 10.1093/imrn/rnx316."
+notes = """
+Formalizes Proposition 4.3 of Koymans–Rome (2024), an abstract bilinear large sieve inequality for
+ℓ-th power-residue kernels over an arbitrary number field K of degree n = [K : ℚ].
+
+Uses Mathlib's `NumberField`, `NumberField.RingOfIntegers` (`𝓞 K`), `NumberField.Units.rank`,
+`NumberField.Units.unitLattice`, `NumberField.Units.logEmbedding`, `NumberField.Units.torsion`,
+`Ideal.absNorm`, `Ideal.Quotient.factor`, `Set.ncard`, `Real.log`, and real powers.
+
+Local helper definitions (all sorry-free):
+- `coprimeSubmonoid K M`: multiplicative submonoid of nonzero algebraic integers coprime to ⟨M⟩.
+- `FreeUnitBasis K`, `unitLogProj`, `coneFundDomain`, `normBoundedConeFinset`: a torsion-free unit
+  complement basis from Dirichlet's unit theorem and its logarithmic cone fundamental domain ℱ
+  cut out by coordinates in [0, 1)^rank(K), together with the finiteness proof for norm-bounded
+  elements in ℱ. Because ℱ is invariant under the finite torsion group μ(K) (being the disjoint
+  union of all |μ(K)| translates t · 𝒟 of a full 𝓞_K^×-fundamental domain 𝒟), bounding the
+  bilinear sum over ℱ(X) × ℱ(Y) for all ‖α‖_∞, ‖β‖_∞ ≤ 1 is equivalent (up to the constant
+  |μ(K)|² absorbed into C_imp) to bounding the individual torsion translates B(X, Y, δ, ε, t₁, t₂)
+  in Koymans–Rome (2024, Proposition 4.3).
+- `coprimeModulusFinset`, `repOfCoprimeQuotient`, `evalKernelMod`: quotient residue classes modulo
+  M · N(⟨w⟩) projecting to units modulo M and evaluation of γ(w, ·) on them.
+- `IsPowerResidueKernel`: the six kernel axioms (values in {0} ∪ μ_ℓ, complete multiplicativity in
+  both variables, right periodicity modulo M · N(⟨w⟩), coprime character-sum cancellation outside
+  A_bad, and power-saving sparsity #(A_bad ∩ [1, X]) ≤ C₁ X^{1 - C₂}).
+- `coprimeConeFinset`, `bilinearKernelSum`: congruence-restricted bilinear kernel sum over
+  norm-bounded elements in ℱ.
+"""
+informal_solution = """
+Let K be a number field of degree n = [K : ℚ], ℓ a rational prime, M ≥ 1, C₁ > 0, 0 < C₂ < 1,
+and 2 ≤ X ≤ Y. Write W and Z for the norm-bounded cone sets of coprime elements in ℱ of norm
+≤ X and ≤ Y in the fixed unit residue classes δ and ε modulo M, respectively, so |W| ≪_K X and
+|Z| ≪_K Y.
+
+1. **Hölder's inequality to lengthen the Y-sum:** Pull out α_w (using |α_w| ≤ 1) and apply
+   Hölder's inequality with a positive integer exponent k (chosen depending on K, e.g., k = 3n in
+   Koymans–Rome for C₂ ≤ 1/2, or tuned with smooth majorization for general C₂ ∈ (0, 1)):
+     |B(X, Y)|^k ≤ |W|^{k - 1} ∑_{w ∈ W} |∑_{z ∈ Z} β_z γ(w, z)|^k.
+   By complete multiplicativity of γ in the second variable (`mul_right`), expanding the k-th power
+   collects products u = z₁ ⋯ z_k of norm N(⟨u⟩) ≤ Y^k with multiplicity coefficients c(u)
+   bounded by the k-fold divisor function τ_k in 𝓞_K, satisfying ∑ |c(u)|² ≪_{K, k} Y^k (log Y)^{C_K'}.
+
+2. **Cauchy–Schwarz in u and conjugation via μ_ℓ:** Introducing unimodular signs η_w to remove the
+   absolute value, swapping sums, and applying Cauchy–Schwarz in u yields
+     |B(X, Y)|^{2k} ≤ |W|^{2k - 2} (∑ |c(u)|²) ∑_{w₁, w₂ ∈ W} η_{w₁} conj(η_{w₂}) ∑_u γ(w₁, u) conj(γ(w₂, u)).
+   Because every value of γ lies in {0} ∪ μ_ℓ (`values_in_roots`) and γ is completely multiplicative
+   in the first variable (`mul_left`), conj(γ(w₂, u)) = γ(w₂, u)^{ℓ - 1} = γ(w₂^{ℓ - 1}, u), so
+   γ(w₁, u) conj(γ(w₂, u)) = γ(w₁ w₂^{ℓ - 1}, u).
+
+3. **Splitting into bad and good pairs (w₁, w₂):**
+   - *Good pairs* (where the complete coprime sum of γ(w₁ w₂^{ℓ - 1}, ·) modulo M · N(⟨w₁ w₂^{ℓ - 1}⟩)
+     vanishes): By right periodicity (`periodic_right`), u ↦ γ(w₁, u) conj(γ(w₂, u)) is periodic
+     modulo q = M · N(⟨w₁⟩) · N(⟨w₂⟩) ≤ M X². Summing a zero-mean q-periodic function over the
+     Lipschitz cone domain of norm ≤ Y^k in Minkowski space ℝ^n (or majorizing the non-negative
+     square by a smooth bump function and applying Poisson summation modulo q 𝓞_K) yields a
+     boundary/dual error of O_{K, M}(Y^{k(1 - 1/n)} X² + X^{2n}), which for k = 3n and X ≤ Y gives
+     a saving of Y^{-1} inside |B|^{6n}, i.e., Y^{-1/(6n)} after taking the (6n)-th root.
+   - *Bad pairs* (where the complete coprime sum does not vanish, so N(⟨w₁ w₂^{ℓ - 1}⟩) ∈ A_bad):
+     Using the sparsity bound #(A_bad ∩ [1, T]) ≤ C₁ T^{1 - C₂} (`bad_count_le`), periodicity
+     modulo M · gcd(N(⟨w₁⟩), N(⟨w₂⟩)) for pairs inducing the same character, and divisor bounds in
+     𝓞_K, the bad pairs contribute at most O_{K, M, C₁, C₂}(X^{2 - 2C₂} (log X)^{C_K''}) (plus the
+     diagonal of size O(X), which is absorbed when C₂ ≤ 1/2 and handled by tuning k with smooth
+     Poisson majorization when C₂ ∈ (1/2, 1)), giving the X^{-C₂/(3n)} term after taking the
+     (2k)-th root.
+
+Combining the good and bad contributions yields
+  |B(X, Y)| ≤ C_imp (X^{-C₂/(3n)} + Y^{-1/(6n)}) X Y (log(XY))^{C_K}.
+"""
