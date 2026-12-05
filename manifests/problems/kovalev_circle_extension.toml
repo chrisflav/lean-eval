@@ -1,0 +1,52 @@
+id = "kovalev_circle_extension"
+title = "Kovalev's optimal circle-to-disk bi-Lipschitz extension theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.KovalevCircleExtension"
+holes = ["exists_kovalev_circle_extension"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "L. V. Kovalev, \"Optimal extension of Lipschitz embeddings in the plane\", Bull. Lond. Math. Soc. 51 (2019), no. 4, 622–632, Theorem 1.1, DOI: 10.1112/blms.12255."
+notes = """
+Formalizes Kovalev's optimal linear-distortion circle-to-disk bi-Lipschitz extension theorem in
+the Euclidean plane ℝ² (`EuclideanSpace ℝ (Fin 2)`): every map `f : ℝ² → ℝ²` that is symmetrically
+`L`-bi-Lipschitz on the unit circle `Metric.sphere 0 1` (with `1 ≤ L`) admits an extension
+`F : ℝ² → ℝ²` agreeing with `f` on `Metric.sphere 0 1` that is symmetrically
+`(2 * 10 ^ 14 * L)`-bi-Lipschitz on the closed unit disk `Metric.closedBall 0 1`.
+
+The statement uses canonical Mathlib definitions (`EuclideanSpace`, `Metric.sphere`,
+`Metric.closedBall`, `Set.EqOn`, `dist`) with no TauCeti imports required, and a single concise
+local helper predicate `SymmBiLipschitzOnWith` encoding two-sided distance control
+`L⁻¹ * dist x y ≤ dist (f x) (f y) ≤ L * dist x y` together with `0 < L` (which guards against
+Lean's `0⁻¹ = 0` totalization). In Kovalev (2019), Theorem 1.1 states the asymmetric two-constant
+bound `10⁻¹⁴ * ℓ * |a - b| ≤ |F(a) - F(b)| ≤ 2 * 10¹⁴ * L * |a - b|` on the unit disk; setting
+`ℓ = L⁻¹` gives `(2 * 10¹⁴ * L)⁻¹ ≤ 10⁻¹⁴ * L⁻¹`, yielding the symmetric `(2 * 10 ^ 14 * L)` bound.
+"""
+informal_solution = """
+Identify ℝ² with ℂ so that `f` restricted to the unit circle 𝕋 = S¹ is a bi-Lipschitz embedding
+satisfying `ℓ |a - b| ≤ |f(a) - f(b)| ≤ L |a - b|` for all `a, b ∈ 𝕋`, where `ℓ = L⁻¹`. Post-composing
+with complex conjugation (an isometry) if necessary, we may assume `f` is orientation-preserving.
+
+By the Jordan curve theorem, `f(𝕋)` bounds a Jordan domain Ω ⊆ ℂ. Let `Φ : 𝔻 → Ω` be a Riemann
+conformal map from the open unit disk onto Ω; by Carathéodory's theorem, `Φ` extends to a
+homeomorphism `Φ : cl(𝔻) → cl(Ω)`. Pulling back `f|_𝕋` through `Φ` yields an orientation-preserving
+circle homeomorphism `h = Φ⁻¹ ∘ f|_𝕋 : 𝕋 → 𝕋`.
+
+Following Kovalev (2019, Bull. Lond. Math. Soc. 51(4), 622–632, §§2–4), one constructs a controlled
+homeomorphic extension `H : cl(𝔻) → cl(𝔻)` of a suitably normalized circle homeomorphism `h`
+(controlling derivatives inside 𝔻 in terms of boundary arc lengths) and forms the extension
+`F = Φ ∘ H : cl(𝔻) → cl(Ω)`, which agrees with `f` on 𝕋. Using quantitative conformal mapping
+estimates (Koebe distortion / 1/4 theorem, harmonic measure bounds, and crosscut diameter estimates
+on Ω) to relate `|Φ'(w)|` and `dist(Φ(w), ∂Ω)` to the Euclidean chord lengths `|f(a) - f(b)|` on
+the corresponding boundary arcs, Kovalev proves that the upper Lipschitz and lower bi-Lipschitz
+constants of `F` on `cl(𝔻)` scale linearly in `L` and `ℓ`, respectively:
+  `10⁻¹⁴ ℓ |a - b| ≤ |F(a) - F(b)| ≤ 2 · 10¹⁴ L |a - b|` for all `a, b ∈ cl(𝔻)`.
+
+In particular, for `ℓ = L⁻¹` with `L ≥ 1`, we have `(2 · 10¹⁴ L)⁻¹ = (1/2) · 10⁻¹⁴ L⁻¹ ≤ 10⁻¹⁴ L⁻¹`,
+so `F` (extended arbitrarily outside `cl(𝔻)`, or to a plane homeomorphism as in Kovalev's full
+Theorem 1.1) is symmetrically `(2 * 10 ^ 14 * L)`-bi-Lipschitz on `Metric.closedBall 0 1` and agrees
+with `f` on `Metric.sphere 0 1`.
+"""
