@@ -1,0 +1,73 @@
+id = "lachlan_woodrow_ultrahomogeneous_classification"
+title = "Lachlan–Woodrow classification of countable ultrahomogeneous graphs"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.LachlanWoodrowUltrahomogeneous"
+holes = ["lachlan_woodrow_ultrahomogeneous_classification"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "A. H. Lachlan and R. E. Woodrow, \"Countable ultrahomogeneous undirected graphs\", Transactions of the American Mathematical Society 262 (1980), no. 1, 51–94, DOI: 10.1090/s0002-9947-1980-0583847-2; C. W. Henson, \"A family of countable homogeneous graphs\", Pacific Journal of Mathematics 38 (1971), no. 1, 69–83, DOI: 10.2140/pjm.1971.38.69."
+notes = """
+Formalizes the Lachlan–Woodrow classification theorem for countably infinite ultrahomogeneous
+undirected simple graphs. Uses Mathlib's `FirstOrder.Language.IsUltrahomogeneous`,
+`FirstOrder.Language.graph`, `SimpleGraph.structure`, `SimpleGraph.CliqueFree`, and
+`SimpleGraph.completeMultipartiteGraph`, together with TauCeti's `TauCeti.radoGraph`
+(`TauCeti.Combinatorics.SimpleGraph.ExtensionProperty`).
+
+Only one local definition is introduced: `IsUniversalCliqueFree n G`, which states that `G` is
+`FirstOrder.Language.graph`-ultrahomogeneous, `K_n`-free, and embeds every finite `K_n`-free simple
+graph as an induced subgraph (quantifying over `{W : Type} [Finite W]`, which captures all finite
+simple graphs up to isomorphism without universe issues). For countable `V` and `n ≥ 3`, Fraïssé
+uniqueness ensures this characterizes Henson's universal `K_n`-free graph `H_n` uniquely up to
+graph isomorphism.
+
+The imprimitive families (disjoint unions of cliques of equal size and their complements) are
+expressed directly via Mathlib's `SimpleGraph.completeMultipartiteGraph`:
+- `(fun _ : ℕ ↦ Fin m)` (`m ≥ 2`) is the complement of `ω` disjoint cliques `K_m`,
+- `(fun _ : Fin n ↦ ℕ)` (`n ≥ 2`) is the complement of `n` disjoint infinite cliques `K_ω`, and
+- `(fun _ : ℕ ↦ ℕ)` is the complement of `ω` disjoint infinite cliques `K_ω`.
+Because every non-Rado clause allows either `G` or `Gᶜ`, this matches the classical six-family
+classification up to isomorphism and complementation (with the Rado graph self-complementary). The
+`[Infinite V]` hypothesis excludes the finite ultrahomogeneous graphs (`r · K_s`, `C_5`, and
+`K_3 □ K_3`).
+"""
+informal_solution = """
+Let G be a countably infinite ultrahomogeneous simple graph. We first dispose of the imprimitive
+cases: if G is disconnected, ultrahomogeneity implies that every connected component must be a
+clique (otherwise G contains an induced path P_3 together with a vertex outside its component, and
+ultrahomogeneity applied to pairs of non-adjacent vertices forces all pairs at distance 2 to be in
+the same orbit as pairs in distinct components, contradiction), and all components have the same
+cardinality. Thus G is a disjoint union of r cliques of size s with max(r, s) = ω:
+- r = ω, s = 1 gives the empty graph ⊥ on ℕ;
+- r = ω, 2 ≤ s < ω gives ω · K_s (complement of K_{s, s, ...});
+- 2 ≤ r < ω, s = ω gives r · K_ω (complement of K_{ω, ..., ω});
+- r = ω, s = ω gives ω · K_ω (complement of K_{ω, ω, ...}).
+By symmetry, if Gᶜ is disconnected, the same classification applies to Gᶜ (including the complete
+graph ⊤ when r = 1, s = ω).
+
+Now suppose both G and Gᶜ are connected (and in particular neither is empty). By ultrahomogeneity,
+every vertex v has an isomorphic open neighborhood Γ(v) and an isomorphic non-neighborhood Δ(v),
+and both Γ(v) and Δ(v) are themselves countable ultrahomogeneous graphs.
+
+The core combinatorial-model-theoretic analysis of Lachlan and Woodrow (1980) proceeds by
+considering the clique number and independence number of G (i.e., whether G embeds K_n and whether
+Gᶜ embeds K_n for all n ≥ 3):
+1. If G embeds every finite graph as an induced subgraph, then ultrahomogeneity implies the
+   extension property (for any disjoint finite sets s, t, embed the induced subgraph on s ∪ t
+   together with a new vertex adjacent to s and non-adjacent to t, then pull back via an
+   automorphism), so by Cantor's back-and-forth argument G is isomorphic to the Rado graph.
+2. Otherwise, some finite graph fails to embed in G. Lachlan and Woodrow show via an intricate
+   induction on the minimal forbidden clique size (analyzing the ultrahomogeneous induced
+   subgraphs Γ(v) and Δ(v) and using Ramsey-type arguments together with the amalgamation property
+   for the age of G) that if G omits some finite graph while both G and Gᶜ are connected, then
+   either G is K_n-free for some minimal n ≥ 3 or Gᶜ is K_n-free for some minimal n ≥ 3.
+3. Passing to Gᶜ if needed, suppose G is K_n-free with n ≥ 3 minimal (so G contains K_{n-1}) and
+   both G and Gᶜ are connected. Using ultrahomogeneity and induction on n (since Γ(v) is
+   ultrahomogeneous and K_{n-1}-free), Lachlan and Woodrow prove that G must embed every finite
+   K_n-free graph (equivalently, G satisfies the K_n-free extension property: for any disjoint
+   finite sets s, t with s containing no K_{n-1}, there is a vertex adjacent to all of s and none
+   of t). Therefore G is universal K_n-free, i.e. isomorphic to Henson's graph H_n.
+"""
