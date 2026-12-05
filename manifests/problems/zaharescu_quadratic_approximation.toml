@@ -1,0 +1,22 @@
+id = "zaharescu_quadratic_approximation"
+title = "Zaharescu's quadratic Diophantine approximation theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.ZaharescuQuadraticApproximation"
+holes = ["zaharescu_quadratic_approximation"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "A. Zaharescu, 'Small values of n²α (mod 1)', Invent. Math. 121 (1995), 379–388, Theorem 2, doi:10.1007/BF01884304."
+notes = """
+Formalizes Theorem 2 of Zaharescu (1995) on small fractional parts of `n² ξ`: for every `ε > 0`, there exists a constant `C > 0` depending only on `ε` such that for every real `ξ` and every integer `N ≥ 1`, there exists `n ∈ {1, ..., N}` with `‖n² ξ‖ ≤ C N^(-4/7 + ε)`. This improves Heilbronn's (1948) uniform exponent `1/2 - ε` to `4/7 - ε`.
+
+Uses TauCeti's canonical nearest-integer distance `TauCeti.distInt` (`TauCeti.NumberTheory.CircleMethod.AdditiveCharacter`), where `distInt α = |α - round α|` equals the `UnitAddCircle` norm `‖(α : ℝ / ℤ)‖`, together with Mathlib's real power `Real.rpow` (`Mathlib.Analysis.SpecialFunctions.Pow.Real`), with no local helper definitions.
+"""
+informal_solution = """
+In Heilbronn's classical proof of the uniform exponent 1/2 − ε, one detects the absence of small values ‖n² ξ‖ ≤ Δ for 1 ≤ n ≤ N via a Fejér or Vinogradov Fourier kernel, obtaining a large weighted average of quadratic Weyl sums ∑_{1 ≤ h ≤ H} |∑_{1 ≤ n ≤ N} e(h n² ξ)| ≫ N with H ≈ Δ⁻¹ N^δ. Applying Cauchy–Schwarz and Weyl differencing together with a Dirichlet rational approximation |ξ − a/q| ≤ 1/(q Q) hits a barrier at exponent 1/2 arising from denominators q ≈ N^{3/2}.
+
+Zaharescu (1995) breaks the 1/2 barrier to reach 4/7 − ε uniformly in ξ ∈ ℝ and N ≥ 1 by combining continued-fraction / rational-approximation analysis with exponential-sum and Poisson-summation techniques. Choosing a rational approximation |ξ − a/q| ≤ 1/(q Q) with gcd(a, q) = 1 and Q = N^{11/7}, any denominator q ≤ N immediately yields ‖q² ξ‖ ≤ q² |ξ − a/q| ≤ q / Q ≤ N^{-4/7} at n = q, whereas for N < q ≤ N^{11/7} the perturbation n² |ξ − a/q| ≤ N² / (q Q) < N^{-4/7} is negligible for all 1 ≤ n ≤ N, reducing the problem to finding 1 ≤ n ≤ N with ‖n² a / q‖ ≪_ε N^{-4/7 + ε}. In this rational regime, Zaharescu analyzes the finer Diophantine and arithmetic structure of a/q—using continued-fraction convergents, completion of quadratic exponential sums via Poisson summation and Gauss sums, and a delicate decomposition across ranges of denominators and divisibility factors—to rule out the absence of small values beyond the 1/2 threshold up to exponent 4/7 − ε.
+"""
