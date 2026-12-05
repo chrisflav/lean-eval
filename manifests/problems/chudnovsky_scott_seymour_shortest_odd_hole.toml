@@ -1,0 +1,40 @@
+id = "chudnovsky_scott_seymour_shortest_odd_hole"
+title = "Shortest Odd Hole in Polynomial Time"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.ShortestOddHole"
+holes = ["chudnovskyScottSeymour_inP_oddHoleLeLanguage"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Maria Chudnovsky, Alex Scott, and Paul Seymour, \"Finding a Shortest Odd Hole\", ACM Transactions on Algorithms 17 (2021), no. 2, Art. 13, pp. 1–21, DOI: 10.1145/3447869."
+notes = """
+Formalizes the polynomial-time decision version of the Chudnovsky–Scott–Seymour shortest odd hole
+theorem using Mathlib's `SimpleGraph.cycleGraph`, induced graph embeddings (`↪g`), unary natural
+number encoding (`Computability.unaryEncodeNat`), Boolean encoding (`Computability.encodeBool`),
+and multi-stack polynomial-time Turing machine computability (`Turing.TM2ComputableInPolyTime`).
+Local helper definitions supply the bundled finite graph carrier `FinGraph`, its canonical
+row-major adjacency-matrix encoding `encodeFinGraph`, disjoint-sum pair encoding `encodeProdList`,
+the complexity class predicate `InP`, and the bounded-length odd-hole language `oddHoleLeLanguage`.
+Note that because any induced cycle in an `n`-vertex graph has length at most `n`, the unary
+encoding of `k` has total input length `n^2 + k = Θ(n^2)` throughout the nontrivial range `k ≤ n`,
+making this decision problem polynomial-time equivalent (via vertex-deletion self-reducibility) to
+finding a shortest odd hole in polynomial time in `|V(G)|`.
+"""
+informal_solution = """
+Chudnovsky, Scott, and Seymour (2021) give an O(|V(G)|^14)-time algorithm that finds a shortest odd
+hole in a graph G (or determines that G has no odd hole). Let C be a shortest odd hole in G; a
+vertex outside C with at least two neighbors in C is called C-major. First, one checks in
+polynomial time for short odd holes and auxiliary configurations (such as jewels and pyramids) that
+immediately certify or yield an odd hole of bounded or shorter length. When no such obstruction is
+present, the authors analyze the attachment structure of C-major vertices onto a shortest odd hole
+C, introducing the notions of clean and heavy-cleanable shortest odd holes (where an edge uv of C
+dominates all C-major vertices). By guessing a bounded tuple of vertices/edges on C, deleting
+appropriate common neighborhoods ("cleaning" the C-major vertices), and computing constrained
+shortest paths via breadth-first search between the guessed anchors, the algorithm reconstructs a
+shortest odd hole in O(|V(G)|^14) time. Given `(G, k)` encoded with `encodeFinGraph` and unary `k`,
+running this algorithm yields the minimum odd-hole length `ℓ` (if any) and compares `ℓ ≤ k` in
+polynomial time in `|V(G)|^2 + k`, which simulates directly on a multi-stack `FinTM2` machine.
+"""
