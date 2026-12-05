@@ -1,0 +1,43 @@
+id = "maynard_dense_clusters"
+title = "Maynard's Dense Prime Clusters Theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.MaynardDenseClusters"
+holes = ["maynard_dense_clusters"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "J. Maynard, Dense clusters of primes in subsets, Compositio Mathematica 152 (2016), no. 7, 1517–1554, Theorem 3.1, DOI: 10.1112/s0010437x16007296"
+notes = """
+Formalizes James Maynard's general sieve theorem for dense prime clusters in well-distributed
+integer subsets (Theorem 3.1 of Maynard 2016). Uses Mathlib's `Nat.Prime`, `Nat.totient`,
+`Nat.Coprime`, `IsCoprime`, `Int.ModEq`, `Finset`, `Real.log`, `Real.exp`, `Real.rpow`, and
+`Real.toNNReal`. Local helper definitions are limited to `IsAdmissibleLinearForms`,
+`linearFormTotient` (φ(q u)/φ(u)), the dyadic and progression counting functions (`dyadicFinset`,
+`dyadicCount`, `dyadicModCount`, `linearFormPrimeCount`, `linearFormPrimeModCount`), the cluster
+counting functions (`primeClusterValues`, `primeClusterCount`), and Maynard's three-part
+well-distribution hypothesis `IsMaynardWellDistributed` (Hypothesis 1 of Maynard 2016).
+"""
+informal_solution = """
+Following Maynard (Compos. Math. 152 (2016), Sections 4–7), given α > 0, θ ∈ (0, 1), and C_H ≥ 0,
+one performs a W-trick with W = ∏_{p ≤ D₀, p ∤ B} p (for a slowly growing threshold D₀ = log log log x)
+and chooses a residue class v₀ (mod W) avoiding divisibility of L_i(v₀) by every prime dividing W
+(possible by admissibility of the linear forms L_i(n) = u_i n + v_i). On the progression
+n ≡ v₀ (mod W) in A ∩ [x, 2x), one introduces multidimensional Selberg-type sieve weights
+w_n = (∑_{d_i | L_i(n), ∏ d_i < R, (∏ d_i, W B) = 1} λ_{d₁, ..., d_k})² with R = x^{θ/4},
+defined via a smooth symmetric test function F on the k-simplex.
+
+Using Hypothesis 1(1) for A and Hypothesis 1(2) for primes in L_i(A) ∩ P modulo q ≤ x^θ with
+(q, B) = 1, one evaluates asymptotically the weighted sums S₁ = ∑ w_n and
+S₂ = ∑ w_n ∑_{i=1}^k 1_{L_i(n) ∈ P} in terms of multidimensional integrals I_k(F) and J_k(F) of F,
+obtaining S₂ / S₁ ≥ (1 + o(1)) (θ / 4) · (δ · (1/k) ∑ J_k^(i)(F) / I_k(F)). Choosing F via
+Maynard's concentrated test function yields J_k(F) / I_k(F) ≫ log k, so
+S₂ - ρ S₁ ≫ (δ log k) S₁ for ρ = C⁻¹ δ log k. To convert this weighted positivity into a
+quantitative lower bound on the unweighted count of integers n ∈ A ∩ [x, 2x) with
+#{L_1(n), ..., L_k(n)} ∩ P ≥ ρ, one additionally bounds the contribution of integers n where
+some L_i(n) has a small prime factor or repeated value, using Hypothesis 1(3) (the upper bound
+A[x; q, a] ≤ C_H A[x] / q) together with upper-bound sieve estimates and a divisor bound on w_n
+for rough integers, yielding at least c A[x] / ((log x)^k exp(C k)) such integers n.
+"""
