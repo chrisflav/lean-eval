@@ -1,0 +1,39 @@
+id = "alford_granville_pomerance_exceptional_modulus_primes"
+title = "Alford–Granville–Pomerance Exceptional-Modulus Prime Theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.AlfordGranvillePomeranceExceptionalModuli"
+holes = ["alfordGranvillePomerance_primesMod"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "W. R. Alford, A. Granville, and C. Pomerance, There are infinitely many Carmichael numbers, Ann. of Math. (2) 139 (1994), no. 3, 703–722, Theorem 2.1 and (0.3), DOI: 10.2307/2118576"
+notes = """
+Formalizes the Alford–Granville–Pomerance (1994) exceptional-modulus lower bound for primes in
+arithmetic progressions for every real exponent 0 < B < 5/12. Uses Mathlib's `Nat.primeCounting`,
+`Nat.primesBelow`, `Nat.totient`, `Int.gcd`, `Int.ModEq`, `Real.exp`, `Real.log`, and real powers.
+Local helper definitions are limited to `primesMod` (primes p ≤ ⌊z⌋₊ congruent to b mod n) and
+`HasExceptionalModulusPrimes` (the uniformity property (0.3) from Alford–Granville–Pomerance 1994).
+"""
+informal_solution = """
+Following Alford, Granville, and Pomerance (Ann. of Math. 139 (1994), Section 2, Theorem 2.1),
+let 0 < B < 5/12. By zero-density theorems for Dirichlet L-functions (specifically Huxley's and
+Jutila's log-free zero-density estimates combined with Montgomery's zero-density bounds, giving
+A = 12/5 in the zero-density exponent N(sigma, T) ≪ (Q^2 T)^{A(1-sigma)+o(1)} together with
+Page/Landau/Siegel zero-free regions and the Deuring–Heilbronn log-free repulsion), for a
+sufficiently small parameter epsilon > 0 depending on B and all sufficiently large x, there is
+a bounded set D_B(x) of at most D = D(B) primitive conductors d > log x whose Dirichlet
+L-functions have an exceptional zero close to Re(s) = 1 with bounded imaginary part.
+
+For any modulus 1 ≤ n ≤ x^B not divisible by any element of D_B(x), any coprime residue b mod n,
+and any z ≥ n x^{1-B}:
+- When z is very large relative to x (e.g., n ≤ (log z)^2), the Siegel–Walfisz theorem directly
+  yields pi(z; n, b) = (1 + o(1)) pi(z) / phi(n) > pi(z) / (2 phi(n)).
+- For the remaining range n x^{1-B} ≤ z ≤ exp(x^{B/2}), no character chi mod n is induced by a
+  conductor in D_B(x); applying the explicit formula for psi(z; n, b) and bounding the sum over
+  nontrivial zeros of L(s, chi) via the zero-free region (excluding D_B(x)), zero-density
+  estimates with exponent 12/5, and Siegel's theorem for conductors ≤ log x yields
+  psi(z; n, b) = (1 + o(1)) z / phi(n), and partial summation gives pi(z; n, b) > pi(z) / (2 phi(n)).
+"""
