@@ -1,0 +1,59 @@
+id = "gilbarg_trudinger_reg_normalized_p_laplace_dirichlet"
+title = "Classical Dirichlet Solvability for the Regularized Normalized p(·)-Laplace Equation"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.RegNormalizedPLaplaceDirichlet"
+holes = ["gilbarg_trudinger_reg_normalized_p_laplace_dirichlet"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "D. Gilbarg and N. S. Trudinger, Elliptic Partial Differential Equations of Second Order, Classics in Mathematics, Springer, 2001, Theorems 15.18 and 6.17, DOI: 10.1007/978-3-642-61798-0; see also J. Siltakoski, 'Hölder gradient regularity for the inhomogeneous normalized p(x)-Laplace equation', J. Math. Anal. Appl. 513 (2022), no. 1, Paper 126187, DOI: 10.1016/j.jmaa.2022.126187."
+notes = """
+Formalizes classical Dirichlet solvability in C^∞(B(z, R)) ∩ C(closedBall z R) for the uniformly
+elliptic regularized normalized variable-exponent p(·)-Laplace equation
+-Δ v - (p(x) - 2) * (Δ_∞ v / (‖∇ v‖^2 + ε)) + v = g on a ball B(z, R) ⊆ ℝⁿ (n ≥ 2, ε > 0) with
+smooth coefficients p, g on an open neighborhood V ⊇ closedBall z R satisfying
+1 < t_minus ≤ p(x) ≤ t_plus on closedBall z R and continuous boundary datum ψ ∈ C(∂B(z, R)).
+
+Uses TauCeti's `TauCeti.hessianOperator` (the Fréchet derivative of the gradient as a continuous
+linear endomorphism) together with Mathlib's `EuclideanSpace`, `ContDiffOn`, `ContinuousOn`,
+`gradient` (`∇`), and `LinearMap.trace`. Two short local definitions (`regNormalizedPLaplaceOp` and
+`IsClassicalRegNormalizedPLaplaceSolution`) package the regularized operator and classical C²
+solution predicate.
+"""
+informal_solution = """
+Write the regularized normalized p(·)-Laplace equation in quasilinear form
+Q v := a^{ij}(x, ∇ v) D_{ij} v + (g(x) - v) = 0, where
+a^{ij}(x, q) = δ_{ij} + (p(x) - 2) q_i q_j / (|q|^2 + ε).
+
+1. **Uniform ellipticity and structure conditions:** Because ε > 0 and 1 < t_- ≤ p(x) ≤ t_+ on
+   closedBall z R, the symmetric matrix a^{ij}(x, q) satisfies
+   min(1, t_- - 1) |ξ|^2 ≤ a^{ij}(x, q) ξ_i ξ_j ≤ max(1, t_+ - 1) |ξ|^2 for all ξ, q ∈ ℝⁿ and
+   x ∈ closedBall z R. Moreover, a^{ij}(x, q) is C^∞ on V × ℝⁿ with |D_q a^{ij}| = O((1 + |q|)^{-1})
+   and |D_x a^{ij}| = O(1), while the lower-order term b(x, v, q) = g(x) - v is smooth, independent
+   of q, and strictly decreasing in v (∂b/∂v = -1 < 0).
+
+2. **Solvability and smoothness for smooth boundary data:** Approximate ψ ∈ C(∂B(z, R)) uniformly
+   on ∂B(z, R) by smooth functions φ_k ∈ C^∞(ℝⁿ) (e.g. via Stone–Weierstrass). Since B(z, R) is a
+   smooth strictly convex domain and Q satisfies the uniform ellipticity, monotonicity, and
+   quasilinear structure conditions of Gilbarg–Trudinger (2001), Theorem 15.18 yields a classical
+   solution v_k ∈ C^{2,α}(closedBall z R) of Q v_k = 0 in B(z, R) with v_k = φ_k on ∂B(z, R).
+   Viewing v_k as a solution of the linear uniformly elliptic PDE a^{ij}(x, ∇ v_k(x)) D_{ij} v_k - v_k
+   = -g(x) with smooth dependence of a^{ij} on (x, ∇ v_k), repeated interior Schauder bootstrapping
+   (Gilbarg–Trudinger, Theorem 6.17) shows v_k ∈ C^∞(B(z, R)).
+
+3. **Comparison and passage to continuous boundary data:** Because a^{ij} is independent of v and
+   ∂b/∂v = -1 < 0, the maximum principle applied to v_k - v_m yields
+   sup_{closedBall z R} |v_k - v_m| ≤ sup_{∂B(z, R)} |φ_k - φ_m|. Thus (v_k) converges uniformly on
+   closedBall z R to a continuous function v ∈ C(closedBall z R) with v = ψ on ∂B(z, R).
+   Equivalently, multiplying the PDE by (|∇ v_k|^2 + ε)^{(p(x)-2)/2} > 0 puts it in divergence form
+   -div((|∇ v_k|^2 + ε)^{(p(x)-2)/2} ∇ v_k) + (1/2) (|∇ v_k|^2 + ε)^{(p(x)-2)/2} log(|∇ v_k|^2 + ε)
+   ⟨∇ p, ∇ v_k⟩ + (|∇ v_k|^2 + ε)^{(p(x)-2)/2} (v_k - g) = 0. Uniform L^∞ bounds on v_k, interior
+   gradient bounds (e.g. via Ishii–Lions or Bernstein's method), Ladyzhenskaya–Ural'tseva interior
+   C^{1,α} estimates (Gilbarg–Trudinger, Theorem 13.6), and iterated interior Schauder estimates
+   (Theorem 6.2 / Theorem 6.17) give uniform C^{m,α} bounds on every compact ball closedBall z r
+   ⊂ B(z, R) for all m ≥ 2. By Arzelà–Ascoli, v ∈ C^∞(B(z, R)) and v solves the PDE classically
+   on B(z, R).
+"""
