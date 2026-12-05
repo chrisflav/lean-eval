@@ -1,0 +1,62 @@
+id = "liquid_drop_quantitative_ball_stability"
+title = "Uniform Quantitative Ball Stability for the 3D Liquid-Drop Functional"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.LiquidDropQuantitativeBallStability"
+holes = ["uniform_quantitative_ball_stability_of_small_isoperimetric_deficit"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "M. Bonacini and R. Cristoferi, Local and global minimality results for a nonlocal isoperimetric problem on ℝᴺ, SIAM J. Math. Anal. 46 (2014), no. 4, 2310–2349, Theorems 2.8 and 2.9, DOI 10.1137/130929898; A. Figalli, N. Fusco, F. Maggi, V. Millot, and M. Morini, Isoperimetry and stability properties of balls with respect to nonlocal energies, Comm. Math. Phys. 336 (2015), no. 1, 441–507, Theorem 1.5 (nonlocal s-perimeter analogue), DOI 10.1007/s00220-014-2244-1; N. Fusco, F. Maggi, and A. Pratelli, The sharp quantitative isoperimetric inequality, Ann. of Math. (2) 168 (2008), no. 3, 941–980, Theorem 1.1, DOI 10.4007/annals.2008.168.941; A. Figalli, F. Maggi, and A. Pratelli, A mass transportation approach to quantitative isoperimetric inequalities, Invent. Math. 182 (2010), no. 1, 167–211, Theorem 1.1, DOI 10.1007/s00222-010-0261-z."
+notes = """
+Formalizes uniform quantitative quadratic ball stability under small isoperimetric deficit for
+Gamow's three-dimensional liquid-drop functional E(Ω) = P(Ω) + D(Ω), with Coulomb self-energy
+D(Ω) = (1 / 2) ∬_{Ω × Ω} ‖x - y‖⁻¹ dx dy, uniformly over all volumes V ∈ (0, Vmax] strictly below
+the Rayleigh–Bohr–Wheeler quadrupolar instability threshold V_c = 10.
+
+Uses TauCeti's De Giorgi perimeter `TauCeti.perimeter` (`TauCeti.Analysis.BoundedVariation.Perimeter`)
+together with Mathlib's `EuclideanSpace ℝ (Fin 3)`, canonical Lebesgue `volume`, and `lintegral`.
+Local helper definitions specify the Coulomb interaction (`coulombInteraction`), Coulomb self-energy
+(`coulombEnergy`), Gamow liquid-drop energy (`liquidDropEnergy`), and exact mass-parameterized
+3D ball formulas (`ballRadiusOfVolume`, `ballPerimeterOfVolume`, `ballCoulombOfVolume`,
+`ballLiquidDropOfVolume`).
+"""
+informal_solution = """
+Let 0 < Vmax < 10 and let Ω ⊆ ℝ³ be a Borel measurable set of volume V ∈ (0, Vmax] satisfying
+P(Ω) < (1 + ε) P(B_V).
+
+1. Rescaling and monotonicity in volume: Rescaling Ω = R_V Ω̃ where R_V = (3 V / (4 π))^(1/3) gives
+   |Ω̃| = |B_1| = 4 π / 3, leaves the isoperimetric deficit P(Ω̃) / P(B_1) - 1 < ε and the
+   Fraenkel asymmetry α(Ω̃) = inf_x |Ω̃ ∆ B(x, 1)| / |B_1| invariant, and scales the energy excess as
+   E(Ω) - E(B_V) = R_V² [(P(Ω̃) - P(B_1)) + (3 V / (4 π)) (D(Ω̃) - D(B_1))].
+   By the Riesz rearrangement inequality, D(Ω̃) ≤ D(B_1), so the bracketed functional is
+   monotonically decreasing in V. Hence for all V ∈ (0, Vmax] it is bounded below by its value at
+   V = Vmax, reducing the uniform bound over V ∈ (0, Vmax] to a single fixed mass Vmax < 10.
+
+2. Small isoperimetric deficit implies small Fraenkel asymmetry: By the sharp quantitative
+   isoperimetric inequality (Fusco–Maggi–Pratelli 2008, Theorem 1.1; Figalli–Maggi–Pratelli 2010,
+   Theorem 1.1), P(Ω̃) - P(B_1) ≥ c₀ α(Ω̃)², so P(Ω̃) < (1 + ε) P(B_1) forces α(Ω̃) < δ(ε) with
+   δ(ε) → 0 as ε → 0.
+
+3. Strict positivity of the second variation below V_c = 10: For volume-preserving normal
+   deformations of B_1 by a spherical harmonic Y_ℓ (ℓ ≥ 2), the second variation of
+   P(Ω̃) + (3 Vmax / (4 π)) D(Ω̃) has eigenvalue
+   λ_ℓ(Vmax) = (ℓ - 1) ((ℓ + 2) / 2 - Vmax / (2 ℓ + 1)),
+   which is minimized at the quadrupolar mode ℓ = 2 and satisfies λ_ℓ(Vmax) > 0 for all ℓ ≥ 2
+   precisely because Vmax < 10. Thus the second variation is strictly coercive in H¹(S²) modulo
+   infinitesimal translations (ℓ = 1).
+
+4. Selection principle from C^{1,β} graphs to general sets of small asymmetry (Bonacini–Cristoferi
+   2014, Theorems 2.8 and 2.9 for classical De Giorgi perimeter; cf. also Figalli–Fusco–Maggi–
+   Millot–Morini 2015, Theorem 1.5 for fractional s-perimeters): Assuming for contradiction a
+   sequence of sets Ω̃_k with |Ω̃_k| = |B_1| and α(Ω̃_k) → 0 violating the quadratic lower bound,
+   one truncates to a large ball (removing small distant mass lowers the energy because perimeter
+   scales as m^(2/3) while Coulomb changes by O(m)) and replaces Ω̃_k by minimizers F_k of a
+   penalized functional preserving the asymmetry order. The F_k are uniform (Λ, r₀)-quasiminimizers
+   of perimeter, hence converge in C^{1,β} to B_1 by regularity theory for sets of finite perimeter.
+   For small C^{1,β} normal graphs over ∂B_1 centered at their barycenter, coercivity of the second
+   variation yields E_{Vmax}(F_k) - E_{Vmax}(B_1) ≥ c α(F_k)², a contradiction. Taking x = R_V x̃
+   where x̃ minimizes |Ω̃ ∆ B(x̃, 1)| yields the conclusion.
+"""
