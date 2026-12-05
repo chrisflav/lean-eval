@@ -1,0 +1,84 @@
+id = "veech_ellis_point_distal_structure"
+title = "Veech–Ellis Structure Theorem for Metrizable Point-Distal Flows"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Dynamics.VeechPointDistalStructure"
+holes = ["veech_ellis_point_distal_structure"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "W. A. Veech, 'Point-distal flows', Amer. J. Math. 92 (1970), 205–242, Theorem 1.2 (DOI: 10.2307/2373504); R. Ellis, 'The Veech structure theorem', Trans. Amer. Math. Soc. 186 (1973), 203–218, Theorem 7.3 (DOI: 10.1090/S0002-9947-1973-0350712-1); J. de Vries, 'Elements of Topological Dynamics', Mathematics and its Applications, vol. 257, Kluwer Academic Publishers, 1993, Theorem VI.4.26 (ISBN: 978-0-7923-2287-0)"
+notes = """
+Formalizes the Veech–Ellis structure theorem for metrizable point-distal flows: every minimal
+continuous action of a countable group `G` on a compact metrizable uniform space `X` possessing at
+least one distal point admits a compact metrizable minimal strictly almost-isometric (`AI`)
+almost one-to-one extension `π : Y → X`.
+
+The statement reuses Mathlib's `UniformSpace`, `CompactSpace`, `TopologicalSpace.MetrizableSpace`,
+`MulAction`, `ContinuousConstSMul`, `MulAction.IsMinimal`, and `Ordinal`, together with seven
+concise local definitions in `LeanEval.Dynamics.VeechPointDistalStructure`:
+* `Proximal` and `IsDistalPt`: uniform entourage proximality and distal points.
+* `IsFactorMap`, `IsAlmostOneToOneFactor`, and `IsIsometricFactor`: continuous surjective
+  equivariant maps, extensions with a singleton fiber (equivalently a dense `G_δ` set of singleton
+  fibers for minimal compact metrizable actions), and extensions admitting a continuous invariant
+  fiberwise metric on the fibered product `X ×_Y X`.
+* `StrictlyAITower` and `IsStrictlyAI`: ordinal-indexed inverse systems of compact metrizable
+  minimal `G`-spaces starting at a one-point base stage, with almost one-to-one or isometric
+  successor steps, inverse-limit bijectivity (hence homeomorphism by compactness and Hausdorffness)
+  at limit ordinals, and top stage equivariantly homeomorphic to `Y`.
+"""
+informal_solution = """
+Let `(X, G)` be a minimal continuous action of a countable group `G` on a compact metrizable space
+`X` with a distal point `x₀ ∈ X`.
+
+1. **Ellis algebraic framework and shadow diagrams (Ellis 1973; de Vries 1993, Ch. VI.4)**:
+   Fix a minimal left ideal `M` in the Stone–Čech compactification / universal minimal flow `βG`
+   (or Ellis enveloping semigroup), an idempotent `u ∈ M` fixing `x₀` (which exists because `x₀` is
+   minimal and in fact every idempotent in `M` fixes the distal point `x₀`), and the Ellis group
+   `A = G(X, x₀) = {α ∈ uM : α x₀ = x₀}` together with the `τ`-topology on the group `uM`.
+   Point-distality of `(X, x₀)` implies that the fiber over `x₀` in any minimal extension contains
+   only points proximal to `x₀` when coming from almost one-to-one lifts, and crucially that any
+   nontrivial extension of a factor `(Z, z₀)` of `(X, x₀)` can be analyzed via the shadow diagram:
+   given a factor map `φ : X → Z`, let `2^X` be the compact metrizable Vietoris hyperspace of
+   nonempty closed subsets of `X`. Taking the closure of the `G`-orbit of `φ⁻¹(z₀)` (or of the
+   circle-operation fiber `A ◦ x₀`) yields a minimal flow `Z*` with a canonical almost one-to-one
+   extension `σ : Z* → Z` and a canonically lifted minimal flow `X* ⊆ X × Z*` projecting almost
+   one-to-one onto `X` and openly onto `Z*` (the shadow diagram).
+
+2. **Existence of a nontrivial isometric extension (Veech's key dichotomy / Ellis's `τ`-closed
+   subgroup analysis)**:
+   Because `φ* : X* → Z*` is an open extension (in fact a RIC extension after passing to the
+   almost one-to-one shadow) of compact metrizable minimal flows and `X*` still possesses a distal
+   point (lifting `x₀` uniquely over the singleton-fiber locus, or using Ellis's theorem that
+   for a countable group acting on a compact metrizable space, the existence of one distal point
+   implies the distal points form a residual set / the `H(F)`-subgroup construction is proper),
+   whenever `X* → Z*` is not an isomorphism, the relative regional proximal relation `Q(φ*)` is a
+   strictly smaller closed `G`-invariant equivalence relation on `X*` than `R(φ*)` (Veech 1970,
+   using the Baire category / Ellis's `τ`-topology proof that `H(F) ≠ F` when `φ*` is a nontrivial
+   open point-distal extension). Passing to the quotient `X* / Q(φ*) → Z*` produces a nontrivial
+   equicontinuous (hence isometric, via `d(y₁, y₂) = sup_{g ∈ G} d₀(g • y₁, g • y₂)`) extension of
+   `Z*` inside `X*`.
+
+3. **Transfinite induction to a countable ordinal `α`**:
+   Starting from the one-point flow `X₀ = {*}` and `Y₀ = X`, build a transfinite inverse system
+   `(X_β, Y_β)` indexed by ordinals `β` together with almost one-to-one maps `Y_β → X` and factor
+   maps `Y_β → X_β`:
+   - At a successor stage `β → β + 1`, if `Y_β → X_β` is not a homeomorphism, first apply the
+     shadow diagram (an almost one-to-one step `X_{β+1} → X_β` and almost one-to-one lift
+     `Y_{β+1} → Y_β`) so that `Y_{β+1} → X_{β+1}` is open/RIC, and at the next successor step take
+     the maximal isometric factor `X_{β+2} → X_{β+1}` inside `Y_{β+1}` (which is nontrivial by
+     step 2).
+   - At a limit ordinal `β`, define `X_β = varprojlim_{γ < β} X_γ` and `Y_β = varprojlim_{γ < β} Y_γ`.
+     Because `X` is compact metrizable and every `X_β` is a compact metrizable flow whose C*-algebra
+     `C(X_β)` embeds strictly increasingly inside the separable Banach space `C(Y_β)` (or because
+     an inverse system of nontrivial extensions of compact metrizable spaces with almost one-to-one
+     lifts must stabilize before `ω₁`), the recursion terminates at a countable ordinal `α < ω₁`
+     with `Y_α ≃ X_α`.
+
+   Since `α` is countable, every stage `X_β` (`β ≤ α`) is compact metrizable, `Y := Y_α ≃ X_α` is
+   strictly `AI`, and the composite bonding map `π : Y → Y₀ = X` is a countable inverse limit of
+   almost one-to-one extensions of compact metrizable minimal flows, hence almost one-to-one (the
+   countable intersection of dense `G_δ` singleton-fiber loci is dense `G_δ`, hence nonempty).
+"""
