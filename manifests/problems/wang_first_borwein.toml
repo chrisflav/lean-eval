@@ -1,0 +1,43 @@
+id = "wang_first_borwein"
+title = "Chen Wang's theorem on the First Borwein Conjecture"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.WangFirstBorwein"
+holes = ["wang_first_borwein"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "C. Wang, 'An analytic proof of the Borwein Conjecture', Advances in Mathematics 394 (2022), 108028, 54 pp. (proving Conjecture 1.1). DOI: 10.1016/j.aim.2021.108028"
+notes = """
+Formalizes Chen Wang's main result (Adv. Math. 394, 2022, 108028, proving Conjecture 1.1)
+resolving Peter Borwein's First Conjecture (1990): for every natural number n, the Borwein
+quotient polynomial
+B_{n,3}(X) = ∏_{j=1}^n (1 - X^(3j-2))(1 - X^(3j-1)) = (X; X)_{3n} / (X^3; X^3)_n ∈ ℤ[X]
+admits a trisection A_n(X^3) - X B_n(X^3) - X^2 C_n(X^3) with A_n, B_n, C_n having nonnegative
+coefficients, i.e., [X^(3m)] B_{n,3}(X) ≥ 0, [X^(3m+1)] B_{n,3}(X) ≤ 0, and
+[X^(3m+2)] B_{n,3}(X) ≤ 0 for all m ∈ ℕ.
+
+The polynomial borweinPoly is defined locally on top of TauCeti's canonical finite q-Pochhammer
+symbol TauCeti.qPochhammer (from TauCeti.Algebra.Ring.QPochhammer.Basic) and Mathlib's univariate
+polynomial ring Polynomial and coefficient extraction Polynomial.coeff.
+"""
+informal_solution = """
+In C. Wang (Adv. Math. 394, 2022, 108028), Peter Borwein's First Conjecture (Conjecture 1.1) is
+proved by a rigorous saddle-point analysis. Earlier, G. E. Andrews (J. Symbolic Comput. 20 (1995),
+487–501) established both the canonical alternating Gaussian q-binomial expansions in Theorem 3.1
+(such as A_n(q) = ∑_{j = -∞}^{∞} (-1)^j q^(j(9j+1)/2) [2n; n + 3j]_q, with analogous formulas for
+B_n and C_n) and alternative q-Pochhammer summation representations in Theorem 4.1 (restated as
+Theorem 1.2 in Wang 2022).
+
+Because the alternating q-binomial sums of Andrews's Theorem 3.1 are poorly suited to direct
+asymptotic estimation, Wang instead starts from Andrews's Theorem 4.1 (Theorem 1.2 of Wang 2022).
+Using Cauchy's integral formula to represent the coefficients of the resulting expansions as
+contour integrals (together with auxiliary polynomials and the symmetry properties of A_n, B_n,
+C_n), Wang performs a detailed saddle-point analysis showing that the main peak yields a strictly
+positive asymptotic contribution while establishing explicit uniform upper bounds on secondary
+peaks, higher-index terms, and tails. These explicit analytic estimates establish nonnegativity
+for all n > 7000, and the remaining finite range n ≤ 7000 is verified directly by computer using
+Andrews's three-term polynomial recurrences for (A_n, B_n, C_n).
+"""
