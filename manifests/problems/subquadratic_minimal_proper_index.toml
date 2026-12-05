@@ -1,0 +1,41 @@
+id = "subquadratic_minimal_proper_index"
+title = "Subquadratic Minimal Proper Subgroup Index of Finite Nonabelian Simple Groups"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.GroupTheory.SubquadraticMinimalIndex"
+holes = ["subquadratic_minimal_proper_index"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "G. Kozma and A. Lev, Bases and decomposition numbers of finite groups, Arch. Math. (Basel) 58 (1992), no. 5, 417-424, Lemma 4 (DOI: 10.1007/BF01190111); P. B. Kleidman and M. W. Liebeck, The Subgroup Structure of the Finite Classical Groups, LMS Lecture Note Series 129, Cambridge Univ. Press, 1990, Theorem 5.2.2 (DOI: 10.1017/CBO9780511629235, ISBN: 978-0-521-35949-8); B. N. Cooperstein, Minimal degree for a permutation representation of a classical group, Israel J. Math. 30 (1978), no. 3, 213-235 (DOI: 10.1007/BF02761072); M. M. Guterman, A characterization of the groups F_4(2^n), J. Algebra 20 (1972), no. 1, 1-23 (DOI: 10.1016/0021-8693(72)90080-4)"
+notes = """
+Formalizes the subquadratic minimal proper subgroup index theorem for finite nonabelian simple
+groups directly using standard Mathlib definitions (`Group`, `Finite`, `IsSimpleGroup`,
+`IsMulCommutative`, `Subgroup`, `Subgroup.index`, `Nat.card`), with no custom helper definitions.
+
+The statement `∃ H : Subgroup G, H < ⊤ ∧ H.index ^ 2 < Nat.card G` is strictly equivalent for
+finite nonabelian simple groups to `q(G)^2 < |G|` where `q(G)` is the minimal index of a proper
+subgroup, and avoids any `sInf` or `Real.sqrt` totalization defaults. Because `[Finite G]` holds,
+both `H.index` and `Nat.card G` are strictly positive natural numbers equal to `[G : H]` and `|G|`.
+"""
+informal_solution = """
+The theorem is proved via the Classification of Finite Simple Groups (CFSG), verifying the
+inequality `[G : H]^2 < |G|` for a suitable proper subgroup `H < G` in each family:
+
+1. Alternating groups `A_n` (`n ≥ 5`): the point stabilizer `A_{n-1} < A_n` has index `n`, and
+   `n^2 < n! / 2 = |A_n|` for all `n ≥ 5` (since `25 < 60` and the ratio grows with `n`).
+2. Classical groups of Lie type: by Patton (1972), Cooperstein (1978), and Kleidman–Liebeck
+   (1990, Theorem 5.2.2), the minimal index of a proper subgroup is realized by a parabolic
+   subgroup (or known small-parameter exceptions such as `PSL(2, 7)` of index 7, `PSL(2, 11)` of
+   index 11, etc.). Even the standard maximal parabolic subgroup (e.g., the Borel subgroup of index
+   `q + 1` in `PSL(2, q)` for `q ≥ 4`, or the stabilizer of a 1-dimensional subspace/totally
+   isotropic subspace in higher rank) already satisfies `[G : P]^2 < |G|` in every case.
+3. Exceptional groups of Lie type: a maximal parabolic subgroup (or Borel subgroup for rank-1
+   twisted groups `^2B_2(q)`, `^2G_2(q)` of index `q^2 + 1` or `q^3 + 1`, and a subgroup of index
+   1600 in the Tits group `^2F_4(2)'` of order 17,971,200) has index strictly smaller than `√|G|`.
+4. Sporadic simple groups: direct inspection of the maximal subgroup tables (e.g. ATLAS of Finite
+   Groups) shows `[G : H]^2 < |G|` for all 26 sporadic groups (the tightest case being `J_3`, where
+   `6156^2 = 37,896,336 < 50,232,960 = |J_3|`).
+"""
