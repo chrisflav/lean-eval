@@ -1,0 +1,62 @@
+id = "kmrr_progressive_cube_measure"
+title = "Kra–Moreira–Richter–Robertson Progressive Cube Measure Theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Dynamics.KMRRProgressiveCubeMeasure"
+holes = ["kmrr_exists_folner_progressive_system"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "B. Kra, J. Moreira, F. K. Richter, and D. Robertson, 'The density finite sums theorem', Inventiones mathematicae 243 (2026), no. 1, 1–31, Theorems 4.8, 4.9, 6.1, and 6.2 (DOI: 10.1007/s00222-025-01371-8)."
+notes = """
+Formalizes the dynamical progressive cube measure theorem of Kra, Moreira, Richter, and
+Robertson (2026), which underpins their proof of the density finite sums theorem (and at k = 2
+directly yields the Moreira–Richter–Robertson sumset theorem resolving Erdős's sumset conjecture).
+
+Uses Mathlib's `Ergodic`, `MeasureTheory.Measure`, `IsProbabilityMeasure`, `BorelSpace`,
+`Homeomorph` (`Y ≃ₜ Y`), `TopologicalSpace.Opens`, `ContinuousMap` (`C(Y, ℝ)`), and
+`Filter.liminf`. Defines six lightweight local helpers:
+- `natIntervalCount`, `maxNatIntervalCount`, and `upperBanachDensityNat` for 1D upper Banach
+  density on `ℕ` (with `sSup` over bounded counts in `ℕ` and `sInf` over `Set.Ici 1` so all
+  denominators are positive);
+- `IsNatFolnerSeq` for Følner sequences of nonempty finite subsets of `ℕ_{≥ 1}`;
+- `IsNatFolnerGeneric` for Følner generic points of a topological dynamical system;
+- `IsFolnerProgressiveMeasure` for Borel probability measures on `Fin (k + 1) → Y` concentrated
+  on `{x | x 0 = a}` whose Følner lower correlation average between `(x₁, ..., xₖ)` and
+  `(Tⁿ x₀, ..., Tⁿ x_{k-1})` is strictly positive for every nonnegative continuous observable
+  with positive tail integral.
+"""
+informal_solution = """
+Given a subset A ⊆ ℕ_{≥ 1} of positive upper Banach density d*(A) > 0 and an integer k ≥ 1:
+
+1. Furstenberg correspondence and topological model: Realize A as the positive return-time set
+   {n ≥ 1 | T_X^n x₀ ∈ E_X} of x₀ = 1_A to the clopen cylinder E_X = {x | x(0) = 1} in the shift
+   space X = {0, 1}^ℤ. Choosing intervals achieving density tending to d*(A) and passing to an
+   ergodic component of a weak* limit point yields an ergodic invariant Borel probability measure
+   ν on X with ν(E_X) = d*(A) > 0 and a Følner sequence Φ in ℕ_{≥ 1} along which x₀ is generic
+   for ν.
+
+2. Extension with continuous pronilfactors: Lift (X, T_X, ν) to an invertible compact metrizable
+   topological extension π : (Y, T, μ) → (X, T_X, ν) with ergodic invariant Borel probability
+   measure μ whose measurable Host–Kra pronilfactors Z_m are realized as continuous topological
+   factors, lifting x₀ to a point a ∈ Y with π(a) = x₀ that is generic for μ along a refined
+   Følner sequence Φ in ℕ_{≥ 1}. Setting E = π⁻¹(E_X) gives an open (clopen) set with μ(E) > 0
+   and A = {n ≥ 1 | T^n a ∈ E}.
+
+3. Construction of the progressive cube measure σ (Definition 4.5, Theorems 4.8–4.9): Using the
+   Host–Kra cube structure on the (k - 1)-step pronilfactor Z_{k-1} and relative independent
+   joining over Z_{k-1}, construct a Borel probability measure σ on Y^{k+1} concentrated on
+   {x | x₀ = a} whose tail coordinates project onto a shifted diagonal/cube measure on Z_{k-1}^k.
+   By Theorem 4.8, since μ(E) > 0, there exists a shift t ≥ 0 such that
+   σ(Y × (T^{-t} E)^k) > 0.
+
+4. Progressivity via uniformity seminorms (Theorems 6.1–6.2): Using Host–Kra–Gowers uniformity
+   seminorms, show that for any nonnegative continuous G ∈ C(Y^k) with ∫ G(x₁, ..., xₖ) dσ > 0,
+   the Følner averages
+     (1 / |Φ_N|) ∑_{n ∈ Φ_N} ∫ G(x₁, ..., xₖ) G(Tⁿ x₀, ..., Tⁿ x_{k-1}) dσ
+   are controlled by the pronilfactor Z_{k-1} (Theorem 6.2). On the homogeneous nilmanifold
+   structure of Z_{k-1}, a multi-term recurrence / equidistribution argument (Theorem 6.1) shows
+   that the limit (hence liminf) of these averages is strictly positive.
+"""
