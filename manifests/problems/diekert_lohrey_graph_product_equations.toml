@@ -1,0 +1,26 @@
+id = "diekert_lohrey_graph_product_equations"
+title = "Diekert–Lohrey decidability of equations with recognisable constraints over graph products of finite groups"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.GroupTheory.DiekertLohreyGraphProductEquations"
+holes = ["diekertLohrey_computablePred_exists_solution_recognisable"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "V. Diekert and M. Lohrey, 'Word equations over graph products', International Journal of Algebra and Computation 18 (2008), no. 3, 493–533. DOI: 10.1142/S0218196708004548."
+notes = """
+Formalizes the Diekert–Lohrey decidability theorem for finite systems of equations with recognisable variable constraints over graph products of finitely many finite groups (which in particular includes all finite-graph right-angled Coxeter groups).
+
+Uses Mathlib's `SimpleGraph`, `Monoid.CoprodI`, `QuotientGroup`, `Subgroup.normalClosure`, `FreeGroup`, `Group.Generators`, `Group.Generators.wordProd`, `Language.IsRegular`, `Primcodable`, and `ComputablePred`.
+
+Local sorry-free helper definitions:
+- `GraphProduct.relators` and `GraphProduct`: the graph product of vertex groups `G` over a simple graph `Γ`, defined as the quotient of the free product `Monoid.CoprodI G` by inter-vertex commutators along edges of `Γ`.
+- `IsRecognisable`: recognisability of a subset `L` of a group `H` with respect to a generating family `P : Group.Generators H ι`, defined as regularity (`Language.IsRegular`) of `{w : List (ι × Bool) | P.wordProd w ∈ L}`.
+
+Input systems of equations are encoded canonically as pairs `c : List (List ((ι ⊕ ℕ) × Bool)) × List (ℕ × Fin m)` of signed words over constants `ι` and variables `ℕ` (evaluated via `FreeGroup.lift (Sum.elim P.val σ) (FreeGroup.mk w) = 1`) together with a finite list of variable-constraint pairs `(x, j)` requiring `σ x ∈ L j`.
+"""
+informal_solution = """
+Following Diekert and Lohrey (IJAC 2008), the graph product `G(Γ)` of a finite family of finite groups `(G_v)_{v ∈ V}` over a finite simple graph `Γ` admits a confluent Noetherian trace-rewriting normal form (Green's normal form for reduced syllable words modulo adjacent-vertex commutation). Using the finite-monoid (equivalently, finite-index normal subgroup) characterization of recognisable subsets of `G(Γ)` and the structure of cancellation triangles in trace monoids over `Γ`, one reduces satisfiability of a finite system of equations with recognisable constraints in `G(Γ)`—by decomposing variables into boundedly many trace pieces and eliminating cancellations—to satisfiability of a finite system of word equations with rational constraints in a free monoid / free group (or directly to equations with regular constraints in the base vertex groups, which are finite). The resulting free-group / free-monoid equations with rational constraints are decidable by the Makanin–Plandowski–Diekert–Gutiérrez–Hagenah algorithm (in fact in PSPACE), yielding a computable decision procedure for the original system over `G(Γ)`.
+"""
