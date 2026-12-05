@@ -1,0 +1,61 @@
+id = "fefferman_shvartsman_finiteness_principle"
+title = "Fefferman–Shvartsman finiteness principle for Lipschitz selections"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.FeffermanShvartsmanFinitenessPrinciple"
+holes = ["fefferman_shvartsman_finiteness_principle"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "C. Fefferman and P. Shvartsman, 'Sharp Finiteness Principles for Lipschitz Selections', Geometric and Functional Analysis 28 (2018), no. 6, 1641–1705. DOI: 10.1007/s00039-018-0467-6."
+notes = """
+Formalizes the Fefferman–Shvartsman Finiteness Principle for Lipschitz selections (GAFA 2018) on top
+of canonical Mathlib definitions (`PseudoEMetricSpace`, `NormedAddCommGroup`, `NormedSpace`,
+`CompleteSpace`, `IsCompact`, `Convex`, `affineSpan`, `Module.rank`, `Cardinal.toNat`, and
+`LipschitzWith`), with no TauCeti imports required.
+
+Six concise local definitions encode the domain of the theorem:
+- `compactConvexDimLe m X` (`𝓚_m(X)`): nonempty compact convex subsets of `X` whose affine-hull
+  direction has `Module.rank` at most `(m : Cardinal)` (avoiding the infinite-dimensional
+  `Module.finrank = 0` trap).
+- `finitenessExponent m X` (`ℓ(m, X) = min (m + 1) (dim_ℝ X)`) via `Cardinal.toNat` of
+  `min ((m + 1 : ℕ) : Cardinal) (Module.rank ℝ X)` (always finite), and `finitenessNumber m X`
+  (`N(m, X) = 2 ^ ℓ(m, X)`).
+- `IsLipschitzSelection`, `HasLipschitzSelection`, and `HasFinsetLipschitzSelection` for global and
+  bounded-cardinality finite-subset Lipschitz selections.
+
+Quantifying over `PseudoEMetricSpace M` is equivalent to quantifying over `PseudoMetricSpace M`
+because `0 < γ` allows decomposing `M` into equivalence classes of finite extended distance and
+gluing selections across infinite-distance components.
+"""
+informal_solution = """
+First reduce to finite pseudometric spaces. Decompose the extended pseudometric space `M` into
+equivalence classes under the relation `edist x y < ⊤`; each class is a genuine pseudometric space,
+and since `γ > 0`, global `γ`-Lipschitz selections on the classes glue directly to a global
+`γ`-Lipschitz selection on `M`. Next, because each `F(x) ∈ 𝓚_m(X)` is compact, the product
+`∏_{x ∈ M} F(x)` is compact by Tychonoff's theorem, and the subset of `γ`-Lipschitz selections is
+closed; by the finite intersection property, it suffices to prove the result with a uniform constant
+`γ = γ(m) > 0` for all finite pseudometric spaces `(M, d)`.
+
+The core proof of Fefferman and Shvartsman (Geom. Funct. Anal. 28 (2018), 1641–1705) proceeds by
+induction on the dimension bound `m` (with the `m = 0` singleton case trivial with `N = 2` and
+`γ = 1`, and the one-dimensional ambient case `dim_ℝ X = 1` classical with `N = 2` and `γ = 1` via
+the McShane–Whitney / interval-intersection criterion). For a general finite pseudometric space `M`
+and Banach space `X`, one analyzes the set-valued map `F : M → 𝓚_m(X)` using a combination of:
+1. Helly-type intersection lemmas for families of convex sets of bounded affine dimension `m` in
+   Banach spaces, together with local Banach-space geometry (Auerbach bases, John ellipsoids, and
+   uniformly bounded finite-rank projections).
+2. Shvartsman's Steiner-type Lipschitz selector (Shvartsman 2004, J. Funct. Anal. 210, 1–42), which
+   produces a Hausdorff-Lipschitz selector on `𝓚_m(X)` with Lipschitz constant depending only on `m`,
+   reducing the existence of a global Lipschitz selection to constructing a Hausdorff-Lipschitz
+   sub-mapping (or "core") `G(x) ⊆ F(x)` valued in `𝓚_m(X)`.
+3. Iterative geometric refinements (replacing each `F(x)` by intersections with ball-thickenings of
+   nearby sets and convex hulls of local selections) combined with a metric-scale decomposition and
+   dimensional reduction: whenever sets cannot be directly controlled by a single low-dimensional
+   core, separation and projection arguments reduce the effective affine dimension strictly below `m`
+   while tracking the required finite-subset cardinality through a doubling step at each reduction,
+   yielding the sharp finiteness number `N(m, X) = 2 ^ min (m + 1) (dim_ℝ X)` and a constant `γ(m) > 0`
+   depending solely on `m`.
+"""
