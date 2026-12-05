@@ -1,0 +1,61 @@
+id = "molloy_reed_brooks_stability"
+title = "Molloy–Reed Brooks stability theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.MolloyReedBrooksStability"
+holes = ["molloy_reed_brooks_stability"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Michael Molloy and Bruce Reed, \"Colouring graphs when the number of colours is almost the maximum degree\", Journal of Combinatorial Theory, Series B 109 (2014), 134–195, Theorem 1, DOI: 10.1016/j.jctb.2014.06.004. See also Bruce A. Reed, \"A Strengthening of Brooks' Theorem\", J. Combin. Theory Ser. B 76 (1999), 136–149, DOI: 10.1006/jctb.1998.1891."
+notes = """
+Formalizes Theorem 1 of Molloy and Reed (2014), characterizing c-colorability of finite simple
+graphs of sufficiently large maximum degree Δ above the Brooks stability threshold via induced
+subgraphs of order at most Δ + 1.
+
+Uses canonical Mathlib definitions (`SimpleGraph`, `SimpleGraph.maxDegree`, `SimpleGraph.Colorable`,
+`SimpleGraph.induce`, `Finset.card`, `Real.sqrt`, `Int.floor`) with no TauCeti dependencies and a
+single two-line local helper definition `brooksThresholdK Δ = ⌊√(Δ + 1/4) - 3/2⌋ : ℤ` (the
+greatest integer k with (k + 1)(k + 2) ≤ Δ). Stating the color bound in ℤ avoids truncated ℕ
+subtraction, and using `Fin n` avoids universe polymorphism while remaining equivalent to arbitrary
+`[Fintype V]` graphs via `Fintype.equivFin`. The condition `G.maxDegree ≤ Δ` is equivalent to
+`G.maxDegree = Δ` for sufficiently large Δ by greedy coloring for small maximum degrees and
+monotonicity of `d ↦ d + 1 - brooksThresholdK d`.
+"""
+informal_solution = """
+The forward implication is immediate: restricting any proper c-coloring of G to a vertex subset S
+gives a proper c-coloring of the induced subgraph G[S].
+
+For the converse, we first note that the statement for Δ(G) <= Δ reduces to the case Δ(G) = Δ for
+all Δ >= Δ_1 by choosing Δ_0 >= Δ_1 large enough that Δ + 1 - k_Δ >= Δ_1 for all Δ >= Δ_0: if
+Δ(G) < Δ_1 then c >= Δ_1 >= Δ(G) + 1 and greedy coloring succeeds, while if Δ_1 <= d = Δ(G) <= Δ
+then monotonicity of d -> d + 1 - k_d gives c >= d + 1 - k_d and local c-colorability on sets of
+size <= Δ + 1 implies local c-colorability on sets of size <= d + 1.
+
+For a graph G with maximum degree Δ >= Δ_0 and c >= Δ + 1 - k_Δ (where k_Δ is the largest integer k
+satisfying (k + 1)(k + 2) <= Δ) such that every induced subgraph on at most Δ + 1 vertices is
+c-colorable, Molloy and Reed (2014) prove G is c-colorable using Reed's sparse-dense decomposition
+combined with probabilistic coloring:
+
+1. Sparse-dense decomposition: Partition V(G) into a set S of sparse vertices (whose neighborhoods
+   contain Omega(Δ^2) non-edges) and vertex-disjoint dense clusters D_1, ..., D_r (almost-cliques
+   of size near Δ + 1, each having high internal density and bounded external degree).
+2. Coloring the sparse vertices probabilistically: Apply a naive random partial c-coloring on the
+   sparse vertices (assigning each vertex an independent uniform color and uncoloring conflicts).
+   Because each sparse vertex has many non-adjacent pairs of neighbors, many pairs of its neighbors
+   receive and retain the same color, leaving a substantial surplus of repeated colors in its
+   neighborhood. Concentration inequalities (Talagrand's inequality) and the Lovasz Local Lemma
+   guarantee a partial coloring in which every remaining uncolored sparse vertex has strictly more
+   available colors than uncolored neighbors.
+3. Handling dense clusters and interfaces: By local c-colorability on sets of order <= Δ + 1, no
+   single dense cluster can form a (c + 1)-critical obstruction of order <= Δ + 1. Using a careful
+   structural analysis of how dense clusters interact with each other and with S—where the
+   quadratic condition (k + 1)(k + 2) <= Δ strictly excludes cross-cluster obstructions of the
+   Reed type (which occur at c = Δ - k_Δ)—one constructs a compatible c-coloring on all dense
+   clusters (or reduces them by identifying/recoloring color classes across low-cut boundaries)
+   that leaves sufficient list sizes on the remaining sparse vertices.
+4. Greedy completion: Complete the coloring on the uncolored sparse vertices greedily using the
+   surplus of available colors over uncolored degree.
+"""
