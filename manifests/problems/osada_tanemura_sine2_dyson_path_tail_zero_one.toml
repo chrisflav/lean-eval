@@ -1,0 +1,49 @@
+id = "osada_tanemura_sine2_dyson_path_tail_zero_one"
+title = "Path-Tail Zero-One Law for Equilibrium Dyson Brownian Motion (β = 2)"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Probability.OsadaTanemuraSine2DysonPathTailZeroOne"
+holes = ["osada_tanemura_sine2_dyson_pathTail_zero_one"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "H. Osada and H. Tanemura, Infinite-dimensional stochastic differential equations and tail σ-fields, Probab. Theory Relat. Fields 177 (2020), 1137–1242, DOI: 10.1007/s00440-020-00981-y (Theorem 5.3 & Section 13)"
+notes = """
+Formalizes the path-tail zero-one law for the infinite-dimensional equilibrium Dyson diffusion (β = 2)
+associated with the θ-scaled determinantal sine₂ random point field on ℝ.
+
+Reuses `TauCeti.Probability.IsBrownianVector` for the ℤ-indexed family of mutually independent driving
+Brownian motions, together with Mathlib's `Filtration`, `Adapted`, `Indep`, `ContinuousMap` Borel
+structure, `Real.sinc`, and `intervalIntegral`.
+
+Defines locally finite simple point configurations (`PointConfig`) with the bounded-counting
+σ-algebra, strictly increasing bi-infinite real sequences (`OrderedZSeq`) and continuous paths
+(`OrderedZPath`), unlabeling (`unlabelConfig`), canonical ℤ-labeling (`canonicalLabel`), ergodic
+density boxes (`configDensityBox`), the θ-scaled sine kernel and determinantal sine₂ point field
+(`IsSine2PointField`), the infinite-dimensional β = 2 Dyson SDE and equilibrium law
+(`IsDysonISDESolution`, `IsEquilibriumDysonLaw`), and the multi-time outer path tail σ-algebra
+`pathTailSigmaField = ⋁_t ⋂_{m=0}^∞ σ[ϖ_t^{m*}]`.
+"""
+informal_solution = """
+Let μ be the unique θ-scaled determinantal sine₂ random point field on ℝ (with kernel
+K_θ(x, y) = sin(θ√2(x - y)) / (π(x - y))) and P_inf the unique equilibrium path law on
+C([0, ∞), ℝ_<^ℤ) solving the infinite-dimensional β = 2 Dyson SDE
+dX_t^i = dB_t^i + lim_{r → ∞} ∑_{j ≠ i, |X_t^i - X_t^j| < r} (X_t^i - X_t^j)⁻¹ dt
+started from the canonical ℤ-labeling of μ.
+
+First, μ satisfies tail triviality (TT) on the unlabeled configuration space by Osada–Osada (2018)
+and Bufetov–Qiu–Shamov (2021), as well as number rigidity and the logarithmic derivative / Gibbs
+quasi-invariance properties of the sine₂ point field (Osada 2012, 2013). Second, using the
+symmetric Dirichlet form construction and Lyons–Zheng / finite-dimensional conditional SDE
+comparison on inner particle chambers given outer trajectories, the finite-time joint distributions
+at any strictly increasing tuple t = (t_1, ..., t_l) satisfy the absolute continuity condition (AC)
+together with the non-collision / single-particle / no-big-jump conditions (SIN) and (NBJ) of
+Osada–Tanemura (2020). By Theorem 5.3 of Osada–Tanemura (2020), tail triviality of μ transfers to
+triviality of each multi-time outer tail σ-algebra ⋂_{m=1}^∞ σ[ϖ_t^{m*}] on labeled path space.
+Finally, since the family of multi-time outer tail σ-algebras indexed by strictly increasing finite
+time tuples t is directed under inclusion, a π-λ argument shows that their supremum
+pathTailSigmaField = ⋁_t ⋂_{m=0}^∞ σ[ϖ_t^{m*}] is also P_inf-trivial (every measurable event has
+P_inf-measure 0 or 1).
+"""
