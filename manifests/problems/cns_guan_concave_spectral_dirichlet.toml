@@ -1,0 +1,94 @@
+id = "cns_guan_concave_spectral_dirichlet"
+title = "Classical C^{3,α} Dirichlet Solvability for Concave Spectral Hessian Equations"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.ConcaveSpectralHessianDirichlet"
+holes = ["cns_guan_concave_spectral_dirichlet"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "L. Caffarelli, L. Nirenberg, and J. Spruck, 'The Dirichlet problem for nonlinear second-order elliptic equations. III. Functions of the eigenvalues of the Hessian', Acta Math. 155 (1985), 261-301, Theorem 1, DOI: 10.1007/bf02392544; N. S. Trudinger, 'On the Dirichlet problem for Hessian equations', Acta Math. 175 (1995), 151-164, Theorems 1.1 and 1.2, DOI: 10.1007/bf02393303; B. Guan, 'Second-order estimates and regularity for fully nonlinear elliptic equations on Riemannian manifolds', Duke Math. J. 163 (2014), no. 8, 1491-1524, Theorems 1.2 and 1.4, DOI: 10.1215/00127094-2713591."
+notes = """
+Formalizes classical C^{3,α}(closure Ω) Dirichlet solvability for fully nonlinear concave spectral
+Hessian equations F_{Γ,f}(D²v) = ψ > 0 on smooth (C^∞) uniformly convex bounded domains Ω ⊆ ℝⁿ
+(n ≥ 2) admitting a strict C^{3,1}(closure Ω) admissible subsolution uSub, following
+Caffarelli–Nirenberg–Spruck (1985, Theorem 1), Trudinger (1995, Theorems 1.1–1.2), and
+Guan (2014, Theorems 1.2 & 1.4).
+
+Uses only standard Mathlib definitions (`EuclideanSpace`, `ContDiffOn`, `Convex`, `ConcaveOn`,
+`LipschitzOnWith`, `HolderOnWith`, `Matrix.IsHermitian.eigenvalues`, `Set.indicator`, `fderiv`,
+`fderivWithin`, `iteratedFDerivWithin`, `gradient`) together with concise local helper definitions:
+`IsUniformlyConvexDomainOfClass`, `euclidHessian`, `IsAdmissibleSpectralDomain`, `vecPartial`,
+`IsConcaveSpectralOp`, `spectralSymmPart`, `spectralMatrixCone`, and `spectralMatrixOp`.
+Note that `IsConcaveSpectralOp` does not require positive 1-homogeneity or cone scaling of `Γ`;
+it only assumes `Γ` is an open, convex, nonempty, permutation-symmetric, upward-closed domain
+avoiding `0`, and `f ∈ C⁰(closure Γ) ∩ C²(Γ)` is symmetric, concave, strictly elliptic
+(`∂_i f > 0`), positive on `Γ`, vanishing on `frontier Γ`, with sublevel trace-ellipticity
+(`∑_i ∂_i f ≥ c₀ > 0` on sublevels `{f ≤ f(μ)}`).
+"""
+informal_solution = """
+The theorem is proved via the method of continuity together with global a priori estimates up to
+C^{2,β}(Ω̄) (Evans–Krylov) and linear Schauder bootstrap to C^{3,α}(Ω̄), following
+Caffarelli–Nirenberg–Spruck (1985), Trudinger (1995), and Guan (2014):
+
+1. **Smooth approximation and uniform strict subsolution:** First mollify `(f, ψ, uSub)` so that
+   the operator and data are smooth with uniform bounds matching the given `C²`, `C^{1,1}`, and
+   `C^{3,1}` norms (the final C^{3,α} regularity is recovered directly for the original data in
+   step 6). Since `uSub` satisfies `D²uSub(x) ∈ spectralMatrixCone Γ` and `F(D²uSub) ≥ ψ + δ` on
+   `Ω` with `f = 0` on `∂Γ` and `ψ > 0` on `Ω̄`, the spectrum `λ(D²uSub(Ω̄))` lies in a compact
+   subset of `Γ`. Using the smooth uniformly convex defining function `ρ` of `Ω` (`ρ = 0` on `∂Ω`,
+   `D²ρ ≥ c I`), for small `ε > 0` the perturbation `û = uSub - ε ρ` agrees with `uSub` on `∂Ω`,
+   remains strictly admissible, and satisfies `F(D²û) ≥ ψ + δ/2` while `D²uSub ≥ D²û + ε c I`.
+   Setting `ψ_t = (1 - t) F(D²û) + t ψ` for `t ∈ [0, 1]` starts the continuity path at `v₀ = û`
+   with `uSub` serving as a uniformly strict subsolution (`F(D²uSub) ≥ ψ_t + η`) for all `t ∈ [0, 1]`.
+
+2. **C⁰ and C¹ a priori estimates:** By ellipticity (`∂_i f > 0`) and the comparison principle,
+   `v_t ≥ uSub` in `Ω`. Symmetry, convexity, upward-closure, and `0 ∉ Γ` force `Γ ⊆ {∑ λ_i > 0}`,
+   so every admissible solution is subharmonic (`Δv_t > 0`) and bounded above by the harmonic
+   extension `h` of `uSub|_{∂Ω}`. Sandwiching `uSub ≤ v_t ≤ h` with equality on `∂Ω` bounds the
+   boundary gradient `|Dv_t|` on `∂Ω`. Differentiating `F(D²v_t) = ψ_t` yields
+   `L(∂_k v_t) = ∂_k ψ_t`, where `L = F^{ij}(D²v_t) ∂_{ij}` satisfies `L(|x|²) = 2 ∑ f_i ≥ 2 c₀ > 0`
+   by sublevel trace-ellipticity (since `ψ_t ≤ sup F(D²uSub)`). The maximum principle applied to
+   `±∂_k v_t + A |x|²` yields a uniform global C¹ bound.
+
+3. **Interior-to-boundary C² reduction:** Differentiating the equation twice in any unit direction
+   `ξ` and using concavity of `F` gives `L(∂_{ξξ} v_t) ≥ ∂_{ξξ} ψ_t ≥ -‖D²ψ_t‖_{L^∞}`. Applying
+   the maximum principle to `∂_{ξξ} v_t + B |x|²` with `L(|x|²) ≥ 2 c₀` bounds `sup_Ω ∂_{ξξ} v_t`
+   by `sup_{∂Ω} ∂_{ξξ} v_t + C`. Combined with `Δv_t > 0`, this reduces the global C² bound to a
+   boundary C² bound.
+
+4. **Boundary C² estimates:** At `x₀ ∈ ∂Ω`, rotate to coordinates with `x₀ = 0` and inner unit
+   normal `e_n`, so `∂Ω` has principal curvatures `κ_α ≥ c > 0` (`1 ≤ α < n`).
+   - *Pure tangential (`v_{αβ}`):* Determined directly from `v_t = uSub` on `∂Ω` and the boundary
+     gradient bound: `v_{αβ}(0) = uSub_{αβ}(0) + (∂_n v_t(0) - ∂_n uSub(0)) κ_α δ_{αβ}`.
+   - *Mixed tangential-normal (`v_{αn}`):* Because `F(D²v)` is rotation- and translation-invariant,
+     the Killing vector field `T_α = ∂_α + κ_α(x_α ∂_n - x_n ∂_α)` satisfies `L(T_α v_t) = T_α ψ_t`
+     with no commutator terms, and `|T_α(v_t - uSub)| = O(|x|²)` on `∂Ω`. By concavity and
+     strictness of `uSub`, `L(v_t - uSub) ≤ -η/2 - τ ∑ f_i` for small `τ > 0`, so barriers of the
+     form `A(v_t - uSub) + B |x|²` on `Ω ∩ B_r(0)` yield uniform bounds on `|v_{αn}(0)|`.
+   - *Pure normal (`v_{nn}`):* Since `v_t ≥ uSub` in `Ω`, `∂_n v_t(0) ≥ ∂_n uSub(0)`, and uniform
+     convexity (`κ_α > 0`) implies `(v_{αβ}(0)) ≥ (uSub_{αβ}(0))` as `(n-1)×(n-1)` symmetric
+     matrices. By Cauchy interlacing and Schur-complement eigenvalue perturbation, if `v_{nn}(0)`
+     were sufficiently large, all `n` eigenvalues of `D²v_t(0)` would dominate
+     `λ(D²uSub(0)) - ε₁ (1,...,1)`, contradicting `F(D²v_t(0)) = ψ_t(0) < F(D²uSub(0)) - η/2` by
+     ellipticity.
+
+5. **Uniform ellipticity and Evans–Krylov C^{2,β} estimate:** The uniform C² bound and
+   `f(λ(D²v_t)) = ψ_t ≥ min_{Ω̄} ψ > 0` keep `λ(D²v_t)` inside a compact subset `K ⊂ Γ` (since
+   `f = 0` on `∂Γ`), yielding uniform ellipticity `λ₀ I ≤ (F^{ij}) ≤ Λ₀ I`. Global Evans–Krylov
+   theory then gives a uniform `C^{2,β}(Ω̄)` bound for some `β ∈ (0, 1)`. The continuity method
+   produces smooth solutions along the approximated family, and Arzelà–Ascoli yields a classical
+   `C^{2,β'}(Ω̄)` solution `v` of the original problem `F(D²v) = ψ`, `v|_{∂Ω} = uSub|_{∂Ω}`.
+
+6. **Schauder bootstrap to C^{3,α}(Ω̄):** Because `f ∈ C²(Γ)`, the lifted matrix operator `F` is
+   `C²` on the admissible matrix cone, so `a^{ij} := F^{ij}(D²v)` is a composition of a `C¹`
+   (locally Lipschitz) map with `D²v ∈ C^{0,β'}(Ω̄)`, hence `a^{ij} ∈ C^{0,β'}(Ω̄)`. Differentiating
+   the PDE tangentially near the `C^∞` boundary (and in coordinate directions in the interior) with
+   `Dψ ∈ C^{0,1}(Ω̄)` and `uSub ∈ C^{3,1}(Ω̄)`, linear Schauder theory (Gilbarg–Trudinger,
+   Theorems 6.14 and 6.19) plus solving the PDE for the normal second derivative yields
+   `v ∈ C^{3,β'}(Ω̄)`. Consequently `D²v ∈ C^{1,β'}(Ω̄) ⊆ C^{0,1}(Ω̄)`, so `a^{ij} ∈ C^{0,1}(Ω̄) ⊆
+   C^{0,α}(Ω̄)` for the prescribed `α ∈ (0, 1)`, and repeating the linear Schauder step once more
+   establishes `v ∈ C^{3,α}(Ω̄)`.
+"""
