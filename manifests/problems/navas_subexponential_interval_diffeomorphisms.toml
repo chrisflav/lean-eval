@@ -1,0 +1,78 @@
+id = "navas_subexponential_interval_diffeomorphisms"
+title = "Navas's theorem on C^{1+α} interval diffeomorphism groups of subexponential growth"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Dynamics.NavasSubexponentialIntervalDiffeo"
+holes = ["isVirtuallyNilpotent_of_subexponentialGrowth_c1Alpha"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "A. Navas, Growth of groups and diffeomorphisms of the interval, Geom. Funct. Anal. 18 (2008), no. 3, 988-1028, DOI: 10.1007/s00039-008-0667-6."
+notes = """
+Formalizes Andrés Navas's theorem that every finitely generated group of subexponential growth
+acting faithfully on a nondegenerate compact interval [a, b] (a < b) by orientation-preserving
+C^{1+α} diffeomorphisms (α > 0) is virtually nilpotent.
+
+Uses exclusively canonical Mathlib definitions with zero custom helper definitions:
+- `Group.FG` (`Mathlib.GroupTheory.Finiteness`) and `Group.IsVirtuallyNilpotent`
+  (`Mathlib.GroupTheory.Nilpotent`) for finite generation and virtual nilpotency.
+- Pointwise set powers `((S : Set G) ∪ (S : Set G)⁻¹ ∪ {1}) ^ n` and `Set.ncard` for the
+  closed balls `B_S(n)` of radius `n` in the word metric of a finite generating set `S` (each
+  ball is finite and contains `1`, so `ncard` never hits its infinite-set default), with
+  subexponential growth formulated as `Tendsto (fun n ↦ (|B_S(n)| : ℝ) ^ (1 / n)) atTop (𝓝 1)`.
+- An action `ρ : G →* Equiv.Perm ℝ` restricted to `Set.Icc a b` via `Set.BijOn`, faithfulness
+  on `Set.Icc a b`, `ContDiffOn ℝ 1`, strictly positive `derivWithin` on `Set.Icc a b`
+  (orientation-preserving, which together with `ρ (g⁻¹) = (ρ g)⁻¹` ensures every element and its
+  inverse are C^{1+α} diffeomorphisms of `[a, b]`), and `HolderOnWith C α` on `derivWithin` for
+  `α : ℝ≥0` with `0 < α`. (For `α > 1`, Hölder continuity forces constant derivative and hence
+  triviality of `G`, so the theorem holds cleanly for all `α > 0` without needing an upper bound
+  on `α`.)
+"""
+informal_solution = """
+First note two elementary reductions. By conjugating the action by an affine bijection between
+[0, 1] and [a, b], we may assume [a, b] = [0, 1]. Moreover, if α > 1, then every α-Hölder
+function on the connected interval [0, 1] has zero derivative on (0, 1) and is therefore
+constant; since each orientation-preserving bijection ρ(g) of [0, 1] fixes 0 and 1, the mean
+value theorem forces ρ(g)' ≡ 1 and ρ(g) = id on [0, 1], so G is trivial by faithfulness. Hence
+we may assume 0 < α ≤ 1.
+
+Step 1 (Absence of free subsemigroups and crossed elements):
+Because G has subexponential growth, G contains no free subsemigroup on two generators: if u, v
+generated a free subsemigroup, then for any finite generating set S containing u and v, the ball
+B_S(n) would contain at least 2^n distinct positive words in u and v, contradicting
+|B_S(n)|^{1/n} → 1. For orientation-preserving homeomorphisms of [0, 1], any pair of crossed
+elements—one having a connected component (x, y) of its support (fixing x and y with no interior
+fixed points) while the other maps an endpoint of (x, y) into the interior (x, y)—generates a
+free subsemigroup on two generators via a ping-pong argument on sufficiently high powers. Thus
+the action of G on [0, 1] has no crossed elements (equivalently, no resilient orbits).
+
+Step 2 (Invariant Radon measures and hierarchical decomposition):
+Pass to a connected component I of the complement of the global fixed-point set of G. By
+Plante's theorem, a finitely generated group of subexponential growth acting on an open interval
+I without global fixed points preserves a nontrivial σ-finite Radon measure μ on I (constructed
+by taking a weak-* limit of normalized averages along Følner word balls B_S(n)). Integrating μ
+yields a nontrivial translation-number homomorphism τ_μ : G → (ℝ, +) whose kernel consists of
+the elements admitting fixed points in I (and hence fixing supp(μ) pointwise). Iterating this
+decomposition on the connected components of the complement of fixed-point sets yields a
+hierarchical (tree-like) normal decomposition of the action with abelian quotients at each
+level; because there are no crossed elements, supports at different levels are properly nested
+or disjoint.
+
+Step 3 (Bounded depth and solvability via C^{1+α} distortion estimates):
+In C^1 regularity this hierarchy can have infinite depth (allowing the Grigorchuk–Maki group of
+intermediate growth to act faithfully by C^1 diffeomorphisms). In C^{1+α} regularity (α > 0),
+however, the α-Hölder continuity of derivatives supplies a bounded-distortion / summability
+mechanism (controlling sums of α-th powers of interval lengths ∑ |J_k|^α along orbits of
+elements acting on disjointly translated subintervals): whenever an infinite nested tower of
+nontrivial levels or sufficiently many commuting/nested levels occur, the accumulated derivative
+distortion contradicts C^{1+α} regularity (a quantitative extension of the Denjoy–Kopell
+distortion arguments developed by Navas). Consequently, the normal hierarchy terminates in
+finitely many steps, proving that G is solvable.
+
+Step 4 (Conclusion via Milnor–Wolf / Rosenblatt):
+By the Milnor–Wolf theorem (and Rosenblatt's theorem on finitely generated solvable groups
+without free subsemigroups), every finitely generated solvable group of subexponential growth
+is virtually nilpotent. Therefore G is virtually nilpotent.
+"""
