@@ -1,0 +1,24 @@
+id = "de_giorgi_carriero_leaci_mumford_shah_regularity"
+title = "De Giorgi–Carriero–Leaci Jump-Set Closedness and Interior C¹ Regularity for Mumford–Shah Minimizers"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.DeGiorgiCarrieroLeaciMumfordShahRegularity"
+holes = ["de_giorgi_carriero_leaci_mumford_shah_regularity"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "E. De Giorgi, M. Carriero, and A. Leaci, Existence theorem for a minimum problem with free discontinuity set, Arch. Ration. Mech. Anal. 108 (1989), no. 3, 195–218, Theorem 1.1 & §4, DOI: 10.1007/BF01052971; L. Ambrosio, N. Fusco, and D. Pallara, Functions of Bounded Variation and Free Discontinuity Problems, Oxford University Press, 2000, Chapter 7, §§7.1–7.2 & Theorem 7.21, ISBN: 978-0-19-850245-6, DOI: 10.1093/oso/9780198502456.001.0001; D. Gilbarg and N. S. Trudinger, Elliptic Partial Differential Equations of Second Order, Springer, 2001, Chapter 9, Theorem 9.11, DOI: 10.1007/978-3-642-61798-0"
+notes = """
+Formalizes the De Giorgi–Carriero–Leaci essential closedness theorem for the approximate discontinuity set S_u and interior C¹ regularity off closure(S_u) for global SBV minimizers of the Mumford–Shah functional MS_{α,β}(u; g, Ω) = ∫_Ω ‖∇u‖² dx + α ∫_Ω (u - g)² dx + β ℋ^{d-1}(S_u) on a bounded open domain Ω in a finite-dimensional real inner product space E of dimension d ≥ 1 with L^∞ data g.
+
+Reuses canonical Mathlib definitions (ContDiffOn, Opens, Euclidean Hausdorff measure μHE[d - 1], Borel/Lebesgue volume) and TauCeti geometric measure theory definitions (TauCeti.MemBV, TauCeti.variationMeasure, TauCeti.acDerivativeDensity, TauCeti.CountablyRectifiable, TauCeti.essentialExterior). Introduces four concise local helper definitions: HasApproxLimitAt, bvApproxDiscontinuitySet, MemSBV, and sbvMumfordShahEnergy.
+"""
+informal_solution = """
+In dimension d = 1, comparing u with the zero competitor shows MS_{α,β}(u; g, Ω) < ∞, so ℋ^0(S_u) < ∞ and S_u is finite, hence closed in E, making (closure(S_u) ∩ Ω) \\ S_u empty. On each open interval in Ω \\ closure(S_u), u ∈ W^{1,2} solves the weak Euler–Lagrange equation u'' = α(u - g) ∈ L^∞, yielding a C^{1,1} (hence C¹) representative.
+
+In general dimension d ≥ 2, rescaling u and g by β^{-1/2} normalizes β = 1. Using the L^∞ bounds |g| ≤ M and |u| ≤ M together with truncation monotonicity of the functional, u is a quasi-minimizer of the homogeneous Mumford–Shah functional with deviation O(ρ^d) on balls B_ρ(x) ⋐ Ω. By the De Giorgi–Carriero–Leaci density lower bound (proved via blow-up, Poincaré–Wirtinger/SBV compactness, and harmonic comparison; Ambrosio–Fusco–Pallara, Theorem 7.21), there exist constants θ_0 > 0 and ρ_0 > 0 such that ℋ^{d-1}(S_u ∩ B_ρ(x)) ≥ θ_0 ρ^{d-1} for every x ∈ closure(S_u) ∩ Ω and every 0 < ρ < min(ρ_0, dist(x, ∂Ω)). Since ℋ^{d-1}(S_u) < ∞, the upper (d-1)-density of S_u vanishes at ℋ^{d-1}-a.e. point outside S_u, which forces ℋ^{d-1}((closure(S_u) ∩ Ω) \\ S_u) = 0.
+
+Consequently, on the open set U = Ω \\ closure(S_u), the singular derivative D^s u vanishes, so u ∈ W^{1,2}(U). Testing the first variation against compactly supported smooth perturbations φ ∈ C_c^∞(U) (which do not alter S_u) gives the weak elliptic PDE Δu = α(u - g) on U. Since α(u - g) ∈ L^∞(U) ⊆ L^q_loc(U) for every 1 < q < ∞, Calderón–Zygmund interior L^q elliptic regularity (Gilbarg–Trudinger, Theorem 9.11) yields u ∈ W^{2,q}_loc(U) for all q < ∞, and Sobolev–Morrey embedding (choosing q > d) produces a C^{1,1-d/q}_loc(U) (hence C¹) representative u_reg on U agreeing with u a.e. on Ω (as closure(S_u) ∩ Ω has finite ℋ^{d-1}-measure and therefore Lebesgue measure zero).
+"""
