@@ -1,0 +1,49 @@
+id = "matveev_three_logs"
+title = "Matveev's lower bound for linear forms in three logarithms"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.MatveevThreeLogs"
+holes = ["matveev_three_logs"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "E. M. Matveev, An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II, Izv. Math. 64 (2000), no. 6, 1217–1269, Theorem 2.1 (DOI: 10.1070/IM2000v064n06ABEH000314); M. Mignotte and P. Voutier, A kit for linear forms in three logarithms, Math. Comp. 93 (2024), no. 348, 1903–1951, Theorem 3.1 (DOI: 10.1090/mcom/3908)"
+notes = """
+Formalizes E. M. Matveev's explicit lower bound (2000, Theorem 2.1 specialized to `n = 3`, using
+`20.2 + log(3^(5.5)) <= 26.25`, as also stated in Mignotte–Voutier 2024, Theorem 3.1) for a
+nonvanishing homogeneous linear form `Λ = b_0 ℓ_0 + b_1 ℓ_1 + b_2 ℓ_2` in three `ℚ`-linearly
+independent complex logarithms of nonzero algebraic numbers in a finite-degree intermediate field
+`K ⊆ ℂ`.
+
+Uses Mathlib's `IntermediateField ℚ ℂ`, `Module.finrank ℚ K` for the degree `D = [K : ℚ]`,
+`NumberField.absLogHeight₁` for the absolute logarithmic Weil height `h(α_j)`, `Complex.exp` for
+the arbitrary logarithm determinations `exp(ℓ_j) = α_j`, and `LinearIndependent ℚ ℓ`. Three local
+helper definitions encode the real-embedding index `matveevRealIndex K ∈ {1, 2}`, the structural
+constant `matveevThreeKappa D χ`, and the lower-bound magnitude `matveevThreeLowerBoundRHS D χ A B`.
+Because `D >= 1`, `χ ∈ {1, 2}`, `A_j >= 0.16 > 0`, `b_0 ≠ 0` implies `B >= 1`, and `ℚ`-linear
+independence of `ℓ` implies `Λ ≠ 0`, every denominator is nonzero and every logarithm argument is
+strictly positive.
+"""
+informal_solution = """
+Matveev's proof (Izv. Math. 64(6), 2000, 1217–1269, building on Part I, Izv. Math. 62(4), 1998)
+follows the Baker–Waldschmidt–Philippon method for linear forms in logarithms with sharpened
+auxiliary constructions and Kummer-theoretic descent:
+
+1. Assuming for contradiction that `log |Λ| <= -M_3(D, χ, A, B)`, one constructs via Siegel's lemma
+   (using real vs. complex lattice embeddings, which accounts for the index `χ ∈ {1, 2}` and the
+   `(3e / 2)^χ` factor) a nonzero auxiliary exponential polynomial in `α_0, α_1, α_2` with integer
+   coefficients in `K` whose derivatives along the hyperplane `Λ = 0` vanish to high order at the
+   origin and along a geometric progression of lattice points.
+2. Analytic extrapolation via the Schwarz lemma and Cauchy integral bounds (exploiting the smallness
+   of `|Λ|`) extends the vanishing to a larger grid of points, while Liouville's height inequality
+   (the product formula over places of `K`) provides a lower bound on any nonzero algebraic value
+   evaluated at the lattice points.
+3. Philippon's zero estimate on the commutative algebraic group `G_a × G_m^3` (or Matveev's
+   multiplicity/interpolation refinement using Kummer extensions and `p`-th root extraction to handle
+   multiplicative dependencies and improve the `n`-dependence) forces a contradiction between the
+   upper and lower bounds on the auxiliary function once the parameters are chosen with the explicit
+   constants of Theorem 2.1. Specializing `n = 3` and bounding `20.2 + log(3^(5.5)) <= 26.25` gives
+   the stated inequality.
+"""
