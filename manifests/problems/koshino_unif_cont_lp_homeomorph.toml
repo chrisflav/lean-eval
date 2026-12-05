@@ -1,0 +1,70 @@
+id = "koshino_unif_cont_lp_homeomorph"
+title = "Koshino's theorem on uniformly continuous functions in L^p"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Topology.KoshinoUniformContinuousLp"
+holes = ["koshino_unifContLp_homeomorph"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "K. Koshino, \"The space consisting of uniformly continuous functions on a metric measure space with the L^p norm\", Topology and its Applications 282 (2020), 107303 (DOI: 10.1016/j.topol.2020.107303), generalizing R. Cauty, \"Les fonctions continues et les fonctions intégrables au sens de Riemann comme sous-espaces de L_1\", Fundamenta Mathematicae 139(1) (1991), 23–36 (DOI: 10.4064/fm-139-1-23-36)."
+notes = """
+Formalizes Koshino's (2020) classification theorem for the subspace of uniformly continuous
+representatives in `L^p(X, μ)`: for every separable locally compact Borel-regular metric measure
+space `(X, d, μ)` whose set of atoms `{x : X | μ {x} ≠ 0}` is not dense in `X`, and every finite
+exponent `1 ≤ p < ∞`, the subspace `unifContLpSet μ p ⊆ Lp ℝ p μ` is homeomorphic to
+`(ℕ → ↥(TauCeti.finiteSupportL2 ℝ))`, i.e., `(ℓ_2^f)^ℕ` with the countable product topology.
+
+Reuses Mathlib's `MeasureTheory.Lp`, `UniformContinuous`, `Homeomorph` (`≃ₜ`), `Dense`,
+`LocallyCompactSpace`, `SeparableSpace`, and `OpensMeasurableSpace`, together with TauCeti's
+canonical model `TauCeti.finiteSupportL2 ℝ` (`ℓ_2^f`, the submodule of finitely supported sequences
+in `lp (fun _ : ℕ ↦ ℝ) 2`). Two short local predicates are defined: `IsBorelRegularMetricMeasure`
+(every subset has a Borel superset of equal measure and every positive-radius open ball has
+strictly positive finite measure) and `unifContLpSet` (the set of `Lp ℝ p μ` classes admitting a
+uniformly continuous real-valued representative).
+
+The model space `(ℓ_2^f)^ℕ` is homeomorphic to the space `c_0 = {(x_n) ∈ (-1, 1)^ℕ | x_n → 0}` of
+null sequences in the pseudo-interior of the Hilbert cube (both are canonical `M_2`-absorbing sets
+in `ℓ_2`). Both `p ≠ ∞` and `¬ Dense {x : X | μ {x} ≠ 0}` are sharp: at `p = ∞` (whenever `μ` is
+positive on nonempty open sets) or on purely atomic spaces such as `(ℤ, Measure.count)`,
+`unifContLpSet μ p` is completely metrizable, whereas `(ℓ_2^f)^ℕ` admits no complete compatible
+metric; moreover, `¬ Dense {x | μ {x} ≠ 0}` rules out empty `X`.
+"""
+informal_solution = """
+The proof follows the absorbing-set characterization of Bestvina–Mogilski (1986), Cauty (1991),
+and Koshino (2020):
+
+1. **Ambient Banach space homeomorphic to `ℓ_2`.**
+   Since `X` is separable and every open ball of radius `1` has finite measure, `μ` is `σ`-finite.
+   Borel regularity implies every measurable set agrees `μ`-a.e. with a Borel set, and since the
+   Borel `σ`-algebra of a separable metric space is countably generated and `1 ≤ p < ∞`, the Banach
+   space `L^p(X, μ)` is separable. Because the atom set `A = {x | μ {x} ≠ 0}` is not dense, there
+   exists a nonempty open subset `U ⊆ X ∖ closure A` containing no atoms. Since every nonempty open
+   set has strictly positive measure, `U` has no isolated points and therefore contains infinitely
+   many pairwise disjoint nonempty open balls, making `L^p(X, μ)` infinite-dimensional. By the
+   Kadec–Anderson theorem, `L^p(X, μ)` is homeomorphic to `ℓ_2`.
+
+2. **Homotopy-density and exact Borel class `F_{σδ}` (`M_2`).**
+   Every compactly supported continuous function on a locally compact metric space is uniformly
+   continuous and belongs to `L^p(X, μ)`. Since `μ` is Borel regular and finite on balls (hence
+   Radon on Borel sets), `C_c(X)` is dense in `L^p(X, μ)`, so the linear subspace
+   `UC(X) = unifContLpSet μ p` is dense and convex (hence a homotopy-dense AR) in `L^p(X, μ)`.
+   Using `σ`-finiteness and Fubini's theorem together with `μ(V) > 0` on nonempty open sets, a
+   class `f ∈ L^p(X, μ)` admits a uniformly continuous representative if and only if for every
+   `m ≥ 1` there exists `k ≥ 1` such that `|f(x) - f(y)| ≤ 1/m` for `(μ ⊗ μ)`-a.e. `(x, y)` with
+   `d(x, y) < 1/k`. Each inner condition defines a closed subset of `L^p(X, μ)` (via a.e.-convergent
+   subsequences), placing `UC(X)` in the Borel class `F_{σδ}` (i.e., `M_2`).
+
+3. **Strong `M_2`-universality and absorbing-set classification.**
+   Shrinking the atom-free open set `U` so that `closure U` is compact, one constructs inside `U`
+   sequences of pairwise disjoint open balls converging to limit points in `U` with arbitrarily
+   small `μ`-measure, and continuous bump functions supported on them. Because `1 ≤ p < ∞`, linear
+   combinations `∑ t_n φ_n` with `∑ ‖φ_n‖_p < ∞` embed `[-1, 1]^ℕ` continuously into `L^p(X, μ)`
+   so that the preimage of `UC(X)` is precisely `c_0 = {t ∈ [-1, 1]^ℕ | t_n → 0}`, the standard
+   `F_{σδ}`-complete space. Localizing this construction across disjoint balls inside `U` yields
+   strong `M_2`-universality and `Z`-set absorption for `UC(X)` inside `L^p(X, μ) ≃_t ℓ_2`. By the
+   Bestvina–Mogilski characterization of `M_2`-absorbing sets in `ℓ_2`, `UC(X)` is homeomorphic to
+   `c_0` and hence to `(ℓ_2^f)^ℕ`.
+"""
