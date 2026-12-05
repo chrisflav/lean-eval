@@ -1,0 +1,26 @@
+id = "bonacini_cristoferi_liquid_drop_smooth_regularity"
+title = "Smooth Regularity of Three-Dimensional Liquid-Drop Minimizers"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.BonaciniCristoferiLiquidDropRegularity"
+holes = ["bonacini_cristoferi_liquid_drop_smooth_regularity"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "M. Bonacini and R. Cristoferi, 'Local and global minimality results for a nonlocal isoperimetric problem on ℝᴺ', SIAM Journal on Mathematical Analysis 46 (2014), no. 4, 2310-2349, Theorem 2.7 (boundedness, empty singular set for N < 8, and C^{3,β} regularity for general Riesz kernels, bootstrapped to C^∞ in the 3D Coulomb case), DOI: 10.1137/130929898; H. Knüpfer and C. B. Muratov, 'On an isoperimetric problem with a competing nonlocal term II: The general case', Communications on Pure and Applied Mathematics 67 (2014), no. 12, 1974-1994, DOI: 10.1002/cpa.21479"
+notes = """
+Formalizes the smooth (`C^∞`) boundary regularity theorem for global minimizers of Gamow's three-dimensional liquid-drop energy E(Ω) = P(Ω) + (1/2) ∬_{Ω × Ω} ‖x - y‖⁻¹ dx dy at positive volume V > 0. For general Riesz kernels |x - y|^{-(N - α)} on ℝᴺ, Bonacini–Cristoferi (2014, Theorem 2.7) proves boundedness, the singular-set bound dim_H(∂E \\ ∂*E) ≤ N - 8, and C^{3,β} regularity of ∂*E; in the three-dimensional Coulomb case (N = 3, α = 2), elliptic Schauder bootstrapping of H_{∂Ω} + v_Ω = λ lifts the boundary regularity to C^∞.
+
+Uses Mathlib's `EuclideanSpace ℝ (Fin 3)`, Lebesgue measure `volume`, `ContDiff ℝ ∞`, and `gradient`, together with TauCeti's De Giorgi distributional perimeter `TauCeti.perimeter`. Local helper definitions define the Coulomb interaction and self-energy (`coulombInteraction`, `coulombEnergy`), the liquid-drop functional and volume-constrained minimizer predicate (`liquidDropEnergy`, `IsLiquidDropMinimizer`), and compact smooth-boundary domains via local smooth defining functions (`IsSmoothBoundedDomain`, `IsCompactSmoothDomain`).
+"""
+informal_solution = """
+Let Ω ⊆ ℝ³ be a Borel-measurable global minimizer of E(Ω) = P(Ω) + D(Ω) at prescribed volume V > 0, where P(Ω) is De Giorgi's perimeter and D(Ω) = (1/2) ∬_{Ω × Ω} |x - y|⁻¹ dx dy.
+
+1. Volume-constraint removal and (Λ, r₀)-quasiminimality: Using the Riesz–Talenti bathtub bound, the Newtonian potential v_Ω(x) = ∫_Ω |x - y|⁻¹ dy is uniformly bounded by 2π R_V², so the Coulomb energy is Lipschitz with respect to the L¹ symmetric-difference distance: |D(Ω') - D(Ω)| ≤ C |Ω' ∆ Ω|. Combining this with a standard local volume-fixing diffeomorphism (or penalized functional) shows that Ω is a (Λ, r₀)-minimizer of perimeter in ℝ³ for suitable constants Λ, r₀ > 0.
+
+2. Boundedness and C^{1,1/2} regularity: By the uniform density estimates for (Λ, r₀)-minimizers of perimeter (Maggi, Theorems 21.11 and 26.3), replacing Ω by the closure of its open set of Lebesgue density-1 points produces an a.e. equivalent representative Ω_reg with compact support (since finite volume bounds the number of disjoint density balls) whose topological boundary coincides with the reduced boundary ∂*Ω_reg in dimension n = 3 < 8 (no singular set by Simons' theorem). Around every boundary point, ∂Ω_reg is locally a C^{1,1/2} graph with interior Ω_reg on one side.
+
+3. Euler–Lagrange equation and Schauder bootstrap: Computing the first variation of E under volume-preserving smooth ambient flows gives the weak mean-curvature equation H_{∂Ω_reg} + v_{Ω_reg} = λ on ∂Ω_reg for a Lagrange multiplier λ ∈ ℝ. Since -Δ v_{Ω_reg} = 4π χ_{Ω_reg} ∈ L^∞_c(ℝ³), elliptic L^p regularity and Morrey embedding give v_{Ω_reg} ∈ C^{1,α}(ℝ³) for all α ∈ (0, 1). In local graph coordinates x₃ = u(x'), the prescribed mean-curvature equation div(∇u / √(1 + |∇u|²)) = λ - v_{Ω_reg}(x', u(x')) is a uniformly elliptic quasilinear second-order PDE, so Schauder theory lifts ∂Ω_reg from C^{1,1/2} to C^{2,α} (and C^{3,β}, as in Bonacini–Cristoferi 2014, Theorem 2.7). For the 3D Coulomb kernel, differentiating v_{Ω_reg} expresses ∇v_{Ω_reg} as a single-layer potential on ∂Ω_reg with density given by the outward unit normal; whenever ∂Ω_reg ∈ C^{k,α} (k ≥ 2), classical layer-potential / elliptic transmission regularity gives ∇v_{Ω_reg}|_{∂Ω_reg} ∈ C^{k-1,α} and v_{Ω_reg}|_{∂Ω_reg} ∈ C^{k,α} (i.e., x' ↦ v_{Ω_reg}(x', u(x')) lies in C^{k,α}). Schauder estimates for the second-order mean-curvature equation H_{∂Ω_reg} = λ - v_{Ω_reg} then lift ∂Ω_reg to C^{k+2,α}. Iterating this step bootstraps ∂Ω_reg to C^∞, yielding local smooth defining functions with nonvanishing gradient at every frontier point. Since Ω =ᵐ[volume] Ω_reg and Ω_reg is closed, it retains the same volume, perimeter, Coulomb energy, and minimality.
+"""
