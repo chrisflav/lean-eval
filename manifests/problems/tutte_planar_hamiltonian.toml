@@ -1,0 +1,59 @@
+id = "tutte_planar_hamiltonian"
+title = "Tutte's planar Hamiltonian theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.TuttePlanarHamiltonian"
+holes = ["tutte_planar_hamiltonian"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "W. T. Tutte, \"A theorem on planar graphs\", Transactions of the American Mathematical Society 82 (1956), 99–116, DOI: 10.1090/S0002-9947-1956-0081471-8."
+notes = """
+Formalizes Tutte's 1956 planar Hamiltonian theorem asserting that every finite 4-vertex-connected
+planar simple graph is Hamiltonian.
+
+Uses Mathlib's `SimpleGraph`, `SimpleGraph.IsHamiltonian`, `SimpleGraph.completeGraph`, and
+`completeBipartiteGraph`, together with TauCeti's `SimpleGraph.IsVertexConnected` from
+`TauCeti.Combinatorics.SimpleGraph.Connectivity.VertexConnectivity`. Planarity is expressed via
+local connected branch-set minor definitions (`IsMinorModel`, `IsMinor`, `IsWagnerPlanar`)
+excluding `K₅` and `K_{3,3}` as graph minors, which is equivalent to topological planarity for
+finite simple graphs by Wagner's theorem (1937). Since `G.IsVertexConnected 4` entails
+`5 ≤ Fintype.card V`, the conclusion `G.IsHamiltonian` genuinely asserts the existence of a
+Hamiltonian cycle (excluding the degenerate singleton case).
+"""
+informal_solution = """
+Let G be a finite 4-vertex-connected planar simple graph. By Wagner's theorem (1937), excluding
+K_5 and K_{3,3} as graph minors is equivalent to admitting a planar embedding in R^2.
+
+Tutte (1956) proves a stronger inductive bridge-attachment theorem for arbitrary 2-connected
+plane graphs (see also C. Thomassen, "A theorem on paths in planar graphs", J. Graph Theory 7
+(1983), 169–176, for a streamlined path formulation): given a 2-connected plane graph H with
+outer face boundary cycle C, a vertex x on C, an edge e = xz of C incident to x, and any vertex
+y != x of H, there exists a path P in H from x to y through e such that every P-bridge (a
+component of H - V(P) together with its attachment edges to P) has at most three vertices of
+attachment on P, and every P-bridge containing an edge of C has at most two vertices of
+attachment on P.
+
+The inductive proof proceeds on |V(H)|. Deleting x splits H - x into a chain of 2-connected
+blocks B_1, ..., B_m joined by cut-vertices c_1, ..., c_{m-1} along the boundary of the new outer
+face. Applying the induction hypothesis within each block B_i between its designated entry and
+exit vertices, concatenating the resulting paths, and prepending e yields a path P from x to y
+whose bridges inherit the attachment bounds (<= 3 in general, and <= 2 when containing an edge
+of C).
+
+To deduce Hamiltonicity of a 4-vertex-connected plane graph G (so |V(G)| >= 5), choose an edge
+e_0 = xy on the outer face cycle C_0 of G and let e = xz be the other edge of C_0 incident to x.
+Set H = G - e_0. Since G is 4-connected and simple, H is 3-connected (in particular 2-connected)
+and its outer face boundary C is the symmetric difference of C_0 with the second face incident to
+e_0, so C is a cycle of length at least 4 containing x, z, y and the edge e = xz. Applying the
+Tutte-path theorem to H yields a path P in H from x to y using e. Because e_0 = xy has both ends
+on P, the P-bridges of H and of G have the same vertex sets and attachment sets. Suppose for
+contradiction that some vertex u lies outside V(P). If |V(P)| >= 4, the P-bridge containing u has
+an attachment set S on P of size |S| <= 3 < |V(P)|, separating u from V(P) \\ S in G and
+contradicting 4-connectivity. If |V(P)| = 3, then P = x-z-y, so any vertex w in V(C) \\ {x, y, z}
+lies in a P-bridge containing an edge of C; its attachment set S' on P has size |S'| <= 2 < 3,
+separating w from P \\ S' in G, again contradicting 4-connectivity. Therefore V(P) = V(G), and
+closing P with the edge e_0 = xy produces a Hamiltonian cycle in G.
+"""
