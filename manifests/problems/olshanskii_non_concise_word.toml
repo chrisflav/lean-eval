@@ -1,0 +1,39 @@
+id = "olshanskii_non_concise_word"
+title = "Ol'shanskii's Non-Concise Word Theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.GroupTheory.OlshanskiiNonConciseWord"
+holes = ["olshanskii_non_concise_word"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "A. Yu. Ol'shanskii, \"Varieties in which all finite groups are abelian\", Mat. Sb. (N.S.) 126(168) (1985), no. 1, 59–82 (English transl. Math. USSR-Sb. 54 (1986), no. 1, 57–80, Theorem 1, doi:10.1070/SM1986v054n01ABEH002960); A. Yu. Ol'shanskii, Geometry of Defining Relations in Groups, Mathematics and Its Applications (Soviet Series), vol. 70, Kluwer Academic Publishers, 1991, Theorem 39.7, doi:10.1007/978-94-011-3618-1."
+notes = """
+Formalizes Ol'shanskii's counterexample to Philip Hall's conciseness conjecture using Mathlib's
+`FreeGroup`, `Subgroup.closure`, `commutatorElement`, `Finset`, and `Infinite`. Five concise
+local definitions define the set of word values (`wordValues`), the verbal subgroup
+(`verbalSubgroup`), Ol'shanskii's periodic sign sequence (`olshanskiiEps`), the auxiliary
+commutator-power word (`olshanskiiVWord`), and Ol'shanskii's two-variable word
+(`olshanskiiWord`). Because `h ≡ 1 (mod 10)` implies that the signs `ε_i` sum to `1` over
+`0 ≤ i < h`, the word collapses to the simple commutator `⁅x, y⁆` in every metabelian group
+(and hence forces every finite group satisfying `w_{d,n,h} = 1` to be abelian), ensuring that
+the constructed group `G` cannot be metabelian, finite, or even residually finite.
+"""
+informal_solution = """
+Fix sufficiently large parameters `d ≥ 1`, `n ≥ 1`, and `h > 50000` with `h ≡ 1 (mod 10)`.
+Using Ol'shanskii's method of graded presentations and van Kampen diagrams (Chapters 9 and 11
+of *Geometry of Defining Relations in Groups*, Theorem 39.7), construct an inductive sequence of
+quotients of a free group on generators `a, b, c` in which `c` is forced to be central of
+infinite order. At each rank `i`, one enumerates pairs of words `(X, Y)` whose images do not
+commute modulo earlier relations and adjoins defining relations identifying `w_{d,n,h}(X, Y)`
+with either `1` or `c` (specifically, setting `w_{d,n,h}(a, b) = c` at the base step and
+adjoining small-cancellation relations so that every evaluation `w_{d,n,h}(X, Y)` in the direct
+limit group `G` equals `1` or `c`). The choice of `v(x, y) = [[x^d, y^d]^d, [y^d, x^{-d}]^d]`,
+the strictly increasing exponents `n + i`, and the 10-periodic sign pattern `ε_i` ensure that
+the defining relators satisfy the graded small-cancellation and asphericity conditions needed
+to control van Kampen diagrams over the presentation. Consequently, `c` retains infinite order
+in the limit group `G`, so `w_{d,n,h}(G) = ⟨c⟩ ≅ ℤ` is infinite while the set of values of
+`w_{d,n,h}` in `G` is exactly `{1, c}`.
+"""
