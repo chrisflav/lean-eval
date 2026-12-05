@@ -1,0 +1,64 @@
+id = "shen_weierstrass_graph_dimension"
+title = "Hausdorff Dimension of the Classical Weierstrass Cosine Graph"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.MeasureTheory.ShenWeierstrassGraphDimension"
+holes = ["shen_dimH_graph_weierstrassCos"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "W. Shen, 'Hausdorff dimension of the graphs of the classical Weierstrass functions', Math. Z. 289 (2018), no. 1–2, 223–266, https://doi.org/10.1007/s00209-017-1949-1 (arXiv:1505.03986)."
+notes = """
+Standalone LeanEval formalization of Weixiao Shen's 2018 theorem establishing the exact Hausdorff
+dimension 2 + log(lam) / log(b) for the graph of the classical Weierstrass cosine function
+W_{lam, b}(x) = ∑_{k=0}^∞ lam^k cos(2π b^k x) over [0, 1], for every integer b ≥ 2 and every real
+lam with b⁻¹ < lam < 1.
+
+The statement uses Mathlib's canonical Hausdorff dimension `dimH`, `ENNReal.ofReal`, `Real.log`,
+`Real.cos`, `Real.pi`, `Set.Icc`, and `tsum`, together with a single one-line local definition
+`weierstrassCos` (neither Mathlib nor TauCeti defines the classical Weierstrass cosine function).
+Under the hypotheses `2 ≤ b`, `b⁻¹ < lam`, and `lam < 1`, we have `0 < lam < 1` (so the series
+converges uniformly and absolutely on `ℝ` and `tsum` does not hit any default value),
+`Real.log b > 0` (so there is no division by zero), and `1 < 2 + Real.log lam / Real.log b < 2`
+(so `ENNReal.ofReal` does not truncate). The product space `ℝ × ℝ` carries the sup-norm metric,
+which is bi-Lipschitz equivalent to the Euclidean metric on `ℝ²` and therefore preserves `dimH`.
+By 1-periodicity of `weierstrassCos lam b` and countable stability of Hausdorff dimension, the graph
+over `[0, 1]` has the same Hausdorff dimension as the graph over `ℝ` or any nondegenerate interval.
+"""
+informal_solution = """
+Let b ≥ 2 be an integer, b⁻¹ < lam < 1, γ = -log(lam) / log(b) ∈ (0, 1), and
+D = 2 - γ = 2 + log(lam) / log(b) ∈ (1, 2).
+
+1. Upper bound (dimH Γ ≤ D). Splitting the difference W_{lam, b}(x) - W_{lam, b}(y) at the index N
+   satisfying b^{-(N+1)} ≤ |x - y| < b^{-N} (using the mean value bound |cos u - cos v| ≤ |u - v|
+   for k < N and |cos u - cos v| ≤ 2 for k ≥ N) shows that W_{lam, b} is globally γ-Hölder
+   continuous. Covering [0, 1] by b^N intervals of length b^{-N}, the oscillation of W_{lam, b} on
+   each interval is O(b^{-γN}) = O(lam^N), so the graph over each subinterval is covered by
+   O((b · lam)^N) squares of side b^{-N}. Summing (b^{-N})^D over the O(b^N · (b · lam)^N) squares
+   gives O((b^{2 - D} · lam)^N) = O(1), showing finite D-dimensional Hausdorff measure and hence
+   dimH Γ ≤ D.
+
+2. Dynamical reduction and Ledrappier's dimension criterion. Because W_{lam, b} satisfies the
+   functional equation W_{lam, b}(x) = cos(2πx) + lam · W_{lam, b}(b x), its graph Γ over ℝ/ℤ is the
+   repeller of the expanding skew-product F(x, y) = (b x mod 1, lam⁻¹ (y - cos(2πx))). Passing to
+   the natural extension / invertible baker-type transformation, the lift μ of Lebesgue measure on
+   [0, 1] to Γ is an ergodic invariant probability measure whose strong unstable manifolds have
+   slopes governed by the solenoidal attractor of the 2D skew-product
+   T(x, y) = (b x mod 1, (lam · b)⁻¹ y + φ'(x)), where φ(x) = cos(2πx) and (lam · b)⁻¹ ∈ (b⁻¹, 1).
+   By Ledrappier's theorem (1992) and its refinements (Barański–Bárány–Romanowska 2014; Keller
+   2017), if the SRB measure ν of this solenoidal attractor is absolutely continuous with respect to
+   2D Lebesgue measure (or has fiber dimension 1), then dimH(μ) = D, which implies dimH(Γ) ≥ D.
+
+3. Absolute continuity via quantitative transversality (Shen 2018). Adapting and strengthening
+   Tsujii's (2001) transversality method for fat solenoidal attractors, Shen establishes an L² /
+   Sobolev energy criterion showing that if the SRB measure ν fails to have an L² density, then the
+   unstable graphs associated to distinct inverse branches of x ↦ b x mod 1 must exhibit persistent
+   approximate coincidences across arbitrarily long scales ("telescoping" non-transversality). For
+   the specific trigonometric function φ(x) = cos(2πx), Shen uses explicit algebraic and
+   Fourier-analytic telescoping estimates on trigonometric polynomials to rule out such
+   non-transversal degeneracies for every integer b ≥ 2 and every lam ∈ (b⁻¹, 1). Hence ν is
+   absolutely continuous for all b ≥ 2 and b⁻¹ < lam < 1, yielding dimH(Γ) ≥ D and therefore
+   dimH(Γ) = 2 + log(lam) / log(b).
+"""
