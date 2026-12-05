@@ -1,0 +1,47 @@
+id = "garcia_tafazolian_cartier_criterion"
+title = "Garcia–Tafazolian Cartier Criterion for Maximal and Minimal Curves"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.FieldTheory.GarciaTafazolianCartier"
+holes = ["garciaTafazolian_regularCartierIterate_eq_zero"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "A. Garcia and S. Tafazolian, Certain maximal curves and Cartier operators, Acta Arithmetica 135 (2008), no. 3, 199–218, Theorem 3.3, doi:10.4064/aa135-3-1"
+notes = """
+Formalizes Theorem 3.3 of Garcia–Tafazolian (2008) in the language of algebraic function fields of
+one variable using TauCeti's canonical definitions of algebraic function fields (`IsFunctionField`),
+places and their degrees (`Place`, `Place.degree`), genus (`genus`), constant-field composita
+(`constantCompositum`), repartition spaces (`repartitionSpace`), and regular Weil differentials
+(`weilDifferentialFiltration 0`).
+
+Local helper definitions construct the intrinsic regular Cartier operator `regularCartier` on global
+regular Weil differentials `Ω_F(0)` (as the `(frobeniusEquiv k p).symm`-semilinear transpose of the
+entrywise `p`-th power map `repartitionFrobenius` on the repartition space `A_F`), its iterates
+`regularCartierIterate` (`C ^ r`), and the Hasse–Weil maximality and minimality predicates
+`IsHasseWeilMaximal` and `IsHasseWeilMinimal`.
+"""
+informal_solution = """
+Let `X` be the smooth projective geometrically integral curve over `k = 𝔽_{p^{2n}}` with function
+field `F / k`, and let `J = Jac(X)` be its Jacobian variety of dimension `g = genus(F / k)`. By the
+Lefschetz trace formula / Weil conjectures, the number of `k`-rational points of `X` equals
+`p^{2n} + 1 - ∑_{i=1}^{2g} α_i`, where `α_1, ..., α_{2g}` are the eigenvalues of the
+`p^{2n}`-Frobenius endomorphism `Φ = π_{p^{2n}}` acting on the `ℓ`-adic Tate module of `J`, each
+satisfying `|α_i| = p^n`.
+
+If `F / k` is Hasse–Weil maximal (respectively, minimal), then `∑ α_i = -2 g p^n` (respectively,
+`+2 g p^n`), which forces `α_i = -p^n` (respectively, `+p^n`) for all `i`. By positivity of the
+Rosati involution on `End(J)` (evaluating the Rosati trace of `(Φ ± p^n)(Φ ± p^n)^†`), it follows
+that `Φ = ∓ [p^n]` as endomorphisms of `J`.
+
+Over an algebraic closure `k̄` of `k` (or any perfect algebraic constant extension `kbar / k`),
+multiplication by `p^n` factors as `V^n ∘ F^n` while `Φ` factors as `F^{(p^n), n} ∘ F^n`, where
+`F` and `V` denote the relative `p`-Frobenius and Verschiebung isogenies. Cancelling the surjective
+isogeny `F^n` on the right yields `F^{(p^n), n} = ∓ V^n` as morphisms `J^{(p^n)} → J`. Taking the
+induced pullback maps on global regular 1-forms `H^0(J, Ω^1) ≅ H^0(X, Ω^1) ≅ Ω_{Fbar}(0)` (equivalently,
+Serre dual to the action on `H^1(X, 𝒪_X) ≅ A_{Fbar} / (A_{Fbar}(0) + Fbar)`): for `n ≥ 1`,
+`F^{(p^n), n}` induces `0` on 1-forms, whereas `V^n` induces the `n`-th iterate `C^n` of the
+Cartier operator. Hence `C^n = 0` on `Ω_{Fbar}(0)`.
+"""
