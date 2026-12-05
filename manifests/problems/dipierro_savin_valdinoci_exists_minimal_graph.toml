@@ -1,0 +1,55 @@
+id = "dipierro_savin_valdinoci_exists_minimal_graph"
+title = "Existence and Interior C^{1,α} Regularity of 2D Nonlocal Minimal Graphs"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Geometry.DipierroSavinValdinociExistsMinimalGraph"
+holes = ["dipierro_savin_valdinoci_exists_minimal_graph"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "S. Dipierro, O. Savin, and E. Valdinoci, Graph properties for nonlocal minimal surfaces, Calc. Var. Partial Differential Equations 55 (2016), Art. 86, Theorem 1.1, DOI 10.1007/s00526-016-1020-9; L. Lombardini, Approximation of sets of finite fractional perimeter by smooth sets and comparison of local and global s-minimal surfaces, Interfaces Free Bound. 20 (2018), Theorem 1.9, DOI 10.4171/ifb/402; B. Barrios, A. Figalli, and E. Valdinoci, Bootstrap regularity for integro-differential operators and its application to nonlocal minimal surfaces, Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) 13 (2014), DOI 10.2422/2036-2145.201202_007; X. Cabré and M. Cozzi, A gradient estimate for nonlocal minimal graphs, Duke Math. J. 168 (2019), DOI 10.1215/00127094-2018-0052."
+notes = """
+Formalizes the existence and interior C^{1,α} regularity of two-dimensional locally s-minimal
+graphs in a vertical strip (a, b) × ℝ for s ∈ (0, 1) and arbitrary continuous exterior datum
+v : ℝ → ℝ.
+
+Uses Mathlib's `WithLp 2 (ℝ × ℝ)` with its canonical Euclidean inner product and Haar measure
+`volume`, `ContDiffOn`, `derivWithin`, and `HolderOnWith`, together with concise local
+definitions of the nonlocal s-interaction functional `nonlocalInteraction`, the localized
+fractional s-perimeter `fractionalPerimeter`, fractional s-perimeter minimizers
+`IsFractionalMinimizerOn`, local fractional s-minimality `IsFractionalLocallyMinimal` (needed
+because the global fractional perimeter on the unbounded strip (a, b) × ℝ is infinite), and the
+C^{1,α} predicate `IsC1AlphaOn`.
+"""
+informal_solution = """
+Let 0 < s < 1, a < b, and v : ℝ → ℝ be continuous, and set Ω = (a, b) × ℝ and
+E₀ = {(x, y) ∈ ℝ² | y < v(x)}.
+
+1. Uniform vertical barrier and existence of a locally s-minimal set (Lombardini 2018, Theorem
+   1.9; Dipierro–Savin–Valdinoci 2016): on each truncated rectangle Ω_k = (a, b) × (-k, k), the
+   localized s-perimeter Per_s(·, Ω_k) admits a finite-energy competitor agreeing with E₀ outside
+   Ω_k (since Ω_k is a bounded Lipschitz domain and s ∈ (0, 1)), so by the direct method of the
+   calculus of variations (compactness in L¹_{loc} and lower semicontinuity of Per_s) there exists
+   an s-minimizer E_k in Ω_k with E_k ∖ Ω_k = E₀ ∖ Ω_k. Because v is continuous on ℝ, v is bounded
+   on compact neighborhoods [a - R, b + R] of [a, b]; choosing R large enough that the nonlocal
+   tail contribution from |z - x| ≥ R is strictly smaller than the contribution from
+   [a - 1, a] ∪ [b, b + 1], horizontal half-planes {y < M} and {y < -M} for sufficiently large
+   M = M(a, b, s, v) act as strict upper and lower barriers. Hence E_k satisfies
+   (a, b) × (-∞, -M] ⊆ E_k ⊆ ((a, b) × (-∞, M]) ∪ (E₀ ∖ Ω) uniformly in k, so for k > M the
+   minimizers stabilize and yield a locally s-minimal set E in Ω agreeing with E₀ outside Ω (in
+   particular s-minimal in every bounded open subset K ⊆ Ω).
+2. Graphicality and interior continuity (Dipierro–Savin–Valdinoci 2016, Theorem 1.1): sliding
+   vertical translates E + t e₂ from above and below and applying the strong maximum principle
+   for the fractional mean curvature shows that E ∩ Ω is the subgraph {(x, y) | x ∈ (a, b),
+   y < u(x)} of a function u : (a, b) → ℝ, extended by v outside (a, b), and u is continuous
+   (in fact uniformly continuous) on (a, b), even though u may jump at a and b due to stickiness.
+3. Interior smoothness and C^{1,α} regularity (Savin–Valdinoci 2013; Barrios–Figalli–Valdinoci
+   2014; Cabré–Cozzi 2019): by the interior gradient estimate of Cabré–Cozzi for nonlocal minimal
+   graphs (or, in dimension 2, the classification of 2D s-minimal cones together with the
+   flatness-implies-C^{1,α} regularity of Caffarelli–Roquejoffre–Savin 2010), the boundary of E
+   in (a, b) × ℝ is locally C^{1,α} and hence by the bootstrap regularity of
+   Barrios–Figalli–Valdinoci 2014 is C^∞ in (a, b). In particular u is C^1 on (a, b) and C^{1,α}
+   on every compact subinterval [d₁, d₂] ⊆ (a, b) for all α ∈ (0, 1).
+"""
