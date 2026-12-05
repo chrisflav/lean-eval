@@ -1,0 +1,72 @@
+id = "larsen_shalev_odd_power_profinite"
+title = "Larsen–Shalev odd-power profinite word-measure theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.GroupTheory.LarsenShalevOddPowerProfinite"
+holes = ["larsen_shalev_odd_power_profinite"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "M. Larsen and A. Shalev, Words, Hausdorff dimension and randomly free groups, Mathematische Annalen 371 (2018), no. 3–4, 1409–1427, Theorem 1.10, https://doi.org/10.1007/s00208-017-1635-y (arXiv:1706.08226)."
+notes = """
+If G is a profinite group and n is an odd natural number such that the set {x ∈ G | x^n = 1}
+has positive normalized Haar measure, then G is virtually pro-solvable.
+
+This is the fixed odd-exponent form of Larsen–Shalev (2018), Theorem 1.10(ii), which states
+that a profinite group in which the set of elements of finite odd order has positive Haar
+measure admits a pro-solvable open normal subgroup. The two formulations are mathematically
+equivalent: by countable subadditivity, the set of finite odd-order elements
+⋃_{n odd} {x ∈ G | x^n = 1} has positive Haar measure if and only if {x ∈ G | x^n = 1} has
+positive Haar measure for some odd n; likewise, in a profinite group, an open pro-solvable
+subgroup contains an open normal pro-solvable subgroup via its normal core.
+
+The formalization uses TauCeti's normalized Haar probability measure `TauCeti.haarProb` and
+pro-C predicate `TauCeti.IsProC` specialized to `TauCeti.finiteGroupClassSolvable`, together
+with a single local definition `IsVirtuallyProSolvable` asserting the existence of an open
+pro-solvable subgroup. The unbundled profinite group hypotheses `[Group G] [TopologicalSpace G]
+[IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G]` imply Hausdorffness
+and local compactness automatically via Mathlib's `TotallyDisconnectedSpace.t1Space` and
+`IsTopologicalGroup.regularSpace`.
+"""
+informal_solution = """
+The theorem follows from the quantitative finite-group bound of Larsen and Shalev
+(Math. Ann. 371 (2018), Theorem 1.10(i)): for every odd integer n and every ε > 0, there
+exists M = M(n, ε) such that every finite group Q satisfying |{x ∈ Q | x^n = 1}| / |Q| ≥ ε
+(indeed, with any fiber probability p_{x^n, Q}(g) ≥ ε) satisfies |Q / Rad(Q)| ≤ M, where
+Rad(Q) denotes the solvable radical of Q.
+
+1. Proof of the finite-group bound (Theorem 1.10(i)):
+   Passing to the quotient Q̄ = Q / Rad(Q) can only increase the proportion of solutions to
+   x^n = 1, so one may assume Rad(Q) = 1. Its generalized Fitting subgroup F*(Q) is a direct
+   product of nonabelian finite simple groups, and Q embeds into Aut(F*(Q)).
+   - Bounding nonabelian composition factor orders: by Larsen–Shalev's Theorem 1.8 and
+     Proposition 1.9 (proved via the Classification of Finite Simple Groups and word-map
+     fiber estimates on finite simple groups of Lie type and alternating groups), if Q
+     possessed a nonabelian composition factor T of sufficiently large order |T| ≥ f(n, ε),
+     then Q would have a quotient K with T^k ≤ K ≤ Aut(T^k) and |T^k| ≥ |K|^{1 - δ} in which
+     every fiber of x ↦ x^n has probability at most |T^k|^{-η} < ε, a contradiction.
+   - Bounding |Q / Rad(Q)|: by the Feit–Thompson odd-order theorem, every nonabelian finite
+     simple group T has even order and thus contains an involution, so x^n = 1 fails on at
+     least one element of T (giving p_{x^n, T}(1) < 1). With all nonabelian composition
+     factors of bounded size, the fiber probability of x ↦ x^n decays to 0 as the number of
+     nonabelian composition factors grows (using wreath-product and socle-tower reductions
+     for finite groups with trivial solvable radical), forcing |Q / Rad(Q)| ≤ M(n, ε).
+
+2. Deduction for an arbitrary profinite group G:
+   Let μ = haarProb G and ε = μ({x ∈ G | x^n = 1}) > 0. For every open normal subgroup
+   N ◁_o G, the continuous quotient map π_N : G → G / N pushes μ forward to the uniform
+   probability measure on the finite group G / N and maps {x ∈ G | x^n = 1} into
+   {y ∈ G / N | y^n = 1}, whence |{y ∈ G / N | y^n = 1}| / |G / N| ≥ ε.
+   By Theorem 1.10(i), the open normal subgroup R_N = π_N⁻¹(Rad(G / N)) of G satisfies
+   [G : R_N] = |(G / N) / Rad(G / N)| ≤ M(n, ε), and R_N / N ≅ Rad(G / N) is solvable.
+   Whenever N₁ ≤ N₂, the canonical surjection G / N₁ ↠ G / N₂ carries Rad(G / N₁) into
+   Rad(G / N₂), so R_{N₁} ≤ R_{N₂}; hence {R_N} is downward directed. Choose N₀ maximizing
+   the bounded index [G : R_{N₀}] ≤ M(n, ε). For every open normal subgroup N of G,
+   R_{N₀ ∩ N} ≤ R_{N₀} has index at most [G : R_{N₀}], forcing R_{N₀} = R_{N₀ ∩ N} ≤ R_N.
+   Setting U = R_{N₀} yields an open normal subgroup of G. Every open normal subgroup V of U
+   contains U ∩ N for some open normal subgroup N ◁_o G; since U / (U ∩ N) ≅ UN / N ≤ R_N / N
+   ≅ Rad(G / N) is finite and solvable, its quotient U / V is finite and solvable. Thus U is
+   pro-solvable and G is virtually pro-solvable.
+"""
