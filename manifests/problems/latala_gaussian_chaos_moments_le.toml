@@ -1,0 +1,33 @@
+id = "latala_gaussian_chaos_moments_le"
+title = "Latała's Gaussian chaos moment inequality"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Probability.LatalaGaussianChaosMoments"
+holes = ["latala_gaussian_chaos_moments_le"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "R. Latała, 'Estimates of moments and tails of Gaussian chaoses', The Annals of Probability 34(6) (2006), 2315–2331, Theorem 1, DOI: 10.1214/009117906000000421 (see also S. Boucheron, G. Lugosi, and P. Massart, Concentration Inequalities: A Nonasymptotic Theory of Independence, Oxford University Press, 2013, ISBN 978-0-19-953525-5, DOI: 10.1093/acprof:oso/9780199535255.001.0001)."
+notes = """
+Formalizes the upper-bound direction of Theorem 1 of Rafał Latała (2006): for every order `q ≥ 2`, there exists a constant `L_q > 0` depending only on `q` such that for any shape `n : Fin q → ℕ`, any order-`q` real tensor `a : TensorCoord n → ℝ`, and any `p ≥ 2`, the decoupled Gaussian chaos `∑ i, a i * ∏ r, g r (i r)` under independent standard Gaussian vectors `g r ~ N(0, I_{n r})` lies in `L^p` and satisfies `‖decoupledGaussianChaos a‖_{L^p} ≤ L_q * ∑ P, p ^ (|P| / 2) * tensorPartitionNorm a P`, where the sum ranges over all set partitions `P` of `Fin q`.
+
+Reuses canonical Mathlib definitions:
+- `ProbabilityTheory.gaussianReal 0 1` and `MeasureTheory.Measure.pi` for independent standard Gaussian vectors;
+- `MeasureTheory.MemLp` and `MeasureTheory.eLpNorm` for `L^p` integrability and `L^p` seminorms (requiring `MemLp` prevents the `⊤.toReal = 0` totalization trap);
+- `Finpartition (Finset.univ : Finset (Fin q))` for set partitions of `{0, ..., q - 1}`.
+
+Defines concise local helpers matching Latała's tensor notation:
+- `TensorCoord n` and `BlockCoord n I`: multi-index types `∏_{r : Fin q} Fin (n r)` and `∏_{r ∈ I} Fin (n r)`;
+- `tensorBlockRestrict I i`: restriction of a tensor multi-index to a block `I`;
+- `tensorPartitionNorm a P`: supremum of `∑ i, a i * ∏ I ∈ P, x I (i|_I)` over block-indexed Euclidean unit balls `{x | ∀ I, ∑ j, (x I j)^2 ≤ 1}` (always nonempty and bounded above in `ℝ`, avoiding `sSup` default-value traps);
+- `decoupledGaussianChaos a g`: multilinear form `∑ i, a i * ∏ r, g r (i r)`.
+"""
+informal_solution = """
+1. **Induction on the chaos order `q` and conditioning on the last Gaussian vector**: Let `S = ∑_{i_1, ..., i_q} a_{i_1, ..., i_q} g^{(1)}_{i_1} ⋯ g^{(q)}_{i_q}`. For `q = 2`, the decoupled quadratic form `⟨g^{(1)}, A g^{(2)}⟩` is conditionally centered Gaussian given `g^{(2)}` with variance `‖A g^{(2)}‖_2^2`; applying Gaussian concentration (or Hanson–Wright / Borell–TIS) to `‖A g^{(2)}‖_2` bounds `‖S‖_{L^p} ≤ L_2 (√p ‖A‖_HS + p ‖A‖_op)`, matching the two partitions of `{1, 2}`.
+
+2. **Reduction to Gaussian process suprema (Latała 2006)**: For general `q ≥ 2`, conditionally on `(g^{(1)}, ..., g^{(q-1)})`, `S` is centered Gaussian with variance `‖B(g^{(1)}, ..., g^{(q-1)})‖_2^2`, where `B` is an order-`(q-1)` vector-valued Gaussian chaos taking values in `ℝ^{n_q}`. Hence `‖S‖_{L^p} ≍ √p ‖sup_{t ∈ B_2^{n_q}} X_t‖_{L^p}`, where `X_t = ∑ a_{i_1,...,i_q} t_{i_q} g^{(1)}_{i_1} ⋯ g^{(q-1)}_{i_{q-1}}`.
+
+3. **Metric entropy / generic chaining decomposition**: Latała constructs an admissible sequence of partitions (generic chaining / majorizing measure tree) on the Euclidean unit ball `B_2^{n_q}` adapted to the family of seminorms induced by lower-order partition norms of slices of `a`. Using Sudakov-type entropy bounds for Gaussian processes and the induction hypothesis for order `q - 1` along increments `X_t - X_s` of the chaining tree, the `L^p` norm of the supremum splits into two types of contributions: terms where the `q`-th coordinate merges into an existing block `I` of a partition `P'` of `{1, ..., q-1}` (contributing `p^{|P'|/2} ‖a‖_P` with `|P| = |P'|`) and terms where `{q}` forms a new singleton block (contributing an extra `√p` factor, i.e. `p^{(|P'|+1)/2} ‖a‖_P`). Summing over all partitions `P` of `{1, ..., q}` completes the induction with a constant `L_q` depending only on `q`.
+"""
