@@ -1,0 +1,28 @@
+id = "eskin_non_abelian_radon_uniqueness"
+title = "Eskin's planar non-Abelian Radon transform uniqueness theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.EskinNonAbelianRadonUniqueness"
+holes = ["eskin_planar_nonAbelianRadonTransform_gaugeUnique"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "G. Eskin, \"On non-abelian Radon transform\", Russian Journal of Mathematical Physics 11 (2004), no. 4, 391–408, arXiv:math/0403447 (DOI: 10.48550/arXiv.math/0403447)."
+notes = """
+Formalizes Gregory Eskin's global uniqueness theorem (2004) for the planar non-Abelian Radon transform of smooth, compactly supported connection-plus-Higgs triples `(A₁, A₂, A₀)` on `ℝ²` across all matrix ranks `n : ℕ`.
+
+Uses `TauCeti.dysonSeriesLeft` (from `TauCeti.Analysis.ODE.DysonSeries`) together with Mathlib's `Matrix.Norms.L2Operator`, `EuclideanSpace ℝ (Fin 2)`, `ContDiff ℝ (⊤ : ℕ∞)`, `HasCompactSupport`, `fderiv`, and `limUnder`. Seven concise local definitions live in the module namespace: `rayPropagator`, `rayFundamentalMatrix`, `nonAbelianRadonTransform`, `planarConnectionHiggsPotential`, `planarNonAbelianRadonTransform`, `IsIntertwiningPlanarGauge`, and `IsPlanarGaugeEquivalent`. Note that for real-valued matrix fields, any smooth compactly trivialized complex `GLₙ(ℂ)` gauge transformation intertwining the triples automatically satisfies `g(x) = Σ_B(x, ξ) Σ_A(x, ξ)⁻¹` along unit directions `ξ` and is therefore real-valued (`GLₙ(ℝ)`).
+"""
+informal_solution = """
+Let `(A₁, A₂, A₀)` and `(B₁, B₂, B₀)` be smooth compactly supported `Mₙ(ℝ)`-valued triples on `ℝ²` supported inside a ball `B_R`, with identical scattering matrices `S(A)(x, ξ) = S(B)(x, ξ)` for all `x ∈ ℝ²` and `ξ ∈ S¹`.
+
+1. **Incoming fundamental matrices and gauge characterization**: Along each oriented line `s ↦ x + s ξ` (`‖ξ‖ = 1`), the incoming fundamental matrix `Σ_A(x + s ξ, ξ)` solves the linear matrix ODE `(d/ds) U(s) = (ξ₁ A₁ + ξ₂ A₂ + A₀)(x + s ξ) U(s)` with `U(s) = Iₙ` for `s ≪ 0` and `U(s) = S(A)(x, ξ)` for `s ≫ 0`. Under `S(A) = S(B)`, the quotient `W(x, ξ) := Σ_B(x, ξ) Σ_A(x, ξ)⁻¹` equals `Iₙ` for `‖x‖ ≥ R` and satisfies the transport equation `(ξ · ∇_x) W = B(x, ξ) W - W A(x, ξ)`. Proving gauge equivalence reduces to showing that `W(x, ξ)` is independent of `ξ ∈ S¹`, since setting `g(x) := W(x, ξ)` immediately yields `g ∈ C^∞(ℝ²; GLₙ(ℝ))`, `g(x) = Iₙ` for `‖x‖ ≥ R`, and the intertwining equations `B_j = g A_j g⁻¹ + (∂_j g) g⁻¹` (`j = 1, 2`) and `B₀ = g A₀ g⁻¹`.
+
+2. **Complexification and meromorphic integrating factors**: Parametrize `ξ(θ) = (cos θ, sin θ) ∈ S¹` by `ζ = e^{iθ} ∈ ∂𝔻 ⊂ ℂ`. The directional derivative `ξ · ∇_x` becomes `ζ ∂_z + ζ⁻¹ ∂_z̄` in complex coordinates `z = x₁ + i x₂`, while `A(x, ξ) = ζ A_z(x) + ζ⁻¹ A_z̄(x) + A₀(x)`. Eskin constructs matrix-valued solutions `U_+(x, ζ)` and `U_-(x, ζ)` to the complexified transport equation that extend meromorphically in `ζ` to `{|ζ| < 1}` and `{|ζ| > 1}` respectively (with `U_± → Iₙ` as `|x| → ∞`), by reducing to a Beltrami-type `∂̄_z` / `∂_z` integral equation via the Cauchy–Pompeiu operator and applying analytic Fredholm theory.
+
+3. **Eliminating poles via Birkhoff / Gohberg–Krein factorization**: Because the potentials have compact support, the exceptional sets of poles of `U_±` are finite (and can be handled parametrically in `x`). Using a parametric Gohberg–Krein / Birkhoff factorization of holomorphic matrix-valued loops on `S¹` (as in Eskin 2004, building on Eskin–Ralston), one modifies `U_±(x, ζ)` by holomorphic-in-`ζ` matrix factors independent of `x` (or depending on the line coordinate) to remove all poles in `{|ζ| ≤ 1}` and `{|ζ| ≥ 1}` while preserving invertibility and the boundary jump on `|ζ| = 1`.
+
+4. **Holomorphic gluing and Liouville collapse**: Because `S(A) = S(B)`, the transition matrices relating `Σ_A` and `Σ_B` to the modified `U_±` coincide on `|ζ| = 1`, so `W(x, ζ) = Σ_B(x, ζ) Σ_A(x, ζ)⁻¹` extends from `|ζ| = 1` to a bounded holomorphic `GLₙ(ℂ)`-valued function on the entire Riemann sphere `ℙ¹ = ℂ ∪ {∞}`. By Liouville's theorem, `W(x, ζ) = g(x)` is independent of `ζ` (hence independent of `ξ ∈ S¹`). Evaluating on any real unit vector `ξ ∈ S¹` gives `g(x) = Σ_B(x, ξ) Σ_A(x, ξ)⁻¹ ∈ GLₙ(ℝ)`, which is smooth, equals `Iₙ` for `‖x‖ ≥ R`, and intertwines `(A₁, A₂, A₀)` with `(B₁, B₂, B₀)`.
+"""
