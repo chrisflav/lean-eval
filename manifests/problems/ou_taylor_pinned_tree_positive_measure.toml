@@ -1,0 +1,71 @@
+id = "ou_taylor_pinned_tree_positive_measure"
+title = "Ou–Taylor Pinned Tree Edge-Length Positive Measure Theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.MeasureTheory.OuTaylorPinnedTree"
+holes = ["ou_taylor_pinned_tree_positive_measure"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Y. Ou and K. Taylor, 'Finite point configurations and the regular value theorem in a fractal setting', Indiana Univ. Math. J. 71 (2022), no. 4, 1707–1761, https://doi.org/10.1512/iumj.2022.71.9054 (arXiv:2005.12233); k = 1 base case: L. Guth, A. Iosevich, Y. Ou, and H. Wang, 'On Falconer's distance set problem in the plane', Invent. Math. 219 (2020), 779–830, https://doi.org/10.1007/s00222-019-00917-x (arXiv:1808.09346)."
+notes = """
+Standalone LeanEval formalization of the planar pinned-tree edge-length positive-measure threshold
+theorem (dim_H(A) > 5/4): Theorem 1.1 of Ou and Taylor (2022) establishes the result for all
+finite trees with k ≥ 2 edges (in fact yielding a single pin x ∈ A simultaneously for all finite
+trees, whereas the formalized statement fixes T and v first), while the k = 1 base case is the
+pinned distance theorem of Guth, Iosevich, Ou, and Wang (2020).
+
+The statement uses Mathlib's canonical `EuclideanSpace ℝ (Fin 2)`, `SimpleGraph`,
+`SimpleGraph.IsTree`, `SimpleGraph.edgeFinset`, `IsCompact`, Hausdorff dimension `dimH`,
+`ENNReal.ofReal`, and product Lebesgue measure `MeasureTheory.volume` on `T.edgeFinset → ℝ`
+(which is the canonical k-dimensional Lebesgue measure for `k = T.edgeFinset.card`). Two short
+local definitions (`edgeLengthMap` and `pinnedTreeEdgeLengthSet`) express the Euclidean
+edge-length vector of a vertex map `ψ : V → EuclideanSpace ℝ (Fin 2)` and the set of edge-length
+vectors of injective realizations `ψ : V ↪ EuclideanSpace ℝ (Fin 2)` in `A` pinning `v` to `x`.
+Since `A` is compact, the space of injective realizations pinning `v` to `x` is an open subset of
+a compact metrizable space (hence σ-compact), and `edgeLengthMap T` is continuous, so
+`pinnedTreeEdgeLengthSet T v x A` is σ-compact and Borel measurable. The hypothesis
+`1 ≤ T.edgeFinset.card` rules out the degenerate 0-edge tree (where `T.edgeFinset → ℝ` is
+0-dimensional with unit volume).
+"""
+informal_solution = """
+Let T be a finite tree with k ≥ 1 edges and root vertex v, and let A ⊂ ℝ² be compact with
+dim_H(A) > 5/4.
+
+1. Frostman measures and spatial separation. Choose s with 5/4 < s < dim_H(A). By Frostman's
+   lemma, A supports a Borel probability measure μ satisfying the Frostman condition
+   μ(B(x, r)) ≤ C r^s for all x ∈ ℝ² and r > 0. Restricting μ to |V| = k + 1 pairwise disjoint
+   closed balls of positive μ-measure at positive pairwise separation yields Frostman probability
+   measures μ_w (w ∈ V) supported on pairwise disjoint compact subsets A_w ⊆ A; any realization
+   ψ with ψ(w) ∈ A_w is automatically injective and keeps all edge lengths bounded away from 0.
+
+2. Configuration measure and inductive tree pruning. Define the pinned configuration pushforward
+   measure ν_x on ℝ^{E(T)} (for x ∈ A_v) as the image of ∏_{w ≠ v} μ_w under the edge-length map
+   ψ ↦ (|ψ(a) - ψ(b)|)_{{a,b} ∈ E(T)} with ψ(v) = x. By the Lebesgue differentiation / L² density
+   criterion, to show that the support of ν_x (which is contained in the pinned tree edge-length
+   set) has positive k-dimensional Lebesgue measure for μ_v-almost every x ∈ A_v, it suffices to
+   establish that ν_x ∈ L²(ℝ^{E(T)}) in expectation over x (after replacing μ by a suitable good
+   part μ_g with positive measure).
+
+3. Guth–Iosevich–Ou–Wang (GIOW) decoupling and radial projection estimates. Following the
+   good/bad tube decomposition of Guth–Iosevich–Ou–Wang (2020) for the pinned distance problem
+   (the k = 1 base case), for any pair of separated s-dimensional Frostman measures μ_1, μ_2 in
+   ℝ² with s > 5/4, one extracts a good piece μ_{1,g} (via Orponen's radial projection theorem
+   and Bourgain–Demeter ℓ² decoupling for the cone) so that the pinned distance measure has
+   bounded L² norm, equivalently controlled L² decay of the Fourier transform of the pushforward
+   on circles.
+
+4. Inductive extension from leaves to general trees (Ou–Taylor 2022). Using the tree structure of
+   T, one peels off leaves one by one toward the root v (or inductively decomposes T at a vertex
+   of degree ≥ 2 into smaller rooted subtrees). At each leaf edge {u, w} (where w is a leaf),
+   conditioning on the position of u reduces the conditional density of the leaf edge length
+   |ψ(u) - ψ(w)| to a pinned distance measure for the pair (μ_u, μ_w). Applying the GIOW good-part
+   L² estimate iteratively across the k edges (via an inductive good-set construction / Fubini
+   factorization of the tree's configuration integral, framed in Ou–Taylor through a fractal
+   regular value theorem and spherical averaging / FIO L² bounds) yields a positive-measure set
+   of pins x ∈ A_v for which ν_x is absolutely continuous with respect to k-dimensional Lebesgue
+   measure with L² density. In particular, for any such pin x ∈ A, the pinned tree edge-length
+   set has positive k-dimensional Lebesgue measure.
+"""
