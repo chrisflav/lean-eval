@@ -1,0 +1,31 @@
+id = "dehornoy_braid_left_orderable"
+title = "Dehornoy's left-orderability theorem for braid groups"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.GroupTheory.DehornoyBraidLeftOrderable"
+holes = ["dehornoy_braid_left_orderable"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "P. Dehornoy, *Braid groups and left distributive operations*, Trans. Amer. Math. Soc. 345 (1994), no. 1, 115–150 (DOI: 10.1090/S0002-9947-1994-1214782-4); P. Dehornoy, with I. Dynnikov, D. Rolfsen, and B. Wiest, *Ordering Braids*, Mathematical Surveys and Monographs 148, American Mathematical Society (2008) (ISBN: 978-0-8218-4431-1)."
+notes = """
+Formalizes Dehornoy's left-orderability theorem for finite-strand Artin braid groups directly on top of the canonical Tau Ceti and Mathlib definitions:
+- `TauCeti.BraidGroup n` (from `TauCeti.GroupTheory.SpecificGroups.Braid.Basic`): Artin's braid group on `n` strands, defined as the Artin–Tits group of type `A_{n-1}` (`PresentedGroup` with generators `σ_0, …, σ_{n-2}` and the classical commutation and cubic braid relations).
+- `IsLeftOrderable` (local 2-line definition): a group `G` is left-orderable iff there exists `l : LinearOrder G` satisfying `@MulLeftStrictMono G _ l.toLT` (from `Mathlib.Algebra.Order.Monoid.Unbundled.Defs`).
+
+For `n ≤ 2` the result is elementary (`B_0` and `B_1` are trivial, and `B_2 ≃* ℤ`), whereas for `n ≥ 3` the braid group `B_n` is non-abelian and fails to be bi-orderable, so left-orderability is sharp and implies in particular that `B_n` is torsion-free.
+"""
+informal_solution = """
+There are several well-known proofs that Artin's braid group `B_n` is left-orderable (see Dehornoy–Dynnikov–Rolfsen–Wiest, *Ordering Braids*, 2008); every left-invariant linear order corresponds to a positive cone `P ⊂ B_n` closed under multiplication with `1 ∉ P` and `B_n = P ⊔ {1} ⊔ P⁻¹`.
+
+1. **Dehornoy's σ-ordering via self-distributive algebra or handle reduction** (Dehornoy 1994; Fenn–Greene–Rolfsen–Rourke–Wiest 1999; Dehornoy 1997):
+   Call a braid word `σ_i`-positive (resp. `σ_i`-negative) if its generator `σ_i` of smallest index `i` appears only with positive (resp. negative) exponents, and call a braid `b ∈ B_n` `σ`-positive if it admits a `σ_i`-positive word representative for some `i`. The set `P_n` of `σ`-positive braids is manifestly closed under multiplication (the product of two `σ`-positive words is `σ`-positive). The two deep properties are:
+   - *Acyclicity* (`1 ∉ P_n`, equivalently no `σ`-positive word represents the trivial braid): proved originally by Dehornoy (1994) using a faithful action of `B_n` on free left-distributive (LD) algebras, or via Larue's lemma on the Artin automorphism action of `B_n` on the free group `F_n = ⟨x_0, …, x_{n-1}⟩` (showing that a `σ_i`-positive braid fixes `x_0, …, x_{i-1}` while acting nontrivially on `x_i`, hence cannot be the identity), or via curve diagrams / train tracks.
+   - *Comparison* (every nontrivial braid is either `σ`-positive or `σ`-negative): proved by Dehornoy's **handle reduction** algorithm, which iteratively eliminates `σ_i`-handles `σ_i^e w σ_i^{-e}` (where `e ∈ {±1}` and `w` only uses generators of index `> i`) by conjugating each letter of `w` by `σ_i^e` — leaving `σ_k^{±1}` unchanged for `k ≥ i + 2` and replacing each `σ_{i+1}^ε` (`ε ∈ {±1}`) using the braid identity `σ_i^e σ_{i+1}^ε σ_i^{-e} = σ_{i+1}^{-e} σ_i^ε σ_{i+1}^e` — and terminates in finitely many steps at a `σ`-positive, `σ`-negative, or empty word.
+   Together, acyclicity, comparison, and multiplicative closure make `P_n` a left positive cone on `B_n`.
+
+2. **Hyperbolic-geometry / Nielsen–Thurston proof** (Thurston; Short–Wiest 2000):
+   For `n ≤ 1`, `B_n` is trivial and hence trivially left-orderable. For `n ≥ 2`, the `n`-punctured closed disk `D_n` has negative Euler characteristic `χ(D_n) = 1 - n < 0`, and `B_n` is isomorphic to the mapping class group `MCG(D_n, ∂D_n)` of homeomorphisms of `D_n` fixing `∂D_n` pointwise up to isotopy relative to `∂D_n`. Endow `D_n` (retaining its boundary `∂D_n`) with a complete finite-area hyperbolic metric with geodesic boundary `∂D_n` and cusps at the `n` punctures. Its universal cover `D̃_n` embeds isometrically as a convex subset of the hyperbolic plane `ℍ²` bounded by disjoint geodesic lifts of `∂D_n`. Fixing a base lift `L₀ ⊂ ∂D̃_n` of `∂D_n`, every element of `B_n` lifts uniquely to a homeomorphism of `D̃_n` fixing `L₀` pointwise and extends continuously to the ideal boundary of `D̃_n`, inducing (upon interpolating across the boundary gaps corresponding to the remaining lifts of `∂D_n`) an orientation-preserving homeomorphism of the open boundary interval `ℝ` on the `D̃_n` side of `L₀`. This yields a faithful homomorphism `B_n ↪ Homeo⁺(ℝ)`. Since `Homeo⁺(ℝ)` is left-orderable (fix an enumeration `(q_k)` of `ℚ ⊂ ℝ` and order homeomorphisms lexicographically by `(f(q_k))_k`), `B_n` inherits a left-invariant linear order.
+"""
