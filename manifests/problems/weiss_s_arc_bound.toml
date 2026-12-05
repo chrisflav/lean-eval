@@ -1,0 +1,60 @@
+id = "weiss_s_arc_bound"
+title = "Weiss's bound on s-arc-transitive graphs"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.GroupTheory.WeissSArcBound"
+holes = ["weiss_sArc_bound"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Richard Weiss, The nonexistence of 8-transitive graphs, Combinatorica 1(3) (1981), 309-311. DOI: 10.1007/BF02579337. Building on Richard Weiss, Groups with a (B, N)-pair and locally transitive graphs, Nagoya Mathematical Journal 74 (1979), 1-21. DOI: 10.1017/S0027763000018419."
+notes = """
+States Richard Weiss's theorem (1981) on finite `s`-arc-transitive graphs: if `Γ` is a finite
+connected `d`-regular simple graph of valency `d ≥ 3` that is `(G, s)`-arc-transitive for some
+subgroup `G ≤ Aut(Γ)`, then `s ≤ 7`, and if `s = 7` then `d = 3 ^ f + 1` for some `f ≥ 1`.
+
+Uses standard Mathlib definitions (`SimpleGraph`, `SimpleGraph.Connected`,
+`SimpleGraph.LocallyFinite`, `SimpleGraph.IsRegularOfDegree`, `SimpleGraph.Iso` (`≃g`),
+`Subgroup`, `MulAction.IsPretransitive`, and `Finite`), together with four concise local
+definitions in `LeanEval.GroupTheory.WeissSArcBound`: `IsSArc` (non-backtracking walks of length
+`s`), `SArc` (the bundled type of `s`-arcs), `instMulActionIsoSArc` (the induced action of
+`Γ ≃g Γ` on `SArc Γ s`), and `IsGroupSArcTransitive` (`s ≥ 1`, existence of an `s`-arc, and
+transitivity of `G` on vertices and on `s`-arcs).
+
+Both hypotheses `3 ≤ d` and `[Finite V]` are sharp: every cycle `Cₙ` (`n ≥ 3`, `d = 2`) and every
+infinite `d`-regular tree is `s`-arc-transitive for all `s ≥ 1`. Equality `s = 7` is achieved for
+every `d = 3 ^ f + 1` (`f ≥ 1`) by the incidence graph of the split Cayley generalized hexagon of
+`G₂(3^f)`.
+"""
+informal_solution = """
+Let `Γ` be a finite connected `d`-regular simple graph with `d ≥ 3`, and let `G ≤ Aut(Γ)` act
+transitively on vertices and on the `s`-arcs of `Γ`. We may assume `s ≥ 4` (otherwise `s ≤ 7` is
+immediate and `s ≠ 7`). Let `(x, y)` be an adjacent pair of vertices.
+
+1. Local `2`-transitivity and the Thompson–Wielandt theorem: Since `s ≥ 2`, the vertex stabilizer
+   `G_x` acts `2`-transitively on the neighborhood `Γ(x)` of size `d ≥ 3`. Letting `G_x^{[1]}`
+   denote the pointwise stabilizer of `{x} ∪ Γ(x)` and `G_{x,y}^{[1]} = G_x^{[1]} ∩ G_y^{[1]}`,
+   the Thompson–Wielandt theorem (using finiteness, connectedness, and `s ≥ 2`) implies that
+   `G_{x,y}^{[1]}` is a `p`-group for some prime `p` (in fact `G_x^{[1]} ≠ 1` when `s ≥ 4` by a
+   classical theorem of Gardiner).
+
+2. Classification of finite `2`-transitive permutation groups (via CFSG): Using the classification
+   of finite `2`-transitive groups applied to the permutation group `G_x^{Γ(x)}` of degree `d`,
+   Weiss (1981) analyzes each possible socle of `G_x^{Γ(x)}` (affine groups, alternating/symmetric
+   groups, classical projective groups `PSL_n(q)`, rank-1 Lie-type groups `PSU_3(q)`, `Sz(q)`,
+   `Ree(q)`, and sporadic/isolated actions) against the normal `p`-subgroup structure forced by
+   `s ≥ 4` and the pushing-up / amalgam constraints between `G_x` and `G_y`. This eliminates all
+   cases except when `G_x^{Γ(x)}` has a normal subgroup isomorphic to a rank-1 Chevalley group
+   `PSL_2(q)`, `PSU_3(q)`, `Sz(q)`, or `Ree(q)` in its natural `2`-transitive action, with `p`
+   equal to its defining characteristic.
+
+3. Reduction to Weiss's rank-1 Lie-type amalgam classification (Weiss 1979): Applying Weiss's
+   classification of amalgams `(G_x, G_{x,y})` for locally `s`-arc-transitive graphs whose local
+   action contains a rank-1 group of Lie type shows that for `s ≥ 4` only `PSL_2(q)` on `d = q + 1`
+   points occurs, and the maximal arc-transitivity parameter satisfies `s ∈ {4, 5, 7}`
+   corresponding to the amalgams of `PSL_3(q)` (`s = 4`, any prime power `q`), `Sp_4(2^f)`
+   (`s = 5`, `d = 2^f + 1`), and `G_2(3^f)` (`s = 7`, `d = 3^f + 1` with `f ≥ 1`). In particular
+   `s ≤ 7`, and if `s = 7` then `d = 3^f + 1` for some `f ≥ 1`.
+"""
