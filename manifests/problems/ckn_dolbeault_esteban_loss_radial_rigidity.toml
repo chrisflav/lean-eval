@@ -1,0 +1,82 @@
+id = "ckn_dolbeault_esteban_loss_radial_rigidity"
+title = "Caffarelli–Kohn–Nirenberg inequality and Dolbeault–Esteban–Loss radial rigidity"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.CKNDolbeaultEstebanLossRadialRigidity"
+holes = ["ckn_dolbeault_esteban_loss_radial_rigidity"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "L. Caffarelli, R. Kohn, and L. Nirenberg, First order interpolation inequalities with weights, Compositio Math. 53 (1984), no. 3, 259–275, Theorem, p. 259; F. Catrina and Z.-Q. Wang, On the Caffarelli–Kohn–Nirenberg inequalities: sharp constants, existence (and nonexistence), and symmetry of extremal functions, Comm. Pure Appl. Math. 54 (2001), no. 2, 229–258, DOI: 10.1002/1097-0312(200102)54:2<229::AID-CPA4>3.0.CO;2-I; V. Felli and M. Schneider, Perturbation results of critical elliptic equations of Caffarelli–Kohn–Nirenberg type, J. Differential Equations 191 (2003), no. 1, 121–142, DOI: 10.1016/S0022-0396(02)00085-2; J. Dolbeault, M. J. Esteban, and M. Loss, Rigidity versus symmetry breaking via nonlinear flows on cylinders and Euclidean spaces, Invent. Math. 206 (2016), no. 2, 397–440, Theorem 1.1, p. 399, DOI: 10.1007/s00222-016-0656-6."
+notes = """
+Formalizes the Caffarelli–Kohn–Nirenberg (1984) weighted Sobolev inequality together with the
+Dolbeault–Esteban–Loss (2016) optimal radial rigidity theorem above the Felli–Schneider curve
+(2003).
+
+Uses only standard Mathlib infrastructure: `EuclideanSpace ℝ (Fin n)` with its canonical Lebesgue
+measure `volume` (`Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace`), `MeasureTheory.integral` and
+`Integrable` (`Mathlib.MeasureTheory.Integral.Bochner.Basic`), `gradient`
+(`Mathlib.Analysis.Calculus.Gradient.Basic`), `ContDiff` / `ContDiffOn`, `HasCompactSupport` /
+`tsupport` (`Mathlib.Topology.Algebra.Support`), and real powers / square roots
+(`Mathlib.Analysis.SpecialFunctions.Pow.Real`).
+
+Five concise local definitions are introduced:
+- `cknCritExp n a b`: the critical CKN exponent `p = 2 n / (n - 2 + 2 (b - a))`.
+- `felliSchneiderCurve n a`: the Felli–Schneider symmetry-breaking threshold
+  `b_FS(a) = n (n - 2 - 2 a) / (2 √((n - 2 - 2 a)^2 + 4 (n - 1))) + a - (n - 2) / 2`.
+- `cknGradEnergy n a u`: the weighted Dirichlet energy `∫ ‖x‖^(-2 a) ‖∇ u(x)‖^2 dx`.
+- `cknWeightedLpIntegral n a b u`: the weighted `L^p` integral `∫ (‖x‖^(-b) |u(x)|)^p dx`.
+- `IsRadialCKNAdmissible n a b g`: regularity (`ContDiffOn ℝ 1 g (Ioi 0)`) and finite weighted
+  Dirichlet energy and weighted `L^p` integrability of `x ↦ g ‖x‖`.
+
+Strict inequalities `a < b < a + 1` exclude both the weighted Hardy endpoint `b = a + 1` and the
+`a = b > 0` boundary, where no extremal exists (Catrina–Wang, 2001). Because `C_opt` is required
+to be `IsGreatest` over all (including non-radial) `C^1_c(ℝ^n ∖ {0})` test functions and every
+admissible radial profile satisfies the same inequality by cutoff approximation, attaining `C_opt`
+with a strictly positive admissible radial profile `g` for `b_FS(a) ≤ b < a + 1` genuinely
+captures the full Dolbeault–Esteban–Loss radial rigidity theorem.
+"""
+informal_solution = """
+1. Existence and positivity of the optimal CKN constant `C_opt > 0` for `n ≥ 3`, `a < (n - 2) / 2`,
+   `a < b < a + 1`:
+   - By the Caffarelli–Kohn–Nirenberg (1984) inequality (which follows by interpolating between the
+     sharp weighted Hardy inequality at `b = a + 1`, with constant `((n - 2 - 2 a)/2)^2`, and the
+     Sobolev inequality, or via the Emden–Fowler change of variables
+     `u(x) = |x|^{-(n - 2 - 2 a)/2} v(-log |x|, x / |x|)` reducing the problem to a Sobolev
+     inequality on the cylinder `ℝ × S^{n - 1}`), there exists `C > 0` valid for all
+     `u ∈ C^1_c(ℝ^n ∖ {0})`.
+   - Testing with any nontrivial smooth compactly supported function supported away from `0` bounds
+     the set of admissible constants `C` from above, and since the inequality is closed in `C`, the
+     supremum `C_opt` is attained (`IsGreatest`).
+
+2. Radial optimization via Bliss's lemma:
+   - Restricting to radial functions `u(x) = g(|x|)` and passing to logarithmic coordinates
+     `s = -log r` reduces the radial CKN quotient to the one-dimensional Gagliardo–Nirenberg–Sobolev
+     quotient `∫ (|v'(s)|^2 + Λ v(s)^2) ds / (∫ |v(s)|^p ds)^(2/p)` with `Λ = ((n - 2 - 2 a)/2)^2`.
+   - The unique positive radial minimizer (up to scaling and constant multiples) is explicitly
+     `g(r) = (1 + r^δ)^(-2 / (p - 2))` where `δ = (p - 2)(n - 2 - 2 a) / 2 > 0`. Direct radial
+     integration confirms `g ∈ C^∞(0, ∞)`, `g(r) > 0` for `r > 0`, and both weighted integrands are
+     integrable on `ℝ^n` (so `IsRadialCKNAdmissible n a b g` holds and the weighted `L^p` integral
+     is strictly positive).
+
+3. Dolbeault–Esteban–Loss radial rigidity for `b_FS(a) ≤ b < a + 1` (Invent. Math. 206, 2016):
+   - Set effective dimension `d = 2 p / (p - 2)` and radial stretching exponent
+     `α = (p - 2)(n - 2 - 2 a) / 4 > 0`. Under the radial change of variable `s = |x|^α` with
+     `w(s, ω) = u(s^(1/α) ω)`, the CKN inequality transforms into a `d`-dimensional weighted
+     Sobolev inequality with measure `s^{d - 1} ds dω` and anisotropic gradient
+     `D_α w = (α ∂_s w, s^{-1} ∇_{S^{n - 1}} w)`.
+   - Consider the fast diffusion flow associated with the critical exponent `m = 1 - 1/d` and apply
+     the nonlinear Bakry–Émery Carré du Champ method to the generalized Rényi entropy / Fisher
+     information functional.
+   - A generalized Bochner–Lichnerowicz–Weitzenböck identity for the `α`-deformed differential
+     operator shows that the dissipation of the functional along the flow is nonnegative whenever
+     the spectral condition `α^2 ≤ (n - 1) / (d - 1)` holds. Since `d - 1 = (p + 2) / (p - 2)`,
+     this condition is algebraically equivalent to
+     `((n - 2 - 2 a)^2 / 4) * ((p^2 - 4) / 4) ≤ n - 1`, which is precisely
+     `b ≥ b_FS(a) = felliSchneiderCurve n a`.
+   - Consequently, every positive extremal of the CKN inequality is radial in the region
+     `b_FS(a) ≤ b < a + 1`, so the global optimal constant `C_opt` equals the radial optimal
+     constant and is attained by the explicit radial profile `g`.
+"""
