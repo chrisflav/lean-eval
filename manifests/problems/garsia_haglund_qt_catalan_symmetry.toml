@@ -1,0 +1,56 @@
+id = "garsia_haglund_qt_catalan_symmetry"
+title = "Garsia–Haglund and Haiman q,t-Catalan symmetry theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.GarsiaHaglundQtCatalanSymmetry"
+holes = ["garsiaHaglund_qtCatalanPoly_symm"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Adriano M. Garsia and James Haglund, \"A proof of the q,t-Catalan positivity conjecture\", Discrete Mathematics 256 (2002), 677–717, DOI: 10.1016/S0012-365X(02)00343-6; Mark Haiman, \"Hilbert schemes, polygraphs and the Macdonald positivity conjecture\", Journal of the American Mathematical Society 14 (2001), 941–1006, DOI: 10.1090/S0894-0347-01-00373-3."
+notes = """
+Formalizes the Garsia–Haglund and Haiman $q,t$-symmetry theorem for the combinatorial
+$q,t$-Catalan polynomial $C_n(q, t) = \\sum_{D} q^{\\operatorname{area}(D)} t^{\\operatorname{bounce}(D)}$,
+asserting that for every $n \\in \\mathbb{N}$ the bivariate integer polynomial
+`qtCatalanPoly n : MvPolynomial (Fin 2) ℤ` is invariant under swapping the two variables
+`X 0` (`area`) and `X 1` (`bounce`).
+
+Uses Mathlib's `MvPolynomial` and `MvPolynomial.rename` (`Mathlib.Algebra.MvPolynomial.Basic`,
+`Mathlib.Algebra.MvPolynomial.Rename`) and `Fintype` (`Mathlib.Data.Fintype.Pi`), together with
+concise self-contained local definitions for north-east lattice Dyck paths (`GridDyckPath`),
+their step coordinates (`northX`, `eastY`), Haglund's geometric `area` and diagonal `bounce`
+statistics (`areaCells`, `area`, `bouncePointsGo`, `bouncePoints`, `bounce`), and the
+combinatorial $q,t$-Catalan polynomial (`qtCatalan`, `qtCatalanPoly`). Since every east step
+at abscissa $j < n$ lies strictly above the diagonal ($j < \\mathrm{eastY}(j) \\le n$), the
+fuel bound $n$ in `bouncePointsGo D n 0` always reaches $n$ without truncation, and every
+bounce point satisfies $j \\le n$.
+"""
+informal_solution = """
+The algebraic $q,t$-Catalan polynomial is defined by Garsia and Haiman (1996) as the bigraded
+Hilbert series of the alternating component of the space of diagonal harmonics, equivalently
+$C_n^{\\mathrm{alg}}(q, t) = \\langle \\nabla e_n, e_n \\rangle$ in terms of the Bergeron–Garsia
+nabla operator acting on symmetric functions in the modified Macdonald polynomial basis
+$\\widetilde{H}_\\mu[X; q, t]$. Because the ring of diagonal harmonics is bigraded symmetrically
+in the two sets of variables $x_1, \\dots, x_n$ and $y_1, \\dots, y_n$ (equivalently,
+$\\widetilde{H}_{\\mu'}[X; q, t] = \\widetilde{H}_\\mu[X; t, q]$), the algebraic polynomial
+$C_n^{\\mathrm{alg}}(q, t)$ is manifestly symmetric in $q$ and $t$:
+$C_n^{\\mathrm{alg}}(q, t) = C_n^{\\mathrm{alg}}(t, q)$.
+
+Garsia and Haglund (2002) proved Haglund's combinatorial conjecture that
+$C_n^{\\mathrm{alg}}(q, t)$ coincides with the area–bounce generating polynomial
+$C_n(q, t) = \\sum_{D \\in \\mathcal{D}_n} q^{\\mathrm{area}(D)} t^{\\mathrm{bounce}(D)}$.
+Their proof introduces a two-parameter refinement $F_{n, k}(q, t)$ enumerating Dyck paths
+whose first bounce step reaches height $k$ (so $C_n(q, t) = \\sum_{k=1}^n F_{n, k}(q, t)$) and
+establishes a triangular recurrence for $F_{n, k}(q, t)$ in terms of $q$-binomial coefficients.
+On the symmetric-function side, using plethystic identities, Macdonald–Koornwinder / Pieri
+rules for modified Macdonald polynomials (whose polynomiality and Schur-positivity follow from
+Haiman's 2001 proof of the $n!$ and Macdonald positivity conjectures via the Hilbert scheme of
+$n$ points in $\\mathbb{C}^2$), and the eigenfunction formula for $\\nabla$, Garsia and Haglund
+construct symmetric-function expressions $H_{n, k}(q, t)$ satisfying the exact same recurrence
+and initial conditions with $\\sum_k H_{n, k}(q, t) = \\langle \\nabla e_n, e_n \\rangle$.
+By induction, $C_n(q, t) = \\langle \\nabla e_n, e_n \\rangle$, and the $q,t$-symmetry
+$C_n(q, t) = C_n(t, q)$ follows immediately. (No elementary bijective proof of the joint
+symmetry of `area` and `bounce` is known for general $n$.)
+"""
