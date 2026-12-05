@@ -1,0 +1,48 @@
+id = "murty_srinivasan_artin_primitive_root"
+title = "Murty–Srinivasan criterion for Artin's primitive root conjecture"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.MurtySrinivasanArtinPrimitiveRoot"
+holes = ["murty_srinivasan_artin_primitive_root"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "M. Ram Murty and S. Srinivasan, Some remarks on Artin's conjecture, Canad. Math. Bull. 30 (1987), no. 1, 80–85, Theorem 4. https://doi.org/10.4153/cmb-1987-012-5"
+notes = """
+Formalizes the Murty–Srinivasan criterion for Artin's primitive root conjecture: if an integer
+`a` satisfies `a ≠ -1` and `¬ IsSquare a`, and the order-reciprocal summatory function
+`S_a(x) = ∑_{p < x, p ∤ a} 1 / ord_p(a)` satisfies `S_a(x) = O(x^(1/4))` as `x → ∞`, then `a`
+is a primitive root modulo infinitely many prime numbers.
+
+The formalization uses only canonical Mathlib definitions (`Nat.primesBelow`, `Nat.ceil`,
+`orderOf`, `ZMod`, `Asymptotics.IsBigO`, `Real.rpow`, `IsSquare`, and `Set.Infinite`) with
+two concise local helper definitions: `IsArtinPrimitiveRoot` and `artinOrderRecipSum`.
+For `x > 0`, `p ∈ Nat.primesBelow ⌈x⌉₊` holds if and only if `p` is prime and `(p : ℝ) < x`,
+and filtering by `¬ (p : ℤ) ∣ a` guarantees that `(a : ZMod p)` is a unit in `ZMod p` with
+strictly positive multiplicative order, avoiding division-by-zero totalization edge cases.
+"""
+informal_solution = """
+Because `a ≠ -1` and `a` is not a square in `ℤ` (in particular `a ∉ {-1, 0, 1}`), quadratic
+reciprocity yields a modulus `L` (divisible by `8`) and a residue class `b` coprime to `L`
+with `d₀ := gcd(b - 1, L) ∈ {2, 4}` such that the Legendre symbol `(a / p) = -1` for every
+prime `p ≡ b (mod L)` with `p ∤ a`. Since `d₀ ∈ {2, 4}` is the exact 2-adic part of `p - 1`,
+the condition `(a / p) = -1` forces `d₀ ∣ ord_p(a)` for all such primes.
+
+By the Chen–Iwaniec weighted sieve combined with Fouvry's (1984) and
+Bombieri–Friedlander–Iwaniec's (1986) distribution estimates for primes in arithmetic
+progressions beyond level `1/2` (as in Gupta–Murty 1984 and Heath-Brown 1986, Lemma 1), there
+exists a constant `δ > 0` such that for all sufficiently large `x`, there is a set `P(x)` of
+`≫ x / (log x)^2` primes `p < x` with `p ≡ b (mod L)` for which `(p - 1) / d₀` is either a
+prime `q₁` or a product `q₁ q₂` of two primes satisfying `q₁, q₂ > x^(1/4 + δ)`.
+
+Suppose for contradiction that `a` is a primitive root modulo only finitely many primes.
+Excluding the finitely many primes dividing `a (a^d₀ - 1)` and the finitely many primes where
+`ord_p(a) = p - 1`, every remaining `p ∈ P(x)` has `ord_p(a)` a proper multiple of `d₀`
+dividing `p - 1 = d₀ q₁ q₂` with `ord_p(a) > d₀`, whence `ord_p(a) ∈ {d₀ q₁, d₀ q₂}` and
+therefore `ord_p(a) ≤ (p - 1) / min(q₁, q₂) < x^(3/4 - δ)`. Summing `1 / ord_p(a)` over these
+`≫ x / (log x)^2` primes yields
+`S_a(x) ≫ (x / (log x)^2) · x^(-3/4 + δ) = x^(1/4 + δ) / (log x)^2`,
+which grows strictly faster than `x^(1/4)` and contradicts `S_a(x) = O(x^(1/4))`.
+"""
