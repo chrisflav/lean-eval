@@ -1,0 +1,29 @@
+id = "dusart_short_interval_primes"
+title = "Dusart's explicit short-interval prime theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.DusartShortIntervalPrimes"
+holes = ["dusart_exists_prime_Icc"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "P. Dusart, 'Explicit estimates of some functions over primes', Ramanujan J. 45 (2018), no. 1, 227-251 (DOI: 10.1007/s11139-016-9839-4), Corollary 5.5; P. Dusart, 'Estimates of Some Functions Over Primes without R.H.', arXiv:1002.0442 (2010), Proposition 6.8; T. Oliveira e Silva, S. Herzog, and S. Pardi, 'Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4·10^18', Math. Comp. 83 (2014), no. 288, 2033-2060 (DOI: 10.1090/S0025-5718-2013-02787-1); J. Young and A. Potler, 'First occurrence prime gaps', Math. Comp. 52 (1989), no. 185, 221-224 (DOI: 10.1090/S0025-5718-1989-0947470-1)."
+notes = """
+Formalizes Dusart's explicit short-interval prime theorem using only standard Mathlib definitions (`Nat.Prime` and `Real.log`), with no custom helper definitions or TauCeti dependencies. For every real number `x ≥ 396738`, there exists a prime `p : ℕ` in `[x, x * (1 + 1 / (25 * (Real.log x) ^ 2))]`. The threshold `396738` is sharp among integers: at `x = 396737`, the consecutive primes straddling `x` are `396733` and `396833`, and `396737 * (1 + 1 / (25 * (log 396737)^2)) ≈ 396832.50 < 396833`. By continuity of the upper endpoint and the strict witness `p = 396833` at `x = 396738`, the closed-interval statement is equivalent to the half-open statement `x < p ≤ x * (1 + 1 / (25 * (Real.log x) ^ 2))`.
+"""
+informal_solution = """
+The theorem is established by combining an explicit analytic bound for large `x` with finite exhaustive verification of maximal prime gaps below the analytic threshold:
+
+1. **Analytic regime (`x ≥ 468,991,632`)**: Explicit zero-free regions and numerical zero verifications for the Riemann zeta function yield explicit bounds on the Chebyshev function `ϑ(x)` of the form `|ϑ(x) - x| ≤ ε_k x / (log x)^k` (as in Dusart 2010 and Dusart 2018, Section 4). Comparing the lower bound on `ϑ(x(1 + δ(x)))` against the upper bound on `ϑ(x)` forces `ϑ(x(1 + δ(x))) > ϑ(x)`, guaranteeing a prime in `(x, x(1 + δ(x))]`. In particular, Dusart (2018, Corollary 5.5) establishes a prime in `(x, x(1 + 1 / (5000 (log x)^2))] ⊆ [x, x(1 + 1 / (25 (log x)^2))]` for all `x ≥ 468,991,632`, and Dusart (2010, Proposition 6.8) establishes the `1 / (25 (log x)^2)` bound directly above a finite computational threshold.
+
+2. **Finite computational regime (`396,738 ≤ x < 468,991,632`)**: The function `g(x) = x / (25 (log x)^2)` is strictly increasing on `[e^2, ∞)` because its derivative `(log x - 2) / (25 (log x)^3)` is positive. Using the exhaustive maximal prime-gap tables of Young–Potler (1989) and Oliveira e Silva–Herzog–Pardi (2014):
+   - For `x ∈ [396,738, 396,833]`, the prime `p = 396,833` satisfies `p - x ≤ 95 < 95.49 < g(396,738) ≤ g(x)`.
+   - On `[396,833, 492,113)`, consecutive prime gaps are at most `90 < 95.51 < g(396,833)`.
+   - On `[492,113, 1,349,533)`, consecutive prime gaps are at most `114 < 114.59 < g(492,113)`.
+   - On `[1,349,533, 2,010,733)`, consecutive prime gaps are at most `132 < 270.93 < g(1,349,533)`.
+   - On `[2,010,733, 468,991,632)`, consecutive prime gaps are at most `282 < 381.80 < g(2,010,733)` (the maximal gap `282` occurs at `436,273,009`, and the next record `288` occurs at `1,294,268,491`).
+
+Combining both regimes yields a prime `p ∈ [x, x(1 + 1 / (25 (log x)^2))]` for every real `x ≥ 396,738`.
+"""
