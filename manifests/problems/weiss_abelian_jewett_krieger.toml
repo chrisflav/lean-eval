@@ -1,0 +1,61 @@
+id = "weiss_abelian_jewett_krieger"
+title = "Weiss's Abelian Jewett–Krieger Theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Dynamics.AbelianJewettKrieger"
+holes = ["weiss_abelian_jewett_krieger"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "B. Weiss, 'Strictly ergodic models for dynamical systems', Bull. Amer. Math. Soc. (N.S.) 13 (1985), no. 2, 143–146 (DOI: 10.1090/S0273-0979-1985-15399-6); B. Frej and D. Huczek, 'Faces of simplices of invariant measures for actions of amenable groups', Monatsh. Math. 185 (2018), no. 1, 61–80 (DOI: 10.1007/s00605-017-1116-0); G. Elek, 'Free minimal actions of countable groups with invariant probability measures', Ergodic Theory Dynam. Systems 41 (2021), no. 5, 1369–1389 (DOI: 10.1017/etds.2020.11)"
+notes = """
+Formalizes Weiss's abelian generalization of the Jewett–Krieger theorem: every ergodic,
+atomless (`NullSingletonClass`), probability-preserving measurable action of a countable
+abelian group `G` on a standard Borel space `(Y, ν)` admits a compact metric Borel strictly
+ergodic model `(X, μ)`.
+
+The statement reuses Mathlib's `StandardBorelSpace`, `NullSingletonClass`, `ErgodicVAdd`,
+`VAddInvariantMeasure`, `Measure.IsOpenPosMeasure`, `ContinuousConstVAdd`, and
+`AddAction.IsMinimal`, together with TauCeti's `TauCeti.IsIsomorphicModNullVAdd`
+(`TauCeti.Dynamics.Ergodic.Action.IsomorphicModNull`) for measure-theoretic isomorphism
+modulo null sets of additive actions (which for countable groups acting measurably and
+measure-preservingly is equivalent to an equivariant measure-preserving measurable equivalence
+between invariant conull measurable subsets by `TauCeti.isIsomorphismModNullVAdd_iff_exists_measurableSet`).
+Three concise local predicates (`IsAddGroupUniquelyErgodic`, `IsAddGroupStrictlyErgodic`, and
+`IsStrictlyErgodicAddGroupModel`) package unique ergodicity, strict ergodicity, and strictly
+ergodic models for additive group actions.
+"""
+informal_solution = """
+First reduce to a free ergodic action using commutativity of `G`. Since `Y` is standard Borel,
+for each `g ∈ G` the fixed-point set `Fix(g) = {y ∈ Y : g +ᵥ y = y}` is measurable; because
+`G` is abelian, `Fix(g)` is `G`-invariant. By ergodicity of `(G, Y, ν)`, either `ν(Fix(g)) = 1`
+or `ν(Fix(g)) = 0`. Setting `H = {g ∈ G : ν(Fix(g)) = 1}` yields a subgroup `H ≤ G`, and since
+`G` is countable the `G`-invariant measurable set
+`Y₀ = (⋂_{h ∈ H} Fix(h)) ∩ (⋂_{g ∉ H} Fix(g)ᶜ)` has full measure. On `(Y₀, ν)`, the action
+factors through a free ergodic probability-preserving action of the countable abelian (hence
+amenable) quotient group `Q = G / H`.
+
+Next construct a strictly ergodic compact metric model `(X, μ)` for the free ergodic `Q`-action
+on `(Y₀, ν)`. One modern proof (Weiss 2025, combining Elek 2021 and Frej–Huczek 2018) proceeds
+in two steps:
+1. By Elek's theorem on free minimal actions of countable groups, every free Borel `Q`-action
+   admitting an invariant probability measure embeds as a Borel subsystem of a free continuous
+   `Q`-action on a zero-dimensional compact metric space (a Cantor set) `Z`, realizing `ν` as
+   an ergodic invariant Borel probability measure `ν'` on `Z`.
+2. Since `Q` is countable amenable and acts freely on the zero-dimensional space `Z`, the
+   singleton face `{ν'}` of the Choquet simplex of `Q`-invariant Borel probability measures on
+   `Z` is realized by the Frej–Huczek face-modeling theorem (using quasitilings and uniformly
+   distributed clopen partitions along Følner sequences) as the full simplex of invariant
+   measures of a free zero-dimensional compact metric `Q`-system `(X', μ)` isomorphic modulo
+   null sets to `(Z, ν')`, hence uniquely ergodic. Passing to the topological support
+   `X = supp(μ) ⊆ X'` (a nonempty closed `Q`-invariant subset) yields a minimal and uniquely
+   ergodic (hence strictly ergodic) compact metric `Q`-system whose unique invariant measure `μ`
+   gives positive measure to every nonempty open set.
+
+Finally, pulling back the `Q`-action on `(X, μ)` along the quotient homomorphism `G → Q = G / H`
+preserves continuity of each translation, orbits (hence minimality), invariant probability
+measures (hence unique ergodicity and open-positivity), and yields a measure-theoretic
+isomorphism modulo null sets with `(G, Y, ν)`.
+"""
