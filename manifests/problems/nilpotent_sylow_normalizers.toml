@@ -1,0 +1,24 @@
+id = "nilpotent_sylow_normalizers"
+title = "Bianchi–Gillio Berta Mauri–Hauck nilpotent Sylow-normalizer theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.GroupTheory.NilpotentSylowNormalizers"
+holes = ["isNilpotent_of_forall_prime_dvd_sylow_normalizer_isNilpotent"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "M. Bianchi, A. Gillio Berta Mauri, and P. Hauck, On finite groups with nilpotent Sylow-normalizers, Arch. Math. (Basel) 47 (1986), no. 3, 193–197, Theorem 2. DOI: 10.1007/BF01191993."
+notes = """
+If `G` is a finite group such that the Sylow `p`-normalizer `N_G(P)` is nilpotent for every prime divisor `p ∣ |G|` and every Sylow `p`-subgroup `P ∈ Syl_p(G)`, then `G` itself is nilpotent (Theorem 2 of Bianchi, Gillio Berta Mauri, and Hauck, 1986), generalizing Glauberman's 1970 result for self-normalizing Sylow subgroups.
+
+The statement uses only canonical Mathlib definitions (`Group`, `Finite`, `Nat.Prime`, `Fact`, `Nat.card`, `Sylow`, `Subgroup.normalizer`, and `Group.IsNilpotent`), with no local helper definitions. The divisibility hypothesis `p ∣ Nat.card G` is essential: for a prime `p` not dividing `|G|`, the unique Sylow `p`-subgroup is trivial and its normalizer is all of `G`. The converse direction (every Sylow normalizer of a nilpotent group is nilpotent) holds immediately because subgroups of nilpotent groups are nilpotent.
+"""
+informal_solution = """
+Proceed by minimal counterexample on `|G|`. For any normal subgroup `N ⊴ G` and any Sylow `p`-subgroup `P` of `G`, the Frattini argument gives `N_{G/N}(PN/N) = N_G(P)N/N`, which is a homomorphic image of the nilpotent subgroup `N_G(P)` and hence nilpotent. By minimality of `|G|`, every proper quotient `G/N` (`N ≠ 1`) is nilpotent; therefore `G` has a unique minimal normal subgroup `M` and `G/M` is nilpotent.
+
+If `M` is solvable, then `M` is an elementary abelian `q`-group for some prime `q ∣ |G|`. Choosing `Q ∈ Syl_q(G)`, we have `M ≤ Q ≤ N_G(Q)`. Since `N_G(Q)` is self-normalizing in `G`, its image `N_G(Q)/M` is self-normalizing in the nilpotent quotient `G/M`, forcing `N_G(Q) = G` and hence `G` nilpotent, a contradiction. (This resolves the finite solvable case completely without the Classification of Finite Simple Groups.)
+
+In the remaining non-solvable case, `M` is a direct product of isomorphic non-abelian finite simple groups `S` with `C_G(M) = 1` and `G/M` nilpotent. This configuration is ruled out using the Classification of Finite Simple Groups — either by analyzing Sylow normalizers of finite simple and almost-simple groups (as in Bianchi, Gillio Berta Mauri, and Hauck, 1986), or via the conjugacy of Carter subgroups in arbitrary finite groups (Vdovin, 2006–2008, using CFSG): each nilpotent Sylow normalizer `N_G(P)` is self-normalizing and hence a Carter subgroup of `G`, so conjugacy of Carter subgroups implies that a single Carter subgroup contains a Sylow `p`-subgroup for every prime `p ∣ |G|` and therefore equals `G`.
+"""
