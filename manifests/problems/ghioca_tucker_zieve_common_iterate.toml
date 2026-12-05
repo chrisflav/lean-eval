@@ -1,0 +1,51 @@
+id = "ghioca_tucker_zieve_common_iterate"
+title = "Ghioca–Tucker–Zieve Common-Iterate Theorem for Polynomial Orbits"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Dynamics.GhiocaTuckerZieveCommonIterate"
+holes = ["ghioca_tucker_zieve_common_iterate"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Dragos Ghioca, Thomas J. Tucker, and Michael E. Zieve, 'Linear relations between polynomial orbits', Duke Mathematical Journal 161 (2012), no. 7, 1379–1410, Theorem 1.1 (DOI: 10.1215/00127094-1598098); equal-degree case in 'Intersections of polynomial orbits, and a dynamical Mordell–Lang conjecture', Inventiones mathematicae 171 (2008), no. 2, 463–483, Theorem 1.1 (DOI: 10.1007/s00222-007-0087-5)."
+notes = """
+Standalone formalization of the Ghioca–Tucker–Zieve common-iterate theorem over an arbitrary
+characteristic-zero field `K`: if `f, g : K[X]` have `1 < f.natDegree` and `1 < g.natDegree`
+and the forward orbits of `x₀` under `f.eval` and `y₀` under `g.eval` have infinite
+intersection, then `f` and `g` share a nontrivial common compositional iterate
+`f.comp^[r] X = g.comp^[s] X` for some `r, s ≥ 1`.
+
+No local helper definitions are needed: forward orbits use `Function.forwardOrbit` from
+`TauCeti.Dynamics.ForwardOrbit`, and polynomial composition iterates use Mathlib's
+`Polynomial.comp`, `Polynomial.X`, and `Function.iterate`.
+"""
+informal_solution = """
+1. **Reduction to `ℂ` (and finitely generated rings)**: All coefficients of `f` and `g` together
+   with `x₀` and `y₀` generate a finitely generated subfield `K₀ ⊆ K` over `ℚ`, which embeds
+   into `ℂ`. Since a field embedding preserves polynomial degrees, injectively maps orbits,
+   and reflects polynomial equality, it suffices to prove the theorem over `ℂ` (and in fact over
+   a finitely generated `ℤ`-subalgebra `R ⊆ ℂ` containing the coefficients of `f, g` and
+   `x₀, y₀`).
+
+2. **Diophantine curves and Bilu–Tichy / Siegel's theorem**: For each pair of integers `m, n ≥ 1`,
+   infinitely many points in `O_f(x₀) ∩ O_g(y₀)` produce infinitely many `R`-integral points on
+   the curve `f^{∘ m}(u) = g^{∘ n}(v)` (after passing to suitable residue classes of orbit
+   indices). By Siegel's theorem on integral points on affine curves (extended to finitely
+   generated domains over `ℤ` via specialization / Lang's theorem) and the Bilu–Tichy
+   classification of polynomials `F, G ∈ ℂ[X]` such that `F(u) - G(v)` has a factor of genus `0`
+   with at most two points at infinity, there exist arbitrarily large iterates `f^{∘ m}` and
+   `g^{∘ n}` sharing a common compositional decomposition up to linear changes of variables
+   (specifically falling into the five Bilu–Tichy standard families: power maps, Chebyshev
+   polynomials, and related special families).
+
+3. **Ritt's polynomial decomposition theory**: Analyzing the resulting compositional relations
+   `f^{∘ m} ∘ φ = g^{∘ n} ∘ ψ` via Ritt's first and second theorems on decompositions of
+   complex polynomials (together with the classification of polynomials sharing a maximal
+   periodically invariant set or Julia set, or equivalently Ritt's classification of commuting
+   polynomials and invariant linear families) shows that `f` and `g` must have a common iterate
+   `f^{∘ r} = g^{∘ s}` for some positive integers `r, s ≥ 1` (using also canonical height /
+   archimedean-and-nonarchimedean growth comparison to match the exponents and eliminate the
+   remaining exceptional Bilu–Tichy families).
+"""
