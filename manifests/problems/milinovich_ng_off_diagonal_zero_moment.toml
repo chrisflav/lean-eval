@@ -1,0 +1,72 @@
+id = "milinovich_ng_off_diagonal_zero_moment"
+title = "Milinovich–Ng Conditional Off-Diagonal Zero-Moment Asymptotic"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.MilinovichNgOffDiagonalZeroMoment"
+holes = ["milinovich_ng_off_diagonal_zero_moment"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "M. B. Milinovich and N. Ng, \"Lower bounds for moments of ζ'(ρ)\", Int. Math. Res. Not. IMRN 2014, no. 12, 3190–3216, Proposition 5.3, DOI: 10.1093/imrn/rnt028."
+notes = """
+Formalizes Milinovich and Ng's (2014, Proposition 5.3) conditional off-diagonal asymptotic for the
+twisted discrete zero moment `∑_{0 < Im ρ ≤ T} m_ρ ζ'(ρ) A(ρ) B(1 - ρ)` assuming the Riemann
+Hypothesis (`RiemannHypothesis` from Mathlib).
+
+Reuses canonical Mathlib and TauCeti definitions:
+- `riemannZeta`, `RiemannHypothesis`, `Real.eulerMascheroniConstant`,
+  `ArithmeticFunction.vonMangoldt`, and `ArithmeticFunction.moebius` from Mathlib.
+- `TauCeti.LFunctions.zetaZerosWithinHeight` and `TauCeti.LFunctions.zetaZeroMult` for the finite
+  zero set and analytic zero multiplicities of the Riemann zeta function.
+- `TauCeti.stieltjesGammaOne` for the first Stieltjes constant `γ₁`.
+- `TauCeti.ramanujanSum` for the Ramanujan sum `c_L(k)`.
+
+Defines three lightweight local helpers: `zetaZerosIoc` (filtering `zetaZerosWithinHeight T` to
+`0 < ρ.im`), `vonMangoldtTwo` (`Λ₂(n) = ∑_{d ∣ n} μ(d) (log (n / d)) ^ 2`), and
+`nonPrincipalExpKernel` (`e(k N₀ / L) - c_L(k) / φ(L)`).
+
+Two analytical refinements over the informal paper statement are kept explicit for complete
+soundness under classical `RiemannHypothesis` alone: (1) the exact quadratic Stieltjes polynomial
+`(L_T - log r)^2 - 2 (1 + γ₀) (L_T - log r) + 2 (1 + γ₀ + γ₀^2 + 3 γ₁)` coming from Perron
+integration of `∑_{k ≤ X} (Λ * log)(k)`, and (2) the explicit non-principal character exponential
+remainder `nonPrincipalErr` separating the `L ≥ 2` principal-character residues (`offDiagErr`) from
+non-principal Dirichlet character sums mod `L`.
+"""
+informal_solution = """
+Integrate `(1 / (2 π i)) (ζ'/ζ)(s) ζ'(s) A(s) B(1 - s)` counterclockwise around the rectangle with
+vertices `1 - c + i`, `c + i`, `c + i T'`, `1 - c + i T'`, where `c = 1 + 1 / log T` and
+`T' ∈ [T, T + 1]` is chosen away from zero ordinates. By Cauchy's residue theorem, each zero `ρ`
+contributes `m_ρ ζ'(ρ) A(ρ) B(1 - ρ)` (which vanishes at multiple zeros where `ζ'(ρ) = 0`), while
+shifting from `T` to `T'` and integrating along the horizontal edges contributes
+`O((1 + A^2) T^{1 - δ / 2 + 2 ε})` under the Riemann Hypothesis (via the Lindelöf hypothesis).
+
+On the right vertical line `Re s = c`, expanding `(ζ'/ζ)(s) ζ'(s) = ∑_{j ≥ 1} (Λ * log)(j) j^{-s}`
+yields the diagonal (`j m = n`, i.e. `n = m r` with `j = r`) main term
+`(T / (2 π)) ∑_{m, r} (α_m β_{mr} / (mr)) (Λ * log)(r)` plus an off-diagonal error absorbed into
+`O((1 + A^2) T^{1 - δ / 2 + 2 ε})`.
+
+On the left vertical line `Re s = 1 - c`, apply the asymmetric functional equation
+`ζ(s) = χ(s) ζ(1 - s)` to obtain
+`(ζ'/ζ)(s) ζ'(s) = χ(s) ((χ'/χ)(s)^2 ζ(1 - s) - 2 (χ'/χ)(s) ζ'(1 - s) + (ζ'/ζ)(1 - s) ζ'(1 - s))`.
+Using Stirling's approximation `(χ'/χ)(1 - c + i t) = -log(t / (2 π)) + O(1 / t)` and the
+stationary-phase Mellin integral evaluation
+`(1 / (2 π i)) ∫_{c + i}^{c + iT} χ(1 - s) r^{-s} ds = 1_{r ≤ T / (2 π)} e^{-2 π i r} + err`
+(Gonek 1984; Conrey–Ghosh–Gonek 1998; Milinovich–Ng 2014, Lemma 5.2), conjugate to evaluate the
+three left-edge terms as exponential sums over `k ≤ m T / (2 π n)` with phase `e(k n / m)`.
+
+For the diagonal pairs `m ∣ n` (`n = m r`), `e(k r) = 1`: combining the first two terms via
+Euler–Maclaurin yields `(T / (2 π)) ∑ (α_m β_{mr} / (mr)) ((L_T^2 - 2 L_T + 2) - 2 (L_T - 1) log r)`
+(completing `mainRight`), while Perron's formula applied to `∑_{k ≤ T / (2 π r)} (Λ * log)(k)`
+with Dirichlet series `ζ'(s)^2 / ζ(s)` shifted to `Re s = 1 / 2 + η` under RH extracts the pole
+residue at `s = 1`, giving `mainLeftConj` with the exact Stieltjes constants `γ₀, γ₁`.
+
+For the off-diagonal pairs `m ∤ n`, factor `(m, n) = (d L, d N₀)` with `L ≥ 2` and `gcd(L, N₀) = 1`.
+The first two left-edge terms are controlled by summation by parts against the geometric sum of
+`e(k N₀ / L)`. In the third term, split `e(k N₀ / L) = c_L(k) / φ(L) + nonPrincipalExpKernel L N₀ k`:
+the non-principal part gives `nonPrincipalErr`, while the principal-character Ramanujan-sum part
+has Dirichlet series built purely from `ζ, ζ', ζ'/ζ` and prime factors of `L`, whose `s = 1` pole
+exists only for `ω(L) ≤ 2` and is bounded by `offDiagErr` (with `Λ₂(L) + Λ(L) log T`), while its
+shifted-contour error on `Re s = 1 / 2 + η` is absorbed into `O((1 + A^2) T^{1 - δ / 2 + 2 ε})`.
+"""
