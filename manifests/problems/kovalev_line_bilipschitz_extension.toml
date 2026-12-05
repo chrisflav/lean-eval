@@ -1,0 +1,46 @@
+id = "kovalev_line_bilipschitz_extension"
+title = "Kovalev's line-to-plane bi-Lipschitz extension theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.KovalevLineExtension"
+holes = ["exists_kovalev_line_extension"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "L. V. Kovalev, 'Sharp distortion growth for bilipschitz extension of planar maps', Conformal Geometry and Dynamics 16 (2012), no. 7, 124–131, Theorem 1.2. DOI: 10.1090/S1088-4173-2012-00243-3 (arXiv:1203.3443)."
+notes = """
+States Theorem 1.2 of Kovalev (2012) in its full two-constant `(L, ℓ)` form using only canonical
+Mathlib definitions (`EuclideanSpace ℝ (Fin 2)`, `AntilipschitzWith`, `LipschitzWith`, and
+`Function.Bijective`), with no custom helper definitions or TauCeti imports. Under the
+correspondence `K₁ = ℓ⁻¹` and `K₂ = L` (in `ℝ≥0`), `AntilipschitzWith K₁ ξ` and
+`LipschitzWith K₂ ξ` encode `ℓ * dist x y ≤ dist (ξ x) (ξ y) ≤ L * dist x y` (automatically
+enforcing `0 < K₁`, `0 < K₂`, and `1 ≤ K₁ * K₂` on `ℝ`), and the conclusion produces a bijective
+map `Δ : ℝ² → ℝ²` (automatically a self-homeomorphism with `(120 * K₁)`-Lipschitz inverse)
+extending `ξ` from the horizontal axis `t ↦ !₂[t, 0]` with upper Lipschitz constant `2000 * L`
+and lower bi-Lipschitz constant `ℓ / 120`. Setting `K₁ = K₂ = L` immediately recovers the
+symmetric `(2000 * L)`-bi-Lipschitz extension bound.
+"""
+informal_solution = """
+Identify `ℝ²` isometrically with `ℂ` so that `t ↦ !₂[t, 0]` corresponds to the real axis `ℝ ⊆ ℂ`,
+and set `L = K₂` and `ℓ = K₁⁻¹` (`0 < ℓ ≤ L`). Because `ξ : ℝ → ℂ` is bi-Lipschitz, its image
+`Γ = ξ(ℝ)` is an unbounded Jordan arc separating `ℂ` into two simply connected complementary
+domains `Ω₊` and `Ω₋` whose boundaries in the Riemann sphere are Jordan curves passing through `∞`.
+On each half-plane (`ℍ₊` and `ℍ₋`), choose a Riemann conformal map `Φ : ℍ± → Ω±` fixing `∞`; by
+Carathéodory's theorem `Φ` extends continuously to a homeomorphism of `ℝ` onto `Γ`, inducing a
+boundary homeomorphism `h = Φ⁻¹ ∘ ξ : ℝ → ℝ` (orientation-preserving after choosing the matching
+complementary domain for each half-plane). Extend `h` to a diffeomorphism `Ψ : ℍ± → ℍ±` via the
+Beurling–Ahlfors extension and define the planar extension on each half-plane by `F = Φ ∘ Ψ`,
+which glues continuously along `ℝ` to agree with `ξ` and yields a global homeomorphism `F : ℂ → ℂ`.
+
+Rather than passing through quasisymmetric distortion bounds for `h` (which yield superlinear
+distortion growth), Kovalev estimates the conformal derivative `|Φ'(w)|` directly in terms of
+harmonic measure using Koebe's distortion estimates and the Beurling–Nevanlinna projection theorem
+for harmonic measure. Combining these conformal derivative bounds with explicit estimates for the
+differential of the Beurling–Ahlfors extension `Ψ` invokes the bi-Lipschitz hypothesis on `ξ` only
+once, yielding uniform pointwise bounds `‖DF(z)‖ ≤ 2000 L` and `‖(DF(z))⁻¹‖⁻¹ ≥ ℓ / 120` off `ℝ`.
+Integrating these bounds gives the global bi-Lipschitz inequalities
+`(ℓ / 120) |z - w| ≤ |F(z) - F(w)| ≤ 2000 L |z - w|` for all `z, w ∈ ℂ`, i.e., `AntilipschitzWith
+(120 * K₁) F` and `LipschitzWith (2000 * K₂) F`.
+"""
