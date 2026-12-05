@@ -1,0 +1,58 @@
+id = "baker_harman_mikawa_brun_titchmarsh_on_average"
+title = "Baker–Harman–Mikawa Averaged Brun–Titchmarsh Theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.BakerHarmanMikawaBrunTitchmarsh"
+holes = ["bakerHarman_mikawa_brunTitchmarsh_on_average"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "R. C. Baker and G. Harman, The Brun–Titchmarsh theorem on average, in Analytic Number Theory, Vol. 1, Progr. Math. 138, Birkhäuser Boston, 1996, pp. 39–103, Theorem 1, DOI: 10.1007/978-1-4612-4086-0_4; H. Mikawa, On primes in arithmetic progressions, Tsukuba J. Math. 25 (2001), 121–153, Theorem 1 and Proposition 2, DOI: 10.21099/tkbjm/1496164216; E. Bombieri, J. B. Friedlander, and H. Iwaniec, Primes in arithmetic progressions to large moduli, Acta Math. 156 (1986), 203–251, DOI: 10.1007/bf02399204; E. Bombieri, On the large sieve, Mathematika 12 (1965), 201–225, DOI: 10.1112/s0025579300005313"
+notes = """
+Formalizes the combined Bombieri–Vinogradov, Bombieri–Friedlander–Iwaniec (1986), Baker–Harman
+(1996), and Mikawa (2001) averaged Brun–Titchmarsh theorem on (0, 1) with two-sided prime
+progression equidistribution on (0, 17/32), normalization K₁(1/2) = K₂(1/2) = 1, and upper profile
+integral ∫_{1/2}^{677/1000} K₂(θ) dθ < 1/2. Uses TauCeti's canonical `Chebyshev.primeCountAP` for
+π(x; m, a) and Mathlib's `Nat.primeCounting`, `Nat.totient`, `IsCoprime`, `Real.log`, `Real.rpow`,
+and `intervalIntegral`. Local helper definitions are limited to the dyadic modulus shell
+`dyadicModuli`, the coprime shell `coprimeDyadicModuli`, and the band exceptional set
+`progressionBandExceptions`. Note that monotonicity of `K₂` on `(0, 1)` automatically guarantees
+interval integrability on `[1/2, 677/1000]`.
+"""
+informal_solution = """
+The profile functions K₁ and K₂ are constructed by combining four regimes for Q = x^θ with
+θ ∈ (0, 1) and fixed nonzero residue a ∈ ℤ:
+
+1. Below the square-root barrier (0 < θ < 1/2): Set K₁(θ) = K₂(θ) = 1. For any compact subinterval
+   [θ₀, θ₁] ⊆ (0, 1/2), Q ≤ x^{θ₁} = o(x^{1/2} (log x)^{-B}) for every B > 0, so the
+   Bombieri–Vinogradov theorem (Bombieri 1965; Vinogradov 1965) together with Chebyshev/Markov's
+   inequality shows that at most O(Q (log Q)^{-A}) coprime moduli m ∈ (Q, 2Q] violate
+   (1 - ε) π(x)/φ(m) ≤ π(x; m, a) ≤ (1 + ε) π(x)/φ(m).
+
+2. At and beyond the square-root barrier (1/2 ≤ θ ≤ 677/1000 for the upper bound; 1/2 ≤ θ ≤ 13/25
+   for the lower bound): Combine Bombieri–Friedlander–Iwaniec (1986) mean-value estimates for
+   bilinear (Type I and Type II) sums in arithmetic progressions modulo q ~ Q (using Linnik's
+   dispersion method and Deshouillers–Iwaniec spectral bounds for sums of Kloosterman sums) with
+   Harman's alternative sieve / Buchstab decompositions (Baker–Harman 1996, Theorem 1). For any
+   fixed A > 0 and arbitrary 1-bounded weights λ_q on q ∈ (Q, 2Q] coprime to a, the sieve majorant
+   and minorant sums match their expected main terms up to O(x (log x)^{-A'}); choosing λ_q as the
+   indicator of the exceptional moduli and applying Markov's inequality yields at most
+   O(Q (log Q)^{-A}) exceptions. As θ → (1/2)⁺, the excluded Buchstab region shrinks to measure 0,
+   giving K₁(1/2) = K₂(1/2) = 1 (and also covering Q ∈ [x^{1/2 - δ}, x^{1/2 + δ}] uniformly).
+   Optimizing the Buchstab decomposition over [1/2, 677/1000] produces a monotone upper profile K₂
+   satisfying ∫_{1/2}^{677/1000} K₂(θ) dθ < 1/2 (the key input to P⁺(p - 1) > p^{0.677}), and a
+   positive antitone lower profile K₁ on [1/2, 13/25].
+
+3. Extending the lower bound to 13/25 ≤ θ < 17/32: Mikawa (2001, Theorem 1 and Proposition 2)
+   refines the dispersion and Kloosterman sum bounds for trilinear/bilinear sieve weights to
+   construct positive minorants for π(x; m, a) for almost all coprime m ∈ (Q, 2Q] (all but
+   O(Q (log Q)^{-A}) exceptions) throughout θ < 17/32, extending K₁ > 0 to (0, 17/32).
+
+4. Large moduli (677/1000 < θ < 1): Extend K₂ monotonically on (677/1000, 1) by a function
+   exceeding max(K₂(677/1000), 2 / (1 - θ)). By the unconditional Brun–Titchmarsh inequality
+   π(x; m, a) ≤ 2x / (φ(m) log(x / m)) and the Prime Number Theorem π(x) ~ x / log x, for every
+   compact [θ₀, θ₁] ⊆ (0, 1) and all sufficiently large x, there are zero upper-bound exceptions
+   for Q ∈ [x^{677/1000}, x^{θ₁}].
+"""
