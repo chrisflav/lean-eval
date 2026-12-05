@@ -1,0 +1,27 @@
+id = "papakyriakopoulos_knot_asphericity"
+title = "Papakyriakopoulos's Asphericity of Knots"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.KnotTheory.PapakyriakopoulosAsphericity"
+holes = ["papakyriakopoulos_knot_asphericity"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "C. D. Papakyriakopoulos, On Dehn's lemma and the asphericity of knots, Annals of Mathematics (2) 66 (1957), no. 1, 1–26, DOI: 10.2307/1970113; see also D. Rolfsen, Knots and Links, Publish or Perish, 1976, ISBN: 0-914098-16-0, and G. Burde and H. Zieschang, Knots, 2nd ed., De Gruyter Studies in Mathematics 5, 2003, DOI: 10.1515/9783110198034, ISBN: 3-11-017005-1."
+notes = """
+Formalizes Papakyriakopoulos's asphericity theorem for smooth knots in S³ (combined with Whitehead's theorem for smooth manifolds): for every smooth circle embedding K : S¹ ↪ S³ and every basepoint x₀ ∈ S³ ∖ K(S¹), the universal covering space of S³ ∖ K(S¹) is contractible.
+
+The statement reuses canonical Mathlib and TauCeti definitions directly, with no local helper definitions:
+- `TauCeti.SmoothCircleEmbedding (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)` for a smooth (C^∞) embedding of `Circle` into the unit 3-sphere S³ ⊂ ℝ⁴;
+- `TauCeti.UniversalCover x₀` for the based-path quotient model of the universal covering space of `(range K)ᶜ` (which is a genuine simply connected covering space since `(range K)ᶜ` is a connected open 3-manifold);
+- Mathlib's `ContractibleSpace` for contractibility.
+"""
+informal_solution = """
+Let K : S¹ ↪ S³ be a smooth knot and let X_K = S³ ∖ K(S¹) be its complement. By the smooth tubular neighborhood theorem, K(S¹) admits an open tubular neighborhood N ≅ S¹ × D°² whose closure N̄ ≅ S¹ × D² is a compact smoothly embedded solid torus. The knot exterior M = S³ ∖ N is a compact, connected, orientable smooth 3-manifold with torus boundary ∂M ≅ T², and the inclusion M ↪ X_K is a strong deformation retraction.
+
+By Papakyriakopoulos's Sphere Theorem (Ann. of Math. (2) 66 (1957)), if π₂(M) ≠ 0, then there exists a smoothly (or PL) embedded essential 2-sphere S ⊂ int(M). By Alexander's theorem on embedded 2-spheres in S³, S separates S³ into two closed 3-balls B₁, B₂ with common boundary S. Since N̄ is connected and disjoint from S, it lies in the interior of one ball (say B₁), so the other ball B₂ lies entirely in M. Thus S = ∂B₂ is nullhomotopic in M, contradicting essentiality. Hence π₂(X_K) ≅ π₂(M) = 0.
+
+Let X̃_K → X_K be the universal covering space (and M̃ → M that of M, which is a strong deformation retract of X̃_K). By Alexander duality, H₁(X_K; ℤ) ≅ ℤ, so π₁(X_K) is infinite and X̃_K is a non-compact, connected, orientable, simply connected 3-manifold without boundary. Since π₁(X̃_K) = 0 and π₂(X̃_K) ≅ π₂(X_K) = 0, the Hurewicz theorem gives H₁(X̃_K; ℤ) = H₂(X̃_K; ℤ) = 0. Because X̃_K is a non-compact connected orientable 3-manifold, H_q(X̃_K; ℤ) = 0 for all q ≥ 3. Inductively applying the Hurewicz theorem yields π_q(X̃_K) = 0 for all q ≥ 1, so X̃_K is weakly contractible (and X_K is aspherical). Finally, because the compact smooth 3-manifold M has the homotopy type of a finite CW complex (via triangulation or Morse theory), its universal cover M̃ — and hence X̃_K — has the homotopy type of a CW complex. By Whitehead's theorem, weak contractibility implies that X̃_K is contractible.
+"""
