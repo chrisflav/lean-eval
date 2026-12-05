@@ -1,0 +1,65 @@
+id = "ckmrv_superextremal_gaussian_universal_optimality"
+title = "Gaussian Universal Optimality of Super-Extremal Even Unimodular Lattices"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.SuperextremalGaussianUniversalOptimality"
+holes = ["even_unimodular_superextremal_gaussian_universally_optimal"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "H. Cohn, A. Kumar, S. D. Miller, D. Radchenko, and M. Viazovska, 'Universal optimality of the E_8 and Leech lattices and interpolation formulas', Ann. of Math. (2) 196 (2022), no. 3, 983–1082, Theorem 1.1, DOI: 10.4007/annals.2022.196.3.3; C. L. Mallows, A. M. Odlyzko, and N. J. A. Sloane, 'Upper bounds for modular forms, lattices, and codes', J. Algebra 36 (1975), no. 1, 68–76, Corollary 1, DOI: 10.1016/0021-8693(75)90155-6; C. L. Siegel, 'Berechnung von Zetafunktionen an ganzzahligen Stellen', Nachr. Akad. Wiss. Göttingen Math.-Phys. Kl. II (1969), 87–102; M. Kneser, 'Klassenzahlen definiter quadratischer Formen', Arch. Math. 8 (1957), 241–250, DOI: 10.1007/BF01898782; J. H. Conway, 'A characterisation of Leech's lattice', Invent. Math. 7 (1969), 137–142, DOI: 10.1007/BF01389796"
+notes = """
+Formalizes Gaussian universal optimality with affine-congruence rigidity for positive-dimensional
+even unimodular Euclidean lattices whose minimum nonzero squared norm satisfies the super-extremal
+bound `(d + 8) / 8 ≤ ‖q‖²`, which uniquely characterizes `E₈` (in dimension 8) and the Leech
+lattice `Λ₂₄` (in dimension 24).
+
+Reuses `ZLattice.IsEven` and `ZLattice.IsUnimodular` from `TauCeti.Algebra.Module.ZLattice.Integral`
+along with `ZLattice.covolume`, `IsZLattice`, `Module.finrank`, `IsometryEquiv`, and the canonical
+inner-product-space volume measure from Mathlib. Local helper definitions introduce periodic
+configurations (`PeriodicConfig`, `PeriodicConfig.points`), unit-density periodicity
+(`IsUnitDensityPeriodic`), average periodic radial energy (`periodicEnergy`), isometric congruence
+of a periodic configuration to a lattice (`PeriodicCongruent`), and the real-axis lattice theta
+function (`latticeTheta`).
+"""
+informal_solution = """
+The proof combines the classification of super-extremal even unimodular lattices with the
+Cohn–Kumar–Miller–Radchenko–Viazovska (2022) linear programming and Fourier interpolation proof of
+Gaussian universal optimality in dimensions 8 and 24:
+
+1. **Classification of super-extremal even unimodular lattices**: Let `d = dim E > 0` and let `L₀`
+   be an even unimodular lattice in `E`. By Milgram's theorem (or the modular transformation law of
+   the theta series `Θ_{L₀}` under `SL₂(ℤ)`), `8 ∣ d`, so `d = 8k` for some `k ≥ 1`. Since `Θ_{L₀}`
+   is a modular form of weight `4k` for `SL₂(ℤ)`, the Siegel (1969) / Mallows–Odlyzko–Sloane (1975)
+   extremal modular form bound gives `min_{q ∈ L₀ ∖ {0}} ‖q‖² ≤ 2 ⌊d / 24⌋ + 2 = 2 ⌊k / 3⌋ + 2`.
+   Comparing with the hypothesis `(d + 8) / 8 = k + 1 ≤ ‖q‖²` yields `k + 1 ≤ 2 ⌊k / 3⌋ + 2`, which
+   holds exclusively for `k = 1` (`d = 8`, minimum squared norm 2) and `k = 3` (`d = 24`, minimum
+   squared norm 4). By Kneser (1957), `E₈` is the unique even unimodular lattice in dimension 8 up
+   to isometry; by Conway (1969), the Leech lattice `Λ₂₄` is the unique rootless even unimodular
+   lattice in dimension 24 up to isometry.
+
+2. **Gaussian universal optimality (CKMRV 2022, Theorem 1.1)**: For each `t > 0` and `d ∈ {8, 24}`,
+   Cohn–Kumar–Miller–Radchenko–Viazovska construct a radial Schwartz "magic function"
+   `f_t : ℝᵈ → ℝ` using modular-form integral transforms (extending Viazovska's sphere-packing
+   constructions and proving a sharp radial Fourier interpolation theorem at radii `√(2n)`) such
+   that:
+   - `f_t(x) ≤ exp(-π t ‖x‖²)` for all `x ∈ ℝᵈ ∖ {0}`, with equality at `‖x‖ = √(2n)` for all
+     `n ≥ 1` (`d = 8`) or `n ≥ 2` (`d = 24`), and strict inequality for all other nonzero `x`;
+   - `f̂_t(y) ≥ 0` for all `y ∈ ℝᵈ ∖ {0}`, with `f̂_t(y) = 0` at `‖y‖ = √(2n)` for all `n ≥ 1`
+     (`d = 8`) or `n ≥ 2` (`d = 24`).
+   Applying the Cohn–Kumar linear programming bound via Poisson summation to any unit-density
+   periodic configuration `P` yields `E_{g_t}(P) ≥ E_{f_t}(P) ≥ f̂_t(0) - f_t(0)`. Evaluating the
+   same Poisson summation identity on the self-dual lattice `L₀`, whose nonzero vectors lie
+   precisely on those shell radii, gives equality throughout and forces
+   `f̂_t(0) - f_t(0) = E_{g_t}(L₀) = Θ_{L₀}(i t) - 1 > 0`. Adding `1` yields
+   `1 + E_{g_t}(P) ≥ 1 + f̂_t(0) - f_t(0) = Θ_{L₀}(i t)`.
+
+3. **Rigidity**: Equality forces all pairwise distances `‖x - y‖` (`x ≠ y ∈ P`) to lie in
+   `{√(2n) : n ≥ 1}` (`d = 8`) or `{√(2n) : n ≥ 2}` (`d = 24`), and forces the Fourier-side sum to
+   vanish outside the dual shell radii. By Cohn–Kumar–Miller–Radchenko–Viazovska's uniqueness
+   analysis (using the sharp radial interpolation basis and characterization of `E₈` and `Λ₂₄` by
+   their distance sets / theta series), `P` must be a translate of a lattice isometric to `E₈` or
+   `Λ₂₄`, i.e., `P` is affinely isometrically congruent to `L₀`.
+"""
