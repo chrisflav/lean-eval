@@ -1,0 +1,22 @@
+id = "minkowski_hajos"
+title = "The Minkowski–Hajós Theorem for Lattice Hypercube Tilings"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Geometry.MinkowskiHajos"
+holes = ["minkowski_hajos"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "G. Hajós, Über einfache und mehrfache Bedeckung des n-dimensionalen Raumes mit einem Würfelgitter, Mathematische Zeitschrift 47 (1942), 427–467 (DOI: 10.1007/BF01180974); conjectured in H. Minkowski, Diophantische Approximationen, Teubner, 1907 (DOI: 10.1007/978-3-663-16055-7); see also S. K. Stein and S. Szabó, Algebra and Tiling, MAA, 1994 (DOI: 10.5948/upo9781614440246)"
+notes = """
+Formalizes the Minkowski–Hajós theorem in `Fin n → ℝ` using Mathlib's product Lebesgue measure `MeasureTheory.volume` and matrix algebra. Five concise local definitions capture axis-aligned closed hypercubes (`closedHypercube`), full-facet contact (`HypercubesShareFullFacet`), hypercube tilings (`IsHypercubeTiling`), full-rank matrix lattices (`matrixLattice`), and lattice hypercube tilings (`IsLatticeHypercubeTiling`). Both hypotheses `1 ≤ n` and uniform side length `∀ t ∈ 𝒯, t.2 = r` are sharp (in dimension 0 a single tile suffices, and in dimension 1 alternating intervals of lengths 1 and 2 form a unilateral lattice tiling).
+"""
+informal_solution = """
+By translating and rescaling by `1 / r` (since `𝒯` is nonempty and every tile has positive side length `r > 0`), one reduces to a lattice tiling `Λ + [0, 1]ⁿ` of `ℝⁿ` by unit cubes along a full-rank lattice `Λ = B ℤⁿ`, where two distinct cubes share a full facet if and only if `Λ` contains a standard basis vector `e_i`.
+
+First, Hajós reduces a hypothetical counterexample lattice unit-cube tiling without twin cubes to a rational lattice tiling `Λ' ⊆ (1 / m) ℤⁿ` (for some positive integer `m`, or more generally `Λ' ⊆ ⊕_{i=1}^n (1 / k_i) ℤ e_i`) without twin cubes, via rational approximation/perturbation or a coordinatewise `ℚ`-linear map fixing `1` that preserves integrality and non-integrality. (Not every cube-tiling lattice is itself rational—for example, `B = [[1, α], [0, 1]]` with irrational `α` tiles `ℝ²`—so this reduction specifically replaces a counterexample by a rational one.) For a rational tiling lattice `Λ' ⊆ (1 / m) ℤⁿ`, restricting `Λ' + [0, 1)ⁿ = ℝⁿ` to `(1 / m) ℤⁿ` yields a direct-sum factorization `G = S₁ + S₂ + ⋯ + Sₙ` of the finite abelian quotient group `G = ((1 / m) ℤⁿ) / Λ'` (equivalently `ℤⁿ / (m Λ')`) into cyclic subsets `S_i = {0, a_i, 2a_i, ..., (m - 1)a_i}`, where `a_i = (1 / m) e_i + Λ'` satisfies `m a_i = e_i + Λ'`.
+
+The algebraic heart of the proof is Hajós's group-theoretic theorem (Satz 1 / Satz 9 of Hajós 1942): whenever a finite abelian group `G` factors as a direct sum of cyclic subsets `S₁, ..., Sₙ`, at least one factor `S_i` is a subgroup of `G` (meaning `m a_i = 0` in `G`). Writing `G` multiplicatively in the integral group ring `ℤ[G]`, the factorization reads `∏_{i=1}^n (1 + a_i + ⋯ + a_i^{m - 1}) = ∑_{g ∈ G} g`. Hajós splits each cyclic subset of composite length into prime-length cyclic subsets to obtain `∏_{j=1}^r (1 + b_j + ⋯ + b_j^{p_j - 1}) = ∑_{g ∈ G} g` with each `p_j` prime, and proves by induction on the number of factors—using the group-ring periodicity criterion (`(1 - g) A = 0` in `ℤ[G]` iff `g` is a period of `A`) together with Hajós's replacement lemma in `ℤ[G]`—that at least one prime-length cyclic factor is a subgroup. Because the factorization is a direct sum, only a top sub-factor of some original `S_i` can be a subgroup, forcing `m a_i = 0` in `G`, i.e., `e_i ∈ Λ'`. This contradicts the assumption that the reduced rational tiling had no twin cubes, so the original tiling `𝒯` must contain two distinct cubes sharing a full facet.
+"""
