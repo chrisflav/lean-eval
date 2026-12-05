@@ -1,0 +1,35 @@
+id = "serre_prime_power_congruence"
+title = "Serre's prime-power congruence theorem for modular forms"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.SerrePrimePowerCongruence"
+holes = ["serre_prime_power_congruence"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "J.-P. Serre, 'Formes modulaires et fonctions zêta p-adiques', Modular Functions of One Variable III (Antwerp 1972), Lecture Notes in Mathematics 350, Springer, 1973, pp. 191–268, doi:10.1007/978-3-540-37802-0_4; P. Deligne, 'Formes modulaires et représentations ℓ-adiques', Séminaire Bourbaki 1968/69, Exp. 355, Lecture Notes in Mathematics 179, Springer, 1971, pp. 139–172, doi:10.1007/BFb0058810; P. Deligne and J.-P. Serre, 'Formes modulaires de poids 1', Ann. Sci. Éc. Norm. Supér. (4) 7 (1974), 507–530, doi:10.24033/asens.1277; J.-P. Serre, 'Divisibilité de certaines fonctions arithmétiques', Enseign. Math. (2) 22 (1976), 227–260."
+notes = """
+Formalizes Serre's prime-power Hecke congruence theorem for all primes ℓ, positive weights k ≥ 1, and levels N ≥ 1: there exist infinitely many primes p ≡ 1 (mod ℓ N) such that every modular form f ∈ M_k(Γ₁(N)) whose q-expansion at ∞ has coefficients in ℤ_{(ℓ)} satisfies a_{n p^r}(f) ≡ (r + 1) a_n(f) (mod ℓ) for all n coprime to p and all r ∈ ℕ.
+
+Uses Mathlib's `ModularForm`, `CongruenceSubgroup.Gamma1`, `Matrix.SpecialLinearGroup.mapGL`, and `UpperHalfPlane.qExpansion`, together with two concise local definitions: `ratIntAtPrimeSubring ℓ` for the subring ℤ_{(ℓ)} ⊂ ℂ and `IsRatIntModZeroAt ℓ` for membership in the ideal ℓ ℤ_{(ℓ)} ⊂ ℂ. Notice that `Nat.Coprime n p` with `p.Prime` automatically enforces `n ≥ 1`, excluding the constant term n = 0.
+"""
+informal_solution = """
+Fix a prime ℓ, weight k ≥ 1, and level N ≥ 1. The complex vector space M_k(Γ₁(N)) is finite-dimensional and decomposes as S_k(Γ₁(N)) ⊕ ℰ_k(Γ₁(N)). By Atkin–Lehner–Li theory for cusp forms and the explicit description of the Eisenstein subspace (spanned by Eisenstein eigenforms E_k^{ψ,φ}(t τ) and, for k = 2, E_2(τ) - t E_2(t τ) with t | N, t > 1), M_k(Γ₁(N)) admits a basis {h_1, ..., h_s} defined over a fixed number field K such that each h_i has q-expansion coefficients in K with bounded denominators and is an eigenform for every Hecke operator T_p with p ∤ N. Fix a prime ideal λ of 𝒪_K lying above ℓ, and let 𝒪_{K,λ} be the λ-adic completion of 𝒪_K.
+
+More specifically:
+- If h_i = V_d g arises from a cuspidal newform g of weight k and level M | N (with d | N/M), its T_p-eigenvalue for p ∤ N is a_p(g). By Deligne's theorem (for k ≥ 2) there is a continuous λ-adic Galois representation ρ_g : G_ℚ → GL₂(𝒪_{K,λ}) unramified outside ℓ N with tr(ρ_g(Frob_p)) = a_p(g) and det(ρ_g(Frob_p)) = χ_g(p) p^{k-1}; by the Deligne–Serre theorem (for k = 1) there is an Artin representation ρ_g : G_ℚ → GL₂(ℂ) with finite image, unramified outside N, with tr(ρ_g(Frob_p)) = a_p(g).
+- If h_i is an Eisenstein basis element attached to Dirichlet characters ψ, φ of modulus dividing N, its T_p-eigenvalue for p ∤ N is ψ(p) + φ(p) p^{k-1}.
+
+Because M_k(Γ₁(N)) is finite-dimensional, the ℤ_{(ℓ)}-submodule M_k(Γ₁(N), ℤ_{(ℓ)}) of forms with ℤ_{(ℓ)}-integral q-expansions embeds into ℤ_{(ℓ)}^{B+1} for a sufficiently large truncation bound B, and is therefore a finitely generated free ℤ_{(ℓ)}-module with basis e_1, ..., e_r. Writing e_j = ∑_i c_{j,i} h_i with c_{j,i} ∈ K, choose an integer D ≥ 0 large enough that ℓ^D c_{j,i} ∈ 𝒪_{K,λ} and ℓ^D a_t(h_i) ∈ 𝒪_{K,λ} for all j, i, t (so that ℓ^{2D} c_{j,i} a_t(h_i) ∈ 𝒪_{K,λ} for all j, i, t), and set m = 2D + 1.
+
+Let L_m / ℚ be the compositum of the cyclotomic field ℚ(ζ_{ℓ^m N}) with the finite Galois extensions cut out by ρ_g mod ℓ^m 𝒪_{K,λ} (for k ≥ 2) or ker ρ_g (for k = 1) as g ranges over the finitely many cuspidal newforms of weight k and level dividing N. Then L_m / ℚ is a finite Galois extension. By the Chebotarev density theorem, the set of primes p unramified in L_m that split completely in L_m has positive natural density, hence is infinite.
+
+For every such prime p:
+1. Since p splits completely in ℚ(ζ_{ℓ^m N}), we have p ≡ 1 (mod ℓ^m N), so in particular p ≡ 1 (mod ℓ N), the diamond operator ⟨p⟩ acts trivially on M_k(Γ₁(N)), and p^{k-1} ≡ 1 (mod ℓ^m).
+2. For each cuspidal eigenform h_i, Frob_p acts trivially on ρ_g mod ℓ^m 𝒪_{K,λ} (for k ≥ 2) or on ρ_g itself (for k = 1), so its T_p-eigenvalue satisfies λ_p(h_i) - 2 = tr(ρ_g(Frob_p)) - 2 ∈ ℓ^m 𝒪_{K,λ}. For each Eisenstein eigenform h_i, ψ(p) = φ(p) = 1, so λ_p(h_i) - 2 = p^{k-1} - 1 ∈ ℓ^m ℤ ⊆ ℓ^m 𝒪_{K,λ}.
+3. Therefore, for each basis form e_j and every t ≥ 0, each summand of a_t(T_p(e_j) - 2 e_j) = ∑_i c_{j,i} (λ_p(h_i) - 2) a_t(h_i) lies in ℓ^{m - 2D} 𝒪_{K,λ} = ℓ 𝒪_{K,λ}. Since T_p(e_j) - 2 e_j has rational q-expansion coefficients (as ⟨p⟩ e_j = e_j), every a_t(T_p(e_j) - 2 e_j) lies in ℓ 𝒪_{K,λ} ∩ ℚ = ℓ ℤ_{(ℓ)}. By ℤ_{(ℓ)}-linearity, every f ∈ M_k(Γ₁(N), ℤ_{(ℓ)}) satisfies a_t(T_p f) ≡ 2 a_t(f) (mod ℓ) for all t ≥ 0.
+
+Finally, since p ≡ 1 (mod N) gives ⟨p⟩ f = f, the Hecke operator acts on q-expansions by a_t(T_p f) = a_{tp}(f) + p^{k-1} a_{t/p}(f) (with a_{t/p} = 0 if p ∤ t). Fixing n coprime to p (so n ≥ 1 and p ∤ n), induction on r yields a_{n p^r}(f) ≡ (r + 1) a_n(f) (mod ℓ): the base case r = 0 is trivial, r = 1 follows from a_{np}(f) = a_n(T_p f) ≡ 2 a_n(f) (mod ℓ), and for r ≥ 1 the recurrence a_{n p^{r+1}}(f) = a_{n p^r}(T_p f) - p^{k-1} a_{n p^{r-1}}(f) ≡ 2(r + 1) a_n(f) - r a_n(f) = (r + 2) a_n(f) (mod ℓ) completes the proof.
+"""
