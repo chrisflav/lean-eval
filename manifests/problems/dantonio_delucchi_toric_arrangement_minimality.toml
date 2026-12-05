@@ -1,0 +1,51 @@
+id = "dantonio_delucchi_toric_arrangement_minimality"
+title = "Minimality of Complexified Toric Arrangement Complements"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Geometry.ToricArrangementMinimality"
+holes = ["isMinimalCWSpace_complement"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "G. d'Antonio and E. Delucchi, Minimality of toric arrangements, J. Eur. Math. Soc. (JEMS) 17 (2015), no. 3, 483–521, Corollary 93, DOI: 10.4171/jems/508"
+notes = """
+Formalizes Corollary 93 of d'Antonio and Delucchi (2015): the complement `M(A)` of any complexified
+toric arrangement `A` in the complex algebraic torus `(Fin n → ℂ)ˣ` is a minimal CW space, i.e.
+homotopy equivalent to a finite-type CW complex in a Hausdorff space whose `k`-cell count equals
+the `k`-th rational singular Betti number `b_k(M(A); ℚ)` in every degree `k`.
+
+Reuses `TauCeti.bettiNumber` from `TauCeti.AlgebraicTopology.Singular.BettiNumber` and Mathlib's
+`Topology.CWComplex`, `Topology.CWComplex.FiniteType`, `ContinuousMap.HomotopyEquiv`, and
+`Submonoid.unitSphere`. Defines locally the minimal CW space predicate `IsMinimalCWSpace` and the
+toric arrangement structure `ToricArrangement` (with Laurent character evaluation `evalCharacter`,
+subtori `subtorus`, arrangement union `subtorusUnion`, open complement `complement`, and the
+complexified condition `IsComplexified`).
+"""
+informal_solution = """
+Let `A` be a complexified toric arrangement in `(ℂˣ)^n`, so each defining character level set
+`H_i = {z ∈ (ℂˣ)^n | χ_i(z) = a_i}` has `|a_i| = 1` and is the complexification of a real
+codimension-1 subtorus in the compact real torus `(S¹)^n`.
+
+First handle degenerate cases: zero rows with `a_i = 1` yield an empty complement (trivially
+minimal), zero rows with `a_i ≠ 1` can be dropped, and non-primitive rows `χ_i = d · χ'_i` split
+into `d` parallel primitive subtori with unit-modulus parameters without changing the complement.
+Passing to the universal cover `exp : ℂ^n → (ℂˣ)^n`, the arrangement lifts to a locally finite
+periodic complexified affine hyperplane arrangement `Ã` in `ℂ^n` invariant under the deck lattice
+`ℤ^n`.
+
+Following d'Antonio and Delucchi (2015), construct the periodic Salvetti complex `Sal(Ã)` of the
+lifted real hyperplane arrangement, which is a `ℤ^n`-equivariant deformation retract of the lifted
+complement `M(Ã)`. Taking the quotient by `ℤ^n` (after barycentric subdivision if needed so the
+action is regular) produces a finite regular CW complex `Sal(A)`—the toric Salvetti complex—which
+is homotopy equivalent to `M(A)`. Using discrete Morse theory (Forman's theory of acyclic
+matchings), construct an acyclic partial matching on the face poset of `Sal(A)` (by lifting and
+periodizing an ordering-based discrete Morse matching adapted to the arithmetic matroid / toric
+chamber structure, combined with a deletion–restriction induction on the number of subtori). Every
+critical `k`-cell of the resulting Morse complex corresponds bijectively to a basis-like
+combinatorial datum whose count matches the coefficient of `t^k` in the Poincaré polynomial of
+`M(A)` (computed via Moci's arithmetic Tutte polynomial / De Concini–Procesi formula). By Forman's
+discrete Morse theorem, `Sal(A)`—and hence `M(A)`—is homotopy equivalent to a CW complex whose
+number of `k`-cells equals `b_k(M(A); ℚ)` for all `k`.
+"""
