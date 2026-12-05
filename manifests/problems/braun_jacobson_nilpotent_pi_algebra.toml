@@ -1,0 +1,49 @@
+id = "braun_jacobson_nilpotent_pi_algebra"
+title = "Braun's nilpotency theorem for the Jacobson radical of finitely generated PI-algebras"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Algebra.BraunJacobsonNilpotent"
+holes = ["braun_isNilpotent_jacobson_of_finiteType"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "A. Braun, The nilpotency of the radical in a finitely generated P.I. ring, J. Algebra 89(2) (1984), 375–396, DOI: 10.1016/0021-8693(84)90224-2; S. A. Amitsur, A generalization of Hilbert's Nullstellensatz, Proc. Amer. Math. Soc. 8 (1957), 649–656, DOI: 10.1090/S0002-9939-1957-0087644-9."
+notes = """
+For any field K and any finitely generated associative unital PI-algebra A over K, the Jacobson
+radical Ring.jacobson A is nilpotent (there exists n : ℕ such that (Ring.jacobson A) ^ n = 0).
+
+The formalization directly reuses Mathlib's FreeAlgebra, FreeAlgebra.lift, Algebra.FiniteType
+(finitely generated as an associative unital K-algebra), Ring.jacobson (the Jacobson radical as a
+two-sided ideal), and IsNilpotent (matching Mathlib's IsArtinianRing.isNilpotent_jacobson). A
+single concise local predicate IsPI K A encodes satisfaction of a nonzero noncommutative polynomial
+f : FreeAlgebra K ℕ under all evaluations FreeAlgebra.lift K v, which over a field K is equivalent
+to satisfying a polynomial identity with a unit coefficient (and over a finite alphabet, since every
+element of FreeAlgebra K ℕ has finite generator support). Note that Algebra.FiniteType K A cannot
+be dropped (e.g., PowerSeries K is commutative, hence PI, with non-nilpotent Jacobson radical).
+"""
+informal_solution = """
+1. First, by Amitsur's 1957 Nullstellensatz-type theorem (generalizing Kaplansky's theorem on
+   primitive PI-algebras and Zariski's lemma), every primitive quotient of a finitely generated
+   PI-algebra A over a field K is finite-dimensional over K, and the Jacobson radical J(A) is nil
+   (hence coincides with the upper nilradical / Baer-McCoy prime radical N(A) once nilpotency of
+   prime-radical quotients is controlled; in fact over a field J(A) is nil and equals the
+   intersection of prime ideals of A).
+2. Using Shirshov's height theorem (Shirshov 1957), every finitely generated PI-algebra A of PI-degree
+   d is Shirshov-bounded over a finite set of words of bounded length, and by Kaplansky's theorem,
+   Posner's theorem, and Formanek central polynomials (Formanek 1972; Razmyslov 1973), prime
+   PI-algebras embed into matrix algebras over fields and admit nonzero central evaluations.
+3. Braun's 1984 proof (building on Razmyslov 1974 and Kemer 1980 in characteristic zero, and
+   establishing the theorem in arbitrary characteristic) reduces the nilpotency of J(A) (more
+   generally, the nilradical N(A) of a finitely generated PI-algebra over a commutative Noetherian
+   ring) via Noetherian induction on ideals of A and passage to the Azumaya/trace-ring locus.
+   Specifically, using central polynomials, the trace ring (or Schelter's integral extension /
+   Razmyslov-Zubrilin-Braun construction of Cayley-Hamilton algebras and multilinear identities
+   with Capelli/Regev polynomials), one embeds A/P for prime ideals P into a finite module over a
+   finitely generated commutative K-algebra, and constructs a finitely generated commutative central
+   subalgebra C together with a Noetherian C-bimodule/envelope controlling the prime radical.
+4. Combining Amitsur's theorem (J(A) = N(A) over a field K) with Braun's nilpotency of the prime
+   radical N(A) (via the finite-generation / Noetherianity of the associated trace-envelope and
+   induction on PI-degree / Krull dimension) yields an integer n >= 1 such that J(A)^n = 0.
+"""
