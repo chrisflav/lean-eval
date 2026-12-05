@@ -1,0 +1,96 @@
+id = "bishop_complex_analytic_extension"
+title = "Bishop's Complex-Analytic Extension Theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Geometry.BishopComplexAnalyticExtension"
+holes = ["bishop_complex_analytic_extension"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "E. Bishop, Conditions for the analyticity of certain sets, Michigan Math. J. 11 (1964), no. 4, 289–304, Lemma 9, doi:10.1307/mmj/1028999180; E. M. Chirka, Complex Analytic Sets, Mathematics and Its Applications (Soviet Series) 46, Kluwer Academic Publishers, Dordrecht, 1989, §18.3, ISBN 978-0-7923-0234-6, doi:10.1007/978-94-009-2366-9"
+notes = """
+This formalization states Bishop's complex-analytic extension theorem on a Hausdorff complex `C^ω`
+manifold `M` modeled on a finite-dimensional complex normed space `E` (via `e : E ≃L[ℂ] Fin n → ℂ`):
+if `U ⊆ M` is open, `B ⊆ U` is complex-analytic in `U`, `A ⊆ U \\ B` is pure `k`-dimensional
+complex-analytic in `U \\ B`, and `closure A ∩ B ∩ U` has vanishing `2k`-dimensional Hausdorff
+measure in charts, then `closure A ∩ U` is a pure `k`-dimensional complex-analytic subset of `U`.
+
+Canonical library definitions used:
+- `AnalyticOnNhd`, `IsManifold 𝓘(ℂ, E) ω M`, and `MeasureTheory.Measure.hausdorffMeasure` (`μH[d]`)
+  from Mathlib.
+- `TauCeti.IsMAnalyticSubmanifold` from `TauCeti.Geometry.Manifold.AnalyticSubmanifold.Basic` for
+  local `k`-dimensional complex-analytic submanifolds of `M`.
+
+Local helper definitions:
+- `ComplexAnalyticAt`, `MComplexAnalyticAt`, `IsMComplexAnalyticSetIn`: subsets locally cut out by
+  finitely many holomorphic scalar functions in coordinate charts.
+- `complexAnalyticRegLocus`, `IsPureDimComplexAnalyticSetIn`: pure `k`-dimensional complex-analytic
+  subsets characterized by density of the `k`-dimensional regular locus.
+- `IsChartHausdorffNull`: vanishing of `d`-dimensional Borel Hausdorff measure of chart images.
+"""
+informal_solution = """
+The statement is local in `U`, so working in holomorphic coordinate charts around each point
+`p ∈ closure A ∩ B ∩ U` reduces to the Euclidean case `M = ℂⁿ`, `p = 0`, where `U` is a small open
+neighborhood of `0`, `B = {f₁ = ⋯ = fᵣ = 0} ⊆ U` is cut out by finitely many holomorphic functions
+on `U`, `A ⊆ U \\ B` is a pure `k`-dimensional complex-analytic subset of `U \\ B`, and
+`H^{2k}(closure A ∩ B) = 0`. Once `closure A ∩ U` is proved complex-analytic in `U`, density of its
+`k`-dimensional regular locus follows immediately from the openness of `U \\ B` and the inclusion
+`Reg_k(A, U \\ B) ⊆ Reg_k(closure A ∩ U, U)`.
+
+1. **Base case `k = 0`**: Vanishing `0`-dimensional Hausdorff (counting) measure forces
+   `closure A ∩ B ∩ U = ∅`, so `closure A ∩ U = A` is already pure `0`-dimensional complex-analytic
+   in `U`. Assume `k ≥ 1` below.
+
+2. **Reduction to a hypersurface obstacle preserving `2k`-Hausdorff nullity**: Since `U \\ B` is
+   second-countable, `A` has at most countably many irreducible components, and on each component at
+   least one defining function `fᵢ` of `B` is not identically zero. Taking a generic complex linear
+   combination `f = ∑ cᵢ fᵢ` yields a single holomorphic function on `U` vanishing on `B` and not
+   identically zero on any irreducible component of `A`. Then `A ∩ {f = 0}` is a complex-analytic
+   subset of `U \\ B` of dimension at most `k - 1` (hence `H^{2k}(A ∩ {f = 0}) = 0`), and
+   `A' := A \\ {f = 0}` is pure `k`-dimensional in `U \\ {f = 0}` and dense in `A`, so
+   `closure A' ∩ U = closure A ∩ U`. Because `A` is relatively closed in `U \\ B`,
+   `closure A' ∩ {f = 0} ∩ U ⊆ (closure A ∩ B ∩ U) ∪ (A ∩ {f = 0})` still has `2k`-dimensional
+   Hausdorff measure `0`. Thus we may replace `B` by `{f = 0}` and `A` by `A'`.
+
+3. **Generic linear projection and properness on a polydisc**: Set `E := closure A' ∩ {f = 0}`.
+   Since `H^{2k}(E) = 0`, the radial projection of `E \\ {0}` to `ℙ^{n-1}(ℂ)` also has
+   `H^{2k}`-measure `0`. Because the complex `(n - k)`-planes through `0` containing a fixed line
+   have real codimension `2k` in `Gr_ℂ(n - k, n)`, almost every `(n - k)`-plane `L` through `0`
+   satisfies `L ∩ E ⊆ {0}` and meets `A'` in a `0`-dimensional analytic subset of `L \\ {f = 0}`
+   (which cannot accumulate at `(L ∩ {f = 0}) \\ {0}`). Thus `L ∩ closure A'` is discrete in
+   `L \\ {0}`. Choosing coordinates `ℂⁿ = ℂᵏ × ℂⁿ⁻ᵏ` with `L = {0} × ℂⁿ⁻ᵏ` and projection
+   `π : ℂⁿ → ℂᵏ`, there exist small polydiscs `Δ' ⊆ ℂᵏ` and `Δ'' ⊆ ℂⁿ⁻ᵏ` around `0` such that
+   `(Δ' × ∂Δ'') ∩ closure A' = ∅`. Hence `π : closure A' ∩ (Δ' × Δ'') → Δ'` is proper, and
+   `E₀ := π(E ∩ (Δ' × Δ''))` is closed in `Δ'` with `2k`-dimensional Lebesgue measure `0` (as `π` is
+   Lipschitz).
+
+4. **Analyticity of `E₀` via the graph map and Thullen's theorem**: Choose `M > 0` with
+   `|f| < M` on `Δ' × Δ''`, and consider the map `Φ : closure A' ∩ (Δ' × Δ'') → Δ' × Δ_M` defined by
+   `Φ(z', z'') = (z', f(z', z''))`. Since `π` is proper on `closure A' ∩ (Δ' × Δ'')` and `f`
+   vanishes precisely on `{f = 0}`, both `Φ` and its restriction
+   `Φ|_{A'} : A' ∩ (Δ' × Δ'') → Δ' × (Δ_M \\ {0})` are proper with finite fibers. By Remmert's
+   proper mapping theorem, `A* := Φ(A' ∩ (Δ' × Δ''))` is a pure `k`-dimensional complex-analytic
+   hypersurface in `Δ' × (Δ_M \\ {0})` with `closure(A*) ∩ (Δ' × {0}) = E₀ × {0}`. Since
+   `m_{2k}(E₀) = 0`, the closed subset `E₀ × {0}` does not contain the connected `k`-dimensional
+   submanifold `Δ' × {0}`. By Thullen's extension theorem (1935; Chirka, §18.2), `closure(A*)` is
+   a pure `k`-dimensional complex-analytic subset of `Δ' × Δ_M`. Intersecting with `Δ' × {0}` shows
+   that `E₀` is a proper complex-analytic subset of `Δ'`.
+
+5. **Constant sheet count and Weierstrass extension**: Since `E₀` is a proper complex-analytic
+   subset of the polydisc `Δ'`, the complement `Δ' \\ E₀` is connected. Consequently,
+   `π : A' ∩ ((Δ' \\ E₀) × Δ'') → Δ' \\ E₀` is a proper finite-sheeted branched analytic covering of
+   constant degree `d`. For every linear functional `λ : ℂⁿ⁻ᵏ → ℂ`, the monic Weierstrass
+   polynomial `P_λ(z', t) = ∏_{j=1}^d (t - λ(w_j(z')))` has bounded holomorphic coefficients on
+   `Δ' \\ E₀`, which extend holomorphically across `E₀` to all of `Δ'` by Riemann's removable
+   singularity theorem.
+
+6. **Identification of `closure A`**: The common zero locus `Ã ⊆ Δ' × Δ''` of the extended
+   polynomials `P_λ(z', λ(z''))` (locally cut out by finitely many of them by Noetherianity of
+   analytic germs) is a complex-analytic subset of `Δ' × Δ''` coinciding with `A'` over
+   `Δ' \\ E₀`. Taking the union of the irreducible components of `Ã` that are not contained in
+   `E₀ × Δ''` yields a complex-analytic subset of `Δ' × Δ''` equal to
+   `closure A' ∩ (Δ' × Δ'') = closure A ∩ (Δ' × Δ'')`, establishing
+   `MComplexAnalyticAt E (closure A ∩ U) 0`.
+"""
