@@ -1,0 +1,33 @@
+id = "casson_gordon_twist_knot_slice"
+title = "Casson–Gordon Slice Obstruction for Twist Knots"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.KnotTheory.CassonGordonTwistKnotSlice"
+holes = ["casson_gordon_slice_obstruction"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "A. J. Casson and C. McA. Gordon, On slice knots in dimension three, in Algebraic and Geometric Topology (Proc. Sympos. Pure Math., Vol. XXXII, Part 2), American Mathematical Society (1978), 39–53, Theorem 3, DOI: 10.1090/pspum/032.2/520521; A. J. Casson and C. McA. Gordon, Cobordism of classical knots, in À la recherche de la topologie perdue, Progress in Mathematics 62, Birkhäuser (1986), 181–199, Theorem 2, ISBN: 0-8176-3329-5; W. Whitten, Knot complements and groups, Topology 26 (1987), no. 1, 41–44, DOI: 10.1016/0040-9383(87)90019-X; C. McA. Gordon and J. Luecke, Knots are determined by their complements, J. Amer. Math. Soc. 2 (1989), no. 2, 371–415, DOI: 10.1090/S0894-0347-1989-0965210-7; M. H. Freedman and F. Quinn, Topology of 4-Manifolds, Princeton Mathematical Series 39, Princeton University Press (1990), Section 11.7, DOI: 10.1515/9781400861064, ISBN: 0-691-08577-3."
+notes = """
+Formalizes the Casson–Gordon slice obstruction for twist knots: if a smooth knot K : S¹ ↪ S³ is topologically slice (bounds a properly embedded locally flat 2-disc in D⁴) and its knot group π₁(S³ ∖ K(S¹), x₀) is isomorphic to the k-twist two-bridge knot group G(2k + 1, 4k + 1), then k = 0 (unknot) or k = 2 (stevedore knot 6₁).
+
+All geometric and knot-theoretic definitions are reused directly from TauCeti (`TauCeti.KnotTheory.KnotGroup` and `TauCeti.KnotTheory.Slice.Basic`):
+- `TauCeti.SmoothCircleEmbedding (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)` for a smooth (C^∞) embedding of `Circle` into the unit 3-sphere S³ ⊂ ℝ⁴;
+- `TauCeti.SmoothCircleEmbedding.KnotGroup` for the fundamental group of S³ ∖ K(S¹);
+- `TauCeti.IsTopologicallySlice` for the existence of a properly embedded, locally flat topological 2-disc in D⁴ restricting to K on the boundary circle.
+
+Local helper definitions (`schubertExp`, `schubertLetter`, `schubertWord`, `schubertRel`, `TwoBridgeGroup`) define only the standard Schubert two-bridge knot group presentation G(q, p) = ⟨a, b | w a = b w⟩ on top of Mathlib's `PresentedGroup` and `FreeGroup`, where for (q, p) = (2k + 1, 4k + 1) the Schubert word is w = (a b⁻¹ a⁻¹ b)^k.
+"""
+informal_solution = """
+Let K : S¹ ↪ S³ be a smooth topologically slice knot whose knot group π₁(S³ ∖ K(S¹), x₀) is isomorphic to the Schubert two-bridge knot group G(2k + 1, 4k + 1) = ⟨a, b | w a = b w⟩ with w = (a b⁻¹ a⁻¹ b)^k.
+
+1. **Knot identification (Whitten 1987, Gordon–Luecke 1989)**: If k = 0 or k = 2 the conclusion holds immediately, so assume k ≥ 1 and k ≠ 2. The group G(2k + 1, 4k + 1) is the knot group of the k-twist two-bridge knot K_k = S(4k + 1, 2k + 1) (which is prime, and in fact hyperbolic for every k ≥ 1). By Whitten's rigidity theorem for prime knot groups (using Waldhausen's theorem for Haken manifolds and Mostow–Prasad rigidity / peripheral structure preservation) together with the Gordon–Luecke knot complement theorem, K is equivalent to K_k up to ambient homeomorphism (i.e., smooth ambient isotopy, orientation reversal, and mirror image). Since topological sliceness is invariant under these operations, K_k itself is topologically slice.
+
+2. **Algebraic sliceness and the Fox–Milnor condition**: The twist knot K_k has genus 1 with Seifert matrix V_k = [[-1, 1], [0, k]] (up to S-equivalence and mirror image) and Alexander polynomial Δ_{K_k}(t) = k t² - (2k + 1) t + k. Because K_k is topologically slice, the Fox–Milnor theorem forces Δ_{K_k}(t) ≐ f(t) f(t⁻¹) for some f ∈ ℤ[t]; evaluating at t = -1 shows that the determinant Δ_{K_k}(-1) = 4k + 1 must be an odd square d² = (2m + 1)², i.e., k = m(m + 1) for an integer m ≥ 0. Since k ∉ {0, 2}, we have m ≥ 2 and d = 2m + 1 ≥ 5.
+
+3. **Two-fold branched cover and metabolizer**: Let Σ₂(K_k) be the 2-fold cyclic branched cover of S³ branched along K_k. Since K_k is the two-bridge knot S(4k + 1, 2k + 1) and 2(2k + 1) ≡ 1 (mod 4k + 1), Σ₂(K_k) is homeomorphic to the lens space L(4k + 1, 2) = L(d², 2), whose first homology is cyclic: H₁(Σ₂(K_k); ℤ) ≅ ℤ / d²ℤ. If D ⊂ D⁴ is a locally flat topological slice disc for K_k, let W₂ be the 2-fold cyclic cover of D⁴ branched over D; it is a compact topological 4-manifold (with rational homology of a 4-ball) bounding Σ₂(K_k). By Poincaré–Lefschetz duality, the kernel M = ker(H₁(Σ₂(K_k); ℤ) → H₁(W₂; ℤ)) is a metabolizer (M = M^⊥) of the non-singular torsion linking form on H₁(Σ₂(K_k); ℤ) ≅ ℤ / d²ℤ, hence has order |M| = d. Since ℤ / d²ℤ is cyclic, M = dℤ / d²ℤ is the unique subgroup of order d.
+
+4. **Casson–Gordon metabelian signature obstruction**: Pick a prime power q = p^r dividing d (with q ≥ 5: if d has a prime factor p ≥ 5 take q = p, and otherwise d is a power of 3 with d ≥ 9 so take q = 9). There exist nontrivial prime-power-order characters χ : H₁(Σ₂(K_k); ℤ) → ℤ / qℤ vanishing on M = dℤ / d²ℤ, and every such χ extends over W₂. By Casson and Gordon's main obstruction theorem (1978, Theorem 2; 1986, Theorem 2; extended to locally flat topological slice discs via topological transversality and the topological G-signature theorem in Freedman–Quinn 1990), the Casson–Gordon signature defect σ(K_k, χ) associated to the 2-fold branched cover and any character χ of prime-power order extending over W₂ must satisfy |σ(K_k, χ)| ≤ 1 (or the Witt-class invariant τ(K_k, χ) vanishes). On the other hand, realizing Σ₂(K_k) = L(d², 2) as the boundary of a standard 4-manifold obtained by surgery on a 2-component link (or plumbing along the continued fraction of d² / 2) and computing the twisted signature defect via the Atiyah–Singer G-signature theorem / Dedekind sums shows that for d = 2m + 1 ≥ 5 (k = m(m + 1) ≥ 6), there exists a prime-power-order character χ vanishing on dℤ / d²ℤ for which |σ(K_k, χ)| > 1 (indeed, as shown in Casson–Gordon 1978, Theorem 3, the obstruction rules out every m ≥ 2, whether d is prime or composite). This contradiction forces k = 0 or k = 2.
+"""
