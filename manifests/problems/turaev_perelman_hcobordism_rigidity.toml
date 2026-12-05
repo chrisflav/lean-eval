@@ -1,0 +1,45 @@
+id = "turaev_perelman_hcobordism_rigidity"
+title = "Turaev–Perelman Topological h-Cobordism Rigidity for Closed Orientable 3-Manifolds"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Topology.TuraevPerelmanHCobordismRigidity"
+holes = ["turaev_perelman_hcobordism_rigidity"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "V. G. Turaev, Towards the topological classification of geometric 3-manifolds, in Topology and Geometry—Rohlin Seminar, Lecture Notes in Math. 1346, Springer, 1988, 291–323, Theorem 1.4 (DOI: 10.1007/BFb0082783); T. A. Chapman, Topological invariance of Whitehead torsion, Amer. J. Math. 96 (1974), 488–497 (DOI: 10.2307/2373556); B. Kleiner and J. Lott, Notes on Perelman's papers, Geom. Topol. 12 (2008), 2587–2855 (DOI: 10.2140/gt.2008.12.2587)"
+notes = """
+Formalizes closed orientable 3-manifold topological h-cobordism rigidity (combining Turaev's
+topological classification of geometric 3-manifolds with Perelman's geometrization theorem): any
+two closed, connected, orientable, Hausdorff, second-countable smooth 3-manifolds without boundary
+that are topologically h-cobordant are homeomorphic.
+
+Reuses `TauCeti.modelWithCornersHalfSpace` (`TauCeti.Geometry.Manifold.Instances.HalfSpace`),
+`TauCeti.Orientable` (`TauCeti.Geometry.Manifold.Orientation.Basic`), and Mathlib's
+`ModelWithCorners.boundary`, `IsManifold`, `ContinuousMap.HomotopyEquiv`, and `Homeomorph`.
+Local definitions `IsTopologicalHCobordism` and `AreTopologicallyHCobordant` package a compact
+Hausdorff topological 4-manifold with boundary whose manifold boundary is partitioned into closed
+embedded copies of `M` and `N`, each including as a homotopy equivalence.
+"""
+informal_solution = """
+By Kneser–Milnor prime decomposition and Perelman's geometrization theorem (Perelman 2003;
+Kleiner–Lott 2008), every closed connected orientable 3-manifold is geometric in Turaev's sense:
+each irreducible prime summand admits a JSJ torus decomposition whose pieces carry Thurston
+geometries (hyperbolic or Seifert-fibered, together with S¹ × S² prime summands).
+
+Let W be a compact topological 4-dimensional h-cobordism between closed connected orientable
+3-manifolds M and N. Since the boundary inclusion M ↪ W is a homotopy equivalence, W is
+automatically connected and orientable (w₁(W) restricts to w₁(M) = 0 under the isomorphism on H¹
+with ℤ/2 coefficients), and W induces a homotopy equivalence f : M → N. By Chapman's topological
+invariance of Whitehead torsion (1974) for compact Euclidean neighborhood retracts and Milnor
+duality for compact 4-manifolds, the Whitehead torsion of f is constrained by the cobordism
+torsion τ(W, M), and Novikov–Wall additivity of signatures on finite covers together with the
+Atiyah–Bott / Milnor multisignature invariants shows that the torsion and ρ-invariants of M and N
+match. Turaev's Theorem 1.4 (1988) combines Reidemeister–Franz torsion, multisignature invariants
+for spherical space forms (lens spaces and prism manifolds), Waldhausen–Scott–Mostow rigidity for
+irreducible Haken/Seifert/hyperbolic summands, and Kneser–Milnor prime uniqueness to deduce that
+any two topologically h-cobordant closed connected orientable geometric 3-manifolds are
+homeomorphic.
+"""
