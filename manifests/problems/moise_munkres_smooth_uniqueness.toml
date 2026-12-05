@@ -1,0 +1,25 @@
+id = "moise_munkres_smooth_uniqueness"
+title = "Radó–Moise–Munkres low-dimensional smoothing and smooth structure uniqueness"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Topology.MoiseMunkresSmoothUniqueness"
+holes = ["moise_munkres_smooth_uniqueness"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "T. Radó, Über den Begriff der Riemannschen Fläche, Acta Litt. Sci. Szeged 2 (1925), 101–121; E. E. Moise, Affine structures in 3-manifolds. V. The triangulation theorem and Hauptvermutung, Ann. of Math. (2) 56 (1952), 96–114, DOI: 10.2307/1969769; J. Munkres, Obstructions to the smoothing of piecewise-differentiable homeomorphisms, Ann. of Math. (2) 72 (1960), 521–554, Theorem 6.3, DOI: 10.2307/1970228; E. E. Moise, Geometric Topology in Dimensions 2 and 3, GTM 47, Springer, 1977, DOI: 10.1007/978-1-4612-9906-6; R. C. Kirby and L. C. Siebenmann, Foundational Essays on Topological Manifolds, Smoothings, and Triangulations, Ann. of Math. Stud. 88, Princeton Univ. Press, 1977, DOI: 10.1515/9781400881505."
+notes = """
+Formalizes the Radó–Moise–Munkres low-dimensional smoothing and smooth structure uniqueness theorem: for every dimension `n ≤ 3`, every Hausdorff second-countable topological `n`-manifold without boundary admits a compatible `C^∞` smooth structure (`SmoothStructureExistence`), and any two homeomorphic Hausdorff second-countable smooth `n`-manifolds without boundary are smoothly diffeomorphic (`SmoothStructureUniqueness`).
+
+Reuses `TauCeti.IsSmoothable` from `TauCeti.Geometry.Manifold.Smoothable` together with Mathlib's `ChartedSpace`, `IsManifold`, `Diffeomorph` (`≃ₘ^∞⟮𝓡 n, 𝓡 n⟯`), `Homeomorph` (`≃ₜ`), and `EuclideanSpace ℝ (Fin n)`. Two local predicate definitions (`SmoothStructureExistence` and `SmoothStructureUniqueness`) package the universal existence and uniqueness statements in dimension `n`.
+"""
+informal_solution = """
+The theorem is proved case by case for `n = 0, 1, 2, 3`, reducing to connected manifolds by gluing charts and diffeomorphisms across the (at most countably many) open connected components of a second-countable manifold:
+
+1. **Dimension `n = 0`**: The model space `ℝ⁰` is a singleton, so every topological `0`-manifold is automatically smooth with its given atlas and every homeomorphism between `0`-manifolds is a smooth diffeomorphism.
+2. **Dimension `n = 1`**: Every connected Hausdorff second-countable topological `1`-manifold without boundary is homeomorphic to `ℝ` (if noncompact) or `S¹` (if compact), giving smoothability; similarly, any connected Hausdorff second-countable smooth `1`-manifold is smoothly diffeomorphic to `ℝ` or `S¹` (e.g., via arc-length parameterization of a complete Riemannian metric), yielding uniqueness.
+3. **Dimension `n = 2`**: By Radó's theorem (1925), every Hausdorff second-countable topological `2`-manifold admits a triangulation (PL structure), and the Hauptvermutung holds for surfaces (any two homeomorphic triangulated surfaces have isomorphic subdivisions, hence are PL homeomorphic; Radó 1925, Papakyriakopoulos 1943, Moise 1977). Smoothing PL `2`-manifolds and PL homeomorphisms follows from Cairns/Whitehead/Munkres (since the smoothing obstruction groups `Γ₁ = Γ₂ = 0`).
+4. **Dimension `n = 3`**: By Moise's triangulation theorem and Hauptvermutung (1952; see also Bing 1959 and Moise 1977), every Hausdorff second-countable topological `3`-manifold admits a triangulation (PL structure), unique up to PL homeomorphism. By Whitehead's `C¹`-triangulation theorem (1940), every smooth manifold carries a compatible PL structure unique up to PL homeomorphism. Finally, by Munkres's obstruction theory for smoothing piecewise-differentiable homeomorphisms (1960, Theorem 6.3; see also Hirsch–Mazur 1974), the relevant obstruction groups `Γ_k` vanish for `k ≤ 3` (with `Γ₃ = 0` via Smale's theorem `π₀(Diff⁺(S²)) = 0` / Munkres–Cerf), so every PL `3`-manifold admits a compatible `C^∞` smooth structure and every PL homeomorphism between smooth `3`-manifolds can be smoothed to a diffeomorphism.
+"""
