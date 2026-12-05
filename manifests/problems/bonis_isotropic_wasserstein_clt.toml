@@ -1,0 +1,34 @@
+id = "bonis_isotropic_wasserstein_clt"
+title = "Bonis's isotropic multivariate quadratic Wasserstein central limit theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Probability.BonisIsotropicWassersteinCLT"
+holes = ["bonis_isotropic_wasserstein_clt"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "T. Bonis, 'Stein's method for normal approximation in Wasserstein distances with application to the multivariate central limit theorem', Probability Theory and Related Fields 178(3–4) (2020), 827–860, DOI: 10.1007/s00440-020-00989-4 (arXiv:1905.13615)."
+notes = """
+Formalizes Theorem 1 of Thomas Bonis (2020): there exists a universal constant `C > 0` such that for every dimension `N ≥ 1`, sample size `k ≥ 1`, and centered isotropic Borel probability measure `μ` on `EuclideanSpace ℝ (Fin N)` with finite fourth moment `∫ ‖y‖^4 dμ(y) < ∞`, the normalized `k`-sample independent sum law `S_k(μ)` satisfies `W_2(S_k(μ), N(0, I_N))^2 ≤ C * (√N / k) * ‖M_4(μ)‖_HS`, where `M_4(μ)_{ij} = ∫ y_i y_j ‖y‖^2 dμ(y)` is equipped with the Frobenius (Hilbert–Schmidt) norm.
+
+Reuses canonical Mathlib and TauCeti definitions:
+- `TauCeti.wassersteinEDist 2` for the quadratic Wasserstein extended distance `W_2`;
+- `TauCeti.covMatrix` for the coordinate covariance matrix (isotropy is `TauCeti.covMatrix μ = 1`);
+- `ProbabilityTheory.stdGaussian (EuclideanSpace ℝ (Fin N))` for the standard multivariate Gaussian `N(0, I_N)`;
+- `Matrix.Norms.Frobenius` for the Hilbert–Schmidt (Frobenius) norm on `Matrix (Fin N) (Fin N) ℝ`.
+
+Defines two concise local helpers:
+- `iidScaledSumLaw μ k`: pushforward of the `k`-fold product measure `Measure.pi (fun _ : Fin k ↦ μ)` under `x ↦ (Real.sqrt k)⁻¹ • ∑ i, x i`;
+- `fourthMomentMatrix μ`: the `N × N` matrix with `(i, j)`-entry `∫ y, y.ofLp i * y.ofLp j * ‖y‖ ^ 2 ∂μ`.
+
+Finite fourth-moment integrability on a probability space implies `L¹`, `L²`, and coordinate-wise `y_i y_j ‖y‖^2` integrability, ensuring all Bochner integrals and covariance entries are genuine; `1 ≤ k` prevents the degenerate `k = 0` case.
+"""
+informal_solution = """
+1. **Ornstein–Uhlenbeck semigroup and Stein–transport bound**: Let `γ = N(0, I_N)` and let `(P_t)_{t ≥ 0}` be the Ornstein–Uhlenbeck semigroup on `ℝ^N` with generator `L f(x) = Δ f(x) - ⟨x, ∇ f(x)⟩`. Following the Stein–transport framework of Ledoux–Nourdin–Peccati (2015) and Bonis (2020), the squared quadratic Wasserstein distance `W_2(ν, γ)^2` of a centered measure `ν` is controlled via the continuity equation along the Ornstein–Uhlenbeck flow `(P_t^* ν)_{t ≥ 0}` (or equivalently via a transport/Benamou–Brenier estimate on the score discrepancy of `P_t^* ν`), reducing the problem to bounding the Stein discrepancy of `S_k = k^(-1/2) ∑_{i=1}^k Y_i` at all smoothing scales `t > 0`.
+
+2. **Exchangeable pair / leave-one-out Taylor expansion**: For i.i.d. centered isotropic summands `Y_1, ..., Y_k ~ μ`, form the standard exchangeable pair `(S_k, S_k')` by resampling one uniformly chosen index `I ∈ {1, ..., k}` with an independent copy `Y_I'`, so `Δ = S_k' - S_k = k^(-1/2) (Y_I' - Y_I)` satisfies `E[Δ | S_k] = -k^(-1) S_k`. Expanding `E[f(S_k') - f(S_k)] = 0` for the smoothed test function `f = P_t g` (or analyzing the infinitesimal generator of the Markov jump process that resamples coordinates at rate `k`) yields an identity comparing `E[L f(S_k)]` to a second-order covariance discrepancy term plus a third/fourth-order remainder along the jump segment from `S_k` to `S_k'`.
+
+3. **Hilbert–Schmidt fourth-moment control and time integration**: Using isotropy (`Cov(Y_i) = I_N`), independence of the summands, and Gaussian smoothing estimates for derivatives of `P_t`, Bonis splits the time integral `∫_0^∞` at a threshold scale (balancing the short-time transport cost of Gaussian smoothing `O(t N)` against the long-time Stein discrepancy). In the second-order covariance term `k^(-1) ∑_i (Y_i Y_i^T - I_N)` and the higher-order Taylor remainder, the matrix fourth moment `M_4(μ) = E[Y Y^T ‖Y‖^2]` controls the Hilbert–Schmidt variance and directional fourth-moment contributions. Optimizing the smoothing split and applying Cauchy–Schwarz yields `W_2(S_k(μ), N(0, I_N)) ≤ 14 N^(1/4) k^(-1/2) ‖M_4(μ)‖_HS^(1/2)`, hence `W_2(S_k(μ), N(0, I_N))^2 ≤ C (√N / k) ‖M_4(μ)‖_HS` with universal constant `C = 196`.
+"""
