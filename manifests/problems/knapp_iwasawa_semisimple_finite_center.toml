@@ -1,0 +1,70 @@
+id = "knapp_iwasawa_semisimple_finite_center"
+title = "Global Iwasawa decomposition for connected semisimple Lie groups with finite center"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Topology.IwasawaSemisimpleFiniteCenter"
+holes = ["knapp_iwasawa_semisimple_finite_center"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "K. Iwasawa, 'On some types of topological groups', Ann. of Math. (2) 50 (1949), 507–558, Theorem 6, DOI: 10.2307/1969548; S. Helgason, Differential Geometry, Lie Groups, and Symmetric Spaces, Graduate Studies in Mathematics 34, AMS, 2001 (reprint of 1978 ed.), Chapter VI, Theorems 1.1 and 5.1, DOI: 10.1090/gsm/034; A. W. Knapp, Lie Groups Beyond an Introduction, 2nd ed., Progress in Mathematics 140, Birkhäuser, Boston, 2002, Theorems 6.31 and 6.46, ISBN: 978-0-8176-4259-4 (1st ed. 1996, DOI: 10.1007/978-1-4757-2453-0); J. Hilgert and K.-H. Neeb, Structure and Geometry of Lie Groups, Springer Monographs in Mathematics, Springer, New York, 2012, Theorems 13.3.8 and 14.1.3, DOI: 10.1007/978-0-387-84794-8."
+notes = """
+Formalizes the global Iwasawa decomposition `G ≃ₜ K × S` (with `S = A N`) for connected
+finite-dimensional Hausdorff smooth real semisimple Lie groups with finite center using standard
+Mathlib typeclasses and definitions (`LieGroup`, `ChartedSpace`, `EuclideanSpace`, `T2Space`,
+`ConnectedSpace`, `Subgroup.center`, `Group.IsSolvable`, `SimplyConnectedSpace`, `IsHomeomorph`),
+together with three minimal local definitions (`IsMaximalCompact`, `IsConnSolvableClosedNormal`,
+and `lieRadical`).
+
+For a connected finite-dimensional Hausdorff smooth real Lie group `G`, the intrinsic condition
+`lieRadical G = ⊥` is equivalent to semisimplicity of the Lie algebra `Lie(G)` (if the solvable
+radical of `Lie(G)` is nonzero, the closure of its analytic subgroup is a nontrivial connected
+solvable closed normal subgroup; conversely, any nontrivial connected solvable closed normal
+subgroup has a nonzero solvable Lie ideal). The dimension additivity `d = dK + dS` is stated
+directly via smooth real Lie group structures `csK` and `csS` on `K` and `S` compatible with their
+subspace topologies (whose dimensions are uniquely determined by the subspace topologies), avoiding
+any `Classical.choose` or default-zero totalization.
+
+Both connectedness and finiteness of the center are essential: discrete `PSL₂(ℤ)` violates
+connectedness, and the universal cover of `SL₂(ℝ)` violates finiteness of the center (its only
+compact subgroup is trivial, yet it is not solvable).
+"""
+informal_solution = """
+1. **Lie-algebraic Cartan and Iwasawa decompositions (Knapp 2002, §§VI.2–VI.4; Helgason 2001,
+   Ch. VI, §3)**: Since `G` is a connected finite-dimensional real Lie group with trivial connected
+   solvable radical, its Lie algebra `𝔤 = Lie(G)` is semisimple. Choose a Cartan involution `θ` on
+   `𝔤` with eigenspace decomposition `𝔤 = 𝔨 ⊕ 𝔭`, where `𝔨` is the `+1`-eigenspace (maximal
+   compactly embedded subalgebra) and `𝔭` is the `-1`-eigenspace. Pick a maximal abelian subspace
+   `𝔞 ⊆ 𝔭`, consider the restricted root space decomposition `𝔤 = 𝔤₀ ⊕ ⨁_{α ∈ Σ} 𝔤_α`, choose a
+   positive system `Σ⁺ ⊆ Σ`, and set `𝔫 = ⨁_{α ∈ Σ⁺} 𝔤_α`. Then `𝔫` is a nilpotent subalgebra
+   normalized by `𝔞`, `𝔰 = 𝔞 ⊕ 𝔫` is a solvable subalgebra, and `𝔤 = 𝔨 ⊕ 𝔞 ⊕ 𝔫 = 𝔨 ⊕ 𝔰` as a
+   direct sum of real vector spaces.
+2. **Global Iwasawa decomposition for the adjoint group `Int(𝔤)` (Knapp 2002, Theorems 6.31 and
+   6.46)**: Let `Ḡ = Ad(G) = Int(𝔤) ≤ GL(𝔤)`, which is a connected semisimple linear Lie group with
+   trivial center. Because `𝔤` is semisimple and `θ` is a Cartan involution, the Killing form
+   `B_θ(X, Y) = -B(X, θ Y)` is a positive-definite inner product on `𝔤` with respect to which
+   `ad(𝔨)` consists of skew-symmetric operators and `ad(𝔭)` consists of symmetric operators. The
+   analytic subgroup `K̄` with Lie algebra `ad(𝔨)` is a closed subgroup of `SO(𝔤, B_θ)`, hence
+   compact; moreover, `K̄` is maximal compact in `Ḡ` (by the global Cartan decomposition
+   `Ḡ = K̄ · exp(ad(𝔭))` and Cartan's fixed-point theorem on the nonpositively curved symmetric
+   space `Ḡ / K̄`). Choosing an orthonormal basis of `𝔤` adapted to the restricted root ordering
+   places `ad(𝔞)` in real diagonal matrices and `ad(𝔫)` in strictly upper-triangular matrices, so
+   the analytic subgroups `Ā = exp(ad(𝔞))` and `N̄ = exp(ad(𝔫))` are closed, simply connected
+   (diffeomorphic to `ℝ^{dim 𝔞}` and `ℝ^{dim 𝔫}`), and `S̄ = Ā N̄` is a closed, simply connected,
+   solvable Lie subgroup of `Ḡ` with `K̄ × S̄ → Ḡ`, `(k, s) ↦ k s`, a global diffeomorphism.
+3. **Lifting along the finite central covering `Ad : G → Ḡ`**: The adjoint homomorphism
+   `Ad : G → Ḡ` is a smooth covering map with kernel `Z(G)`, which is finite by hypothesis.
+   Since `S̄` is simply connected, the inclusion `S̄ ↪ Ḡ` lifts uniquely to a continuous (hence
+   smooth) group homomorphism `σ : S̄ → G` with `Ad ∘ σ = id_{S̄}`. Set `S = σ(S̄)` and
+   `K = Ad⁻¹(K̄)`. Because `S̄` is closed in `Ḡ`, `S` is a closed Lie subgroup of `G` isomorphic
+   as a Lie group to `S̄` (hence solvable, simply connected, and of dimension `dim 𝔰`). Because
+   `K̄` is compact and `ker(Ad) = Z(G)` is finite, `K` is a compact Lie subgroup of `G` of dimension
+   `dim 𝔨`, and `K` is maximal compact in `G` (any compact subgroup `K' ≥ K` projects to a compact
+   subgroup `Ad(K') ≥ K̄`, forcing `Ad(K') = K̄` and hence `K' ≤ Ad⁻¹(K̄) = K`). Finally, every
+   `g ∈ G` factors uniquely as `g = k s` with `k ∈ K` and `s ∈ S` (writing `Ad(g) = k̄ s̄`, taking
+   `s = σ(s̄)` and `k = g s⁻¹ ∈ K`), and the inverse map `g ↦ (g · σ(s̄(Ad g))⁻¹, σ(s̄(Ad g)))`
+   is continuous, so `(k, s) ↦ k * s` is a homeomorphism `K × S → G` with
+   `dim G = dim 𝔨 + dim 𝔰 = dK + dS`.
+"""
