@@ -1,0 +1,61 @@
+id = "sera_yano_multiray_joint_limit"
+title = "Sera–Yano Multiray Joint Arcsine–Darling–Kac Limit Theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Dynamics.SeraYanoMultirayJointLimit"
+holes = ["sera_yano_multiray_joint_limit"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Toru Sera and Kouji Yano, \"Multiray generalization of the arcsine laws for occupation times of infinite ergodic transformations\", Transactions of the American Mathematical Society 372 (2019), no. 5, 3191–3209, Theorem 2.5, DOI: 10.1090/tran/7722; see also Martin T. Barlow, Jim Pitman, and Marc Yor, \"Une extension multidimensionnelle de la loi de l'arc sinus\", Séminaire de Probabilités XXIII, Lecture Notes in Mathematics 1372, Springer, 1989, pp. 294–314, Theorem 1, DOI: 10.1007/BFb0083980."
+notes = """
+Formalizes Theorem 2.5 of Sera and Yano (2019) on the joint strong distributional convergence of
+multiray occupation fractions and Darling–Kac normalized occupation sums for conservative ergodic
+infinite-measure-preserving transformations.
+
+Uses Mathlib's `MeasurePreserving`, `Conservative`, `Ergodic`, `TendstoInDistribution`, `eLpNorm`,
+`Measure.rnDeriv`, and `Real.Gamma`, together with `TauCeti.positiveReturnTime` from
+`TauCeti.Dynamics.Ergodic.ReturnTime`. Concise local helper definitions are provided for Karamata
+slow variation (`IsSlowlyVarying`), the canonical Radon–Nikodym Perron–Frobenius transfer operator
+(`transferOperator`), first-return layers and total/separated wandering rates (`firstReturnLayer`,
+`wanderingRate`, `separatedWanderingRate`), uniform sweeping (`IsUniformlySweeping`), multiray
+dynamical separation (`DynamicallySeparatesRays`), strong distributional convergence
+(`TendstoStronglyInDistributionIn`), and the double Laplace–Stieltjes characterization of the
+Sera–Yano / Barlow–Pitman–Yor joint law (`IsSeraYanoJointLaw`).
+"""
+informal_solution = """
+The proof follows Sera and Yano (2019, Sections 3–5), building on the renewal-operator and
+asymptotic-independence methods of Thaler and Zweimüller (2006) and Aaronson (1997):
+
+1. First reduce the observables B⁽ʲ⁾ to the separated rays A⁽ʲ⁾ and E to the reference set A using
+   Hopf's ratio ergodic theorem: for any finite-measure set F, N⁻¹ ∑_{n < N} 1_F ∘ τⁿ → 0 almost
+   everywhere, so m(B⁽ʲ⁾ △ A⁽ʲ⁾) < ∞ does not alter the limit of the ray occupation fractions, and
+   (∑_{n < N} 1_E ∘ τⁿ) / (∑_{n < N} 1_A ∘ τⁿ) → m(E) / m(A) almost everywhere reduces the
+   local-time coordinate from general E to A.
+
+2. Show that strong distributional convergence follows from convergence in distribution under a
+   single probability measure m_A = m|_A / m(A) (via Zweimüller's asymptotic invariance criterion
+   for conservative ergodic transformations, since the normalized occupation vectors are
+   asymptotically τ-invariant).
+
+3. Pass to the discrete-time double Laplace–Stieltjes transform of the occupation times of
+   A⁽⁰⁾, …, A⁽ᵈ⁻¹⁾ and A up to an independent geometric random time ζ(r) with parameter 1 - e⁻ʳ as
+   r ↓ 0. Using the dynamical separation of the rays by A, decompose each orbit up to ζ(r) into
+   excursions starting from A and entering a single ray A⁽ʲ⁾, controlled by the transfer-operator
+   renewal sums ∑_{n < N} τ̂ⁿ 1_{A_n ∩ A⁽ʲ⁾}.
+
+4. Apply Karamata's Tauberian theorem to the regularly varying wandering rates
+   w_N(A) ~ N^{1-α} ψ(N) and w_N(A, A⁽ʲ⁾) / w_N(A) → β_j, together with the L∞(m|_A) convergence
+   to H and H_j and the uniform sweeping lower bound on H, to show that the perturbed
+   Laplace–transfer operators satisfy the asymptotic operator-renewal equation whose limiting
+   double Laplace–Stieltjes transform equals
+   (∑_j β_j (1 + λ_j)^{α - 1}) / (μ + ∑_j β_j (1 + λ_j)^α).
+
+5. Apply the continuity and uniqueness theorem for double Laplace–Stieltjes transforms (together
+   with Barlow–Pitman–Yor's identification of the multiray arcsine–Mittag-Leffler law via
+   independent α-stable subordinators) and tightness on Δ_d × [0, ∞) to conclude strong
+   distributional convergence to the unique Sera–Yano joint law ν, scaled by m(E) in the
+   local-time coordinate.
+"""
