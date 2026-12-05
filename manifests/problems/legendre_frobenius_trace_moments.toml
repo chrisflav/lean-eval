@@ -1,0 +1,71 @@
+id = "legendre_frobenius_trace_moments"
+title = "Power moments of Legendre elliptic Frobenius traces"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.LegendreFrobeniusTraceMoments"
+holes = ["legendre_frobeniusTrace_moment_isLittleO"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "B. J. Birch, 'How the Number of Points of an Elliptic Curve Over a Fixed Prime Field Varies', J. London Math. Soc. 43 (1968), 57–60, https://doi.org/10.1112/jlms/s1-43.1.57; N. M. Katz, 'Exponential Sums and Differential Equations', Annals of Mathematics Studies 124, Princeton University Press, 1990, https://doi.org/10.1515/9781400882434; K. Ono, H. Saad, and N. Saikia, 'Distribution of values of Gaussian hypergeometric functions', Pure Appl. Math. Q. 19 (2023), no. 1, 371–407, https://doi.org/10.4310/pamq.2023.v19.n1.a14"
+notes = """
+Formalizes the Sato–Tate power-moment asymptotic for the Frobenius traces `a_p(t)` of the Legendre
+family of elliptic curves `E_t : y² = x (x - 1) (x - t)` over prime fields `𝔽_p = ZMod p` as
+`p → ∞` through primes `p > 3`: for every `m ≥ 1`, the `m`-th power sum
+`∑_{t ∈ 𝔽_p ∖ {0, 1}} a_p(t)^m` is `o_m(p^{m/2 + 1})` when `m` is odd and
+`C_{m/2} p^{m/2 + 1} + o_m(p^{m/2 + 1})` when `m` is even, where `C_n = (2n)! / (n!(n+1)!)` is
+the `n`-th Catalan number.
+
+The statement uses only canonical TauCeti and Mathlib definitions, with no local helper
+definitions: `TauCeti.legendre` (`TauCeti.AlgebraicGeometry.EllipticCurve.Legendre.Equation`) for
+the Legendre Weierstrass curve `y² = x (x - 1) (x - t)`, `WeierstrassCurve.frobeniusTrace`
+(`TauCeti.AlgebraicGeometry.EllipticCurve.PointCount`) for `a_p(t) = p + 1 - #E_t(𝔽_p)` (which for
+every odd prime `p` equals `-∑_{x ∈ 𝔽_p} χ_{𝔽_p}(x(x - 1)(x - t))`), Mathlib's `catalan` for the
+Catalan numbers, and Mathlib's `Asymptotics.IsLittleO` (`=o[...]`) along the nontrivial prime
+filter `Filter.atTop ⊓ Filter.principal {p : ℕ | p.Prime ∧ 3 < p}`. On `{p | p.Prime ∧ 3 < p}`,
+`p > 3` guarantees `0 ≠ 1` in `ZMod p`, ellipticity of `TauCeti.legendre t` for all `t ∉ {0, 1}`,
+and positivity of the base `(p : ℝ)` in `Real.rpow`.
+"""
+informal_solution = """
+There are two classical proofs of the Sato–Tate power-moment asymptotic for the Legendre family
+`E_t : y² = x (x - 1) (x - t)` over `𝔽_p` (`p > 3`, `t ∈ 𝔽_p ∖ {0, 1}`), both yielding the
+stronger error bound `O_m(p^{m/2 + 1/2}) = o_m(p^{m/2 + 1})`.
+
+1. **ℓ-adic monodromy and Deligne's equidistribution theorem (Katz 1990; Deligne 1980):**
+   Let `U = ℙ¹_{𝔽_p} ∖ {0, 1, ∞}` and let `π : ℰ → U` be the Legendre elliptic curve over `U`.
+   Choose a prime `ℓ ≠ p` and consider the rank-2 lisse `ℚ̄_ℓ`-sheaf `ℱ = R¹π_* ℚ̄_ℓ(1/2)` on `U`,
+   which is pure of weight `0`, symplectically self-dual, and satisfies
+   `Tr(Frob_{p,t} | ℱ) = a_p(t) / √p` for every `t ∈ U(𝔽_p)`. Because `E_t` has non-constant
+   `j`-invariant and multiplicative (unipotent) reduction at `0` and `1` and `I_2^*` reduction at
+   `∞`, for every prime `p > 2` the sheaf `ℱ` is tamely ramified at `{0, 1, ∞}` and has geometric
+   monodromy group `G_geom = SL_2`. Consequently, for each integer `k ≥ 1`, the symmetric power
+   `Sym^k(ℱ)` is an irreducible nontrivial `SL_2`-representation of rank `k + 1`, pure of weight
+   `0` and tamely ramified at `{0, 1, ∞}`, with trace
+   `Tr(Frob_{p,t} | Sym^k(ℱ)) = U_k(a_p(t) / (2 √p))`, where `U_k` is the `k`-th Chebyshev
+   polynomial of the second kind (`U_k(cos θ) = sin((k+1)θ) / sin θ`). Since `U` is affine and
+   `Sym^k(ℱ)` has no nonzero `G_geom`-coinvariants, `H⁰_c(U_{𝔽̄_p}, Sym^k ℱ) = H²_c(U_{𝔽̄_p}, Sym^k ℱ) = 0`.
+   By the Grothendieck–Ogg–Shafarevich formula (with vanishing Swan conductors),
+   `dim H¹_c(U_{𝔽̄_p}, Sym^k ℱ) = -χ_c(U) · (k + 1) = k + 1`, independent of `p > 2`. By Deligne's
+   Weil II, `H¹_c` is mixed of weight `≤ 1`, so every Frobenius eigenvalue has absolute value
+   `≤ √p`. The Grothendieck–Lefschetz trace formula therefore gives
+   `|∑_{t ∈ 𝔽_p ∖ {0, 1}} U_k(a_p(t) / (2 √p))| ≤ (k + 1) √p` for all `k ≥ 1`.
+   Expanding `(2 cos θ)^m` in the basis `{U_k(cos θ)}` via
+   `(2 cos θ)^m = ∑_{j=0}^{⌊m/2⌋} (C(m, j) - C(m, j - 1)) U_{m - 2j}(cos θ)`,
+   there is no `U_0` term when `m` is odd, while for even `m = 2n` the `U_0` coefficient is
+   `C(2n, n) - C(2n, n - 1) = C_n = catalan n`. Summing over the `p - 2` values `t ∈ 𝔽_p ∖ {0, 1}`
+   and multiplying by `p^{m/2}` yields `O_m(p^{m/2 + 1/2})` for odd `m` and
+   `C_{m/2} p^{m/2 + 1} + O_m(p^{m/2 + 1/2})` for even `m`.
+
+2. **Eichler–Selberg trace formula and Hurwitz class numbers (Birch 1968; Ono–Saad–Saikia 2023):**
+   Because the Legendre curves `E_t` parametrize elliptic curves with full `2`-torsion (level
+   `Γ(2)` structure), Deuring's mass formula expresses the count of parameters `t ∈ 𝔽_p ∖ {0, 1}`
+   with a given Frobenius trace `a` in terms of Hurwitz class numbers `H(4p - a²)` (weighted by
+   `2`-adic congruence conditions on `a`). Expanding `a^m` in Chebyshev polynomials `U_k(a/(2√p))`
+   reduces the weighted class-number sums to the Eichler–Selberg trace formula for the Hecke
+   operator `T_p` acting on spaces of cusp forms `S_{k+2}(Γ_0(4))` (and level `Γ(2)`), whose
+   contribution is bounded by `O_k(p^{(k+1)/2})` via the Deligne / Ramanujan–Petersson bound
+   (or Rankin–Selberg / Eichler's bound), leaving the leading Catalan term from the `k = 0`
+   identity contribution.
+"""
