@@ -1,0 +1,31 @@
+id = "klurman_mangerel_teravainen_hudson"
+title = "Klurman–Mangerel–Teräväinen classification of length-3 multiplicative functions (Hudson's conjecture)"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.HudsonConjecture"
+holes = ["eq_hudson_family_of_length_three"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "O. Klurman, A. P. Mangerel, and J. Teräväinen, 'On Elliott's conjecture and applications', Proc. London Math. Soc. 133 (2026), no. 3, Theorem 2.4, doi:10.1112/plms.70205 (arXiv:2304.05344); conjectured by R. H. Hudson, 'Totally multiplicative sequences with values ±1 which exclude four consecutive values of 1', J. Reine Angew. Math. 271 (1974), 218–220, doi:10.1515/crll.1974.271.218."
+notes = """
+Formalizes Theorem 2.4 of Klurman–Mangerel–Teräväinen (2026), resolving Hudson's 1974 conjecture classifying all completely multiplicative ±1-valued arithmetic functions whose longest consecutive run of +1 values has length 3 into precisely 13 prime-value families:
+1. 10 modified Legendre symbols attached to odd primes q ∈ {5, 7, 11, 13, 53}, with f(q) = ε ∈ {1, -1} and f(p) = (p/q) for all primes p ≠ q;
+2. 2 modified non-principal characters modulo 4, with f(2) = ε ∈ {1, -1} and f(p) = χ₄(p) for all odd primes p;
+3. 1 dyadic parity-sign function with f(2) = -1 and f(p) = 1 for all odd primes p.
+
+Stated over any commutative ring R with `NeZero (2 : R)` (which ensures `1 ≠ -1` in R, so ±1-valued functions into R canonically correspond to ±1-valued functions into ℤ). Because `f` is completely multiplicative, specifying `f` on primes uniquely determines `f` on all positive integers. Uses TauCeti's `ArithmeticFunction.IsCompletelyMultiplicative` (`TauCeti.NumberTheory.ArithmeticFunction.CompletelyMultiplicative`) together with Mathlib's `jacobiSym` and `ZMod.χ₄`, with no local helper definitions.
+"""
+informal_solution = """
+First, because 2 ≠ 0 in R, we have 1 ≠ -1 in R, so the map ℤ → R restricts to a bijection from {1, -1} ⊆ ℤ onto {1, -1} ⊆ R. Pulling f back along this bijection reduces the problem to a completely multiplicative function g : ℕ → {-1, +1} attaining +1 on three consecutive positive integers and avoiding four consecutive +1 values.
+
+Step 1 (Ruling out non-pretentious functions). Suppose g does not pretend to be any real Dirichlet character χ (in the Granville–Soundararajan sense that 𝔻(g, χ; ∞) = ∞ for every real primitive Dirichlet character χ; since g is real-valued, it cannot pretend to χ(n) n^{it} for any t ≠ 0). By the results on 1-, 2-, and 3-point correlations of non-pretentious real-valued multiplicative functions (Tao 2016; Tao–Teräväinen 2019; Klurman–Mangerel–Teräväinen 2026), the logarithmic averages of g(n+h₁), g(n+h₁)g(n+h₂), and g(n+h₁)g(n+h₂)g(n+h₃) for distinct shifts all vanish as x → ∞. Since g omits four consecutive +1 values, we have the pointwise identity
+  ∏_{j=1}^4 (1 + g(n + j)) = 0
+for every n ≥ 1. Expanding the product and taking logarithmic averages cancels the 1-, 2-, and 3-point correlation terms, forcing the logarithmic average of g(n+1)g(n+2)g(n+3)g(n+4) to tend to -1. Since each term lies in {-1, +1}, this forces g(n+1)g(n+2)g(n+3)g(n+4) = -1 on a set of logarithmic density 1. Applying the same conclusion at n + 1 and multiplying yields g(n+1)g(n+5) = 1 on a set of logarithmic density 1, contradicting the vanishing of the 2-point logarithmic correlation of g(n+1)g(n+5).
+
+Step 2 (Pretentious functions must be modified real characters). Hence g must be pretentious, i.e., 𝔻(g, χ; ∞) < ∞ for some real primitive Dirichlet character χ modulo q. Using the pretentious correlation formulas and prime-modification analysis of Klurman–Mangerel–Teräväinen (building on Klurman's correlation theorem for pretentious functions), if g(p) ≠ χ(p) at any prime p ∤ q (outside the single exceptional case χ = 1 with g(2) = -1 and g(p) = 1 for all odd primes p), then Chinese remainder theorem constructions together with pretentious correlation asymptotics produce four consecutive positive integers on which g takes the value +1, contradicting the hypothesis.
+
+Step 3 (Classification of modified real characters). It remains to classify all primitive real Dirichlet characters χ modulo q such that modifying χ arbitrarily to ±1 on primes dividing q yields a completely multiplicative function with maximum +1-run length exactly 3. By Weil's character-sum bound (following Lehmer–Lehmer–Mills 1963 and Hudson 1974), every real primitive character of sufficiently large conductor q admits four consecutive quadratic residues coprime to q, hence four consecutive +1 values regardless of the values at primes dividing q. Inspecting the finitely many remaining small conductors—accounting also for runs passing through multiples of q, since g(q²) = 1 always forces runs across 0 mod q whenever (-1/q) = 1 or (2/q) = 1—eliminates all conductors except q = 3 (Schur's length-2 functions, excluded by the length-3 attainment hypothesis), q = 1 modified at p = 2 (1 function), q = 4 with χ = χ₄ modified at p = 2 (2 functions), and the five odd prime conductors q ∈ {5, 7, 11, 13, 53} with χ(·) = (·/q) modified at p = q (10 functions). This yields precisely the thirteen functions of Hudson's conjecture.
+"""
