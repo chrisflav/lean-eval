@@ -1,0 +1,31 @@
+id = "baker_harman_pintz_short_interval_primes"
+title = "Baker–Harman–Pintz short-interval prime theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.BakerHarmanPintz"
+holes = ["baker_harman_pintz_short_interval_primes"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "R. C. Baker, G. Harman, and J. Pintz, The difference between consecutive primes, II, Proc. London Math. Soc. (3) 83 (2001), no. 3, 532–562, Theorem 1. https://doi.org/10.1112/plms/83.3.532"
+notes = """
+Formalizes the Baker–Harman–Pintz short-interval prime theorem (2001): there exist constants `c > 0`
+and `X₀ ≥ 2` such that for every real `x ≥ X₀`, the half-open interval `(x - x^(21/40), x]` contains
+at least `c * x^(21/40) / log x` prime numbers. The statement uses only canonical Mathlib
+definitions (`Nat.primeCounting`, `Nat.floor`, `Real.rpow`, and `Real.log`), with no local helper
+definitions or TauCeti imports required. Because `x ≥ X₀ ≥ 2`, both `Real.log x > 0` and
+`0 < x - x^(21/40) < x` hold strictly, avoiding floor and logarithm totalization edge cases.
+"""
+informal_solution = """
+Baker, Harman, and Pintz prove the positive-density lower bound
+π(x) - π(x - x^0.525) ≥ (9/100) x^0.525 / log x (with 0.525 = 21/40) for all sufficiently large x
+by combining Harman's sieve method with mean-value estimates for Dirichlet polynomials and the
+Riemann zeta function. Starting from an iterative Buchstab decomposition of the sifted prime count
+into bilinear Type I and Type II sums, they discard nonnegative regions that cannot be evaluated
+asymptotically and estimate the remaining sums via Perron's formula, zero-density / large-value
+bounds, and Watt's theorem on the fourth power moment of the Riemann zeta function twisted by a
+Dirichlet polynomial. Optimizing the sieve decomposition over a fine partition of factor sizes
+leaves a strictly positive main-term coefficient.
+"""
