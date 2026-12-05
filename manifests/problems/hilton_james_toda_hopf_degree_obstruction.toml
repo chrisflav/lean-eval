@@ -1,0 +1,35 @@
+id = "hilton_james_toda_hopf_degree_obstruction"
+title = "Hilton–James–Toda 2-primary degree-commutation obstruction for higher Euclidean Hopf constructions"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.AlgebraicTopology.HopfDegreeObstruction"
+holes = ["euclideanHopfConstruction_homotopic_comp_degree_obstruction"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "A. Hurwitz, *Über die Komposition der quadratischen Formen*, Math. Ann. 88 (1922), 1–25, doi:10.1007/bf01448439; H. Hopf, *Über die Abbildungen von Sphären auf Sphäre niedrigerer Dimension*, Fund. Math. 25 (1935), 427–440, doi:10.4064/fm-25-1-427-440; P. J. Hilton, *On the homotopy groups of the union of spheres*, J. London Math. Soc. 30 (1955), no. 2, 154–172, doi:10.1112/jlms/s1-30.2.154; I. M. James, *On the suspension sequence*, Ann. of Math. (2) 65 (1957), no. 1, 74–107, doi:10.2307/1969666; H. Toda, *Composition Methods in Homotopy Groups of Spheres*, Annals of Mathematics Studies 49, Princeton University Press (1962), Chapter V; G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer-Verlag (1978), doi:10.1007/978-1-4612-6318-0, ISBN 0-387-90336-4; J.-R. Kim and N. Oda, *The set of cyclic-element preserving maps*, Topology Appl. 160 (2013), no. 6, 794–805, Example 4.2, doi:10.1016/j.topol.2013.02.002."
+notes = """
+For every `r = n + 4 ≥ 4` and every norm-multiplicative `ℝ`-bilinear map `μ : ℝ^r × ℝ^r → ℝ^r` (`‖μ(u, v)‖ = ‖u‖ ‖v‖`), any pair of continuous self-maps `f₁ : S^{2r-1} → S^{2r-1}` and `f₂ : S^r → S^r` commuting up to free homotopy with the Euclidean Hopf construction `H(μ) : S^{2r-1} → S^r` (`H(μ) ∘ f₁ ≃ f₂ ∘ H(μ)`) must satisfy `deg(f₁) = deg(f₂)²` and `2r ∣ deg(f₂) (deg(f₂) - 1)`.
+
+Definitions used:
+- From Mathlib: `EuclideanSpace`, `Metric.sphere`, `ContinuousMap`, and `ContinuousMap.Homotopic` for free homotopy of continuous maps between unit spheres.
+- From TauCeti (`TauCeti.AlgebraicTopology.Singular.Sphere`): `TauCeti.reducedSingularHomologyFunctor`, `TauCeti.reducedSingularHomologySphereIsoOfFinrankEq`, and `TauCeti.reducedSingularHomologySphereIso`, used to define the basis-free homological mapping degree `sphereDegree` of a continuous self-map of `Metric.sphere (0 : E) 1` via its action on top reduced integral singular homology `H̃_{dim E - 1}(S(E); ℤ) ≅ ℤ`.
+- Local sorry-free helper definitions: `firstHalfBlock`, `secondHalfBlock`, `euclideanHopfConstructionVec`, and `euclideanHopfConstruction` defining `H(μ)(x₀, x₁) = (‖x₀‖² - ‖x₁‖², 2 μ(x₀, x₁)) : S^{2r-1} → S^r` together with its continuity and sphere-membership proofs.
+"""
+informal_solution = """
+Let `r = n + 4 ≥ 4` and let `μ : ℝ^r × ℝ^r → ℝ^r` be an `ℝ`-bilinear map satisfying `‖μ(u, v)‖ = ‖u‖ ‖v‖`.
+
+1. **Classification via Hurwitz's theorem.** Choose unit vectors `e₁, e₂ ∈ S^{r-1}` and define `R(x) = μ(x, e₂)` and `L(y) = μ(e₁, y)`. Because `μ` is norm-multiplicative, `R` and `L` are orthogonal transformations in `O(r)`. Setting `μ̃(u, v) = μ(R⁻¹ u, L⁻¹ v)` gives a unital composition algebra on `(ℝ^r, ‖·‖)` with identity element `e = μ(e₁, e₂)`. By Hurwitz's theorem on composition of quadratic forms, such an algebra exists for `r ≥ 4` only when `r ∈ {4, 8}`, and is isometrically isomorphic to the quaternions `ℍ` (`r = 4`) or the octonions `𝕆` (`r = 8`). Consequently there exist orthogonal maps `A, B, C ∈ O(r)` such that `μ(u, v) = C(μ_𝕂(A u, B v))` where `μ_𝕂` is standard multiplication on `𝕂 ∈ {ℍ, 𝕆}`.
+
+2. **Reduction to the standard quaternionic and octonionic Hopf fibrations.** Writing `Φ(x₀, x₁) = (A x₀, B x₁) ∈ O(2r)` and `Ψ(t, y) = (t, C y) ∈ O(r + 1)`, the norm-preservation of `A, B` gives `H(μ) = Ψ ∘ H(μ_𝕂) ∘ Φ`. Thus `H(μ) ∘ f₁ ≃ f₂ ∘ H(μ)` is equivalent to `H(μ_𝕂) ∘ f̃₁ ≃ f̃₂ ∘ H(μ_𝕂)` for the conjugated maps `f̃₁ = Φ ∘ f₁ ∘ Φ⁻¹` and `f̃₂ = Ψ⁻¹ ∘ f₂ ∘ Ψ`, which have the same mapping degrees `d₁ = deg(f₁)` and `d₂ = deg(f₂)` as `f₁` and `f₂`.
+
+3. **Unstable homotopy computation via Hilton–James–Toda.** Since `S^r` is simply connected (`r ≥ 4`), free homotopy classes `[S^{2r-1}, S^r]` identify with `π_{2r-1}(S^r)`. Let `α ∈ π_{2r-1}(S^r)` denote the class of the Hopf map `H(μ_𝕂)` (`ν₄ ∈ π₇(S⁴)` for `r = 4`, `σ₈ ∈ π₁₅(S⁸)` for `r = 8`), which has Hopf invariant `H(α) = ±1`. By Hopf's degree theorem, `f̃₁ ≃ d₁ ι_{2r-1}` and `f̃₂ ≃ d₂ ι_r`, so the homotopy commutation becomes
+   `d₁ · α = α ∘ (d₁ ι_{2r-1}) = (d₂ ι_r) ∘ α` in `π_{2r-1}(S^r)`.
+   By Hilton's left-distributivity formula and the James–Hopf invariant (with no weight `≥ 3` Whitehead-product terms since `3r - 2 > 2r - 1` for `r ≥ 4`),
+   `(d₂ ι_r) ∘ α = d₂ · α + binom(d₂, 2) [ι_r, ι_r] ∘ H₀(α)`.
+   From Toda's determination of the unstable homotopy groups `π₇(S⁴) ≅ ℤ{ν₄} ⊕ ℤ/12ℤ{Σν'}` and `π₁₅(S⁸) ≅ ℤ{σ₈} ⊕ ℤ/120ℤ{Σσ'}` together with the suspension sequence `ℤ{[ι_r, ι_r]} → π_{2r-1}(S^r) → π_{2r}(S^{r+1}) → 0` (where `π₈(S⁵) ≅ ℤ/24ℤ` and `π₁₆(S⁹) ≅ ℤ/240ℤ`), the Whitehead product satisfies `[ι_r, ι_r] = 2 H(α) α + t_r`, where the torsion class `t_r` generates `ℤ/12ℤ` (`r = 4`) or `ℤ/120ℤ` (`r = 8`) and in particular has 2-primary order `r` (`4` for `r = 4`, `8` for `r = 8`). Substituting this into Hilton's formula yields
+   `(d₂ ι_r) ∘ α = d₂² · α ± binom(d₂, 2) t_r`.
+   Comparing the free `ℤ`-summand gives `d₁ = d₂²`, and vanishing of the torsion component forces `12 ∣ binom(d₂, 2)` for `r = 4` (hence `8 ∣ d₂(d₂ - 1)`) and `120 ∣ binom(d₂, 2)` for `r = 8` (hence `16 ∣ d₂(d₂ - 1)`), uniformly giving `2r ∣ d₂(d₂ - 1)`.
+"""
