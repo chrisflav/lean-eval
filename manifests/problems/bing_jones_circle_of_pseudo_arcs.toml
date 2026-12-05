@@ -1,0 +1,52 @@
+id = "bing_jones_circle_of_pseudo_arcs"
+title = "Bing–Jones existence of the circle of pseudo-arcs"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Topology.BingJonesCircleOfPseudoArcs"
+holes = ["exists_circleOfPseudoArcs"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "R. H. Bing and F. B. Jones, \"Another homogeneous plane continuum\", Transactions of the American Mathematical Society 90(1) (1959), 171–192, Theorem 1 and Section 4. DOI: 10.1090/S0002-9947-1959-0100823-3."
+notes = """
+States the Bing–Jones (1959) existence theorem for the circle of pseudo-arcs: there exists a
+homogeneous plane continuum `P ⊆ ℝ × ℝ` admitting a terminal decomposition map `f : P → Circle`
+onto the unit circle with nondegenerate fibers.
+
+Uses Mathlib's `Circle` (`Mathlib.Analysis.SpecialFunctions.Complex.Circle`), `IsCompact`,
+`IsConnected`, `IsOpenMap`, and `Homeomorph` (`≃ₜ`), together with three short local predicates:
+`IsContinuum`, `IsMonotoneSurjection`, and `IsTerminalDecompositionMap`. The four conditions
+jointly exclude all simpler planar continua: a point or simple closed curve cannot admit a
+monotone surjection onto `Circle` with nondegenerate fibers, an indecomposable continuum such as
+the pseudo-arc admits no monotone surjection onto `Circle`, and a trivial product bundle is neither
+terminal nor (for planar factors) homogeneous. By the classification of homogeneous plane continua
+(Bing–Jones 1959; Hoehn–Oversteegen 2016), the circle of pseudo-arcs is the unique planar
+continuum satisfying these properties up to homeomorphism.
+"""
+informal_solution = """
+Construct `P ⊆ ℝ²` as the intersection of a nested sequence of circular chains `C₁, C₂, …` of open
+disks (or topological disks) in the plane lying inside an annulus `A ≅ S¹ × [0, 1]`. Each link of
+`Cₙ` is refined into a circular chain `Cₙ₊₁` that winds crookedly across the radial thickness of
+the annulus while advancing monotonically (with controlled mesh) around the angular direction `S¹`:
+locally over small arcs of `S¹`, the refinement follows Bing's crookedness pattern (as in the
+construction of the pseudo-arc) in the transverse fiber direction while remaining aligned with the
+angular projection.
+
+Taking `P = ⋂ₙ ⋃ Cₙ` yields a nonempty compact connected subset of `ℝ²` equipped with the natural
+continuous projection `f : P → S¹` induced by the angular coordinate. By construction, each fiber
+`f⁻¹(z)` is a nested intersection of crooked chains of diminishing mesh, hence a nondegenerate
+pseudo-arc, and the fibers vary continuously in the Hausdorff metric so `f` is an open monotone
+surjection. The crookedness of each circular chain refinement forces every subcontinuum of `P`
+meeting two distinct fibers to traverse the full radial extent of every fiber it intersects, so
+each fiber is terminal and `f` is a terminal (atomic) decomposition map.
+
+To prove homogeneity (Bing–Jones 1959, Sections 3–4), one builds self-homeomorphisms of `P` as
+limits of compatible maps between the defining circular chains (using the uniformity of the
+crooked circular chain patterns): first, homeomorphisms sliding fibers along any rotation of `S¹`
+match any two fibers, and second, fiber-preserving homeomorphisms constructed via Bing's chain
+amalgamation/back-and-forth argument map any point of a fiber to any other point of the same
+fiber. Composing the two yields a self-homeomorphism of `P` carrying any given point `x ∈ P` to
+any `y ∈ P`.
+"""
