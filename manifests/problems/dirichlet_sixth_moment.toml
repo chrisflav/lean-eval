@@ -1,0 +1,67 @@
+id = "dirichlet_sixth_moment"
+title = "Uniform Sixth Moment of Dirichlet L-Functions on Re(s) = 7/12"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.DirichletSixthMoment"
+holes = ["exists_integral_norm_LFunction_seven_twelfths_pow_six_le"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "T. Meurman, A generalization of Atkinson's formula to L-functions, Acta Arith. 47 (1986), no. 4, 351–370, https://doi.org/10.4064/aa-47-4-351-370; T. Meurman, The Mean Twelfth Power of Dirichlet L-functions on the Critical Line, Ann. Acad. Sci. Fenn. Ser. A I Math. Dissertationes 52 (1984), ISBN 978-951-41-0481-7; A. Ivić, The Riemann Zeta-Function: The Theory of the Riemann Zeta-Function with Applications, John Wiley & Sons, 1985, Chapter 8, Theorem 8.4 and Eq. (8.80), ISBN 978-0-471-80634-9."
+notes = """
+Standalone LeanEval formalization of the uniform sixth-moment bound for Dirichlet L-functions along
+the vertical line Re(s) = 7/12, using only canonical Mathlib definitions (`DirichletCharacter`,
+`DirichletCharacter.LFunction`, `intervalIntegral`, `Complex.I`, and `Real.rpow`) with no local
+helper definitions. Since Re(7/12 + it) = 7/12 ≠ 1, `DirichletCharacter.LFunction χ` is holomorphic
+(and hence continuous and interval-integrable on `[-T, T]`) for every modulus `q ≥ 1` and every
+Dirichlet character `χ` modulo `q`, including the principal character. Because `1 < N` and `1 ≤ T`,
+all `Real.rpow` bases (`N` and `N * T`) are strictly greater than `1`.
+"""
+informal_solution = """
+The statement is equivalent to proving that for every ε > 0 there exist A > 0 and C > 0 such that
+for every modulus q ≥ 1, every Dirichlet character χ mod q, and every T ≥ 1,
+∫_{-T}^T |L(7/12 + it, χ)|^6 dt ≤ C q^A T^{1 + ε} (taking δ = ε / A converts q^A ≤ N^ε when
+q ≤ N^δ).
+
+1. Symmetry and reduction to primitive characters. Since |L(7/12 - it, χ)| = |L(7/12 + it, χ̄)|,
+   it suffices to bound the integral over [0, T]. If χ is induced by a primitive character χ* mod q*
+   with q* | q, the Euler-factor identity on Re(s) = 7/12 gives
+   |L(7/12 + it, χ)| ≤ 2^{ω(q)} |L(7/12 + it, χ*)|, where 2^{6 ω(q)} ≪_ε q^ε. For bounded height
+   t ∈ [0, 2], convexity / partial summation bounds |L(7/12 + it, χ*)|^6 ≪ q*^2.
+
+2. Dyadic discretization and Mellin contour shift. Decompose [2, T] into dyadic intervals
+   [U, 2U] and select a maximal 1-spaced subset t_1, ..., t_R ∈ [U, 2U] on which
+   |L(7/12 + it_r, χ*)| ≥ V (with V ≥ 1). By Mellin inversion for e^{-n/Y}, shifting the contour to
+   Re(s) = 1/2 yields
+   L(7/12 + it, χ*) = ∑_{n ≥ 1} χ*(n) n^{-7/12 - it} e^{-n/Y}
+     - (2πi)^{-1} ∫_{Re(w) = -1/12} L(1/2 + it + i Im(w), χ*) Γ(w) Y^w dw + O(U^{-100})
+   for any parameter Y ≥ 1. Hence each large-value point falls into either:
+   - Case 1 (Dirichlet polynomial): |∑_{n ~ M} χ*(n) n^{-7/12 - it_r} e^{-n/Y}| ≫ V / log U for some
+     dyadic M ≤ Y (up to a log factor); or
+   - Case 2 (critical line): ∫_{-log^2 U}^{log^2 U} |L(1/2 + i(t_r + v), χ*)| dv ≫ V Y^{1/12}.
+
+3. Critical-line fourth and twelfth moments. On Re(s) = 1/2, the fourth moment satisfies
+   ∫_{-U}^U |L(1/2 + it, χ*)|^4 dt ≪_ε q*^A U^{1 + ε}, and Meurman's generalization of Heath-Brown's
+   twelfth-moment estimate (via his generalization of Atkinson's formula to Dirichlet L-functions)
+   gives ∫_{-U}^U |L(1/2 + it, χ*)|^{12} dt ≪_ε q*^3 U^{2 + ε}. Applying Hölder's inequality in
+   Case 2 yields both R V^4 Y^{1/3} ≪_ε q*^A U^{1 + ε} and R V^{12} Y ≪_ε q*^3 U^{2 + ε}.
+
+4. Huxley's large-values estimate on the squared Dirichlet polynomial. Squaring the dyadic sum
+   of length M ≤ Y produces a Dirichlet polynomial of length M^2 with coefficients of size
+   O_ε(m^ε) and L^2-norm G ≪_ε M^{-1/3 + ε}. Huxley's large-values theorem gives
+   R ≪_ε (M^{5/3} V^{-4} + U M V^{-12}) U^ε, so R V^6 ≪_ε (M^{5/3} V^2 + U M V^{-6}) U^ε.
+
+5. Optimizing Y across V.
+   - For 1 ≤ V ≤ U^{1/12}, choose Y = V^6 ≤ U^{1/2}. Case 2 (fourth moment) gives
+     R V^6 ≪_ε q*^A U^{1 + ε} V^2 Y^{-1/3} = q*^A U^{1 + ε}. In Case 1 (M ≤ V^6), both terms of
+     Huxley's bound give M^{5/3} V^2 ≤ V^{12} ≤ U and U M V^{-6} ≤ U.
+   - For U^{1/12} < V ≤ U^{1/6}, choose Y = U V^{-6} < U^{1/2}. Case 2 (twelfth moment) gives
+     R V^6 ≪_ε q*^3 U^{2 + ε} V^{-6} Y^{-1} = q*^3 U^{1 + ε}. In Case 1 (M ≤ U V^{-6}), both terms
+     of Huxley's bound give M^{5/3} V^2 ≤ U^{5/3} V^{-8} < U and U M V^{-6} ≤ U^2 V^{-12} < U.
+   - For V > U^{1/6}, take Y = 1: the Dirichlet series tail is O(1), so only Case 2 occurs, and the
+     twelfth-moment bound gives R V^6 ≪_ε q*^3 U^{2 + ε} V^{-6} < q*^3 U^{1 + ε}.
+
+Summing over dyadic values of V and U yields ∫_{-T}^T |L(7/12 + it, χ)|^6 dt ≪_ε q^A T^{1 + ε}.
+"""
