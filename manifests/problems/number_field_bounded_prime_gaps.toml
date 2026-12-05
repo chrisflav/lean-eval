@@ -1,0 +1,61 @@
+id = "number_field_bounded_prime_gaps"
+title = "Bounded gaps between primes in number fields (Castillo–Hall–Lemke Oliver–Pollack–Thompson)"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.NumberFieldBoundedPrimeGaps"
+holes = ["bounded_prime_gaps_number_field"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "A. Castillo, C. Hall, R. J. Lemke Oliver, P. Pollack, and L. Thompson, Bounded gaps between primes in number fields and function fields, Proc. Amer. Math. Soc. 143 (2015), no. 7, 2841–2856, Theorem 1.1, DOI: 10.1090/S0002-9939-2015-12554-3; using J. G. Hinz, A generalization of Bombieri's prime number theorem to algebraic number fields, Acta Arith. 51 (1988), no. 2, 173–193, DOI: 10.4064/aa-51-2-173-193, and J. Maynard, Small gaps between primes, Ann. of Math. (2) 181 (2015), no. 1, 383–413, DOI: 10.4007/annals.2015.181.1.7."
+notes = """
+Formalizes Theorem 1.1 of Castillo–Hall–Lemke Oliver–Pollack–Thompson (2015) on bounded gaps
+between prime elements in the ring of integers `𝓞 K` of an arbitrary algebraic number field `K`.
+
+Uses Mathlib's `NumberField`, `NumberField.RingOfIntegers` (`𝓞 K`), `Ideal.IsPrime`,
+`Ideal.Quotient.mk`, `Prime`, and `Set.ncard` (note that in the integral domain `𝓞 K`,
+`Prime x` is equivalent to `x ≠ 0 ∧ (Ideal.span {x}).IsPrime`, i.e., `x` generates a nonzero
+principal prime ideal). Defines a single 2-line local predicate `IsIdealAdmissible H` asserting
+that for every prime ideal `P` of `𝓞 K`, the image of `H` in `𝓞 K ⧸ P` is not `Set.univ` (which
+holds automatically at `P = ⊥` since `𝓞 K` is infinite).
+
+Note: The source PaperLib megatheorem `exists_prime_norm_pair_of_isIdealAdmissible_card_fifty`
+claimed uniform `k₀ = 50` for all number fields `K`, which is an unproved over-generalization:
+Hinz's Bombieri–Vinogradov theorem (1988) only gives level of distribution `θ < 1/2` for totally
+real fields (`r₂ = 0`) and `θ < 1 / (r₂ + 5/2)` in general, so the proved general number-field
+theorem requires `k₀ = k₀(m, K)` depending on `m` and `K`, as faithfully stated here.
+"""
+informal_solution = """
+Fix a number field `K` of degree `d = r₁ + 2r₂` with ring of integers `𝓞 K`, an integer `m ≥ 2`,
+and an ideal-admissible `k`-tuple `H = {h₁, ..., hₖ} ⊆ 𝓞 K`.
+
+1. **Level of distribution (Hinz 1988):** By Hinz's generalization of the Bombieri–Vinogradov
+   theorem to algebraic number fields, the prime elements of `𝓞 K` lying in a coordinate box
+   (fundamental region in Minkowski space `ℝ^{r₁} × ℂ^{r₂}` of norm scale `X`) have a positive
+   level of distribution `θ > 0` in residue classes modulo integral ideals `𝔮` (specifically any
+   `θ < 1/2` when `K` is totally real, and any `θ < 1 / (r₂ + 5/2)` in general).
+
+2. **W-trick:** Let `W` be the product of all prime ideals of `𝓞 K` with absolute norm at most
+   `D₀ = log log log X`. Because `H` is ideal-admissible, for each such prime ideal `P` there is a
+   residue class `b_P ∈ 𝓞 K ⧸ P` avoided by `{-h : h ∈ H}`; by the Chinese remainder theorem there
+   exists `ν₀ ∈ 𝓞 K` such that `ν₀ + h` is coprime to `W` for every `h ∈ H`.
+
+3. **Number-field Maynard–Tao multidimensional Selberg sieve:** Sum over `α` in a scaled box
+   `B(X)` with `α ≡ ν₀ (mod W)`, weighted by squared multidimensional Selberg sieve weights
+   `w(α) = (∑_{dᵢ ∣ (α + hᵢ)} λ_{d₁,...,dₖ})²` supported on squarefree tuples of pairwise coprime
+   ideals coprime to `W` with `N(d₁ ⋯ dₖ) < R = X^{θ/2 - ε}`. Choose `λ_{d₁,...,dₖ}` from a
+   smooth compactly supported function `F : [0, 1]^k → ℝ` on the standard simplex via Möbius
+   inversion on ideals.
+
+4. **Asymptotic evaluation and optimization:** Evaluate the sifted weight sum
+   `S₁ = ∑ w(α)` and the prime-weighted sums `S₂^{(i)} = ∑ 1_{Prime(α + hᵢ)} w(α)` using the
+   lattice-point count for `S₁` and Hinz's Bombieri–Vinogradov theorem for `S₂^{(i)}`. Both the
+   class number `h_K` and powers of the Dedekind zeta residue `κ_K = Res_{s=1} ζ_K(s)` cancel in
+   the ratio `∑_i S₂^{(i)} / S₁`, yielding `((θ / 2) · (k J_k(F) / I_k(F)) - o(1))`.
+   By Maynard's variational lower bound `sup_F (k J_k(F) / I_k(F)) > log k - 2 log log k - 2`,
+   choosing `k₀ = k₀(m, K)` large enough that `(θ / 2) · (log k₀ - 2 log log k₀ - 2) > m - 1`
+   makes `∑_{α ∈ B(X)} (∑_{h ∈ H} 1_{Prime(α + h)} - (m - 1)) w(α) > 0` for all sufficiently large
+   `X`, producing infinitely many `α ∈ 𝓞 K` with at least `m` prime translates `α + h`.
+"""
