@@ -1,0 +1,26 @@
+id = "breuillard_green_tao_complex"
+title = "Breuillard-Green-Tao Linear Approximate Subgroup Theorem over C"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.GroupTheory.BreuillardGreenTaoComplex"
+holes = ["breuillard_green_tao_complex"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "E. Breuillard, B. Green, and T. Tao, Approximate subgroups of linear groups, Geom. Funct. Anal. 21(4) (2011), 774-819, Theorem 2.5, DOI: 10.1007/s00039-011-0122-y; E. Breuillard and B. Green, Approximate groups, II: the solvable linear case, Q. J. Math. 62(3) (2011), 513-521, Theorem 1.4, DOI: 10.1093/qmath/haq011."
+notes = """
+Standalone formalization using only canonical Mathlib definitions (no local helper definitions):
+- `Matrix.GeneralLinearGroup (Fin n) ℂ` for GL_n(ℂ);
+- `IsApproximateSubgroup k X` from `Mathlib.Combinatorics.Additive.ApproximateSubgroup` (which implies `1 ∈ X` and `1 ≤ k`, so `k ^ c > 0` and `X.ncard ≥ 1`);
+- `Group.IsNilpotent H` and `Group.nilpotencyClass H ≤ n - 1` from `Mathlib.GroupTheory.Nilpotent` (requiring `Group.IsNilpotent H` explicitly to avoid the junk value `0` of `Group.nilpotencyClass` on non-nilpotent groups).
+The hypothesis `2 ≤ n` is sharp: at `n = 1`, `n - 1 = 0` allows only trivial subgroups whereas `GL_1(ℂ)` contains arbitrarily large finite cyclic subgroups (which are `1`-approximate subgroups).
+"""
+informal_solution = """
+Let X ⊆ GL_n(ℂ) be a finite k-approximate subgroup. Passing to the Zariski closure G of ⟨X⟩ and analyzing its connected component and Levi decomposition G° = S ⋉ R (with R the solvable radical and S semisimple):
+1. On each simple factor of the semisimple quotient, the Breuillard-Green-Tao product theorem for simple algebraic groups (proved via the Larsen-Pink non-concentration inequality and escape from subvarieties) forces a finite k-approximate subgroup over ℂ (characteristic zero, where no infinite simple algebraic group is finite) to either have cardinality O_n(k^{O_n(1)}) or lie in a proper algebraic subgroup.
+2. Combining this with Jordan's theorem on finite subgroups of GL_n(ℂ) (which gives an abelian normal subgroup of index bounded solely in terms of n), one covers X by O_n(k^{O_n(1)}) left cosets of a solvable algebraic subgroup of GL_n(ℂ).
+3. Intersecting with this solvable subgroup via Ruzsa covering / Tao's subgroup intersection lemma reduces the problem to a k^{O_n(1)}-approximate subgroup of a solvable subgroup of GL_n(ℂ). By the Breuillard-Green theorem for solvable linear groups (using Lie-Kolchin triangularization, commutator calculus, and sum-product / escape arguments), such an approximate subgroup is covered by O_n(k^{O_n(1)}) left cosets of a nilpotent subgroup H ≤ GL_n(ℂ) of nilpotency class at most n - 1.
+4. By the pigeonhole principle, at least one left coset g • H intersects X in at least |X| / (C_n k^{c_n}) ≥ ε |X| / k^c elements for constants c > 0 and ε ∈ (0, 1) depending only on n.
+"""
