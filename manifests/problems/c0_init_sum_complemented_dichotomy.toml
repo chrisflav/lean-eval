@@ -1,0 +1,31 @@
+id = "c0_init_sum_complemented_dichotomy"
+title = "Complemented-Subspace Dichotomy for Unique-Unconditional-Basis c₀-Direct Sums"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.C0InitSumComplementedDichotomy"
+holes = ["c0InitSum_complemented_dichotomy_of_hasUniqueUnconditionalBasis"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "J. Lindenstrauss and M. Zippin, Banach spaces with a unique unconditional basis, J. Funct. Anal. 3 (1969), 115–125, Theorem 1.1, DOI 10.1016/0022-1236(69)90054-8; A. Pełczyński, Projections in certain Banach spaces, Studia Math. 19 (1960), 209–228, Theorem 1, DOI 10.4064/sm-19-2-209-228; P. G. Casazza, C. A. Kottman, and B.-L. Lin, On some classes of primary Banach spaces, Canad. J. Math. 29 (1977), 856–873, Theorems 8 and 11, DOI 10.4153/CJM-1977-088-7; J. Bourgain, P. G. Casazza, J. Lindenstrauss, and L. Tzafriri, Banach spaces with a unique unconditional basis, up to permutation, Mem. Amer. Math. Soc. 54 (1985), No. 322, §8, DOI 10.1090/memo/0322; J. Lindenstrauss and L. Tzafriri, Classical Banach Spaces I, Springer, 1977/1996, Theorem 2.b.10, ISBN 978-3-540-60628-4, DOI 10.1007/978-3-662-53294-2; F. Albiac and N. J. Kalton, Topics in Banach Space Theory, 2nd ed., Springer, 2016, Theorem 7.3.1, ISBN 978-3-319-31555-3, DOI 10.1007/978-3-319-31557-7"
+notes = """
+This formalization uses Mathlib's `UnconditionalSchauderBasis ℕ 𝕜 E` (from `Mathlib.Analysis.Normed.Module.Bases`, which in a Banach space automatically yields uniformly bounded finite coordinate projections and unconditional sign-change multipliers via Banach–Steinhaus), `lp X ∞` (from `Mathlib.Analysis.Normed.Lp.lpSpace`), `Submodule.ClosedComplemented` (from `Mathlib.Topology.Algebra.Module.Complement`), and `C₀(ℕ, 𝕜)` (from `Mathlib.Topology.ContinuousMap.ZeroAtInfty`).
+
+Local helper definitions:
+- `c0DirectSum`: the $c_0$-direct sum $(\\bigoplus_{i \\in \\iota} X_i)_{c_0}$ as the submodule of `lp X ∞` of families whose coordinate norms tend to `0` along `Filter.cofinite`.
+- `initSubspace`: the $n$-th initial finite-dimensional span $\\mathrm{span}_{\\mathbb{K}}\\{b_0, \\dots, b_n\\}$ of an unconditional Schauder basis `b`, inheriting the subspace norm from `E`.
+- `c0InitSum`: the initial-span $c_0$-direct sum `c0DirectSum 𝕜 (fun n ↦ initSubspace b n)`.
+- `IsNormalized`, `EquivalentBases`, `HasUniqueUnconditionalBasis`: normalized unconditional Schauder bases, topological basis equivalence, and uniqueness up to equivalence.
+"""
+informal_solution = """
+1. **Lindenstrauss–Zippin classification (1969, Theorem 1.1):** Since $E$ is a Banach space over $\\mathbb{K} \\in \\{\\mathbb{R}, \\mathbb{C}\\}$ with a unique normalized unconditional basis up to equivalence, $E$ is topologically isomorphic to $c_0$, $\\ell_1$, or $\\ell_2$, and every normalized unconditional basis $b$ of $E$ is equivalent to the canonical unit-vector basis $(e_n)_{n=0}^\\infty$ of that model space.
+2. **Reduction of the initial-span $c_0$-direct sum:** A topological isomorphism $T : E \\xrightarrow{\\sim} X$ ($X \\in \\{c_0, \\ell_1, \\ell_2\\}$) sending $b_n \\mapsto e_n$ restricts uniformly to isomorphisms $\\mathrm{span}\\{b_0, \\dots, b_n\\} \\xrightarrow{\\sim} \\mathrm{span}\\{e_0, \\dots, e_n\\}$ with distortion bounded by $\\|T\\| \\|T^{-1}\\|$. Consequently `c0InitSum b` is topologically isomorphic to one of three model spaces:
+   - $(\\bigoplus_{n=0}^\\infty \\ell_\\infty^{n+1}(\\mathbb{K}))_{c_0} \\simeq c_0(\\mathbb{N}, \\mathbb{K})$ when $E \\simeq c_0$;
+   - $(\\bigoplus_{n=0}^\\infty \\ell_1^{n+1}(\\mathbb{K}))_{c_0}$ when $E \\simeq \\ell_1$;
+   - $(\\bigoplus_{n=0}^\\infty \\ell_2^{n+1}(\\mathbb{K}))_{c_0}$ when $E \\simeq \\ell_2$.
+3. **Complemented-subspace dichotomy in each case:**
+   - When $E \\simeq c_0$: by Pełczyński (1960, Theorem 1), $c_0$ is prime, so every infinite-dimensional complemented subspace $W$ is isomorphic to $c_0$.
+   - When $E \\simeq \\ell_1$ or $E \\simeq \\ell_2$: let $Z_p = (\\bigoplus_{n=0}^\\infty \\ell_p^{n+1}(\\mathbb{K}))_{c_0}$ ($p \\in \\{1, 2\\}$). By Casazza–Kottman–Lin (1977, Theorems 8 and 11) and Bourgain–Casazza–Lindenstrauss–Tzafriri (1985, §8), if a complemented infinite-dimensional subspace $W$ of $Z_p$ contains uniformly complemented copies of $\\ell_p^k$ for all $k$, a gliding-hump blocking argument in the $c_0$-sum produces a complemented copy of $Z_p$ inside $W$, and Pełczyński's decomposition method (using $Z_p \\simeq (\\bigoplus_{m=0}^\\infty Z_p)_{c_0}$) yields $W \\simeq Z_p$; otherwise $W$ is isomorphic to $c_0$ (in particular $W^*$ is a complemented subspace of $Z_p^* \\simeq (\\bigoplus \\ell_q^{n+1})_{\\ell_1}$ isomorphic to $\\ell_1$, while $W$ embeds into $Z_p \\hookrightarrow c_0$).
+"""
