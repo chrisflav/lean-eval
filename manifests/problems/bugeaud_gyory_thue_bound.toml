@@ -1,0 +1,45 @@
+id = "bugeaud_gyory_thue_bound"
+title = "Bugeaud–Győry explicit bound for Thue equations"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.BugeaudGyoryThue"
+holes = ["bugeaudGyory_thue_bound"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Y. Bugeaud and K. Győry, Bounds for the solutions of Thue-Mahler equations and norm form equations, Acta Arith. 74 (1996), no. 3, 273–292, Theorem 3. https://doi.org/10.4064/aa-74-3-273-292"
+notes = """
+Formalizes the regulator-dependent explicit upper bound of Bugeaud and Győry (1996, Theorem 3) for
+integer solutions `(x, y)` of an irreducible Thue equation `F(x, y) = m` of degree `n ≥ 3`. Every
+irreducible binary form `F(X, Y) ∈ ℤ[X, Y]` of degree `n ≥ 3` has nonzero `X^n`-coefficient and is
+uniquely represented as the Mathlib homogenization `f.homogenize f.natDegree` of `f(X) = F(X, 1) ∈
+ℤ[X]` with `Irreducible (f.map (algebraMap ℤ ℚ))` and `3 ≤ f.natDegree`. The number field `K = ℚ(α)`
+is specified via a root `α : K` with `Polynomial.aeval α f = 0` and
+`IntermediateField.adjoin ℚ ({α} : Set K) = ⊤`; its unit rank and regulator are given directly by
+Mathlib's `NumberField.Units.rank K` and `NumberField.Units.regulator K` (matching the standard
+determinant definition `|det(mult w * log ‖φ_w(u_i)‖)|`). The only local definition is the explicit
+structural constant `bugeaudGyoryConst r n = 3^(r + 27) * (r + 1)^(7*r + 19) * n^(2*n + 6*r + 14)`.
+Following Theorem 3 verbatim, we require `3 ≤ H` and `m ≠ 0` and state the conclusion in exponential
+form `max |x| |y| ≤ Real.exp (...)`; since `Units.regulator K > 0` and `H * B ≥ 3 * exp 1 > 0`,
+every logarithm in the statement is strictly well-defined without totalization edge cases.
+"""
+informal_solution = """
+Following Bugeaud and Győry (1996), one first multiplies `F(x, y) = m` by `a_n^(n - 1)` (where
+`a_n` is the leading coefficient of `f`) to reduce to a monic integral binary form whose roots are
+algebraic integers in the splitting field of `f`, adjusting the right-hand side and height bounds
+accordingly. Let `α₁, …, αₙ` be the conjugates of `α` over `ℚ`. Using a fundamental system of units
+of `K = ℚ(α)` whose logarithmic heights are controlled in terms of the regulator `R` and unit rank
+`r` (via Minkowski's geometry of numbers / Siegel's lemma for the unit lattice), one associates to
+each solution `(x, y)` a unit `ε ∈ 𝓞_Kˣ` such that `β = (x - α y) / ε` has bounded conjugates and
+height bounded explicitly in terms of `R`, `H`, and `B`. Picking an embedding where `|x - αᵢ y|` is
+minimal (and two other distinct conjugates `αⱼ, αₖ`), Siegel's identity
+`(αᵢ - αⱼ)(x - αₖ y) + (αⱼ - αₖ)(x - αᵢ y) + (αₖ - αᵢ)(x - αⱼ y) = 0`
+yields a two-term unit equation `λ₁ u₁ + λ₂ u₂ = 1` in `K` (or a small extension of degree at most
+`n(n-1)(n-2)`). Applying an explicit lower bound for linear forms in complex logarithms (Baker–
+Wüstholz, 1993) to the resulting linear form in logarithms of the fundamental units and `λ₁ / λ₂`
+bounds the exponents of the fundamental units linearly in `R max(log R, 1)(R + log(H B))` times the
+explicit constant `c(r, n)`, which translates back into the stated exponential upper bound on
+`max(|x|, |y|)`.
+"""
