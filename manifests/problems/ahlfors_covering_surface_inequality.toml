@@ -1,0 +1,56 @@
+id = "ahlfors_covering_surface_inequality"
+title = "Ahlfors' covering surface inequality"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.AhlforsCoveringSurface"
+holes = ["ahlfors_covering_surface_inequality"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "L. V. Ahlfors, Zur Theorie der Überlagerungsflächen, Acta Mathematica 65 (1935), 157–194, DOI: 10.1007/BF02420945; W. K. Hayman, Meromorphic Functions, Oxford Mathematical Monographs, Clarendon Press, Oxford, 1964, Chapter 5 (Theorems 5.2 and 5.5)."
+notes = """
+Formalizes Ahlfors' Second Fundamental Theorem for simply connected covering surfaces of the
+Riemann sphere: given q ≥ 3 pairwise distinct target points a_1, ..., a_q on OnePoint ℂ, there
+exists a constant h > 0 depending only on a such that every holomorphic map f : U → OnePoint ℂ
+on an open neighborhood U of closedBall 0 1 satisfies
+  (q - 2) * (A(f, B(0, 1)) / (4π)) ≤ ∑ m, n̄(f, a_m) + h * L(f, ∂B(0, 1))
+in ℝ≥0∞, where A(f, B(0, 1)) is the spherical covering area counted with multiplicity,
+n̄(f, a_m) counts distinct preimages of a_m in B(0, 1), and L(f, ∂B(0, 1)) is the spherical
+geodesic boundary length along the unit circle.
+
+Reuses TauCeti's canonical complex manifold structure on OnePoint ℂ
+(TauCeti.Geometry.Manifold.Instances.OnePoint.Basic) and its stereographic/Pauli homeomorphism
+OnePoint.homeomorphSphere onto the unit 2-sphere S² ⊆ EuclideanSpace ℝ (Fin 3)
+(TauCeti.Geometry.Manifold.Instances.OnePoint.RoundSphere), together with Mathlib's spherical
+surface measure Measure.toSphere volume (which has total area 4π). Four minimal local
+definitions define spherical geodesic distance (sphericalDist), geodesic curve variation
+(sphericalVariationOn), spherical covering area (sphericalCoveringAreaENNReal), and spherical
+boundary length along circles (sphericalBoundaryLengthENNReal).
+"""
+informal_solution = """
+Ahlfors (1935, Acta Math. 65, §§20–26; see also Hayman, Meromorphic Functions, Chapter 5,
+Theorems 5.2 and 5.5) proves the inequality by topological and metric analysis of the finite
+branched covering surface F = (closedBall 0 1, f) over the round unit 2-sphere S². Choose q
+pairwise disjoint closed Jordan disks D_1, ..., D_q ⊂ S² around the target points a_1, ..., a_q
+whose radii and pairwise separations depend only on a.
+
+First, Ahlfors' First Fundamental Theorem (covering theorem for subsurfaces of S²) compares the
+mean covering number S(D) over any nice subsurface D ⊆ S² with the global mean covering number
+S = A(f, B(0, 1)) / (4π) up to an error proportional to the relative boundary length L(f, ∂B(0, 1)):
+|S(D) - S| ≤ h_1 L, proved by cutting S² into simply connected pieces and applying the
+isoperimetric / length-area inequality along curves separating pieces of S².
+
+Second, remove the interiors of D_1, ..., D_q from S² to obtain a planar surface F_0 with Euler
+characteristic χ(F_0) = 2 - q (so ρ_0 = -χ(F_0) = q - 2 > 0), and decompose f⁻¹(⋃ D_m) into
+islands (connected components compactly contained in B(0, 1)) and peninsulas (components meeting
+∂B(0, 1)). Applying Ahlfors' Euler-characteristic covering inequality to the covering of F_0 by
+F' = f⁻¹(F_0) gives ρ⁺(F') ≥ (q - 2) S(F_0) - h_2 L. Because F = closedBall 0 1 is simply
+connected (ρ⁺(F) = 0) and every island over D_m is a planar subsurface with Euler characteristic
+at most 1, removing all islands increases ∑ ρ⁺ by at most the total number N of islands, while
+peninsulas do not increase ρ⁺. Combining with |S(F_0) - S| ≤ h_1 L yields
+(q - 2) S ≤ N + h L for a constant h > 0 depending only on D_1, ..., D_q (hence only on a).
+Finally, each island over D_m covers D_m surjectively and therefore contains at least one
+preimage of a_m in B(0, 1), and distinct islands are disjoint, so N ≤ ∑_m n̄(f, a_m).
+"""
