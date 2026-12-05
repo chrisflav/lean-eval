@@ -1,0 +1,20 @@
+id = "bilu_hanrot_voutier_lehmer_primitive_divisors"
+title = "Bilu–Hanrot–Voutier–Abouzaid Primitive Divisor Theorem for Lehmer Sequences"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.BiluHanrotVoutierLehmer"
+holes = ["bilu_hanrot_voutier_lehmer_ge_five"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Y. Bilu, G. Hanrot, and P. M. Voutier, Existence of primitive divisors of Lucas and Lehmer numbers, J. Reine Angew. Math. 539 (2001), 75–122, Theorem 1.4 and Tables 1, 2, 4, DOI: 10.1515/crll.2001.080; M. Abouzaid, Les nombres de Lucas et Lehmer sans diviseur primitif, J. Théor. Nombres Bordeaux 18 (2006), no. 2, 299–313, Theorem 1.1, DOI: 10.5802/jtnb.545; P. M. Voutier, Primitive divisors of Lucas and Lehmer sequences, Math. Comp. 64 (1995), no. 210, 869–888, DOI: 10.1090/S0025-5718-1995-1284673-6."
+notes = """
+Standalone formalization using only core Mathlib types (`ℂ`, `ℤ`, `ℕ`, `Finset`, `Nat.Prime`, `Nat.Coprime`, `Even`, `IsSquare`). Local helper definitions are `IsLehmerPair` (non-degenerate coprime complex Lehmer pair with parameters `c₁ = (ζ + η)^2` and `c₂ = ζ * η`), `lehmerSeqInt` (the integer Lehmer sequence `ũ_k(c₁, c₂)` defined by its parity-dependent two-step recurrence), `IsLehmerPrimitiveDivisor` (prime `p` dividing `ũ_k` but not `c₁ * (c₁ - 4 * c₂)` or any `ũ_j` with `1 ≤ j < k`), `bhvSporadicLehmerTriplesGeSeven` (the 26 sign-normalized sporadic triples for `7 ≤ k ≤ 30`, `k ∉ {8, 10, 12}`), and `IsBhvDefectiveLehmer` (the complete defective classification predicate for `k ≥ 5`, `k ≠ 6`). Note that for non-square `a` at `k ∈ {5, 8, 10, 12}`, defectiveness is stated directly via the exact cyclotomic-factor value condition on `Φ_k(a, b)` rather than parametric Fibonacci/Lucas families, avoiding the table typos later corrected by Abouzaid (2006) and Voutier (2025).
+"""
+informal_solution = """
+By sign-flip invariance (`(c₁, c₂) ↦ (-c₁, -c₂)` multiplies `ũ_k` by `(-1)^⌊(k-1)/2⌋` and preserves primitive divisors), one reduces to `a = |c₁| > 0`. The reverse implication (`IsBhvDefectiveLehmer → no primitive divisor`) is elementary: for each of the 26 sporadic triples in `bhvSporadicLehmerTriplesGeSeven`, direct arithmetic verifies that every prime dividing `ũ_k(a, b)` divides `a(a - 4b)` or some earlier term `ũ_j(a, b)` (`1 ≤ j < k`), and for `k ∈ {5, 8, 10, 12}` the factorizations `ũ_5 = Φ_5`, `ũ_8 = ũ_4 Φ_8`, `ũ_10 = ũ_5 Φ_10`, and `ũ_12 = ũ_6 ũ_4 Φ_12` force any prime factor of `Φ_k` in the stated small-value set to divide `a(a - 4b)`, `ũ_3`, or `ũ_4`.
+
+For the deep forward implication, the real case (`c₁ - 4 c₂ > 0`) was settled for `k ≥ 13` by Ward (1955) using elementary lower bounds on `|Φ_k(ζ, η)|`. In the general (complex) case, Stewart (1977) and Voutier (1995) combined Baker's theory of linear forms in two logarithms with elementary estimates on the non-primitive part of `Φ_k(ζ, η)` (which divides `P(k)`, the largest prime factor of `k`, or `2` when `k = 12`) to reduce to `k ≤ 30030` (and then `k ≤ 30` outside finitely many indices). Bilu, Hanrot, and Voutier (2001) sharpened the lower bounds for linear forms in two complex logarithms (via Laurent–Mignotte–Nesterenko) together with improved estimates for `|Φ_k(ζ, η)|` to eliminate all `k > 30`, and then resolved every remaining index `7 ≤ k ≤ 30` (`k ∉ {8, 10, 12}`) by reducing `|Φ_k(a, b)| ∈ {1, P(k)}` to Thue equations `F_k(X, Y) = ±1, ±P(k)` of degree `φ(k)/2 ≥ 3`, solved completely via Baker–Wüstholz bounds, LLL reduction, and Bilu–Hanrot's Thue-equation algorithm (and hyperelliptic/elliptic curve methods for `k = 5, 8, 10, 12` in the Lucas square case `a = P^2`, completed by Cohn's and Ljunggren's quartic Diophantine results and Abouzaid (2006)).
+"""
