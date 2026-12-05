@@ -1,0 +1,96 @@
+id = "seidel_thomas_spherical_twist_braid_action"
+title = "Seidel–Thomas Spherical Twist Braid Group Action"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.CategoryTheory.SeidelThomasSphericalTwist"
+holes = ["seidel_thomas_sphericalTwist_braidAction"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "P. Seidel and R. P. Thomas, *Braid group actions on derived categories of coherent sheaves*, Duke Math. J. **108** (2001), no. 1, 37–108, Definition 2.1, Definition 2.9, Proposition 2.10, Proposition 2.12, Theorem 2.17, and Theorem 2.18 (DOI: 10.1215/s0012-7094-01-10812-0); see also D. Huybrechts, *Fourier–Mukai Transforms in Algebraic Geometry*, Oxford Mathematical Monographs, Oxford University Press (2006), Chapter 8 (DOI: 10.1093/acprof:oso/9780199296866.001.0001)."
+notes = """
+Formalizes the algebraic Seidel–Thomas theorem on spherical twists and braid group actions
+(Seidel–Thomas 2001, Propositions 2.10 and 2.12 and Theorems 2.17–2.18) in the bounded derived
+category `DerivedCategory.Bounded (FGModuleCat A)` of finitely generated modules over a
+finite-dimensional algebra `A` over a field `k`.
+
+Given an `A_m`-configuration `(S_1, ..., S_m)` of `d`-spherical objects (`d ≥ 1`) of finite
+projective dimension with non-degenerate `d`-dimensional shifted Yoneda–Serre pairings, the
+theorem asserts the existence of `k`-linear triangulated autoequivalences `T_1, ..., T_m`
+satisfying distant commutation, Artin braid relations, faithfulness of the induced homomorphism
+`B_{m+1} →* AutoequivalenceClass D` when `d ≥ 2`, self-shift `T_i(S_i) ≅ S_i[1 - d]`, orthogonal
+fixation, and `1`-dimensional evaluation triangles.
+
+Reuses canonical Mathlib and TauCeti definitions:
+- `FGModuleCat`, `DerivedCategory.Bounded`, `DerivedCategory.Q`, `Pretriangulated`, `HasShift`,
+  and `CategoryTheory.Linear` from Mathlib;
+- `TauCeti.BraidGroup` (`TauCeti.GroupTheory.SpecificGroups.Braid.Basic`) for the Artin braid
+  group `B_{m+1}` and its universal property `TauCeti.BraidGroup.lift`;
+- `TauCeti.AutoequivalenceClass` and `CategoryTheory.Equivalence.toAutoequivalenceClass`
+  (`TauCeti.CategoryTheory.Equivalence.Classes`) for the group of natural isomorphism classes of
+  autoequivalences;
+- `CategoryTheory.Functor.linear_of_comp_faithful`
+  (`TauCeti.CategoryTheory.Linear.LinearFunctor`) for lifting `R`-linearity to shift functors on
+  `DerivedCategory.Bounded`.
+
+Defines locally the minimal domain concepts needed for the statement:
+`LinearTriangulatedEquivalence`, the `R`-linear instances on `DerivedCategory.Bounded`,
+`IsSpherical`, `IsAmConfiguration`, `yonedaShiftPairing`, `HasNonDegenerateSerrePairingAt`,
+`HasFiniteProjectiveDim`, and `braidGroupActionOfEquivalences`.
+"""
+informal_solution = """
+Let `k` be a field, `A` a finite-dimensional `k`-algebra, `D = D^b(mod-A)`, and `S_1, ..., S_m`
+an `A_m`-configuration of `d`-spherical objects (`d ≥ 1`) of finite projective dimension with
+non-degenerate `d`-dimensional Serre pairings.
+
+1. **Construction of spherical twists via bimodule complexes (Seidel–Thomas 2001, §2a)**:
+   Since each `S_i` has finite projective dimension, choose a bounded complex `P_i` of finitely
+   generated projective left `A`-modules quasi-isomorphic to `S_i`. Let
+   `P_i^∨ = Hom_A(P_i, A)` be its dual bounded complex of finitely generated projective right
+   `A`-modules. Form the mapping cone `C_i = Cone(P_i ⊗_k P_i^∨ → A)` in `D^b(A ⊗_k Aᵒᵖ)` of the
+   evaluation morphism of `A`-bimodule complexes. Derived tensoring `T_i := C_i ⊗_A^L (-)` yields
+   a `k`-linear triangulated endofunctor of `D^b(mod-A)` fitting into functorial distinguished
+   triangles `RHom_A(S_i, E) ⊗_k S_i → E → T_i(E) → RHom_A(S_i, E) ⊗_k S_i[1]`.
+
+2. **Action formulas and invertibility (Proposition 2.10)**:
+   - On `E = S_i`, `RHom_A(S_i, S_i) ≃ k ⊕ k[-d]`, and evaluation on the degree-`0` generator is
+     the identity, leaving `T_i(S_i) ≅ Cone(S_i[-d] → 0) ≅ S_i[1 - d]`.
+   - If `Hom_D(S_i, E[r]) = 0` for all `r`, then `RHom_A(S_i, E) ≃ 0`, so `T_i(E) ≅ E`.
+   - If `Hom_D(S_i, E[r])` is `1`-dimensional in a single degree `r_0` and vanishes otherwise, then
+     `RHom_A(S_i, E) ⊗_k S_i ≃ S_i[-r_0]` and any nonzero `u : S_i[-r_0] → E` is a nonzero scalar
+     multiple of the evaluation map, giving a distinguished triangle
+     `S_i[-r_0] --u--> E → T_i(E) → S_i[-r_0][1]`.
+   - By the non-degenerate `d`-dimensional Serre pairing at `S_i` together with finite projective
+     dimension, `RHom_A(E, S_i)` is bounded and finite-dimensional for every `E ∈ D^b(mod-A)`, so
+     `S_i` also has finite injective dimension over `A`. Constructing the dual twist
+     `T_i'(E) = Cone(E → RHom_A(E, S_i)^∨ ⊗_k S_i)[-1]` gives a two-sided adjoint whose unit and
+     counit are isomorphisms on the spanning class `{S_i} ∪ S_i^⊥`, hence `T_i` is an
+     autoequivalence of `D^b(mod-A)`.
+
+3. **Distant commutation and Artin braid relations (Proposition 2.12, Theorem 2.17)**:
+   Functoriality of the bimodule construction gives the conjugacy identity
+   `T_{F(S)} ≅ F ∘ T_S ∘ F⁻¹` for any bimodule autoequivalence `F`.
+   - For `|i - j| ≥ 2`, `Hom^•(S_i, S_j) = 0` implies `T_i(S_j) ≅ S_j`, whence
+     `T_i T_j T_i⁻¹ ≅ T_{T_i(S_j)} ≅ T_j`.
+   - For `|i - j| = 1`, `dim_k Hom^•(S_i, S_j) = 1` (in a unique degree `r_0`) and Serre duality
+     give `dim_k Hom^•(S_j, S_i) = 1` (in degree `d - r_0`). Comparing the evaluation triangle
+     `S_i[-r_0] → S_j → T_i(S_j)` with the dual evaluation triangle for `T_j⁻¹(S_i)` shows
+     `T_i(S_j) ≅ T_j⁻¹(S_i)` up to a shift, which yields
+     `T_i T_j T_i⁻¹ ≅ T_{T_i(S_j)} ≅ T_{T_j⁻¹(S_i)} ≅ T_j⁻¹ T_i T_j`, i.e.
+     `T_i T_j T_i ≅ T_j T_i T_j`.
+
+4. **Faithfulness for `d ≥ 2` (Theorem 2.18, Section 4)**:
+   After shifting `S_1, ..., S_m`, the cohomology algebra of the differential graded endomorphism
+   algebra `End^•(⨁_i P_i)` is isomorphic to the graded type-`A_m` zig-zag algebra `A_{m,d}` with
+   top degree `d`. For `d ≥ 2`, Hochschild cohomology vanishing `HH^q(A_{m,d}, A_{m,d}[2 - q]) = 0`
+   for `q > 2` (Lemma 4.21) implies that `A_{m,d}` is intrinsically formal, identifying the
+   thick subcategory generated by `S_1, ..., S_m` with `Perf(A_{m,d})` and intertwining the twists
+   `T_i` with the standard projective-bimodule twists on `Perf(A_{m,d})`. Representing objects in
+   the `B_{m+1}`-orbit of the projective indecomposables by minimal complexes matching trigonal
+   curves on the `(m + 1)`-punctured disk identifies `∑_r dim_k Hom(P_i, β(P_j)[r])` with
+   geometric intersection numbers; since the mapping class group action of `B_{m+1}` on the
+   punctured disk is faithful, any nontrivial braid `β ∈ B_{m+1}` acts nontrivially on some `S_j`,
+   proving injectivity of `B_{m+1} →* AutoequivalenceClass D`.
+"""
