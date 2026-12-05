@@ -1,0 +1,22 @@
+id = "melenk_schwab_planar_analytic_regularity"
+title = "Melenk–Schwab Planar ε-Explicit Analytic Elliptic Regularity"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.MelenkSchwabPlanarAnalyticRegularity"
+holes = ["melenk_schwab_planar_analytic_regularity"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "J. M. Melenk and C. Schwab, hp FEM for reaction-diffusion equations I: Robust exponential convergence, SIAM J. Numer. Anal. 35 (1998), no. 4, 1520–1557, Theorem 2.2, DOI: 10.1137/S0036142997317602; J. M. Melenk, hp-Finite Element Methods for Singular Perturbations, Lecture Notes in Mathematics, vol. 1796, Springer, 2002, Theorem 2.2.1, ISBN: 978-3-540-44201-1, DOI: 10.1007/b84212"
+notes = """
+Formalizes the planar ε-explicit real-analytic elliptic regularity theorem of Melenk and Schwab (1998, Theorem 2.2; Melenk 2002, Theorem 2.2.1) for the singularly perturbed reaction-diffusion Dirichlet problem -ε² Δ u + b u = f in Ω, u = 0 on ∂Ω, where Ω ⊆ ℝ² is a bounded domain with real-analytic boundary and b, f are real-analytic on closure Ω with b ≥ c_b > 0.
+
+Uses Mathlib's canonical EuclideanSpace ℝ (Fin 2), AnalyticOnNhd, gradient, InnerProductSpace.instLaplacian (Δ), ContDiff, iteratedFDeriv, and Bochner set integrals with Lebesgue measure (volume). The only local helper definition is `IsAnalyticBoundedDomain`, characterizing nonempty open bounded planar sets admitting a local real-analytic defining function with nonvanishing gradient at every boundary point.
+"""
+informal_solution = """
+For each ε ∈ (0, 1], Lax–Milgram solvability in H_0^1(Ω) combined with classical elliptic regularity (Morrey–Nirenberg analytic regularity up to the real-analytic boundary ∂Ω) yields a unique solution u_ε that is real-analytic on an open neighborhood of closure Ω; multiplying by a smooth cutoff equal to 1 near closure Ω gives u_ε ∈ C^∞(ℝ²).
+
+To establish the ε-explicit derivative estimates ‖D^k u_ε‖_{L²(Ω)} ≤ C K^k max(k, ε⁻¹)^k uniformly in ε ∈ (0, 1] and k ∈ ℕ, one begins with the global energy estimate ‖u_ε‖_{L²(Ω)} + ε ‖∇u_ε‖_{L²(Ω)} ≤ C₀ ‖f‖_{L²(Ω)} and the H² elliptic shift bound ε² ‖D² u_ε‖_{L²(Ω)} ≤ C₁ ‖f‖_{L²(Ω)} (derived from -ε² Δ u_ε = f - b u_ε and smooth-boundary elliptic H² regularity). Covering closure Ω by finitely many interior balls and real-analytic boundary-flattening charts, one applies the Morrey–Nirenberg method of nested concentric balls/half-balls (or equivalently the shifted-ball Caccioppoli / elliptic a priori bootstrap of Melenk–Schwab Section 2): for fixed order k ≥ 2, one steps inward across k concentric shells of width R / max(k, ε⁻¹) (or rescales to scale ε when k ≤ ε⁻¹ and uses fixed-scale analyticity estimates when k > ε⁻¹), applying Leibniz's rule together with the Cauchy factorial bounds on b, f, and the boundary flattening maps to prove by induction on k that ‖D^k u_ε‖_{L²(Ω)} ≤ C K^k max(k, ε⁻¹)^k with constants C, K > 0 independent of ε and k.
+"""
