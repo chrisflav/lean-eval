@@ -1,0 +1,67 @@
+id = "ozsvath_szabo_alternating_thinness"
+title = "Ozsváth–Szabó homological thinness of alternating knots"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.KnotTheory.OzsvathSzaboAlternatingThinness"
+holes = ["ozsvathSzabo_alternating_isHomologicallyThin"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "P. Ozsváth and Z. Szabó, 'Heegaard Floer homology and alternating knots', Geom. Topol. 7 (2003), 225–254, Theorem 1.3, DOI: 10.2140/gt.2003.7.225; C. Manolescu, P. Ozsváth, Z. Szabó, and D. Thurston, 'On combinatorial link Floer homology', Geom. Topol. 11 (2007), 2339–2412, Theorem 1.2, DOI: 10.2140/gt.2007.11.2339; P. S. Ozsváth, A. I. Stipsicz, and Z. Szabó, 'Grid Homology for Knots and Links', AMS Mathematical Surveys and Monographs 208 (2015), Theorem 10.2.1, DOI: 10.1090/surv/208, ISBN 978-1-4704-1507-5."
+notes = """
+Ozsváth–Szabó's homological thinness theorem for alternating knots in its combinatorial simply
+blocked grid-homology formulation: if a knot grid diagram `G` is grid-move equivalent
+(`G.MovesTo G₀`) to a knot grid diagram `G₀` whose planar oriented PD-code
+`(hG₀.gaussCode c₀).toOrientedPDCode` is oriented Reidemeister equivalent to an alternating
+oriented PD-code `D`, then the simply blocked grid homology `G-hat(G, i; R)` over any field `R` of
+characteristic `2` is supported on a single diagonal `m - a = c` in `(O-Maslov, Alexander)`
+bidegree `(m, a)`.
+
+All underlying grid-diagram, grid-homology, Gauss-code, and PD-code machinery is imported directly
+from TauCeti (`177c994b`): `TauCeti.GridDiagram`, `TauCeti.GridDiagram.IsKnot`,
+`TauCeti.GridDiagram.MovesTo`, `TauCeti.OddComponentGridDiagram.bigradedHatHomologyPiece`,
+`TauCeti.GridDiagram.IsKnot.gaussCode`, `TauCeti.BasedOrientedGaussCode.toOrientedPDCode`,
+`TauCeti.OrientedPDCode`, and `TauCeti.OrientedPDCode.ReidemeisterEquiv`. Three concise local
+definitions (`halfEdgeIsOver`, `IsAlternating`, and `IsHomologicallyThin`) specify alternating
+PD-codes and diagonal `δ`-thinness of simply blocked grid homology. Because
+`(hG₀.gaussCode c₀).toOrientedPDCode` is planar and `OrientedPDCode.ReidemeisterEquiv` preserves
+spherical planarity and component count, the witness `D` is automatically a planar alternating
+knot diagram.
+"""
+informal_solution = """
+First, by universal coefficients over characteristic `2` (every field `R` of characteristic `2` is
+a free `𝔽₂`-vector space) and grid-move invariance of simply blocked grid homology
+`G-hat` (up to bigraded isomorphism, independent of the chosen blocked column `i`), homological
+`δ`-thinness of `G` at column `i` over `R` reduces to homological `δ`-thinness of `G₀` over `𝔽₂`.
+Moreover, by Cromwell's theorem and Reidemeister's theorem (connecting grid moves and Reidemeister
+moves on planar diagrams), `G₀` represents the same oriented knot `K` as the planar alternating
+knot diagram `D`, and the grid homology `G-hat(G₀; 𝔽₂)` depends only on the isotopy class of `K`.
+
+Ozsváth and Szabó (2003, Theorem 1.3; see also Ozsváth–Stipsicz–Szabó 2015, Chapter 10,
+Theorem 10.2.1 for a purely combinatorial proof in grid homology) prove `δ`-thinness of alternating
+knots (more generally, quasi-alternating links, where `δ`-grading is `m - a` and all homology of an
+alternating knot lies in `m - a = σ(K)/2` for the knot signature `σ(K)`) by induction on the
+crossing number `m` of a reduced alternating diagram `D` (or directly on `m` after removing any
+nugatory crossings via Reidemeister I moves):
+
+1. Base case (`m = 0`): `D` is the crossing-free unknot diagram, so `K` is the unknot, whose simply
+   blocked grid homology is 1-dimensional in bidegree `(0, 0)`, hence supported on `m - a = 0`.
+2. Inductive step (`m > 0`): Choose a non-nugatory crossing `c` of the alternating diagram `D`
+   (if `D` has a nugatory crossing, untwisting it lowers `m` while preserving the knot type).
+   Resolving `c` in the two ways produces two alternating diagrams `D₀` and `D₁` with strictly
+   fewer crossings (`m - 1`), one of which is the oriented smoothing (a two-component alternating
+   link) and the other the unoriented resolution (an alternating knot or link, after orienting).
+   Working in the wider class of alternating (or quasi-alternating) links, the unoriented skein
+   exact triangle in knot/link Floer homology (or its purely combinatorial grid-homology counterpart
+   built from a crossing-change/resolution grid presentation in Ozsváth–Stipsicz–Szabó,
+   Section 9.2 and Chapter 10) yields a long exact sequence relating the `δ`-graded homology of `D`
+   to those of `D₀` and `D₁`:
+     `... → H(D₀) → H(D) → H(D₁) → H(D₀) → ...`
+   where the grading shifts in the `δ = M - A` grading align the single diagonals on which `H(D₀)`
+   and `H(D₁)` are supported (by the induction hypothesis and the signature/determinant additivity
+   `det(D) = det(D₀) + det(D₁)` for alternating resolutions). Because both `H(D₀)` and `H(D₁)`
+   concentrate in the same shifted `δ`-degree, exactness forces `H(D)` to be supported on a single
+   `δ`-diagonal as well.
+"""
