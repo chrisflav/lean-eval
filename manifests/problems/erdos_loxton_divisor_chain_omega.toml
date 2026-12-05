@@ -1,0 +1,28 @@
+id = "erdos_loxton_divisor_chain_omega"
+title = "Erdős–Loxton Ω-theorem for distinct divisor-chain partition sums"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.ErdosLoxtonDivisorChainOmega"
+holes = ["erdos_loxton_divisor_chain_omega"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "P. Erdős and J. H. Loxton, 'Some problems in partitio numerorum', J. Austral. Math. Soc. Ser. A 27 (1979), no. 3, 319–331, DOI: 10.1017/S144678870001243X, Theorem 2."
+notes = """
+Formalizes the Erdős–Loxton Ω-theorem for the summatory function `A(x) = ∑_{1 ≤ n ≤ ⌊x⌋₊} a(n)` of distinct divisor-chain partitions `a(n)` (partitions of `n` into pairwise distinct positive parts `a₁ > a₂ > ... > aᵣ` with `aᵢ₊₁ ∣ aᵢ` for all `1 ≤ i < r`). For every real constant `c`, no power-saving error bound `A(x) - c * x ^ ρ = O(x ^ (ρ - ε))` with `ε > 0` holds as `x → ∞`, where `ρ ≈ 1.728647` is Kalmár's constant, the unique real root `ρ > 1` of `ζ(ρ) = 2`.
+
+The file reuses Mathlib's `Nat.Partition`, `Multiset.sort`, `List.IsChain`, `riemannZeta`, and `Asymptotics.IsBigO`, together with TauCeti's real-axis Riemann zeta lemmas from `TauCeti.NumberTheory.LSeries.RiemannZeta.Basic` (`TauCeti.strictAntiOn_riemannZeta_re`, `TauCeti.ofReal_riemannZeta_ofReal_re`, `TauCeti.riemannZeta_re_le_two`, and `TauCeti.tendsto_sub_one_mul_riemannZeta_nhdsGT`) to prove `existsUnique_riemannZeta_eq_two_gt_one` and define `kalmarConstant` cleanly without `sorry`. Local definitions `IsDivisorChain`, `IsDistinctDivisorChain`, `distinctDivisorChainCount`, and `distinctDivisorChainSum` specify `a(n)` and `A(x)` directly from `Nat.Partition`.
+"""
+informal_solution = """
+Let `b(n)` be the number of distinct divisor-chain partitions of `n` without part `1` (with `b(0) = 1`, `b(1) = 0`), and `p₁(n) = b(n - 1)` be the number with smallest part `1`, so `a(n) = b(n) + b(n - 1)` for `n ≥ 1` and `A(x) = B(x) + B(x - 1) + 1` for `x ≥ 1` where `B(x) = ∑_{1 ≤ n ≤ x} b(n)`.
+
+1. **Reduction from `A(x)` to `B(x)` and `P₁(x)`**: Suppose for contradiction that `A(x) - c x^ρ = O(x^(ρ - ε))` for some `c ∈ ℝ` and `ε > 0` (replacing `ε` by `min(ε, 1/2)`). Since `B(x)` is nondecreasing and `A(x) - 1 = B(x) + B(x - 1)`, squeezing `2 B(x)` between `B(x) + B(x - 1) = A(x) - 1` and `B(x + 1) + B(x) = A(x + 1) - 1` yields `B(x) - (c / 2) x^ρ = O(x^(ρ - ε))`, and hence the same bound for `P₁(x) = ∑_{1 ≤ n ≤ x} p₁(n) = 1 + B(x - 1)`.
+
+2. **Dirichlet series functional equation**: Every distinct divisor-chain partition of `n ≥ 1` with smallest part `d ∣ n` corresponds uniquely to a strict distinct divisor-chain partition of `n / d - 1` (by dividing every part by `d` and deleting `1`). Thus `a(n) = ∑_{d ∣ n} p₁(n / d)` and `b(n) = ∑_{d ∣ n, d ≥ 2} b(n / d - 1)`. For the Dirichlet series `G(s) = ∑_{n=1}^∞ p₁(n) n^{-s}` (converging for `Re(s) > ρ`), this gives
+   `(2 - ζ(s)) G(s) = H(s)`,
+   where `H(s) = 1 - ∑_{m=2}^∞ p₁(m) ((m - 1)^{-s} - m^{-s})` converges absolutely and defines a holomorphic function on `Re(s) > ρ - 1` (using the comparison `B(x) = O(x^ρ)` via Kalmár's ordered factorization count).
+
+3. **Singularities near `Re(s) = ρ` and Mellin continuation**: By partial summation (Mellin transform), `P₁(x) - (c / 2) x^ρ = O(x^(ρ - ε))` implies that `G(s) - (c ρ / 2) / (s - ρ)` continues holomorphically to the half-plane `Re(s) > ρ - ε`. However, if `c / 2` differs from the true leading constant `H(ρ) / (-ρ ζ'(ρ)) > 0`, the residue at `s = ρ` already gives a contradiction; and when `c / 2` equals the true leading constant, Erdős and Loxton (1979, Theorem 2) use the functional equation `(2 - ζ(s)) G(s) = H(s)` together with the complex roots of `ζ(s) = 2` lying arbitrarily close to the line `Re(s) = ρ` (produced by Dirichlet's simultaneous Diophantine approximation theorem and Rouché's theorem, as in Kalmár's and Hille's analysis of `1 / (2 - ζ(s))`) to show that `G(s)` has singularities in the strip `ρ - ε < Re(s) < ρ`, contradicting the analytic continuation of `G(s) - (c ρ / 2) / (s - ρ)` to `Re(s) > ρ - ε`.
+"""
