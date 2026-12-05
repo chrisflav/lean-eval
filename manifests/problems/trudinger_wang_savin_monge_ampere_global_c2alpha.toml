@@ -1,0 +1,63 @@
+id = "trudinger_wang_savin_monge_ampere_global_c2alpha"
+title = "Global C^{2,α} Boundary Regularity for the Real Monge–Ampère Equation"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.MongeAmpereGlobalC2Alpha"
+holes = ["trudinger_wang_savin_monge_ampere_global_c2alpha"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "N. S. Trudinger and X.-J. Wang, 'Boundary regularity for the Monge-Ampère and affine maximal surface equations', Ann. of Math. (2) 167 (2008), no. 3, 993-1028, Theorem 1.1, DOI: 10.4007/annals.2008.167.993; O. Savin, 'Pointwise C^{2,α} estimates at the boundary for the Monge-Ampère equation', J. Amer. Math. Soc. 26 (2013), no. 1, 63-99, Theorem 1.1, DOI: 10.1090/s0894-0347-2012-00747-4; A. Figalli, The Monge-Ampère Equation and Its Applications, EMS, 2017, Chapter 3, DOI: 10.4171/170, ISBN 978-3-03719-170-5."
+notes = """
+Formalizes the global C^{2,β₀} boundary regularity theorem of Trudinger–Wang (2008) and Savin
+(2013) for convex C² solutions of the real Monge–Ampère Dirichlet problem on a bounded uniformly
+convex C³ domain Ω ⊆ ℝⁿ (n ≥ 1).
+
+Uses only standard Mathlib definitions (`EuclideanSpace`, `ContDiffOn`, `ConvexOn`, `HolderOnWith`,
+`gradient` (`∇`), `fderiv`, `iteratedFDeriv`, `ContinuousLinearMap.det`) together with two concise
+local definitions: `IsUniformlyConvexDomainOfClass` (bounded nonempty open convex domain admitting
+a C² ∩ C^k uniformly convex defining function ρ on an open neighborhood of closure Ω with ∇ ρ ≠ 0
+on frontier Ω) and `mongeAmpereDet` (`(fderiv ℝ (∇ u) x).det`). The uniform equicontinuity modulus
+`ωφ` on the third derivative of the C³ boundary datum `φ` ensures compactness in C³(closure Ω),
+matching the sharp C³ regularity requirement (as C^{2,1} boundary data do not yield uniform C^{2,α}
+bounds by X.-J. Wang's counterexamples).
+"""
+informal_solution = """
+The global C^{2,β₀}(Ω̄) a priori estimate is established by Trudinger–Wang (Ann. of Math. 2008,
+Theorem 1.1) and Savin (J. Amer. Math. Soc. 2013, Theorem 1.1); see also Figalli (2017, §3.4).
+
+1. **Reduction and L∞ / C^{1,α} bounds:** On a bounded uniformly convex C³ domain Ω with C³ boundary
+   datum φ, comparison with quadratic subsolutions and supersolutions constructed from the uniformly
+   convex defining function ρ and the C² bounds on φ gives uniform L∞ and boundary gradient bounds
+   for u, and hence a uniform global Lipschitz bound by convexity. Since det D²u ∈ [lam, Lam] and
+   ∂Ω, φ are C³ (in particular C^{1,1} with uniform quadratic separation), Caffarelli's interior
+   strict convexity and boundary barrier arguments establish uniform strict convexity and global
+   C^{1,α} estimates.
+
+2. **Localization of boundary sections (Savin's localization theorem / Trudinger–Wang oblique
+   derivative and tangential C² bounds):** Fix a boundary point x₀ ∈ ∂Ω; by affine/Euclidean
+   coordinates we place x₀ = 0 with Ω ⊆ {xₙ > 0} and subtract the supporting tangent plane of u at
+   0 so u ≥ 0 and u(0) = 0. Because ∂Ω and φ are C³ with uniform convexity and controlled modulus
+   ωφ of D³φ, the boundary sections S_h(0) = {x ∈ Ω | u(x) < h} satisfy Savin's localization
+   theorem: there exists an affine transformation A_h (preserving the hyperplane {xₙ = 0} with
+   det A_h = 1 and controlled distortion) normalizing S_h(0) between universal Euclidean half-balls
+   of comparable radii. Equivalently, in Trudinger–Wang's approach, one obtains global C² bounds
+   at the boundary by combining pure tangential second-derivative bounds (from the C³ geometry of
+   ∂Ω and φ), mixed tangential-normal bounds (via Pogorelov-type barrier functions), and pure normal
+   bounds (from the equation det D²u = f together with uniform positivity of tangential second
+   derivatives).
+
+3. **Pointwise C^{2,β₀} boundary perturbation and global Schauder estimate:** Once boundary
+   sections are localized and D²u is uniformly bounded and uniformly elliptic near ∂Ω, a dyadic
+   perturbation argument (Savin 2013) compares u on rescaled boundary sections with solutions of the
+   constant-coefficient model problem det D²w = f(x₀) with quadratic boundary data on a flat
+   half-space (whose smooth regularity follows from Evans–Krylov / Schauder theory). Because f is
+   β₀-Hölder with constant Kf and ∂Ω, φ are C³ (hence locally C^{2,1} with uniform C³ modulus),
+   the approximation error decays geometrically like O(r_k^{2+β₀}), yielding a pointwise quadratic
+   approximation to u at every x₀ ∈ ∂Ω with error O(|x - x₀|^{2+β₀}) uniformly in x₀. Combining
+   this uniform boundary pointwise C^{2,β₀} estimate with Caffarelli's interior C^{2,β₀} Schauder
+   estimate on maximal interior sections tangent to ∂Ω yields the global C^{2,β₀}(Ω) bound with
+   constant C₃ depending only on Ω, lam, Lam, β₀, Kf, Mφ, and ωφ.
+"""
