@@ -1,0 +1,60 @@
+id = "ackerman_four_planar_edge_bound"
+title = "Ackerman's 4-planar topological graph edge bound"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.AckermanFourPlanar"
+holes = ["ackerman_four_planar_edge_bound"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Eyal Ackerman, \"On topological graphs with at most four crossings per edge\", Computational Geometry 85 (2019), article 101574, Theorem 1, DOI: 10.1016/j.comgeo.2019.101574."
+notes = """
+Formalizes Ackerman's 4-planar topological graph edge bound (|E(G)| <= 6|V(G)| - 12 for |V(G)| >= 3)
+using only Mathlib's `SimpleGraph`, `Complex`, `Path`, `unitInterval`, `Sym2`, `Set.ncard`, and
+`Nat.card` (no TauCeti dependencies). Four local definitions specify simple topological drawings in
+the plane (`IsSimpleTopologicalDrawing`, where vertices are distinct points, edges are injective
+reversal-symmetric Jordan arcs avoiding other vertices, incident edges have disjoint interiors, any
+two distinct edges intersect in at most one interior point, and no three edges share an interior
+crossing point), per-edge crossing counts (`edgeCrossingCount`), k-planar drawings
+(`IsKPlanarDrawing`), and simply topologically k-planar graphs (`IsKPlanar`). The edge bound is
+stated in subtraction-free natural-number form `G.edgeSet.ncard + 12 ≤ 6 * Nat.card V`.
+"""
+informal_solution = """
+Let G be a finite simple graph with n >= 3 vertices admitting a simple topological drawing D in the
+plane (or equivalently on the sphere) such that each edge is crossed at most 4 times. We may assume
+without loss of generality that D has no tangential touches (perturbing any tangential touch apart
+strictly reduces crossings) and that G is edge-maximal among simple topological 4-planar graphs on
+n vertices; in particular, we may assume the drawing is connected and contains no uncrossed
+subgraphs that can be augmented.
+
+Form the planarization P(D) obtained by replacing each crossing point with a degree-4 dummy vertex
+and subdividing the crossing edges into edge segments. Let V_P = V union X be the vertex set of
+P(D) (where |V| = n and |X| = cr(D)), let E_P be its edge set, and let F be the set of faces of
+P(D). Each edge of G with c <= 4 crossings is subdivided into c + 1 segments, and each crossing
+increases the number of vertices by 1 and the number of edges by 2.
+
+Ackerman (2019) proves |E(G)| <= 6n - 12 via the discharging method on the planarization P(D).
+By Euler's formula applied to P(D), a weighted sum over faces f in F and original vertices v in V
+is fixed at 6n - 12 (equivalently, assigning initial charges to faces f in F based on their facial
+walk length |f| and number of original vertices |V(f)|, specifically ch_0(f) = |f| + |V(f)| - 4 or
+a closely related Euler-formula charge whose total sum equals 4n - 8, and comparing against edge
+contributions weighted by 1/(c(e) + 1) or directly tracking face contributions to edges).
+
+More precisely, let G_0 be the spanning planar subgraph of G consisting of all uncrossed edges, and
+consider the cells (faces) of P(D). Ackerman assigns an initial charge to every face f of P(D)
+using Euler's formula on the planarization so that the total charge across all faces equals
+6n - 12 - |E(G)| (or equivalently shows the total charge after discharging is at least |E(G)| and
+at most 6n - 12). The discharging rules redistribute excess charge from large faces (and faces
+incident to original vertices) across crossing segments to small faces—especially triangular faces
+bounded purely by crossing segments (triangles with 0, 1, or 2 original vertices).
+
+The heart of the proof is a detailed structural analysis of the local configurations around
+negatively charged triangular faces in P(D): because every original edge has at most 4 crossings,
+chains of adjacent crossing triangles (such as fans, wedges, and pairs of adjacent 0-vertex
+triangles) have tightly constrained neighborhoods, forcing adjacent faces of size >= 4 or faces
+incident to original vertices that supply enough charge. Careful case analysis over the possible
+crossing budgets (at most 4 per edge) and local planarization topologies verifies that every face
+ends with nonnegative charge, establishing |E(G)| <= 6n - 12.
+"""
