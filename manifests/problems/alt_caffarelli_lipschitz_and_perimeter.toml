@@ -1,0 +1,55 @@
+id = "alt_caffarelli_lipschitz_and_perimeter"
+title = "Alt–Caffarelli Lipschitz Regularity and Finite-Perimeter Free Boundary"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.AltCaffarelliLipschitzPerimeter"
+holes = ["alt_caffarelli_lipschitz_and_perimeter"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "H. W. Alt and L. A. Caffarelli, 'Existence and regularity for a minimum problem with free boundary', J. Reine Angew. Math. 325 (1981), 105–144, Theorems 3.2 and 4.5, DOI: 10.1515/crll.1981.325.105."
+notes = """
+Formalizes Theorems 3.2 and 4.5 of Alt and Caffarelli (1981) for local minimizers of the
+one-phase Bernoulli functional `J_Q(u; Ω) = ∫_Ω (‖∇ u‖² + Q² 1_{u > 0}) dx` (`Q > 0`) on a ball
+`B_R(0)` in a finite-dimensional real inner product space `E` of dimension `n ≥ 2`.
+
+Uses TauCeti's Sobolev spaces `TauCeti.W1p` and `TauCeti.w1p0Submodule`, Caccioppoli perimeter
+`TauCeti.perimeter`, and De Giorgi reduced boundary `TauCeti.reducedBoundary`, together with
+Mathlib's `HarmonicOnNhd`, `LipschitzOnWith`, Euclidean Hausdorff measure `μHE[d]`, and canonical
+Lebesgue measure `volume`. Three concise local definitions capture the Bernoulli functional
+(`altCaffarelliFunctional`), local minimizers (`IsAltCaffarelliMinimizer`), and finite perimeter
+on an open domain (`HasFinitePerimeterOn`).
+"""
+informal_solution = """
+The proof follows Sections 2–4 of Alt and Caffarelli (1981):
+
+1. **Optimal Lipschitz regularity (Theorem 3.2):** For any point `x ∈ {u > 0}` near the free
+   boundary `∂{u > 0}`, let `d = dist(x, ∂{u > 0})`. Comparing `u` on `B_{2d}(x)` against its
+   harmonic replacement `v` (with `v - u ∈ W^{1,2}_0(B_{2d}(x))`) yields the Dirichlet defect
+   bound `∫_{B_{2d}(x)} |∇(u - v)|² ≤ Q² |{u = 0} ∩ B_{2d}(x)|`. Using the Poisson kernel /
+   Harnack inequality for the positive harmonic function `u` on `B_d(x)` together with a
+   Poincaré-type estimate comparing `v - u` to `u(x)` shows that `u(x) ≤ C Q d` for a universal
+   constant `C = C(n)`. Since `u` is harmonic on `B_d(x)`, interior gradient estimates give
+   `|∇u(x)| ≤ C(n) u(x) / d ≤ C'(n) Q` on `{u > 0} ∩ B_r(0)`. Combining this with `u = 0` on
+   `{u = 0}` yields a uniform Lipschitz constant on `closedBall 0 r`.
+
+2. **Non-degeneracy and uniform Lebesgue density (Lemmas 3.4 and 3.7):** Testing `u` against a
+   radial barrier vanishing on `B_{ρ/2}(x₀)` and matching `u` on `∂B_ρ(x₀)` proves that if
+   `sup_{B_ρ(x₀)} u` is too small relative to `Q ρ`, then `u ≡ 0` on `B_{ρ/2}(x₀)`. Hence every
+   `x₀ ∈ ∂{u > 0} ∩ B_r(0)` satisfies `sup_{B_ρ(x₀)} u ≥ c Q ρ` for small `ρ`. Combining linear
+   growth, non-degeneracy, and the harmonic-replacement defect bound yields uniform positive
+   density of both `{u > 0}` and `{u = 0}` at every free-boundary point:
+   `0 < c₁ ≤ |{u > 0} ∩ B_ρ(x₀)| / |B_ρ(x₀)| ≤ 1 - c₂ < 1`.
+
+3. **Locally finite perimeter and `ℋ^{n-1}`-null singular set (Theorem 4.5):** Since `u` is
+   subharmonic on `B_R(0)` and harmonic on `{u > 0}`, its distributional Laplacian `λ = Δu` is a
+   nonnegative Radon measure supported on `∂{u > 0}`. Lipschitz continuity and non-degeneracy imply
+   two-sided `(n - 1)`-dimensional Ahlfors density bounds `c Q ρ^{n-1} ≤ λ(B_ρ(x₀)) ≤ C Q ρ^{n-1}`
+   for all `x₀ ∈ ∂{u > 0} ∩ B_r(0)` and small `ρ`. A Vitali covering argument therefore yields
+   `ℋ^{n-1}(∂{u > 0} ∩ B_r(0)) < ∞`. Because `∂{u > 0} ∩ B_r(0)` coincides with the essential
+   boundary of `{u > 0}` (by the uniform two-sided Lebesgue density bounds) and has finite
+   `ℋ^{n-1}` measure, Federer's structure theorem implies that `{u > 0}` has finite Caccioppoli
+   perimeter on `B_r(0)` and that `ℋ^{n-1}((∂{u > 0} ∩ B_r(0)) ∖ ∂*{u > 0}) = 0`.
+"""
