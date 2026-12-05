@@ -1,0 +1,57 @@
+id = "zagier_hurwitz_eisenstein_modular"
+title = "Zagier's non-holomorphic weight-3/2 Eisenstein series"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.ZagierHurwitzEisenstein"
+holes = ["zagier_hurwitzEisenstein_modular"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "D. Zagier, \"Nombres de classes et formes modulaires de poids 3/2\", C. R. Acad. Sci. Paris Sér. A-B 281 (1975), A883–A886; F. Hirzebruch and D. Zagier, \"Intersection numbers of curves on Hilbert modular surfaces and modular forms of Nebentypus\", Invent. Math. 36 (1976), 57–113, Ch. 2 (DOI: 10.1007/BF01390005)."
+notes = """
+Formalizes Zagier's theorem that the generating series of Hurwitz class numbers
+`∑_{D ≥ 0} H(D) q^D` (with `H(0) = -1/12`), completed by the non-holomorphic series
+`(1 / (8π)) y^{-1/2} + (1 / (4√π)) ∑_{m ≥ 1} m Γ(-1/2, 4π m² y) q^{-m²}` (`y = Im τ`),
+transforms under `Γ₀(4)` with weight-`3/2` theta automorphy factor `j(γ, τ)^3` and approaches a
+constant with error `O(y^{-1/2})` at every cusp `γ ∈ SL₂(ℤ)`.
+
+The formalization directly reuses `TauCeti.hurwitzClassNumber` for `H(D)`,
+`Complex.upperIncompleteGamma` from `TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Upper` for
+`Γ(-1/2, 4π m² y)` (which agrees on the positive real axis with the real tail integral
+`∫_x^∞ t^{-3/2} e^{-t} dt`), and `TauCeti.thetaAutomorphy` from
+`TauCeti.NumberTheory.ModularForms.JacobiTheta.Multiplier` for Shimura's theta automorphy factor
+`j(γ, τ) = θ(γ • τ) / θ(τ) = ε_d^{-1} (c / d) √(c τ + d)`. The local definitions are the
+holomorphic part `zagierHolPart`, the non-holomorphic completion `zagierNonholPart`, their sum
+`zagierEisensteinSeries`, and the half-integral weight slash operator `halfWeightSLSlash`.
+"""
+informal_solution = """
+Start from the non-holomorphic weight-3/2 Eisenstein series for `Γ₀(4)` at the cusps `∞` and `0`
+(or equivalently the Cohen–Zagier Eisenstein series `E_{3/2}(τ, s)` built by averaging
+`j(γ, τ)^{-3} |c τ + d|^{-2s}` over `Γ_∞ \\ Γ₀(4)` and its `W₄`-conjugate), which by construction
+transforms under `Γ₀(4)` with automorphy factor `j(γ, τ)^3` for `Re(s) > 1/4`.
+
+Compute the Fourier expansion of `E_{3/2}(τ, s)` via Poisson summation. The `n`-th Fourier
+coefficient splits into a Dirichlet series of quadratic Gauss sums times a confluent
+hypergeometric (Whittaker) integral in `y = Im τ`. Using the Dirichlet class number formula for
+Dirichlet L-series of quadratic characters `L(s + 1/2, χ_{-D})`, the arithmetic factor is
+analytically continued to `s = 0` and evaluates at `s = 0`:
+- for `D > 0`, to the Hurwitz class number `H(D)` (with the Whittaker factor simplifying to
+  `e^{2π i D τ}`);
+- for `D = 0`, to `H(0) = -1/12` plus the non-holomorphic term `(1 / (8π)) y^{-1/2}` arising
+  from the pole/residue cancellation at `s = 0`;
+- for `D = -m² < 0` (`m ≥ 1`), to `(1 / (4√π)) m Γ(-1/2, 4π m² y) e^{-2π i m² τ}` (equivalently
+  `(1 / (8π √y)) β(4π m² y) q^{-m²}` with `β(x) = ∫_1^∞ u^{-3/2} e^{-x u} du = x^{1/2} Γ(-1/2, x)`,
+  combining the `f = ±m` terms of Zagier's two-sided sum `(1 / (16π √y)) ∑_{f ∈ ℤ} β(4π f² y) q^{-f²}`),
+  while all non-square negative indices vanish at `s = 0`.
+
+Taking the analytic continuation to `s = 0` yields the `Γ₀(4)` modularity identity
+`E_{3/2}(γ • τ) = j(γ, τ)^3 E_{3/2}(τ)`. The cusp asymptotics follow from the explicit Fourier
+expansions at the three cusps `∞`, `0`, and `1/2` of `Γ₀(4)`: at each cusp representative, the
+holomorphic part approaches a constant exponentially fast in `y`, while the non-holomorphic part
+is `O(y^{-1/2})` (vanishing exponentially at the cusp `1/2` and having leading term
+`const · y^{-1/2}` at `∞` and `0`). Since `Γ₀(4)` has finite index in `SL₂(ℤ)` and the principal
+branch `(c τ + d)^{3/2}` is continuous on `ℍ`, the same `c₀ + O(y^{-1/2})` asymptotic transfers
+to every `γ ∈ SL₂(ℤ)`.
+"""
