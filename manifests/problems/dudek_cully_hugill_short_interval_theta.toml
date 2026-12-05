@@ -1,0 +1,56 @@
+id = "dudek_cully_hugill_short_interval_theta"
+title = "Dudek–Cully-Hugill explicit short-interval Chebyshev bound"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.DudekCullyHugillShortInterval"
+holes = ["cullyHugill_dudek_theta_lt_add_two_thirds"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "A. W. Dudek, 'An explicit result for primes between cubes', Funct. Approx. Comment. Math. 55 (2016), no. 2, 177–197, DOI: 10.7169/facm/2016.55.2.3; M. Cully-Hugill, 'Primes between consecutive powers', J. Number Theory 247 (2023), 100–117, DOI: 10.1016/j.jnt.2022.12.002, Section 4."
+notes = """
+This problem formalizes the explicit x^(2/3)-scale short-interval Chebyshev inequality
+θ(x) < θ(x + 3 x^(2/3)) for all real x ≥ exp(3 exp(32.892)), proved by Cully-Hugill (2023,
+Section 4) refining Dudek (2016). Because Mathlib's `Chebyshev.theta x` sums `Real.log p` over
+primes `p ≤ x`, the strict inequality is equivalent to the existence of a prime in the half-open
+interval `(x, x + 3 x^(2/3)]`, and specializing to `x = u^3` immediately yields a prime between
+consecutive cubes `u^3` and `(u + 1)^3` for all `u ≥ exp(exp(32.892))`.
+
+The statement uses only Mathlib's canonical `Chebyshev.theta` (from `Mathlib.NumberTheory.Chebyshev`),
+`Real.exp`, and `Real.rpow`, with no custom local definitions or TauCeti dependencies.
+"""
+informal_solution = """
+Following Ingham's classical short-interval prime gap method made fully explicit by Dudek (2016)
+and sharpened by Cully-Hugill (2023, Section 4), one establishes a positive lower bound for
+θ(x + h) - θ(x) with h = 3 x^(2/3) for x ≥ exp(3 exp(32.892)).
+
+First, relate θ to Chebyshev's second function ψ(x) = ∑_{n ≤ x} Λ(n): using explicit bounds on
+ψ(x) - θ(x) = O(x^(1/2)) (e.g. Costa Pereira / Broadbent–Kadiri–Lumley–Ng–Wilk), the prime-power
+contribution to (ψ(x + h) - ψ(x)) - (θ(x + h) - θ(x)) is bounded by O(x^(1/2)), which is negligible
+relative to h = 3 x^(2/3).
+
+Second, apply an explicit truncated Riemann–von Mangoldt formula for ψ(x + h) - ψ(x) with
+truncation height T (Cully-Hugill uses an explicit version of Goldston's error estimate for the
+truncated explicit formula):
+  ψ(x + h) - ψ(x) = h - ∑_{|γ| ≤ T} ((x + h)^ρ - x^ρ) / ρ + E(x, h, T),
+where the sum runs over nontrivial zeros ρ = β + i γ of the Riemann zeta function with |γ| ≤ T.
+Using the mean value bound |(x + h)^ρ - x^ρ| / |ρ| ≤ h x^(β - 1) for each zero ρ, one bounds the
+zero sum by h ∑_{|γ| ≤ T} x^(β - 1).
+
+Third, split the sum over zeros using:
+1. An explicit partial verification of the Riemann Hypothesis up to height H₀,
+2. An explicit Korobov–Vinogradov / Mossinghoff–Trudgian / Ford zero-free region for ζ(s)
+   (limiting β ≤ 1 - c / (log T)^(2/3) (log log T)^(1/3) for large T), and
+3. An explicit zero-density estimate of the form
+   N(σ, T) ≤ C₁ T^(8(1 - σ)/3) (log T)^(5 - 2σ) + C₂ (log T)^2
+   (as in Kadiri–Lumley–Ng 2018 / Ramaré 2016) combined with partial summation in σ, where
+   8/3 < 3 yields T^(8(1 - σ)/3) x^(σ - 1) ≈ x^(-(1 - σ)/9) for T around x^(1/3), overcoming
+   the logarithmic factors near the Korobov–Vinogradov zero-free boundary.
+
+Choosing T as an optimized power of x (around x^(1/3) up to logarithmic factors) balances the
+explicit-formula truncation error E(x, h, T) against the zero-density contribution so that
+∑_{|γ| ≤ T} x^(β - 1) + |E(x, h, T)| / h + (prime-power error) / h < 1 for all
+x ≥ exp(3 exp(32.892)). This yields θ(x + 3 x^(2/3)) - θ(x) > 0, i.e., θ(x) < θ(x + 3 x^(2/3)).
+"""
