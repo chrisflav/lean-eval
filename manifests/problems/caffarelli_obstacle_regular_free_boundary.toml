@@ -1,0 +1,49 @@
+id = "caffarelli_obstacle_regular_free_boundary"
+title = "Caffarelli's Regular Free-Boundary Theorem for the Classical Obstacle Problem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.CaffarelliObstacleFreeBoundary"
+holes = ["caffarelli_obstacle_regular_free_boundary"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "L. A. Caffarelli, The regularity of free boundaries in higher dimensions, Acta Math. 139 (1977), 155-184, Theorem 2 (DOI: 10.1007/bf02392236); D. Kinderlehrer and L. Nirenberg, Regularity in free boundary problems, Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) 4 (1977), 373-437, Theorem 1; L. A. Caffarelli, The obstacle problem revisited, J. Fourier Anal. Appl. 4 (1998), 383-402, Theorem 7 (DOI: 10.1007/bf02498216); A. Petrosyan, H. Shahgholian, and N. Uraltseva, Regularity of Free Boundaries in Obstacle-Type Problems, AMS GSM 136, 2012, Chapters 4 & 6 (DOI: 10.1090/gsm/136)"
+notes = """
+States Caffarelli's free-boundary regularity theorem for the normalized classical obstacle problem
+`Δ u = 1_{u > 0}` (`u ≥ 0`) on `B_R(0) ⊆ ℝⁿ` (`n ≥ 1`), upgraded to `C^∞` smoothness via the
+Kinderlehrer–Nirenberg theorem. Uses only standard Mathlib definitions (`EuclideanSpace`,
+`ContDiff`, `ContDiffOn`, `gradient`, `InnerProductSpace.Laplacian.laplacian`, `HasCompactSupport`,
+`tsupport`, and Lebesgue measure `volume.real`) together with the local predicate
+`IsClassicalObstacleSol` encoding `u ∈ C¹(Ω)`, `u ≥ 0`, `u ∈ C²({u > 0})` with `Δ u = 1`, and the
+weak Euler–Lagrange identity `∫_Ω ⟪∇ u, ∇ φ⟫ = -∫_{Ω ∩ {u > 0}} φ` for `φ ∈ C_c^∞(Ω)`.
+"""
+informal_solution = """
+Work on a compactly contained subball `B_{3R/4}(0) ⊂⊂ B_R(0)`. Since `u ∈ C¹(B_R(0))` satisfies
+`Δ u = 1_{u > 0} ∈ L^∞(B_R(0))` distributionally, elliptic regularity yields `u ∈ W^{2,p}_{loc}`
+for all `p < ∞`, and Frehse/Caffarelli optimal regularity gives `u ∈ C^{1,1}_{loc}(B_R(0))`.
+Moreover, comparing `u` against `‖x - x₁‖² / (2n)` on `{u > 0} ∩ B_r(x₁)` yields quadratic
+non-degeneracy: `sup_{B_r(x₀)} u ≥ r² / (2n)` for every `x₀ ∈ closure {u > 0}`.
+
+Taking a sequence `r_k → 0⁺` witnessing the positive upper Lebesgue density
+`|B_{r_k}(0) ∩ {u = 0}| ≥ δ |B_{r_k}(0)|`, consider the quadratic rescalings
+`u_k(x) = u(r_k x) / r_k²`. Because `u(0) = 0`, `∇ u(0) = 0`, and `u ∈ C^{1,1}_{loc}`, the family
+`{u_k}` is uniformly bounded in `C^{1,1}_{loc}(ℝⁿ)` and has a subsequence converging in
+`C^{1,α}_{loc}(ℝⁿ)` to a global blow-up `u_0`. By Weiss's monotonicity formula, `u_0` is
+2-homogeneous, and by upper semicontinuity of Lebesgue measure under uniform convergence,
+`|closedBall 0 1 ∩ {u_0 = 0}| ≥ δ |B_1(0)| > 0`. In Caffarelli's classification of 2-homogeneous
+global solutions (half-space profiles `(⟪x, e⟫)_+² / 2` versus nonnegative quadratic polynomials
+`⟪x, A x⟫ / 2` with `tr A = 1`), the quadratic polynomial case has coincidence set `ker A` of
+Lebesgue measure zero and is therefore ruled out. Hence `u_0(x) = (⟪x, e⟫)_+² / 2` for some unit
+vector `e`.
+
+By Caffarelli's directional monotonicity and Harnack-type flatness improvement (Caffarelli 1977,
+Theorem 2; Caffarelli 1998, Theorem 7), closeness to a half-space solution implies that in a small
+ball `B_ρ(0)` the directional derivatives `∂_v u` are nonnegative for all `v` in a cone around `e`,
+so the free boundary is locally a Lipschitz and then `C^{1,α}` graph `⟪x, e⟫ = g(x')` over `e^⊥`
+with `g(0) = 0` and `∇ g(0) = 0`, and `{u > 0} ∩ B_ρ(0) = {x ∈ B_ρ(0) | g(x') < ⟪x, e⟫}`. Applying
+the Kinderlehrer–Nirenberg hodograph–Legendre transform upgrades `g` locally to `C^∞` (in fact
+real analytic); multiplying by a smooth radial cutoff on `e^⊥` equal to `1` on `‖x'‖ ≤ ρ` extends
+`g` to a global `C^∞` function invariant along `e`.
+"""
