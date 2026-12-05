@@ -1,0 +1,32 @@
+id = "van_der_put_singer_difference_picard_vessiot"
+title = "van der Put–Singer Difference Picard–Vessiot Existence Criterion"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.RingTheory.DifferencePicardVessiotExistence"
+holes = ["exists_differencePicardVessiotRingFor_of_no_proper_gauge"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "M. van der Put and M. F. Singer, Galois Theory of Difference Equations, Lecture Notes in Mathematics 1666, Springer-Verlag, Berlin, 1997, Proposition 1.21(3), p. 25, DOI: 10.1007/BFb0096118."
+notes = '''
+Formalizes the van der Put–Singer existence criterion for difference Picard–Vessiot rings with prescribed linear algebraic Galois group $G \subseteq \mathrm{GL}_n$ over the shift difference field $(C(x), x \mapsto x + 1)$, where $C$ is an algebraically closed field of characteristic zero.
+
+Reuses TauCeti's Hopf-ideal functor-of-points model for linear algebraic subgroups of $\mathrm{GL}_n$ (`TauCeti.GeneralLinear.coordinateHopfAlgebra`, `TauCeti.GeneralLinear.pointsMulEquiv`, `TauCeti.HopfIdeal`, `TauCeti.CommHopfAlgCat.quotientPointsSubgroup`) and the shift automorphism `RatFunc.translationAut (1 : C)` from `TauCeti.FieldTheory.RatFunc.Mobius`.
+
+Local helper definitions provide the standard notions of difference ideals (`IsDifferenceIdeal`), simple difference rings (`IsSimpleDifferenceRing`), constant preservation (`HasNoNewConstants`), fundamental matrices (`IsDifferenceFundamentalMatrix`), difference Picard–Vessiot rings (`IsDifferencePicardVessiotRingFor`), the difference Galois group (`DifferenceGal`), and the cocycle matrix $Z^{-1}\tau(Z)$ (`differenceGalMatrix`).
+'''
+informal_solution = '''
+Let $K = C(x)$ with $\sigma(f(x)) = f(x + 1)$ and $G = \operatorname{Spec}(\mathcal{O}(\mathrm{GL}_n)/I) \subseteq \mathrm{GL}_n$. Since $\operatorname{char}(C) = 0$, $G$ is smooth by Cartier's theorem, and $K^\sigma = C$.
+
+1. **Construction of a Picard–Vessiot ring inside $G_K$:** Endow $S = K \otimes_C \mathcal{O}(G)$ with the unique difference ring automorphism $\sigma_S$ extending $\sigma$ on $K$ and sending the generic matrix $X \in G(S)$ to $A X \in G(S)$. Since $1 \in G(K)$ gives a $K$-algebra map $S \to K$, $S$ is nontrivial, so by Zorn's lemma $S$ admits a maximal $\sigma_S$-difference ideal $\mathfrak{m}$. Set $R = S / \mathfrak{m}$ with induced endomorphism $\sigma_R$ and fundamental matrix $Z = X \bmod \mathfrak{m} \in G(R)$. Then $(R, \sigma_R)$ is a simple difference ring finitely generated over $K$ by the entries of $Z$ and $\det(Z^{-1})$. Because $C = K^\sigma$ is algebraically closed and $R$ is reduced and finitely generated over $K$, the constant field $R^{\sigma_R}$ equals $C$ (van der Put–Singer, Lemma 1.8), so $(R, \sigma_R, Z)$ is a difference Picard–Vessiot ring for $\sigma(Y) = A Y$.
+
+2. **Torsor structure of $\operatorname{Spec}(R)$:** By the fundamental theorem of difference Picard–Vessiot theory (van der Put–Singer, Theorem 1.13), the image $H(C) = \{Z^{-1}\tau(Z) \mid \tau \in \operatorname{Aut}_\sigma(R/K)\}$ is the set of $C$-points of a closed algebraic subgroup $H \subseteq G$ (cut out by a Hopf ideal $J \ge I$), and $V = \operatorname{Spec}(R) \subseteq G_K$ is a right $H_K$-torsor over $K$.
+
+3. **Triviality of the torsor over $K = C(x)$:** Let $H^\circ \trianglelefteq H$ be the identity component and $R_0 = R^{H^\circ} = \mathcal{O}(V / H^\circ)$. Then $R_0$ is a finite étale simple difference $K$-algebra, hence a finite product $L_1 \times \dots \times L_r$ of finite extensions of $K = C(x)$ cyclically permuted by $\sigma$. Thus $\sigma^r$ restricts to a $C$-automorphism of $L_1$ extending $x \mapsto x + r$ on $C(x)$. Since $\operatorname{char}(C) = 0$ and $r \ge 1$, the shift $x \mapsto x + r$ has no nonempty finite invariant subset in $\mathbb{A}^1(C)$, so the finite branch locus of $L_1 / C(x)$ cannot meet $\mathbb{A}^1(C)$. By Riemann–Hurwitz, a finite cover of $\mathbb{P}^1_C$ unramified outside $\infty$ in characteristic zero has degree $1$, so $L_1 = K$ and $R_0 \cong K^r$. Choosing a $K$-point $p \in (V / H^\circ)(K)$, its fiber $V_p$ is an $H^\circ_K$-torsor over $K = C(x)$. Since $K = C(x)$ is a $C_1$ field (Tsen's theorem) and $H^\circ$ is connected, Steinberg's theorem gives $H^1(K, H^\circ) = 1$, whence $V_p(K) \neq \emptyset$ and thus $V(K) \neq \emptyset$.
+
+4. **Gauge reduction contradiction:** Pick a $K$-point $\varphi : R \to K$ and set $B_0 = \varphi(Z) \in V(K) \subseteq G(K)$. Since $V$ is a right $H_K$-torsor inside $G_K$ and both $B_0$ and $Z$ lie in $V(R)$, their ratio $W = B_0^{-1} Z$ lies in $H(R)$. Because $H$ is defined over $C$ and $\sigma_R$ is a $C$-algebra homomorphism, $\sigma_R(W) \in H(R)$, so
+$$\sigma(B_0)^{-1} A B_0 = \sigma_R(W) W^{-1} \in H(R) \cap G(K) = H(K).$$
+Setting $B = B_0^{-1} \in G(K)$ yields $\sigma(B) A B^{-1} \in H(K)$. By the no-proper-gauge hypothesis, we cannot have $I < J$, so $J = I$ and therefore the difference Galois image equals $G(C)$.
+'''
