@@ -1,0 +1,43 @@
+id = "doerrer_et_al_selection_sixteen_seven"
+title = "Dörrer et al. Lower Bound for Selection Complexity V₇(16)"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.DoerrerSelectionSixteenSeven"
+holes = ["doerrer_et_al_selection_sixteen_seven"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "J. Dörrer, K. Gendle, J. Betz, J. von Smercek, A. Steding, and F. Stober, Exact Lower Bounds for the Number of Comparisons in Selection, 23rd International Symposium on Experimental Algorithms (SEA 2025), LIPIcs vol. 338, pp. 16:1–16:15 (2025), Table 3, DOI: 10.4230/LIPIcs.SEA.2025.16."
+notes = """
+Formalizes the exact comparison lower bound `V₇(16) ≥ 28` (Table 3 of Dörrer et al., SEA 2025)
+directly using `TauCeti.CompTree`, `TauCeti.CompTree.Solves`, and `TauCeti.CompTree.cost` from
+`TauCeti.Combinatorics.ComparisonTree.Complexity` (`177c994b`), with no local helper definitions.
+
+In TauCeti's comparison-tree model, a ranking `σ : Equiv.Perm (Fin 16)` assigns each item
+`a : Fin 16` its 0-based rank `σ a`, so `σ a = 6` characterizes the 7th smallest element among 16
+items, and `t.Solves Set.univ fun σ a => σ a = 6` states that `t` correctly selects the 7th smallest
+item on every input permutation. The conclusion `∃ σ : Equiv.Perm (Fin 16), 28 ≤ t.cost ⇑σ` matches
+`TauCeti.CompTree.exists_clog_factorial_le_cost` and is equivalent to `28 ≤ t.depth` (and to
+`28 ≤ v` for `TauCeti.IsComparisonComplexity`) via `TauCeti.CompTree.cost_le_depth` and
+`TauCeti.CompTree.Solves.exists_prune`.
+"""
+informal_solution = """
+The selection problem `Vᵢ(n)` asks for the minimum worst-case number of pairwise comparisons needed
+to identify the `i`-th smallest element of an `n`-element totally ordered set. Equivalently, one
+plays a two-player game between an algorithm (choosing an incomparable pair of elements to compare
+in the current partial order `P`) and an adversary (answering which element is smaller, thereby
+extending `P` to one of two partial orders `P₁` or `P₂`), until a single element is forced to have
+rank `i` in every linear extension of the current poset.
+
+To prove `V₇(16) ≥ 28`, Dörrer et al. (SEA 2025) model the selection game on isomorphism classes of
+posets (using canonical graph/poset labeling and symmetry reduction) and perform a pruned minimax /
+adversary search over the state space. At each reachable poset state `(P, i)` with remaining budget
+`d`, the adversary must respond to every possible comparison `{x, y}` by choosing an outcome branch
+whose resulting poset still cannot be solved within `d - 1` comparisons. Combining classical
+information-theoretic and Fussenegger–Gabow / adversary lower bounds as pruning cutoffs with
+transposition tables and exhaustive adversary-strategy verification establishes that no comparison
+tree solving `V₇(16)` can finish in at most `27` comparisons on every input ranking, yielding
+`V₇(16) ≥ 28`.
+"""
