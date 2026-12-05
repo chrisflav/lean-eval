@@ -1,0 +1,61 @@
+id = "ramsey_three_three_four_upper_bound"
+title = "Codish–Frank–Itzhakov–Miller upper bound R(3, 3, 4) ≤ 30"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.RamseyThreeThreeFourUpperBound"
+holes = ["ramseyNumber_three_three_four_le"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Michael Codish, Michael Frank, Avraham Itzhakov, and Alice Miller, \"Computing the Ramsey number R(4,3,3) using abstraction and symmetry breaking\", Constraints 21(3) (2016), 375–393, DOI: 10.1007/s10601-016-9240-3."
+notes = """
+Formalizes the Codish–Frank–Itzhakov–Miller upper bound `R(3, 3, 4) ≤ 30` for the three-colour
+classical clique Ramsey number directly using `TauCeti.ramseyNumber` from
+`TauCeti.Combinatorics.Ramsey.Basic` (`177c994b`), with no local helper definitions.
+
+In TauCeti, `TauCeti.ramseyNumber ![3, 3, 4]` is the infimum of all `n : ℕ` satisfying
+`TauCeti.RamseyProp ![3, 3, 4] n`, which by `TauCeti.ramseyProp_iff_ramseyNumber_le` is equivalent
+to the assertion that every `3`-colouring of the edges of `K₃₀` contains a monochromatic `3`-clique
+in colour `0`, a monochromatic `3`-clique in colour `1`, or a monochromatic `4`-clique in colour
+`2`. By `TauCeti.ramseyNumber_comp_equiv`, `R(3, 3, 4) = R(3, 4, 3) = R(4, 3, 3)`. Combined with
+Kalbfleisch's 1966 lower-bound construction `R(3, 3, 4) ≥ 30`, this yields the exact value
+`R(3, 3, 4) = 30`.
+"""
+informal_solution = """
+Suppose for contradiction that there exists a (3, 3, 4; 30)-Ramsey colouring C, i.e., a
+3-colouring of the edges of K_30 with colours 0, 1, 2 containing no monochromatic K_3 in colour 0,
+no monochromatic K_3 in colour 1, and no monochromatic K_4 in colour 2.
+
+1. Neighbourhood degree bounds: For any vertex v of K_30, the subgraph induced on its colour-0
+   neighbourhood N_0(v) cannot contain a colour-0 edge (which together with v would form a
+   colour-0 K_3), so it is a 2-colouring avoiding a colour-1 K_3 and a colour-2 K_4; since
+   R(3, 4) = 9, we have |N_0(v)| ≤ 8. By symmetry, |N_1(v)| ≤ 8. Similarly, the subgraph induced
+   on its colour-2 neighbourhood N_2(v) cannot contain a monochromatic triangle in any of the three
+   colours, so it is a (3, 3, 3)-Ramsey colouring; since R(3, 3, 3) = 17, we have |N_2(v)| ≤ 16.
+   Since |N_0(v)| + |N_1(v)| + |N_2(v)| = 29, every vertex v has colour-2 degree
+   13 ≤ deg_2(v) ≤ 16, and N_2(v) lies in R(3, 3, 3; d) for d = deg_2(v) ∈ {13, 14, 15, 16}.
+
+2. Elimination of high colour-2 degrees and reduction to (8, 8, 13)-regularity: Using the complete
+   enumerations of R(3, 3, 3; d) for d ∈ {14, 15, 16} (due to Piwakowski and Radziszowski, 1998,
+   who already proved R(3, 3, 4) ≤ 31) together with constraint-based embedding tests, Codish,
+   Frank, Itzhakov, and Miller (2016) show that no (3, 3, 4; 30)-colouring can contain a vertex of
+   colour-2 degree 14, 15, or 16. Consequently, any (3, 3, 4; 30)-colouring must be regular with
+   colour-degree triple (deg_0(v), deg_1(v), deg_2(v)) = (8, 8, 13) at every vertex v, so every
+   colour-2 neighbourhood is an element of R(3, 3, 3; 13).
+
+3. Complete enumeration of R(3, 3, 3; 13) via abstraction and symmetry breaking: Codish et al.
+   construct a SAT-based enumeration pipeline using degree-sequence abstraction and lexicographic
+   symmetry-breaking predicates to compute the complete set of non-isomorphic (3, 3, 3; 13)-Ramsey
+   colourings, finding exactly 78,892 distinct colourings.
+
+4. Unsatisfiability of extending any (3, 3, 3; 13)-colouring to a (3, 3, 4; 30)-colouring: By
+   abstracting each candidate colour-2 neighbourhood and encoding the remaining bipartite edges
+   and triangle/K_4-avoidance constraints (along with the (8, 8, 13)-regularity constraints and
+   symmetry-breaking predicates) as propositional SAT instances, they verify that none of the
+   78,892 colourings in R(3, 3, 3; 13) can occur as the colour-2 neighbourhood of a vertex in a
+   (3, 3, 4; 30)-colouring.
+
+Hence no (3, 3, 4; 30)-Ramsey colouring exists, proving R(3, 3, 4) ≤ 30.
+"""
