@@ -1,0 +1,42 @@
+id = "yu_padic_logarithms_sharp_bound"
+title = "Kunrui Yu's Sharp p-Adic Valuation Bound for Multiplicative Forms"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.YuPadicSharp"
+holes = ["yu_padic_logarithms_sharp_bound"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "K. Yu, p-adic logarithmic forms and group varieties III, Forum Math. 19 (2007), 187–280, p. 190, doi:10.1515/forum.2007.009"
+notes = """
+Formalizes Kunrui Yu's sharp explicit upper bound for the P-adic valuation of a nonzero
+multiplicative form prod_{j=1}^n alpha_j^{b_j} - 1 over an arbitrary number field L at a
+height-one prime ideal P lying above a rational prime p.
+
+Uses Mathlib's `IsDedekindDomain.HeightOneSpectrum.valuation` (via `WithZero.log`),
+`NumberField.absLogHeight₁`, `Ideal.ramificationIdx`, and `Ideal.inertiaDeg`, with three
+lightweight local helper definitions: `padicOrder`, `yuSharpHeight`, and `yuSharpConst`.
+No TauCeti imports are required.
+"""
+informal_solution = """
+Kunrui Yu proves the sharp p-adic valuation bound in Forum Math. 19 (2007), 187–280 (building
+on the group-variety method of Baker–Wüstholz (1993) and Yu's earlier papers I–II).
+
+Assume ord_P(Lambda) exceeds the target bound (in particular, ord_P(Lambda) > e_P / (p - 1),
+so that ord_P(prod alpha_j^{b_j}) = 0 and the Iwasawa p-adic logarithm relates ord_P(Lambda)
+directly to ord_P(sum b_j log_p alpha_j)). One constructs an auxiliary polynomial (or
+exponential-polynomial) in several variables vanishing to high order along the one-parameter
+subgroup of the commutative algebraic group G_m^n determined by the exponents b_j, using
+Siegel's lemma with sharp height estimates in terms of h^*_D(alpha_j).
+
+Extrapolation in the p-adic completion L_P—using ultrametric Schwarz lemmas and Schnirelman
+integrals together with the sharp Kummer-descent-free prime-power / zero-multiplicity
+techniques of Yu (2007)—extends the vanishing to a much larger set of multiples while
+avoiding the classical n! / 2^{n-1} Kummer descent factor. Finally, the Baker–Wüstholz /
+Philippon–Wüstholz multiplicity estimate on algebraic subgroups of G_m^n produces a proper
+algebraic subgroup (corresponding to a nontrivial multiplicative dependence or smaller-rank
+linear form), yielding a contradiction by induction on the rank n. For small exponent bounds
+B <= e^5 n D, the bound follows directly from Liouville's inequality and the product formula.
+"""
