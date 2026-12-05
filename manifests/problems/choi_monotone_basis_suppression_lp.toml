@@ -1,0 +1,66 @@
+id = "choi_monotone_basis_suppression_lp"
+title = "Choi's Monotone Basis Suppression Theorem in L^p(μ)"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.ChoiMonotoneBasisSuppression"
+holes = ["choi_monotone_basis_suppression_Lp"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "K. P. Choi, 'A sharp inequality for martingale transforms and the unconditional basis constant of a monotone basis in L^p(0, 1)', Trans. Amer. Math. Soc. 330 (1992), no. 2, 509-529, doi:10.1090/S0002-9947-1992-1034661-3 (Theorems 1.1 and 1.2); D. L. Burkholder, 'Boundary value problems and sharp inequalities for martingale transforms', Ann. Probab. 12 (1984), no. 3, 647-702, doi:10.1214/aop/1176993220; T. Ando, Pacific J. Math. 17 (1966), 391-405, doi:10.2140/pjm.1966.17.391; L. E. Dor, Ann. of Math. (2) 102 (1975), 463-474, doi:10.2307/1971039; D. J. Aldous, Math. Proc. Cambridge Philos. Soc. 85 (1979), 117-123, doi:10.1017/S0305004100055547; P. R. Halmos, Measure Theory, GTM 18, Springer, 1950, doi:10.1007/978-1-4684-9440-2, Section 41 Theorem C"
+notes = """
+Formalizes Choi's (1992) sharp monotone basis suppression theorem on general real L^p(μ) spaces
+(1 < p < ∞) using Mathlib's `UnconditionalSchauderBasis`, `UnconditionalSchauderBasis.nnNormProjBound`,
+`MeasureTheory.Lp`, `MeasureTheory.NoAtoms`, and `ConcaveOn`.
+
+Three concise local definitions are introduced:
+- `IsMonotone`: requires `‖b.proj (Finset.range n)‖ ≤ 1` for every `n : ℕ`.
+- `IsChoiBiconcaveMajorant r c`: existence of a separately concave function `U : ℝ × ℝ → ℝ` with
+  `U (0, 0) ≤ 0` majorizing `|u| ^ r - c ^ r * |u + w| ^ r`.
+- `choiBellmanConstant r`: the infimum of all `c ≥ 0` admitting a Burkholder-Choi biconcave
+  majorant at `r* = max r (r / (r - 1))` for `1 < r` (and `0` for `r ≤ 1`).
+
+The challenge theorem states both the universal upper bound `(b.nnNormProjBound : ℝ) ≤
+choiBellmanConstant p.toReal` for all nonzero measure spaces and all monotone unconditional
+Schauder bases of real `Lp ℝ p μ`, and the existence plus exact attainment `(b.nnNormProjBound : ℝ)
+= choiBellmanConstant p.toReal` whenever `Lp ℝ p μ` is separable, `μ` is atomless, and there is a
+measurable set of positive finite measure.
+"""
+informal_solution = """
+For p = 2, every contractive idempotent projection on a real Hilbert space is orthogonal, so any
+monotone basis is pairwise orthogonal and has suppression constant 1, matching the quadratic
+biconcave majorant U(u, w) = -2 u w - w^2 which yields choiBellmanConstant 2 = 1.
+
+For 1 < p < ∞ with p ≠ 2, the upper bound combines the structural characterization of contractive
+projections on L^p(μ) (Ando 1966, Dor 1975, Aldous 1979) with Burkholder's (1984) and Choi's (1992)
+biconcave Bellman function method. For any finite initial segment P_1, ..., P_N of contractive
+projections along a monotone basis of L^p(μ), after restricting to the sigma-finite support of
+range(P_N) and performing an isometric change of density, each P_k acts as a conditional expectation
+with respect to an increasing sequence of finite sigma-algebras (modulo disjointly supported growth
+steps), so the coordinate differences form a martingale difference sequence. Given any biconcave
+majorant U for exponent p* = max(p, p/(p-1)) and constant c >= 0, symmetrizing U(u, w) to
+(U(u, w) + U(-u, -w)) / 2 preserves separate concavity and forces U(u, 0) <= 0 and U(0, w) <= 0.
+Setting U_n = sum_{k in A} d_k and W_n = sum_{k notin A} d_k yields a zigzag martingale in which
+each step varies only one coordinate with zero conditional mean (or starts a new independent branch
+on a disjoint support set from the axes), so conditional Jensen's inequality gives
+E[|U_N|^p - c^p |U_N + W_N|^p] <= E[U(U_N, W_N)] <= 0. For 1 < p < 2, duality with L^{p/(p-1)}
+transfers the identical bound from p* = p/(p-1) > 2. Taking the infimum over c gives
+‖b.proj A‖ <= choiBellmanConstant p.toReal.
+
+For the second part, when L^p(μ) is separable, μ is atomless, and there exists a measurable set of
+positive finite measure, the countable dense subset of L^p(μ) is supported on a sigma-finite set S
+whose complement contributes nothing to L^p(μ). Replacing μ|_S by an equivalent atomless probability
+measure ν yields a surjective linear isometry L^p(μ) ≅ L^p(ν), and Caratheodory's measure-algebra
+isomorphism theorem (Halmos 1950, Section 41 Theorem C) gives a measure-algebra isomorphism to
+([0, 1], volume), inducing a surjective linear isometry L^p(μ) ≅ L^p([0, 1]). Transporting the
+Haar system establishes existence of a monotone unconditional Schauder basis. For exact attainment
+by an arbitrary monotone basis b of L^p(μ), the contractive-projection filtration splits one atom at
+a time and generates the atomless sigma-algebra modulo null sets; because distinct atoms split at
+disjoint basis indices, any finite discrete zigzag martingale and its predictable {0, 1}-transform
+can be approximated arbitrarily closely in L^p using a deterministic subset A of basis indices.
+Finally, Burkholder's dynamic-programming construction of the least biconcave majorant shows that
+if all finite {0, 1}-martingale transforms satisfy ‖g‖_p <= c ‖f‖_p, then c admits a biconcave
+majorant at p*, forcing (b.nnNormProjBound : ℝ) >= choiBellmanConstant p.toReal.
+"""
