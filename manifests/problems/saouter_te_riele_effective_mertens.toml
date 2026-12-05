@@ -1,0 +1,30 @@
+id = "saouter_te_riele_effective_mertens"
+title = "Saouter–te Riele's refined effective Mertens criterion"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.SaouterTeRieleEffectiveMertens"
+holes = ["saouter_te_riele_effective_mertens"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Y. Saouter and H. te Riele, 'Improved results on the Mertens conjecture', Math. Comp. 83 (2014), no. 285, 421–433, DOI: 10.1090/S0025-5718-2013-02716-0, Theorem 1."
+notes = """
+Formalizes Theorem 1 of Saouter and te Riele (2014), refining Pintz's (1987) effective disproof criterion for the Mertens conjecture: for every `y ∈ [e^7, e^100]` whose Gaussian-damped zeta-zero sum `h_StR(y)` (with height cutoff `T = 74000` and damping parameter `k = 3 × 10^{-9}`) satisfies `1 + 6 × 10^{-8} < |h_StR(y)| ≤ 11/10`, there exists `x ∈ (1, exp(y + 2 √(3 × 10^{-9} y)))` such that `|h_StR(y)| - 6 × 10^{-8} < |M(x) / √x|`.
+
+The formalization reuses TauCeti's canonical Mertens function `TauCeti.moebiusSum` (from `TauCeti.NumberTheory.Explicit.MultiplicativeFunctions.Moebius.Basic`) together with Mathlib's `riemannZeta`, `deriv`, `Complex.arg`, `Real.exp`, `Real.sqrt`, `Real.cos`, and `IsCompact.inter_riemannZetaZeros_finite` (from `Mathlib.NumberTheory.LSeries.ZetaZeros`). Local helper definitions (`upperZetaZerosBelow`, `finite_upperZetaZerosBelow`, `upperZetaZerosFinset`, `mertensGaussianSum`, and `saouterTeRieleSum`) construct the finite set of upper-half-plane nontrivial zeros of `riemannZeta` of height `< T` and the Gaussian-damped trigonometric sum `h_StR(y)` without `sorry`. Since `y ≥ e^7 > 0` and `x ∈ (1, exp(y + 2 √(3 × 10^{-9} y)))`, all square-root arguments and denominators are strictly positive; moreover, all zeros of `ζ(s)` with `0 < Im(ρ) < 74000` are known to be simple on the critical line, so `ρ * deriv riemannZeta ρ ≠ 0` throughout the sum.
+"""
+informal_solution = """
+Saouter and te Riele's proof (2014, Theorem 1) refines Pintz's (1987) effective Gaussian-kernel disproof of the Mertens conjecture:
+
+1. **Gaussian-smoothed Mellin transform of `M(x)`**: Starting from the Mellin identity `∫_1^∞ M(x) x^{-s-1} dx = 1 / (s ζ(s))` for `Re(s) > 1`, convolve `q(e^u) = M(e^u) e^{-u/2}` against the positive Gaussian kernel `(4πk)^{-1/2} exp(-(u - y)^2 / (4k))` with `k = 3 × 10^{-9}`. By Fourier/Laplace inversion, the smoothed average `I(y) = (4πk)^{-1/2} ∫_0^∞ q(e^u) exp(-(u - y)^2 / (4k)) du` equals the vertical contour integral `(2πi)^{-1} ∫_{2-i∞}^{2+i∞} (s ζ(s))^{-1} exp((s - 1/2) y + k (s - 1/2)^2) ds`.
+
+2. **Localization to `(1, exp(y + 2 √(k y)))`**: Suppose for contradiction that `|q(x)| ≤ λ := |h_StR(y)| - 6 × 10^{-8}` for all `x ∈ (1, exp(y + 2 √(k y)))`. On `u ∈ (0, y + 2 √(k y))`, the Gaussian average of `|q(e^u)|` is bounded by `λ`, while on the tail `u ≥ y + 2 √(k y)` the trivial bound `|q(e^u)| ≤ e^{u/2}` combines with `(2 √(k y))^2 / (4k) = y` to make the tail integral exponentially small (`O(exp(-y/2))`, negligible for `y ≥ e^7`).
+
+3. **Contour shift and zero dichotomy**: Using the verified simplicity and Riemann Hypothesis for all nontrivial zeros of `ζ(s)` up to height `T = 74000` (indeed well beyond `74000`), one separates two cases:
+   - If `ζ(s)` has a zero off the critical line (or a multiple zero) with imaginary part in a region where the Gaussian factor does not suppress its contribution, Pintz's effective oscillation argument (via Turán's power-sum method / shifted contour integration) produces an `x ∈ (1, exp(y + 2 √(k y)))` where `|q(x)|` exceeds `11/10 ≥ |h_StR(y)|`.
+   - Otherwise, shifting the contour to the left of `Re(s) = 1/2` for `|Im(s)| < 74000` picks up the residues `2 ∑_{0 < γ < 74000} Re(exp(i γ y) / (ρ ζ'(ρ))) exp(-k γ^2) = h_StR(y)` from the conjugate pairs of simple critical-line zeros, while explicit bounds on `1 / ζ(s)`, zero-density estimates, and the Gaussian damping factor `exp(-k T^2)` (using `y ∈ [e^7, e^{100}]` and `|h_StR(y)| ≤ 11/10`) bound the remaining contour, pole at `s = 0`, and truncation errors strictly below `6 × 10^{-8}`.
+
+Combining steps 2 and 3 gives `|h_StR(y)| - 6 × 10^{-8} < |I(y)| ≤ λ` (up to the negligible tail), contradicting the assumption that `|q(x)| ≤ |h_StR(y)| - 6 × 10^{-8}` on `(1, exp(y + 2 √(k y)))`.
+"""
