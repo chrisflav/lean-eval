@@ -1,0 +1,64 @@
+id = "levin_lubinsky_bulk_universality"
+title = "Levin–Lubinsky bulk universality for varying exponential weights"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.LevinLubinskyBulkUniversality"
+holes = ["levinLubinsky_bulk_universality"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "E. Levin and D. S. Lubinsky, Universality limits in the bulk for varying measures, Adv. Math. 219 (2008), no. 3, 743–779, Theorem 1.1 & Lemma 3.3, DOI 10.1016/j.aim.2008.06.010; V. Totik, Asymptotics for Christoffel functions with varying weights, Adv. in Appl. Math. 25 (2000), no. 4, 322–351, Theorem 1.1, DOI 10.1006/aama.2000.0698; E. B. Saff and V. Totik, Logarithmic Potentials with External Fields, Springer (1997), Theorems I.1.3 & III.2.1, DOI 10.1007/978-3-662-03329-6; P. Deift, T. Kriecherbauer, and K. T.-R. McLaughlin, New results on the equilibrium measure for logarithmic potentials in the presence of an external field, J. Approx. Theory 95 (1998), no. 3, 388–475, Theorem 1.34, DOI 10.1006/jath.1997.3229"
+notes = """
+Standalone formalization of the Levin–Lubinsky / Totik bulk universality theorem and diagonal
+Christoffel–Darboux asymptotics for varying exponential weights w_n(x) = exp(-n V(x)) on ℝ under
+C² admissible confining potentials V (continuous with V(x) / log(1 + x²) → +∞ as |x| → ∞).
+
+Built purely on Mathlib (`ContDiff`, `Real.posLog`, `Real.sinc`, `MeasureTheory.Measure.support`,
+`MeasureTheory.Measure.withDensity`, `TendstoUniformlyOn`, and Bochner/Lebesgue integration), with
+concise self-contained local definitions for:
+- the extended EReal-valued logarithmic potential `extLogPotential` (via the [0, ∞]-valued kernel
+  `extLogPosKernel`, avoiding Bochner-integral totalization at atoms) and the external-field
+  equilibrium predicate `IsExternalFieldEquilibrium`;
+- constructive Gram–Schmidt monic orthogonal polynomials `gramSchmidtMonicPoly`, squared norms
+  `gramSchmidtNormSq`, and the weighted varying Christoffel–Darboux kernel `varyingExpKernel`;
+- the admissible confining potential predicate `IsAdmissibleConfiningPotential` and Dyson's sine
+  kernel `sineKernel`.
+"""
+informal_solution = """
+1. Existence and regularity of the equilibrium density: Since V is continuous and satisfies
+   V(x) / log(1 + x²) → +∞ as |x| → ∞, Saff–Totik (1997, Theorem I.1.3) yields a unique compactly
+   supported probability measure μ_V of finite logarithmic energy satisfying the Euler–Lagrange
+   variational conditions 2 U^{μ_V}(x) + V(x) ≥ ℓ quasi-everywhere on ℝ and = ℓ on supp(μ_V).
+   Because V ∈ C²(ℝ), Deift–Kriecherbauer–McLaughlin (1998, Theorem 1.34) (equivalently, optimal
+   regularity for the planar thin obstacle problem) shows that μ_V is absolutely continuous with a
+   globally continuous (in fact Hölder-1/2) nonnegative density κ_V on ℝ. Consequently, U^{μ_V} is
+   finite and globally continuous (even Lipschitz) on ℂ, so the variational inequalities hold
+   everywhere on ℝ and everywhere on supp(μ_V).
+
+2. Global O(n) diagonal Christoffel–Darboux bound: By the extremal characterization of the
+   Christoffel function, k_n(x, x) = sup_{deg P < n, ‖P √w_n‖₂ = 1} |P(x)|² w_n(x). By the
+   Mhaskar–Saff theorem (Saff–Totik 1997, Theorem III.2.1), the supremum of |P(x) e^{-n V(x)/2}|
+   over ℝ is attained on the compact support S_V = supp(μ_V). The Bernstein–Walsh inequality gives
+   |P(z)| ≤ M e^{n(ℓ/2 - U^{μ_V}(z))} on ℂ, where M = ‖P √w_n‖_∞. Since U^{μ_V} is Lipschitz on ℂ
+   and V' is bounded near S_V, Cauchy's estimate on balls of radius 1/n around a maximizer y ∈ S_V
+   yields |(P √w_n)'(t)| ≤ C n M on |t - y| ≤ 1/(2n), so |P √w_n| ≥ M/2 on an interval of length
+   c/n; integrating yields M² ≤ C_diag n ‖P √w_n‖₂², hence k_n(x, x) ≤ C_diag n for all n ≥ 1 and
+   x ∈ ℝ (Levin–Lubinsky 2008, Lemma 3.3).
+
+3. Uniform diagonal convergence in the bulk: On any compact K ⊂ {x | κ_V(x) > 0}, every point
+   lies in an open subinterval of supp(μ_V) where κ_V is continuous and strictly positive and
+   V ∈ C². By Totik (2000, Theorem 1.1), using local polynomial comparison weights and the
+   equidistribution of zeros of varying orthogonal polynomials, (n + 1)⁻¹ k_{n+1}(x, x) → κ_V(x)
+   uniformly on K.
+
+4. Locally uniform bulk sine-kernel universality: Fix x* with κ_V(x*) > 0. Using the Lubinsky
+   universality method for varying measures (Levin–Lubinsky 2008, Theorem 1.1): combine the global
+   and local upper bounds on k_n, the diagonal asymptotics (n + 1)⁻¹ k_{n+1}(x, x) → κ_V(x) near x*,
+   comparison with a local fixed/Jacobi weight via the variational principle for Christoffel
+   functions, and a normal-family / Markov–Bernstein argument for entire functions of exponential
+   type (characterizing the sinc kernel as the unique reproducing kernel of the Paley–Wiener space)
+   to deduce that (κ_V(x*) (n + 1))⁻¹ k_{n+1}(x* + u/(κ_V(x*)(n + 1)), x* + v/(κ_V(x*)(n + 1)))
+   converges uniformly on compact subsets of ℝ × ℝ to sin(π(u - v)) / (π(u - v)).
+"""
