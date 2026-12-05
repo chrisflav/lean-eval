@@ -1,0 +1,60 @@
+id = "ramsey_four_five_upper_bound"
+title = "McKay–Radziszowski upper bound R(4, 5) ≤ 25"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.RamseyFourFiveUpperBound"
+holes = ["ramseyNumber_four_five_le"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Brendan D. McKay and Stanisław P. Radziszowski, \"R(4, 5) = 25\", Journal of Graph Theory 19(3) (1995), 309–322, DOI: 10.1002/jgt.3190190304."
+notes = """
+Formalizes the McKay–Radziszowski upper bound `R(4, 5) ≤ 25` for the two-colour classical
+clique Ramsey number directly using `TauCeti.ramseyNumber` from `TauCeti.Combinatorics.Ramsey.Basic`
+(`177c994b`), with no local helper definitions.
+
+In TauCeti, `TauCeti.ramseyNumber ![4, 5]` is the infimum of all `n : ℕ` satisfying
+`TauCeti.RamseyProp ![4, 5] n`, which by `TauCeti.ramseyProp_iff_ramseyNumber_le` and
+`TauCeti.ramseyProp_iff_forall_isNIndepSet_or_isNClique` is equivalent to the assertion that every
+simple graph on `25` vertices contains either an independent set of size `4` or a clique of size
+`5` (equivalently, every `2`-colouring of the edges of `K₂₅` contains either a monochromatic
+`4`-clique in colour `0` or a monochromatic `5`-clique in colour `1`). Combined with Kalbfleisch's
+1965 lower-bound construction `R(4, 5) ≥ 25`, this yields the exact value `R(4, 5) = 25`.
+"""
+informal_solution = """
+Viewing colour 0 as edges and colour 1 as non-edges, suppose for contradiction that there exists a
+(4, 5; 25)-Ramsey graph G, i.e., a simple graph on 25 vertices containing neither a 4-clique (K_4)
+nor an independent set of size 5 (K_5^c).
+
+For every vertex v of G, the subgraph induced on its open neighborhood N(v) must be a
+(3, 5)-graph (no triangle, no independent set of size 5), and the subgraph induced on its
+non-neighborhood N̄(v) of order 24 - deg(v) must be a (4, 4)-graph (no K_4, no independent set of
+size 4). Since R(3, 5) = 14 and R(4, 4) = 18, every vertex degree satisfies 7 ≤ deg(v) ≤ 13.
+
+McKay and Radziszowski (1995) eliminate all hypothetical (4, 5; 25)-graphs by combining structural
+edge-count bounds, linear programming, and computer-assisted graph gluing:
+
+1. Catalogue of neighborhood and non-neighborhood graphs: Using exact enumerations of
+   (3, 5; n)-graphs (for n ≤ 13) and (4, 4; n)-graphs (for n ≤ 17), together with exact minimum
+   and maximum edge counts e(3, 5, n), E(3, 5, n), e(4, 4, n), and E(4, 4, n), one obtains sharp
+   inequalities relating the degree of a vertex, the edge counts in its neighborhood and
+   non-neighborhood, and the total number of edges in G.
+
+2. Linear programming and double-counting bounds: Double-counting edges, triangles, and paths of
+   length 2 across neighborhoods and non-neighborhoods yields linear constraints on the degree
+   distribution and edge counts of any (4, 5; 25)-graph (and of any (4, 5; 24)-graph obtained by
+   deleting a vertex). Solving the resulting linear programs sharply restricts the feasible degree
+   sequences and edge counts, ruling out many extreme degree configurations.
+
+3. Gluing algorithms and exhaustive case elimination: For the remaining feasible neighborhood
+   pairs (H_1, H_2) — where H_1 is a (3, 5; d)-graph and H_2 is a (4, 4; 24 - d)-graph — one tests
+   whether H_1 and H_2 can be glued into a (4, 5; 25)-graph by selecting the bipartite edges
+   between H_1 and H_2 without creating a K_4 or an independent set of size 5. Using collapsing
+   and gluing algorithms (representing admissible neighborhoods in H_1 as feasible cones inside
+   H_2 and exhaustively searching extensions with independent verification programs), McKay and
+   Radziszowski show that no feasible gluing exists in any surviving degree case.
+
+Hence no (4, 5; 25)-graph exists, proving R(4, 5) ≤ 25.
+"""
