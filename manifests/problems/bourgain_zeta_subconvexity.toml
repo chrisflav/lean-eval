@@ -1,0 +1,71 @@
+id = "bourgain_zeta_subconvexity"
+title = "Bourgain's subconvexity bound for the Riemann zeta function"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.BourgainZetaSubconvexity"
+holes = ["bourgain_criticalLine_subconvexity"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "J. Bourgain, Decoupling, exponential sums and the Riemann zeta function, J. Amer. Math. Soc. 30 (2017), no. 1, 205–224, Theorem 5. https://doi.org/10.1090/jams/860"
+notes = """
+Standalone LeanEval formalization of Bourgain's critical-line subconvexity bound for the Riemann
+zeta function (JAMS 2017, Theorem 5): for every `ε > 0`, there exists `C > 0` such that
+`‖ζ(1/2 + i t)‖ ≤ C * (1 + |t|) ^ (13 / 84 + ε)` for all `t : ℝ`.
+
+The statement uses only canonical Mathlib definitions (`riemannZeta`, `Complex.I`, and `Real.rpow`)
+with no local helper definitions or TauCeti imports required. Because `Re(1/2 + i t) = 1/2 ≠ 1` for
+all `t : ℝ`, `riemannZeta` is holomorphic (and hence continuous and locally bounded) along the entire
+critical line, including at `t = 0`. Using the base `1 + |t| ≥ 1` simultaneously absorbs compact
+heights `|t| ≤ 1` into the constant `C`, guarantees conjugation symmetry between `t` and `-t`, and
+avoids any `Real.rpow` zero-base edge cases.
+"""
+informal_solution = """
+Bourgain proves |ζ(1/2 + it)| ≪_ε (1 + |t|)^{13/84 + ε} by introducing l² decoupling inequalities
+from harmonic analysis into the Bombieri–Iwaniec–Huxley method for estimating one-dimensional
+exponential sums.
+
+1. Reduction to exponential sums. By the approximate functional equation for ζ(1/2 + it) (together
+   with continuity on compact |t| ≤ 1 and symmetry ζ(1/2 - it) = conj(ζ(1/2 + it))), bounding
+   |ζ(1/2 + it)| reduces via dyadic decomposition and partial summation to bounding exponential sums
+   of the form S = ∑_{n ~ N} e(F(n)) with F(x) = -(t / (2π)) log x and 1 ≤ N ≪ |t|^{1/2}.
+
+2. Bombieri–Iwaniec–Huxley framework. Partitioning the summation range [N, 2N] into shorter arcs I
+   of length M, expanding F on each arc via Taylor approximation around rational slopes a/q, and
+   applying Poisson summation transforms the problem into bounding a bilinear sum of exponential
+   sums indexed by four-dimensional phase vectors x(I) and dual basis vectors
+   (h, h^2, h^{3/2}, h^{1/2}) for h ~ H. Applying Hölder's inequality and the large sieve separates
+   the estimate into two discrete incidence / spacing problems:
+   - The first spacing problem controls the L^{2r} mean value (specifically r = 6, i.e. the twelfth
+     moment / A_6 count) of the exponential sum over (h, h^2, h^{3/2}, h^{1/2}).
+   - The second spacing problem controls the distribution and near-coincidences of the vectors x(I)
+     attached to the rational-slope arcs I.
+
+3. Reduction to R^3 and l² decoupling for curves. To bound the r = 6 (L^{12}) mean value in the
+   first spacing problem, one projects out the fourth coordinate h^{1/2} — equivalently, dropping the
+   h^{1/2} constraint in the Diophantine count, or in the dual integral fixing the h^{1/2} frequency
+   variable and absorbing its phase into unimodular coefficients a_h (which l² decoupling permits
+   uniformly in the coefficients). This reduces A_6 to the L^{12} mean value of an exponential sum
+   supported on the nondegenerate 3-dimensional curve γ(s) = (s, s^2, s^{3/2}) in R^3 (whose first
+   three derivatives γ', γ'', γ''' are linearly independent on [1, 2]). For nondegenerate curves in
+   R^3, the critical l²-decoupling exponent is p = 3(3 + 1) = 12, matching r = 6. Bourgain proves
+   the sharp L^{12} l²-decoupling inequality for such curves in R^3 (extending the Bourgain–Demeter
+   decoupling theory for curved hypersurfaces and the moment curve), yielding the essentially
+   optimal bound A_6 ≪_ε H^{6 + ε} (matching the diagonal contribution up to H^ε) and resolving the
+   first spacing problem without the power losses of earlier arguments by Bombieri–Iwaniec, Watt,
+   and Huxley.
+
+4. Exponent pair and critical-line bound. Combining this sharp solution of the first spacing
+   problem with Huxley's and Bourgain's estimates for the second spacing problem yields the new
+   exponent pair (13/84 + ε, 55/84 + ε) for every ε > 0. Since 55/84 - 13/84 = 1/2, applying this
+   exponent pair to each dyadic Dirichlet sum N^{-1/2} ∑_{n ~ N} n^{-it} (for 1 ≤ N ≪ |t|^{1/2})
+   gives
+     N^{-1/2} (|t| / N)^{13/84 + ε} N^{55/84 + ε} = |t|^{13/84 + ε},
+   because the exponents of N cancel identically (-1/2 - (13/84 + ε) + (55/84 + ε) = 0). Summing
+   over the O(log |t|) dyadic ranges introduces a factor O(log |t|) ≪_ε (1 + |t|)^ε, which is
+   absorbed by rescaling ε (applying the exponent pair with ε / 2). Together with boundedness on
+   |t| ≤ 1, this yields |ζ(1/2 + it)| ≪_ε (1 + |t|)^{13/84 + ε} for all t ∈ R, improving on
+   Huxley's previous bound 32/205.
+"""
