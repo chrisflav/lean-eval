@@ -1,0 +1,45 @@
+id = "bhattacharya_lagrangian_hessian_estimate"
+title = "Bhattacharya's Interior Hessian Estimate for the Supercritical Lagrangian Mean Curvature Equation"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.BhattacharyaLagrangianHessian"
+holes = ["bhattacharya_supercritical_lagrangian_hessian_estimate"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "A. Bhattacharya, Hessian estimates for Lagrangian mean curvature equation, Calc. Var. Partial Differential Equations 60 (2021), Paper No. 224, doi:10.1007/s00526-021-02097-0; see also A. Bhattacharya, A note on the two-dimensional Lagrangian mean curvature equation, Pacific J. Math. 318 (2022), no. 1, 43–50, doi:10.2140/pjm.2022.318.43."
+notes = """
+Formalizes Theorem 1.1 of Bhattacharya (2021) on the unit ball `B₁(0) ⊆ ℝⁿ` (`n ≥ 2`).
+Reuses `TauCeti.hessianOperator` (the Riesz-represented Hessian endomorphism on `EuclideanSpace ℝ (Fin n)`)
+and `TauCeti.PDE.coefficientSymmetricPart` / `TauCeti.PDE.coefficientSymmetricPart_isSymm` from TauCeti,
+together with Mathlib's `Matrix.IsHermitian.eigenvalues`, `Real.arctan`, `ContDiffOn`, and `gradient`.
+Two small local helper definitions (`hessianMatrix` and `lagrangianPhase`) express the coordinate
+Hessian matrix and the Lagrangian phase operator `∑ i, arctan λᵢ(S)` via the eigenvalues of the
+symmetric part. Unlike the PaperLib megatheorem which omitted the strict supercriticality gap, this
+statement faithfully includes `δ > 0` with `(n - 2) * (π / 2) + δ ≤ ψ(x)` as required in
+Bhattacharya (2021), Theorem 1.1. The automatic bound `|ψ(x)| < n * (π / 2)` follows from the PDE
+itself, so only the first- and second-derivative phase bounds `M₁, M₂ ≥ 0` are needed.
+"""
+informal_solution = """
+Consider the Lagrangian graph `Σ = {(x, ∇u(x)) : x ∈ B₁(0)} ⊂ ℝⁿ × ℝⁿ` equipped with the induced
+metric `g = I + (D²u)²`, whose mean curvature vector is determined by `J ∇_g ψ` (Harvey–Lawson).
+Because the phase satisfies the supercritical condition `ψ ≥ (n - 2)π/2 + δ` (`δ > 0`), the
+eigenvalues `λ₁ ≥ … ≥ λₙ` of `D²u` satisfy algebraic convexity/dominance properties: at most one
+eigenvalue is negative, and whenever `λₙ < 0`, `|λₙ|` is controlled strictly away from the critical
+degeneracy in terms of `δ`, yielding a Jacobi-type differential inequality for `b = log √(det(I + (D²u)²))`
+(or the largest eigenvalue / volume-element test function `w = (1/2) log (1 + λ₁²)` and its smooth
+supercritical approximation) with respect to the Laplace–Beltrami operator `Δ_g` on `Σ`, with
+error terms controlled by `‖∇ψ‖_{L∞}`, `‖D²ψ‖_{L∞}`, and `δ`.
+
+Using the supercritical Jacobi inequality together with the Michael–Simon mean value inequality and
+Sobolev inequality on the Lagrangian submanifold `Σ ⊂ ℝ²ⁿ` (or, for `n = 2`, alternatively using
+the Warren–Yuan super-isoperimetric inequality as in Bhattacharya 2022), one reduces the pointwise
+bound on `|D²u(0)|` to an exponential of a volume integral on `Σ`, namely an upper bound on the
+`n`-dimensional volume of `Σ` over a sub-ball `B_{1/2}(0)`. Integrating by parts via the divergence
+structure of the elementary symmetric functions of `D²u` (and the supercritical phase relation
+controlling the volume element `√det(I + (D²u)²)` in terms of `σ_k(D²u)` and `δ`) bounds the volume
+of `Σ` in terms of `(n, δ, M₁, M₂)` and `L^{n-1}` (with `L = sup_{B₁} |∇u|`), and combining this
+with the mean value inequality yields `|D²u(0)| ≤ C₁ exp(C₂ L^{2n-2})`.
+"""
