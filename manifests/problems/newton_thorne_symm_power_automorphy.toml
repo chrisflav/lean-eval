@@ -1,0 +1,69 @@
+id = "newton_thorne_symm_power_automorphy"
+title = "Newton–Thorne Symmetric-Power Functoriality for Holomorphic Modular Newforms"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.NewtonThorneSymmetricPowerAutomorphy"
+holes = ["newform_symmPower_automorphy"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "J. Newton and J. A. Thorne, Symmetric power functoriality for holomorphic modular forms, Publ. Math. Inst. Hautes Études Sci. 134 (2021), 1–116, DOI 10.1007/s10240-021-00127-3; J. Newton and J. A. Thorne, Symmetric power functoriality for holomorphic modular forms, II, Publ. Math. Inst. Hautes Études Sci. 134 (2021), 117–152, Theorem A, DOI 10.1007/s10240-021-00126-4; E. Hecke, Math. Z. 6 (1920), 11–51, DOI 10.1007/BF01202991; R. Godement and H. Jacquet, Zeta Functions of Simple Algebras, LNM 260, Springer (1972), DOI 10.1007/BFb0070263; H. Jacquet and J. A. Shalika, Amer. J. Math. 103 (1981), 499–558, Theorem 5.3, DOI 10.2307/2374103"
+notes = """
+Formalizes the analytic L-function consequences of Newton–Thorne symmetric-power functoriality
+(combined with Hecke in the CM case, Godement–Jacquet for analytic continuation, functional
+equation, and growth order, and Jacquet–Shalika for absolute convergence on Re(s) > 1) for every
+holomorphic cuspidal newform f of arbitrary positive level N ≥ 1, integer weight k ≥ 2, and
+arbitrary nebentypus f.χ, and every symmetric power m ≥ 1.
+
+Reuses TauCeti's bundled newform API (HeckeRing.GL2.Newform, Newform.satakeParameters), analytic
+L-function card API (TauCeti.LFunctions.AnalyticLFunctionData, HasDirichletAgreement,
+HasMeromorphicContinuation, HasFunctionalEquation, ofSeries, entireCompletion), and growth-order
+predicate (TauCeti.OrderLE). Local helper definitions construct the unitarily normalized Satake
+parameters, canonical unordered-pair local inverse Euler series via Quot.lift, global symmetric-
+power Dirichlet coefficients symmPowerCoeff, and the explicit squarefree-level / even-weight /
+trivial-nebentypus card symmPowerLData (conductor N^m, exact archimedean gamma shifts
+symmPowerGammaR and symmPowerGammaC, and zero polar divisor for m ≥ 1).
+"""
+informal_solution = """
+Let f be a holomorphic cuspidal newform of level N ≥ 1, weight k ≥ 2, and nebentypus χ, and let
+π_f be the associated unitary cuspidal automorphic representation of GL_2(𝔸_ℚ).
+
+1. Functoriality:
+   - If f has CM by an imaginary quadratic field K, then π_f is automorphically induced from a
+     unitary Hecke character ψ of K, and Sym^m π_f decomposes explicitly as an isobaric sum of
+     automorphically induced GL_2 cuspidal representations and (when m is even) a GL_1 Hecke
+     character (Hecke 1920).
+   - If f does not have CM, Newton and Thorne (2021, Parts I and II, Theorem A) prove that for
+     every m ≥ 1, Sym^m π_f exists as a cuspidal automorphic representation of GL_{m+1}(𝔸_ℚ),
+     using p-adic automorphy lifting theorems on unitary groups, overconvergent cohomology /
+     eigenvarieties, and an inductive argument reducing to known low-degree cases and ordinary or
+     Steinberg deformations via kill-ramification and base change.
+
+2. Analytic properties of L(s, Sym^m π_f):
+   - By local-global compatibility at every good prime p ∤ N, the local Satake parameters of
+     Sym^m π_f are α_p^{m-j} β_p^j (0 ≤ j ≤ m), so the Dirichlet coefficients match
+     symmPowerCoeff f m n for all n coprime to N.
+   - By Jacquet–Shalika (1981, Theorem 5.3) (or Deligne's Ramanujan bound), the Dirichlet series
+     of every unitary isobaric automorphic representation converges absolutely on Re(s) > 1.
+   - By Godement–Jacquet (1972) (and Hecke for GL_1/GL_2 constituents), the completed L-function
+     Λ(s, Sym^m π_f) satisfies Dirichlet agreement on Re(s) > 1, admits a meromorphic continuation
+     to ℂ (entire whenever Sym^m π_f is cuspidal, with at most simple poles at s = 0, 1 in the
+     even-m CM case), satisfies the functional equation Λ(s) = ε Λ^∨(1 - s) with |ε| = 1, and its
+     entire completion has order of growth at most 1.
+
+3. Explicit card when N is squarefree, k is even, and χ = 1:
+   - A CM form with trivial nebentypus cannot have squarefree level (every prime dividing the
+     discriminant of K must divide the conductor with multiplicity ≥ 2), so f is non-CM and
+     Sym^m π_f is cuspidal, hence Λ(s, Sym^m π_f) is entire (polarOrder = 0).
+   - At every prime p ∣ N, π_{f,p} is an unramified quadratic twist of Steinberg St_2 ⊗ η_p, so
+     (Sym^m π_f)_p ≅ St_{m+1} ⊗ η_p^m has local L-factor (1 - (a_p / p^{(k-1)/2})^m p^{-s})^{-1}
+     and conductor exponent m, giving global conductor N^m and matching symmPowerCoeff f m at all
+     n ≥ 1.
+   - At the archimedean place, Sym^m(Ind_{ℂ×}^{W_ℝ} (z/|z|)^{k-1}) decomposes (for even k) into
+     the exact real and complex Weil-group constituents whose gamma shifts are symmPowerGammaR m
+     and symmPowerGammaC k m.
+   - Finally, nonvanishing on Re(s) > 1 pins down the root number via Λ(2) / conj Λ(-1), so L
+     coincides identically with symmPowerLData f m.
+"""
