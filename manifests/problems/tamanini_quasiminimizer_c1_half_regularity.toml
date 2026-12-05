@@ -1,0 +1,69 @@
+id = "tamanini_quasiminimizer_c1_half_regularity"
+title = "Tamanini's C^{1,1/2} Regularity and Convergence for Perimeter Quasiminimizers"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Geometry.TamaniniQuasiminimizerRegularity"
+holes = ["tamanini_quasiminimizer_c1Half_regularity"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "I. Tamanini, Boundaries of Caccioppoli sets with Hölder-continuous normal vector, J. Reine Angew. Math. 334 (1982), 27–39, DOI 10.1515/crll.1982.334.27; I. Tamanini, Regularity results for almost minimal oriented hypersurfaces in R^N, Quad. Dip. Mat. Univ. Lecce 1 (1984), Theorem 1.9; F. Maggi, Sets of Finite Perimeter and Geometric Variational Problems, Cambridge University Press, 2012, Theorems 21.8 and 26.6, ISBN 978-1-107-02103-7, DOI 10.1017/CBO9781139108133."
+notes = """
+Formalizes Italo Tamanini's C^{1,1/2} regularity and normal-graph C^{1,α} convergence theorem for
+perimeter ω-quasiminimizers (Tamanini 1982, 1984; Maggi 2012, Theorems 21.8 and 26.6) in any
+finite-dimensional real inner product space E with dim E >= 2.
+
+Built directly on TauCeti's canonical perimeter (`TauCeti.perimeter` from
+`TauCeti.Analysis.BoundedVariation.Perimeter`), measure-theoretic outer normal
+(`TauCeti.outerNormal` from `TauCeti.Analysis.BoundedVariation.ReducedBoundary.Basic`), and
+essential interior (`TauCeti.essentialInterior` from
+`TauCeti.MeasureTheory.Covering.EssentialBoundary.Basic`), together with Mathlib's canonical
+Euclidean Haar measure (`volume` via `Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace`).
+Six concise local definitions capture locally finite perimeter (`HasLocallyFinitePerimeterOn`),
+perimeter ω-quasiminimizers (`IsPerimeterQuasiminimizerOn`), bounded C³ domains
+(`IsC3BoundedDomain`), intrinsic tangential C^{1,α} regularity and norm (`MemC1HolderOn`,
+`c1HolderNormOn`), and normal-graph C^{1,β} regularity with C^{1,α} convergence
+(`HasNormalGraphC1HolderConvergence`).
+"""
+informal_solution = """
+Let E be an n-dimensional real inner product space (n >= 2), E₀ ⊆ B(0, R) a nonempty bounded C³
+domain that is an ω-perimeter quasiminimizer on E, and (E_h) a sequence of ω-perimeter
+quasiminimizers contained in B(0, R) converging to E₀ in L¹ (|E_h ∆ E₀| -> 0).
+
+1. Uniform density estimates and Hausdorff convergence of boundaries (Maggi Theorems 21.11 and
+   21.14): Because each E_h satisfies the uniform quasiminimality inequality
+   P(E_h; B(x, ρ)) <= P(F; B(x, ρ)) + ω ρ^n for all 0 < ρ < 1 and compactly supported competitors
+   F with E_h ∆ F ⊂⊂ B(x, ρ), the isoperimetric inequality and comparison with balls yield uniform
+   lower and upper volume and perimeter density estimates at every point of the support of the
+   perimeter measure |Dχ_{E_h}|. In particular, the essential interior E_h^{(1)} is open, its
+   topological frontier ∂E_h^{(1)} coincides with the essential boundary and with supp |Dχ_{E_h}|,
+   the perimeter measures converge weakly* |Dχ_{E_h}| ⇀* |Dχ_{E₀}|, and the boundaries converge in
+   Hausdorff distance: d_H(∂E_h^{(1)}, ∂E₀) -> 0.
+
+2. Uniform smallness of spherical excess: Since E₀ is a bounded C³ domain, ∂E₀ is a compact
+   embedded C³ hypersurface with a C² tubular neighborhood N_δ(∂E₀) = {x + s ν_{E₀}(x) : x ∈ ∂E₀,
+   |s| < δ} and uniformly vanishing spherical excess e(E₀, x, r) -> 0 as r -> 0⁺. By the weak*
+   convergence of perimeter measures and Hausdorff convergence of boundaries, for sufficiently small
+   r₀ > 0 and all sufficiently large h >= h₀, the spherical excess e(E_h, y, r₀) at every boundary
+   point y ∈ ∂E_h^{(1)} lies strictly below De Giorgi–Tamanini's ε-regularity threshold.
+
+3. Tamanini's excess-decay iteration and C^{1,1/2} regularity (Tamanini 1982; Tamanini 1984,
+   Theorem 1.9; Maggi Theorems 21.8 and 26.3): At any boundary point with small excess, De Giorgi's
+   tilt-excess improvement with harmonic approximation (perturbed by the quasiminimality error
+   ω r^n = (ω r) r^{n-1}) yields the decay estimate
+   e(E_h, y, τ r) <= C τ^2 e(E_h, y, r) + C' ω r
+   for a fixed scale τ ∈ (0, 1). Iterating this inequality produces e(E_h, y, r) <= C'' r uniformly
+   across all y ∈ ∂E_h^{(1)} and all h >= h₀. By Campanato's integral characterization of Hölder
+   continuity, the outer normal ν_{E_h} is uniformly C^{0,1/2} on ∂E_h^{(1)}, and ∂E_h^{(1)} is
+   locally a C^{1,1/2} graph over tangent hyperplanes with uniform C^{1,1/2} bounds.
+
+4. Global normal-graph representation and C^{1,α} convergence (Maggi Theorem 26.6): Using the C²
+   tubular neighborhood diffeomorphism (x, s) ↦ x + s ν_{E₀}(x) of ∂E₀ together with the uniform
+   smallness of tilt excess and Hausdorff convergence d_H(∂E_h^{(1)}, ∂E₀) -> 0, for all h >= h₀
+   the sets ∂E_h^{(1)} are global normal graphs {x + v_h(x) ν_{E₀}(x) : x ∈ ∂E₀} with |v_h| < δ,
+   E_h^{(1)} lies strictly below the graph inside N_δ(∂E₀) and agrees with E₀ outside N_δ(∂E₀), and
+   the functions v_h are uniformly bounded in C^{1,1/2}(∂E₀) with ‖v_h‖_{C⁰} -> 0. By Arzelà–Ascoli
+   and Hölder interpolation, v_h -> 0 in C^{1,α}(∂E₀) for every α ∈ (0, 1 / 2).
+"""
