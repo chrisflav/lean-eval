@@ -1,0 +1,77 @@
+id = "ziegler_large_scale_configurations"
+title = "Ziegler's Large-Scale Euclidean Configuration Theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.MeasureTheory.ZieglerLargeScaleConfigurations"
+holes = ["ziegler_large_scale_configurations"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "T. Ziegler, 'Nilfactors of ℝ^m-actions and configurations in sets of positive upper density in ℝ^m', J. Anal. Math. 99 (2006), no. 1, 249–266, Theorem 1.1, https://doi.org/10.1007/bf02789447 (arXiv:math/0505276)."
+notes = """
+Standalone LeanEval formalization of Tamar Ziegler's large-scale Euclidean configuration theorem
+(J. Anal. Math. 99, 2006, Theorem 1.1) for subsets of ℝ^d (d ≥ 2) of positive upper Lebesgue
+density.
+
+The statement uses Mathlib's canonical `EuclideanSpace ℝ (Fin d)`, `MeasureTheory.volume` (the
+d-dimensional Lebesgue measure on `EuclideanSpace ℝ (Fin d)`), `Filter.limsup` along
+`Filter.atTop`, `IsClosed`, `Set.Finite`, `Metric.thickening`, and global isometric equivalences
+`EuclideanSpace ℝ (Fin d) ≃ᵢ EuclideanSpace ℝ (Fin d)`. Four short local definitions
+(`closedCube`, `upperLebesgueDensity`, `HasPositiveUpperLebesgueDensity`, and
+`IsEuclideanCongruent`) express the axis-aligned cube `[-R, R]^d`, the upper Lebesgue cube density
+`limsup_{R → ∞} volume (E ∩ [-R, R]^d) / (2R)^d`, positivity of this density, and Euclidean
+congruence of subsets of `ℝ^d`.
+
+Note that the closedness hypothesis `IsClosed E` ensures Borel measurability without restricting
+generality: for any subset `E ⊆ ℝ^d` of positive upper Lebesgue density, `closure E` is closed,
+has at least as large upper Lebesgue density, and satisfies
+`Metric.thickening δ (closure E) = Metric.thickening δ E`. Each of the three hypotheses `2 ≤ d`,
+`HasPositiveUpperLebesgueDensity d E`, and `V.Finite` is sharp, and the `δ`-thickening cannot be
+dropped in general (by Bourgain's 1986 counterexample for three-term arithmetic progressions).
+"""
+informal_solution = """
+Let d ≥ 2, let E ⊆ ℝ^d be a closed set of positive upper Lebesgue density, and let
+V = {v_0, v_1, ..., v_k} ⊆ ℝ^d be a finite configuration (we may assume V is nonempty and
+translate V so that v_0 = 0).
+
+1. Furstenberg correspondence for ℝ^d-actions. Using the positive upper Lebesgue density of E along
+   cubes [-R, R]^d, pass to a weak-* limit of averages of translates of E in the compact space of
+   closed subsets of ℝ^d (with the Chabauty/Fell topology), or equivalently of continuous
+   approximations to the indicator function of E, to construct a measure-preserving ℝ^d-system
+   (X, ℬ, μ, (T_x)_{x ∈ ℝ^d}) and a measurable set A ⊆ X with μ(A) > 0 such that whenever there
+   exist x_1, ..., x_k ∈ ℝ^d with μ(A ∩ T_{-x_1} A ∩ ... ∩ T_{-x_k} A) > 0, the δ-thickening
+   E_δ contains a translate of {0, x_1, ..., x_k} for every δ > 0. By ergodic decomposition, one
+   may reduce to an ergodic ℝ^d-action.
+
+2. Spherical / rotational averaging and nilfactors for ℝ^d-actions. Consider the multiple ergodic
+   averages of the indicator function 1_A along rotated and dilated copies {0, l·g(v_1), ...,
+   l·g(v_k)} averaged over g ∈ SO(d) (with respect to normalized Haar measure on SO(d)). To
+   analyze the limit as l → ∞, Ziegler develops the theory of Host–Kra–Ziegler characteristic
+   factors for continuous ℝ^d-actions (extending the ℤ-action theory of Host–Kra and Ziegler):
+   the characteristic factor for k-fold multiple averages is an inverse limit of (k-1)-step
+   ℝ^d-nilsystems G/Γ.
+
+3. Reduction to nilsystems and positivity of the limit. Replacing 1_A by its conditional
+   expectation f = E(1_A | Z_{k-1}) onto the characteristic nilfactor reduces the problem to
+   proving that for a nonnegative measurable function f on a connected (k-1)-step ℝ^d-nilsystem
+   with ∫ f dμ > 0, the rotational average over g ∈ SO(d) of
+   ∫ f(x) f(T_{l·g(v_1)} x) ... f(T_{l·g(v_k)} x) dμ(x) is bounded below by a positive constant
+   for all sufficiently large l > l_0.
+
+4. Equidistribution of spheres on nilmanifolds (using d ≥ 2). On a nilmanifold G/Γ, the orbit
+   of a point under the action of l·g(v_i) as g varies over SO(d) is controlled by projections
+   onto the horizontal torus and higher-step nilmanifold fibers. Because d ≥ 2, spheres of radius
+   l in ℝ^d have nonvanishing curvature (so radial/spherical averages decay on nontrivial
+   characters and satisfy equidistribution on nilmanifolds as l → ∞, in contrast to d = 1). Using
+   continuous-time nilflow equidistribution and the continuity of the ℝ^d-action on the nilfactor,
+   the rotational average converges (or remains bounded away from 0) as l → ∞, giving a threshold
+   l_0 > 0 independent of δ such that for every l > l_0 there exists g ∈ SO(d) with positive
+   intersection measure μ(A ∩ ⋂_i T_{-l·g(v_i)} A) > 0.
+
+5. Transfer back to E_δ. For any l > l_0, the correspondence principle converts the positive
+   intersection measure in (X, μ) into translates of {0, l·g(v_1), ..., l·g(v_k)} lying inside
+   Metric.thickening δ E for every δ > 0, yielding a subset S ⊆ Metric.thickening δ E Euclidean
+   congruent to l V.
+"""
