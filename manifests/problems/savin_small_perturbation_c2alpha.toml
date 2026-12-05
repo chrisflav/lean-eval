@@ -1,0 +1,65 @@
+id = "savin_small_perturbation_c2alpha"
+title = "Savin's Small-Perturbation Interior C^{2,α} Regularity Theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.SavinSmallPerturbation"
+holes = ["savin_small_perturbation_c2alpha"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "O. Savin, Small perturbation solutions for elliptic equations, Comm. Partial Differential Equations 32 (2007), no. 4, 557–578, Theorem 1.3, DOI 10.1080/03605300500394405"
+notes = """
+Formalizes Savin's small-perturbation interior C^{2,α} regularity theorem (Savin 2007, Theorem 1.3)
+for autonomous fully nonlinear elliptic PDEs F(D²u) = 0 on the unit ball B₁(0) ⊆ ℝⁿ.
+
+Uses standard Mathlib definitions (`EuclideanSpace`, `Matrix.IsHermitian`, `Matrix.PosSemidef`,
+`Matrix.trace`, `Matrix.Norms.Frobenius`, `ContDiffOn`, `ContinuousOn`, `fderiv`, `Metric.ball`)
+together with concise local definitions for the classical coordinate Hessian (`euclidHessian`),
+centered quadratic test polynomials (`quadPoly`), interior C^{2,α} bounds (`HasC2AlphaBound`),
+global degenerate ellipticity on symmetric matrices (`IsSymmDegenerateElliptic`), local uniform
+ellipticity near the zero matrix (`IsUniformlyEllipticNearZero`), and quadratic-jet viscosity
+solutions (`IsMatrixViscositySubsolution`, `IsMatrixViscositySupersolution`,
+`IsMatrixViscositySolution`). Note that because F is continuous on symmetric matrices, testing
+against quadratic polynomials is equivalent to testing against arbitrary C² touching functions.
+"""
+informal_solution = """
+The proof follows O. Savin, *Small perturbation solutions for elliptic equations*, Comm. Partial
+Differential Equations 32 (2007), no. 4, 557–578 (Theorems 1.1, 1.3, and Sections 2–3):
+
+1. **Harnack inequality for flat solutions (Section 2, Theorem 1.1 / 2.1):** Because F is
+   globally degenerate elliptic on symmetric matrices, satisfies F(0) = 0, and is uniformly
+   elliptic with constants λ, Λ in a Frobenius ball {‖M‖ ≤ ρ} around 0, one slides quadratic
+   paraboloids of bounded opening (whose Hessians remain inside {‖M‖ ≤ ρ}) from below and above
+   against u. Using the Aleksandrov–Bakelman–Pucci / Savin sliding-paraboloid measure estimate on
+   the contact set, any continuous viscosity solution u of F(D²u) = 0 in B₁ with oscillation
+   sufficiently small (≤ c₀) satisfies a weak Harnack inequality and hence a uniform interior
+   Hölder oscillation decay on compact subsets of B₁, and the same applies to rescalings of u
+   around any quadratic polynomial P with F(D²P) = 0 and ‖D²P‖ ≤ ρ / 2.
+
+2. **Improvement of flatness via compactness and linearization (Section 3):** Suppose toward a
+   contradiction that flatness does not improve by a factor of (1/2) r² at a universal scale
+   r ∈ (0, 1/2) as the L∞ norm ε = ‖u‖_{L∞(B₁)} → 0. Taking a sequence of solutions u_k with
+   ‖u_k‖_{L∞(B₁)} = ε_k → 0, the normalizations v_k = u_k / ε_k are uniformly bounded and
+   equicontinuous on compact subsets of B₁ by Step 1. By Arzelà–Ascoli, a subsequence converges
+   locally uniformly to a continuous function v on B₁ with |v| ≤ 1. Using that F is C² near 0
+   with F(0) = 0, the stability of viscosity solutions implies that v solves the constant-coefficient
+   uniformly elliptic linear equation tr(A D²v) = 0 in B₁, where A = D_M F(0) satisfies
+   λ I ≤ A ≤ Λ I. By classical interior Schauder/regularity estimates for constant-coefficient
+   linear elliptic equations, v is smooth in B₁ with universal C³ bounds on B_{1/2}, so v is
+   approximated on B_r by its quadratic Taylor polynomial Q at 0 with error O(r³). Choosing r
+   sufficiently small yields a quadratic polynomial P = ε_k Q (adjusted slightly so F(D²P) = 0)
+   with ‖u_k - P‖_{L∞(B_r)} ≤ (1/2) r² ε_k for large k, a contradiction.
+
+3. **Dyadic iteration and interior C^{2,α} regularity:** Fix any x₀ ∈ B_{1/2} and iterate the
+   improvement-of-flatness step at scales r_k = r^k on the shifted operators
+   F_k(M) = F(M_k + M), where M_k = D²P_k satisfies F(M_k) = 0. Since the Hessian increments
+   decay geometrically as ‖M_{k+1} - M_k‖ ≤ C ε r^{k α} (for α ∈ (0, 1) determined by
+   r^α = 1/2), choosing ε ≤ c₁ sufficiently small ensures ‖M_k‖ ≤ ρ / 2 at every scale k, so
+   uniform ellipticity and the C² bound on F remain uniform throughout the iteration. Passing to
+   the limit produces for each x₀ ∈ B_{1/2} a quadratic polynomial P_{x₀} satisfying
+   |u(x) - P_{x₀}(x)| ≤ C c₁ |x - x₀|^{2 + α}. By the pointwise Campanato characterization of
+   C^{2,α}, u ∈ C^{2,α}(B_{1/2}) with ‖u‖_{C^{2,α}(B_{1/2})} ≤ C' c₁. Taking c₁ ≤ 1 / C' yields
+   the interior C^{2,α} bound of size 1 on B_{1/2}(0).
+"""
