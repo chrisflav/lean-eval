@@ -1,0 +1,31 @@
+id = "bentkus_convex_berry_esseen"
+title = "Bentkus's multivariate Berry–Esseen theorem over convex sets"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Probability.BentkusConvexBerryEsseen"
+holes = ["bentkus_convex_berryEsseen"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "V. Bentkus, 'On the dependence of the Berry–Esseen bound on dimension', Journal of Statistical Planning and Inference 113(2) (2003), 385–402, DOI: 10.1016/S0378-3758(02)00094-0; V. Bentkus, 'A Lyapunov-type bound in R^d', Theory of Probability and Its Applications 49(2) (2005), 311–323, DOI: 10.1137/S0040585X97981123; M. Raič, 'A multivariate Berry–Esseen theorem with explicit constants', Bernoulli 25(4A) (2019), 2824–2853, DOI: 10.3150/18-BEJ1072."
+notes = """
+Formalizes Bentkus's multivariate Berry–Esseen / Lyapunov-type bound over measurable convex sets in `EuclideanSpace ℝ (Fin p)` (`1 ≤ p`) for sums of mutually independent centered `L³` random vectors whose sum has positive-definite covariance matrix `S`.
+
+Uses exclusively canonical Mathlib definitions with zero custom helper definitions:
+- `ProbabilityTheory.iIndepFun` for mutual independence of the summands `X : Fin n → Ω → EuclideanSpace ℝ (Fin p)`;
+- `MeasureTheory.MemLp (X i) 3 P` for finite third moments (which on a probability space also ensures `L¹` and `L²` integrability so the centering, covariance, and third-moment Bochner integrals are genuine);
+- `Matrix.PosDef` and `CFC.sqrt` (under `open scoped MatrixOrder`) together with `Matrix.toEuclideanLin` for the inverse symmetric square root `S^(-1/2)`;
+- `ProbabilityTheory.multivariateGaussian 0 S` for the centered multivariate Gaussian measure `N(0, S)`;
+- `Convex ℝ A` and `MeasurableSet A` for measurable convex subsets of `ℝ^p`.
+"""
+informal_solution = """
+1. **Whitening reduction**: Setting `Y_i = S^(-1/2) X_i` and `B = S^(-1/2)(A)`, positive definiteness of `S` guarantees that `S^(-1/2)` is an invertible linear map preserving convexity and Borel measurability, that `∑_i Y_i` is centered with identity covariance matrix `I_p`, and that `N(0, S)(A) = N(0, I_p)(B)`. This reduces the statement to the isotropic case `S = I_p` with Lyapunov sum `β = ∑_i E[‖Y_i‖^3]`.
+
+2. **Gaussian surface area of convex sets**: By Ball's (1993) and Nazarov's (2003) reverse isoperimetric bounds for the standard Gaussian measure `γ_p = N(0, I_p)`, every measurable convex set `B ⊆ ℝ^p` has Gaussian perimeter `O(p^(1/4))`, so the Gaussian measure of its `ε`-shell satisfies `γ_p(B^ε ∖ B) ≤ C p^(1/4) ε` and `γ_p(B ∖ B^(-ε)) ≤ C p^(1/4) ε` (with explicit constant `≤ 4 p^(1/4)` from Ball, refined by Nazarov and Raič).
+
+3. **Normal approximation bound**: Two classical routes yield the explicit bound `400 p^(1/4) β`:
+   - *Bentkus's smoothing and induction method (2003, 2005)*: Truncate summands with `‖Y_i‖ > 1`, convolve the indicator of `B` with a small Gaussian mollifier, and apply a Lindeberg telescoping swap replacing `Y_i` by independent matching Gaussians `Z_i ~ N(0, Cov(Y_i))`. Taylor expansion to third order cancels the first two terms via zero mean and matching covariance, while the remainder is controlled via Gaussian derivative estimates, the `O(p^(1/4))` anti-concentration bound, and induction on `n`.
+   - *Raič's multivariate Stein's method (2019)*: Solve the multivariate Stein equation `Δ f(x) - ⟨x, ∇ f(x)⟩ = 1_B(x) - γ_p(B)` via the Ornstein–Uhlenbeck semigroup, apply a leave-one-out decomposition `W = W^(i) + Y_i` with truncation, and estimate the resulting third-order Stein remainder using explicit Gaussian surface area and mixed-derivative bounds for convex sets to obtain `(42 p^(1/4) + 16) β ≤ 58 p^(1/4) β ≤ 400 p^(1/4) β` for all `p ≥ 1`.
+"""
