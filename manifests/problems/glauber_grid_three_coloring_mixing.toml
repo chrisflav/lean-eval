@@ -1,0 +1,31 @@
+id = "glauber_grid_three_coloring_mixing"
+title = "Goldberg–Martin–Paterson polynomial mixing for grid 3-colorings"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Probability.GlauberGridThreeColoringMixing"
+holes = ["glauber_grid_three_coloring_mixing"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "L. A. Goldberg, R. Martin, and M. Paterson, 'Random sampling of 3-colourings in Z^2', Random Structures & Algorithms 24(3) (2004), 279–302, Theorem 3.1, DOI: 10.1002/rsa.20002."
+notes = """
+Formalizes Theorem 3.1 of Goldberg, Martin, and Paterson (2004): there exists a universal constant `C : ℕ` such that for all rectangular grid dimensions `2 ≤ m ≤ n`, the single-site uniform Glauber dynamics on proper `3`-colorings of the `m × n` grid graph mixes to total-variation distance `1 / 4` from the uniform distribution in at most `C * m ^ 4 * n ^ 9` steps.
+
+Reuses canonical Mathlib and TauCeti definitions:
+- `(SimpleGraph.pathGraph m).boxProd (SimpleGraph.pathGraph n)` (`rectGridGraph m n`) and `SimpleGraph.Coloring` for proper `3`-colorings of the `m × n` rectangular grid;
+- `ProbabilityTheory.uniformOn` and `ProbabilityTheory.Kernel.ofFunOfCountable` for the uniform stationary distribution and single-site Glauber transition kernel;
+- `ProbabilityTheory.Kernel.mixingTime` from `TauCeti.Probability.MarkovChain.Mixing`, which returns the `ℕ∞`-valued mixing time `t_mix(1/4)` (using the statistical normalization `tvDist / 2 ∈ [0, 1]`), avoiding `sInf ∅ = 0` totalization traps because `⊤ ≤ (C * m ^ 4 * n ^ 9 : ℕ)` is false.
+
+Local helper definitions are limited to the single-site recoloring update (`glauberRecolor`, `glauberStep`), the Glauber transition kernel (`glauberKernel`), and discrete/finiteness instances on `GridThreeColoring m n`. The hypothesis `2 ≤ m ≤ n` matches the standing assumption before Theorem 3.1 of Goldberg–Martin–Paterson (2004) (with `m > n` handled by 90-degree rotation). By submultiplicativity (`Kernel.mixingTime_le_ceil_logb_mul`), the `ε = 1 / 4` bound is equivalent to the paper's `O(m^4 n^9 log(ε⁻¹))` mixing-time bound for all `0 < ε`.
+"""
+informal_solution = """
+1. **Height-function representation**: Every proper 3-coloring `c : V → {0, 1, 2}` of a simply connected planar bipartite grid graph `G = P_m □ P_n` lifts (uniquely up to a global shift by multiples of `3` once the height at a base vertex is fixed, or equivalently modulo `6` / via Eulerian orientations of the dual) to an integer-valued height function `h : V → ℤ` satisfying `|h(u) - h(v)| = 1` along every grid edge and `h(v) ≡ c(v) (mod 3)`. Single-site Glauber updates correspond to local height moves that raise or lower `h(v)` by `±2` whenever all neighbors of `v` share the same height.
+
+2. **Fixed-boundary dynamics vs. free-boundary dynamics**: Luby, Randall, and Sinclair (1995/2001) proved rapid mixing for 3-coloring dynamics on grid regions with a *fixed* boundary via a lattice/tower Markov chain on height functions, where the height functions form a distributive lattice under pointwise comparison. Under *free* boundary conditions (as in Theorem 3.1 of Goldberg–Martin–Paterson), boundary heights can fluctuate and a naive single-site coupling fails at the boundary.
+
+3. **Auxiliary chain and path coupling**: Goldberg, Martin, and Paterson introduce an auxiliary reversible Markov chain on proper 3-colorings (or equivalently height functions) of the `m × n` rectangle with `2 ≤ m ≤ n` that incorporates non-local column/tower/strip moves (extending Luby–Randall–Sinclair's tower moves to allow boundary height shifts). Using the height-function metric and Bubley–Dyer path coupling (with careful handling of boundary height shifts and the distributive-lattice monotonicity of interior height configurations), they prove that the auxiliary chain mixes in polynomial time in `m` and `n`.
+
+4. **Markov chain comparison to single-site Glauber dynamics**: Finally, each transition of the auxiliary chain is decomposed into a short canonical sequence of single-site Glauber updates `glauberStep`, and the congestion of this flow is bounded polynomially in `m` and `n`. Applying the Diaconis–Saloff-Coste / Randall–Tetali comparison theorem for reversible Markov chains transfers the spectral gap (and hence mixing time) bound from the auxiliary chain to single-site uniform Glauber dynamics, yielding `t_mix(ε) = O(m^4 n^9 log(ε⁻¹))` for `2 ≤ m ≤ n`, and in particular `t_mix(1/4) ≤ C m^4 n^9`.
+"""
