@@ -1,0 +1,56 @@
+id = "siltakoski_reg_normalized_p_laplace_holder_grad"
+title = "Uniform Hölder Gradient Estimate for the Regularized Normalized p(x)-Laplace Equation"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.SiltakoskiNormalizedPLaplaceHolderGrad"
+holes = ["siltakoski_regNormalizedPLaplace_holder_grad"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "J. Siltakoski, Hölder gradient regularity for the inhomogeneous normalized p(x)-Laplace equation, J. Math. Anal. Appl. 513 (2022), no. 1, Paper No. 126187, Theorem 1.1 and Sections 3–4, DOI: 10.1016/j.jmaa.2022.126187; see also A. Attouchi, M. Parviainen, and E. Ruosteenoja, C^{1,α} regularity for the normalized p-Poisson problem, J. Math. Pures Appl. 108 (2017), no. 4, 553–591, DOI: 10.1016/j.matpur.2017.05.003"
+notes = """
+Formalizes the uniform-in-`ε` interior `L^∞` and `C^{0,α}` gradient estimate for classical `C²`
+solutions `v` of the regularized inhomogeneous normalized variable-exponent `p(x)`-Laplace equation
+`-Δ v - (p(x) - 2) (⟨D²v ∇v, ∇v⟩ / (‖∇v‖² + ε)) + v = g` on concentric balls `B(z, r) ⊂ B(z, R)`
+in `ℝ^n` (`n ≥ 2`), with Lipschitz exponent `1 < t_- ≤ p(x) ≤ t_+` and bounded `g, v`. The
+constants `α ∈ (0, 1)` and `C > 0` are uniform over `z ∈ ℝ^n`, `ε ∈ (0, 1]`, and all admissible
+`(p, g, v)`.
+
+Reuses `TauCeti.hessianOperator` from `TauCeti.Analysis.Calculus.Morse.Linearization` together
+with Mathlib's `EuclideanSpace ℝ (Fin n)`, gradient `∇`, `LinearMap.trace`, `LipschitzOnWith`,
+`HolderOnWith`, and `ContDiffOn`. Defines two lightweight local helpers: the jet-coordinate
+operator `regNormalizedPLaplaceOp` and the classical solution predicate
+`IsClassicalRegNormalizedPLaplaceSolution`.
+"""
+informal_solution = """
+By translation and scaling `x ↦ z + R x`, it suffices to establish the estimate on `B(0, ρ)` inside
+`B(0, 1)` (with `ρ = r / R`) for the inhomogeneous equation
+`-Δ v - (p(x) - 2) (⟨D²v ∇v, ∇v⟩ / (‖∇v‖² + ε)) = f(x)`, where `f(x) = g(x) - v(x)` is uniformly
+bounded by `Mg + Mv`. Throughout, the matrix
+`A(x, q) = I + (p(x) - 2) (q ⊗ q) / (‖q‖² + ε)` is uniformly elliptic with ellipticity constants
+`min(1, t_- - 1)` and `max(1, t_+ - 1)` independent of `ε > 0` and `q`.
+
+1. **Uniform interior Lipschitz (gradient) estimate**: Using the Ishii–Lions doubling-of-variables
+   method with a concave radial modulus `φ(|x - y|)` and a localization barrier, together with the
+   Lipschitz continuity of `p` and the uniform `L^∞` bounds on `v` and `f`, one obtains an
+   `ε`-independent bound `‖∇ v‖_{L^∞(B(0, r'))} ≤ C₁` on any intermediate ball `B(0, r')` with
+   `r < r' < R`.
+
+2. **Improvement of oscillation for the regularized homogeneous equation**: For the regularized
+   homogeneous equation with a shifted gradient `∇v + q` (and small `ε`), an oscillation-decay
+   dichotomy is established: either the gradient stays close to a constant vector `q` (in which
+   case the equation is close to a linear uniformly elliptic equation with Lipschitz/frozen
+   coefficients, so Krylov–Safonov / Schauder theory applies), or its oscillation drops on a
+   smaller ball via the weak Harnack / ABP–Krylov–Safonov measure estimate for uniformly elliptic
+   equations with bounded measurable coefficients.
+
+3. **Approximation and geometric iteration for the inhomogeneous equation**: Combining the
+   `C^{1,β}` regularity of homogeneous regularized solutions with a compactness/approximation
+   lemma (comparing solutions of the inhomogeneous equation with small `‖f‖_{L^∞}` and small
+   exponent oscillation `osc p` against homogeneous solutions, and rescaling iteratively on
+   dyadic balls `B(x₀, ρ^k)`), one deduces an affine approximation
+   `|v(x) - a_k - ⟨q_k, x - x₀⟩| ≤ C ρ^{k(1+α)}` uniformly in `ε ∈ (0, 1]`, which yields the
+   uniform `C^{0,α}` Hölder estimate for `∇ v` on `B(z, r)`.
+"""
