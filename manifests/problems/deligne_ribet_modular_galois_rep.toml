@@ -1,0 +1,30 @@
+id = "deligne_ribet_modular_galois_rep"
+title = "Eichler–Shimura–Deligne–Ribet theorem on modular Galois representations"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.DeligneRibetModularGaloisRep"
+holes = ["deligne_ribet_modular_galois_rep"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "P. Deligne, 'Formes modulaires et représentations l-adiques', Séminaire Bourbaki 1968/69, Exp. 355, Lecture Notes in Math. 179 (1971), 139–172, doi:10.1007/BFb0058810; K. A. Ribet, 'Galois representations attached to eigenforms with nebentypus', in Modular Functions of One Variable V, Lecture Notes in Math. 601 (1977), 17–52, doi:10.1007/BFb0063943 (Theorem 2.3)."
+notes = """
+Formalizes the Eichler–Shimura–Deligne–Ribet theorem attaching a continuous, totally odd, absolutely irreducible 2-dimensional 𝔭-adic Galois representation ρ : Gal(ℚ̄/ℚ) → GL₂(K_{f, 𝔭}) to every cuspidal newform f ∈ S_k^{new}(Γ₁(N), χ_f) of level N ≥ 1 and integer weight k ≥ 2 and every height-one prime 𝔭 of 𝓞_{K_f}, unramified at every prime ℓ ∤ N with ℓ ∉ 𝔭 and matching tr(ρ(Frob_ℓ)) = a_ℓ(f) and det(ρ(Frob_ℓ)) = χ_f(ℓ) ℓ^{k - 1} on arithmetic Frobenius elements above (ℓ).
+
+Uses TauCeti's `HeckeRing.GL2.Newform`, `TauCeti.CoefficientField`, `TauCeti.numberField_CoefficientField`, `TauCeti.coeff_mem_CoefficientField`, and `TauCeti.char_mem_CoefficientField` (`TauCeti.NumberTheory.ModularForms.Newforms.NumberField`), TauCeti's `TauCeti.NumberField.complexConjugations` (`TauCeti.NumberTheory.NumberField.ComplexConjugation.AlgebraicClosure`), and Mathlib's Krull topology on `AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ`, `IsDedekindDomain.HeightOneSpectrum.adicCompletion`, `Ideal.inertia`, and `IsArithFrobAt`. A single concise local predicate (`IsAbsIrreducible`) expresses absolute irreducibility of a 2-dimensional representation.
+"""
+informal_solution = """
+Let f = ∑ a_n q^n ∈ S_k^{new}(Γ₁(N), χ_f) be a normalised cuspidal newform of level N ≥ 1 and weight k ≥ 2, with number field of coefficients K_f = ℚ({a_n}) and a height-one prime 𝔭 of 𝓞_{K_f} lying over a rational prime p.
+
+1. Existence and local Frobenius data (Eichler 1954; Shimura 1958; Deligne 1971):
+   - In weight k = 2, the Eichler–Shimura construction attaches to f an abelian variety A_f / ℚ of dimension [K_f : ℚ] as a quotient of the Jacobian J₁(N) with an embedding K_f ↪ End⁰_ℚ(A_f). The p-adic Tate module V_p(A_f) = T_p(A_f) ⊗_{ℤ_p} ℚ_p is a free module of rank 2 over K_f ⊗_ℚ ℚ_p ≅ ∏_{𝔮 ∣ p} K_{f, 𝔮}, and its 𝔭-component V_𝔭(A_f) gives a continuous 2-dimensional representation ρ_{f, 𝔭} : Gal(ℚ̄/ℚ) → GL₂(K_{f, 𝔭}). For ℓ ∤ N p, A_f has good reduction at ℓ, so ρ_{f, 𝔭} is unramified at ℓ by Néron–Ogg–Shafarevich, and the Eichler–Shimura congruence relation T_ℓ = Frob_ℓ + ⟨ℓ⟩ V_ℓ on J₁(N)_{𝔽_ℓ} yields tr(ρ_{f, 𝔭}(Frob_ℓ)) = a_ℓ(f) and det(ρ_{f, 𝔭}(Frob_ℓ)) = χ_f(ℓ) ℓ on arithmetic Frobenius elements above (ℓ).
+   - For general weight k ≥ 2, Deligne constructs ρ_{f, 𝔭} inside the parabolic étale cohomology H¹_!(Y₁(N)_{ℚ̄}, Sym^{k-2} R¹π_* ℚ_p) (equivalently inside H^{k-1}_{ét} of the (k-2)-fold Kuga–Sato variety over X₁(N) after passing to a fine congruence level N' ≥ 3 with N ∣ N'), taking the f-isotypic component of the dual (homological) realization so that arithmetic Frobenius at ℓ ∤ N p has trace a_ℓ(f) and determinant χ_f(ℓ) ℓ^{k-1}. By smooth and proper base change at ℓ ∤ N p, the representation is unramified at ℓ, and the generalized Eichler–Shimura congruence relation determines the characteristic polynomial X² − a_ℓ(f) X + χ_f(ℓ) ℓ^{k-1} of Frobenius.
+
+2. Total oddness:
+   By Chebotarev density, det(ρ_{f, 𝔭}) equals χ_f ⋅ ε_p^{k-1}, where ε_p is the p-adic cyclotomic character and χ_f is viewed as a Galois character via class field theory (sending arithmetic Frobenius at ℓ ∤ N to χ_f(ℓ)). On any archimedean complex conjugation c ∈ Gal(ℚ̄/ℚ), ε_p(c) = −1 and χ_f(c) = χ_f(−1) = (−1)^k (since f ≠ 0 has weight k and nebentypus χ_f), giving det(ρ_{f, 𝔭}(c)) = (−1)^k (−1)^{k-1} = −1.
+
+3. Absolute irreducibility (Ribet 1977, Theorem 2.3):
+   Suppose for contradiction that ρ_{f, 𝔭} becomes reducible over an algebraic closure of K_{f, 𝔭}. Its semisimplification decomposes as a direct sum α ⊕ β of two continuous 1-dimensional characters unramified outside N p. By class field theory (and the fact that ρ_{f, 𝔭} is Hodge–Tate with integer weights, or via Ribet's algebraic Hecke character argument), α and β are locally algebraic characters of the form ψ₁ ε_p^{m₁} and ψ₂ ε_p^{m₂} with finite-order Dirichlet characters ψ₁, ψ₂ and integers m₁, m₂ ≥ 0 satisfying m₁ + m₂ = k − 1. Comparing |a_ℓ(f)| = |ψ₁(ℓ) ℓ^{m₁} + ψ₂(ℓ) ℓ^{m₂}| against the Ramanujan–Petersson bound |a_ℓ(f)| ≤ 2 ℓ^{(k-1)/2} (for all primes ℓ ∤ N p) forces m₁ = m₂ = (k − 1)/2, which is immediately impossible when k is even. When k is odd, det(ρ_{f, 𝔭}(c)) = −1 forces ψ₁(c) ψ₂(c) = −1, so ψ₁ ≠ ψ₂. Up to finitely many Euler factors, the Rankin–Selberg L-function L(s, f × f̄) then factors as ζ(s − (k − 1))² L(s − (k − 1), ψ₁ ψ₂⁻¹) L(s − (k − 1), ψ₁⁻¹ ψ₂), which has a pole of order 2 at s = k (since ψ₁ ψ₂⁻¹ is nontrivial and hence L(1, ψ₁ ψ₂⁻¹) ≠ 0), contradicting that L(s, f × f̄) has only a simple pole at s = k. Hence ρ_{f, 𝔭} is absolutely irreducible.
+"""
