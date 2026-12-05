@@ -1,0 +1,54 @@
+id = "schwartz_obtuse_triangle_periodic_billiards"
+title = "Periodic billiard orbits in obtuse triangles up to 100 degrees"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Dynamics.SchwartzObtuseTrianglePeriodicBilliards"
+holes = ["schwartz_obtuse_triangle_hundred_degrees_periodic_billiard"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "R. E. Schwartz, *Obtuse Triangular Billiards II: One Hundred Degrees Worth of Periodic Trajectories*, Experimental Mathematics **18** (2009), no. 2, 137–171, Theorem 1.2 (DOI: 10.1080/10586458.2009.10128891)."
+notes = """
+Formalizes Schwartz's 100-degree theorem: every obtuse Euclidean triangle `T` in `ℂ` whose largest
+interior angle is at most `100°` (`5 * π / 9` radians) admits a nonsingular periodic billiard orbit.
+
+Uses Mathlib's `Affine.Triangle ℝ ℂ` and Euclidean angles (`EuclideanGeometry.angle`), and reuses
+TauCeti's canonical polygonal billiard table infrastructure (`Affine.Triangle.toSimplePolygon`,
+`TauCeti.PolygonalTable.ofSimplePolygon`, `TauCeti.PolygonalTable.PointsInward`,
+`TauCeti.PolygonalTable.collisionState`, and `TauCeti.PolygonalTable.vertexSet`). Two lightweight
+local predicates are defined: `IsObtuseTriangle` (existence of an interior vertex angle strictly
+greater than `π / 2`) and `IsPeriodicBoundaryOrbit` (a boundary state `(x, v)` off the vertices
+pointing inward whose iterated billiard collision map returns to `(x, v)` after `n > 0`
+vertex-avoiding reflections), matching the conventions of
+`LeanEval.Dynamics.RightTrianglePeriodicBilliards`.
+"""
+informal_solution = """
+Up to similarity, obtuse Euclidean triangles are parametrized by the open triangle
+`{(x, y) : x > 0, y > 0, x + y < 90°}` of their two acute angles, and the condition that the
+largest angle `180° - (x + y)` is at most `100°` cuts out the closed-on-one-side trapezoid
+`Ω = {(x, y) : x > 0, y > 0, 80° ≤ x + y < 90°}`.
+
+A periodic billiard trajectory in a triangle `T` is encoded by its bounce word `W` over the three
+sides `{1, 2, 3}`, and unfolding `T` along `W` produces a planar strip of reflected copies of `T`.
+For an even-length word `W`, the associated unfolding holonomy is a translation, and `W` is realized
+by a periodic billiard path in `T` precisely when the unfolded strip contains an open parallel
+channel connecting the initial and terminal sides without hitting any vertices. The set `O(W)` of
+triangles `T` admitting a periodic orbit with word `W` is an open subset (an *orbit tile*) of
+parameter space bounded by explicit real-analytic curves determined by vertex-obstruction
+conditions.
+
+Schwartz proves the 100-degree theorem by covering `Ω` with orbit tiles of stable periodic words:
+1. Near the right-triangle boundary `x + y = 90°` and the degenerate corners `(0°, 90°)` and
+   `(30°, 60°)`, explicit infinite families of stable words (including the hexagrid / near-`(2,3,6)`
+   families established in Schwartz's *Obtuse Triangular Billiards I*, 2006, together with explicit
+   bounded-length families near `x = 0` and along the right-isosceles and `(30°, 60°, 90°)`
+   boundaries) are verified analytically to cover a neighborhood of the non-compact boundary of `Ω`.
+2. On the remaining compact interior region of `Ω`, a finite explicit list of stable words (found
+   via the McBilliards unfolding algorithm) is shown using rigorous interval-arithmetic / rational
+   polytope verification to have orbit tiles whose union covers the entire compact complement.
+
+Since every triangle in `Ω` belongs to at least one orbit tile `O(W)`, every obtuse triangle with
+largest angle at most `100°` admits a (stable) nonsingular periodic billiard orbit.
+"""
