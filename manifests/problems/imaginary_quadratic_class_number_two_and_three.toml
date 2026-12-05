@@ -1,0 +1,24 @@
+id = "imaginary_quadratic_class_number_two_and_three"
+title = "Classification of imaginary quadratic fields of class number two and three"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.ImaginaryQuadraticClassNumberTwoThree"
+holes = ["imaginary_quadratic_class_number_two_and_three"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "A. Baker, 'Imaginary quadratic fields with class number 2', Ann. of Math. (2) 94 (1971), 139–152, doi:10.2307/1970739; H. M. Stark, 'On complex quadratic fields with class-number two', Math. Comp. 29 (1975), 289–302, doi:10.2307/2005481; J. Oesterlé, 'Nombres de classes des corps quadratiques imaginaires', Séminaire Bourbaki 1983/84, Exp. 631, Astérisque 121–122 (1985), 309–323; S. Arno, M. L. Robinson, and F. S. Wheeler, 'Imaginary quadratic fields with small odd class number', Acta Arith. 83 (1998), 295–330, doi:10.4064/aa-83-4-295-330."
+notes = """
+Formalizes the complete classification of imaginary quadratic number fields of class number 2 (Baker 1971; Stark 1975) and class number 3 (Oesterlé 1985; Arno–Robinson–Wheeler 1998): an imaginary quadratic field K has class number 2 if and only if |d_K| lies in the 18-element set `classNumberTwoDiscriminants`, and has class number 3 if and only if |d_K| lies in the 16-element set `classNumberThreeDiscriminants`.
+
+Uses only canonical Mathlib definitions (`NumberField`, `NumberField.IsTotallyComplex`, `Module.finrank`, `NumberField.classNumber`, `NumberField.discr`) together with the two explicit finite sets of absolute fundamental discriminants `classNumberTwoDiscriminants` and `classNumberThreeDiscriminants`. For any totally complex quadratic number field K, `NumberField.discr K` is a negative fundamental discriminant `-Δ` with `Δ = (NumberField.discr K).natAbs`, and `NumberField.classNumber K` equals the number of primitive reduced binary quadratic forms of discriminant `-Δ` (available in TauCeti via `TauCeti.BinaryQuadraticForm.classNumber_eq_card_primitiveReducedForms_of_discr_eq`).
+"""
+informal_solution = """
+The sufficiency directions (showing that each of the 18 discriminants has class number 2 and each of the 16 discriminants has class number 3) follow directly by enumerating the primitive reduced positive definite binary quadratic forms of discriminant -Δ, since the ideal class group of K = ℚ(√(-Δ)) is in bijection with the proper equivalence classes of primitive positive definite binary quadratic forms of discriminant -Δ.
+
+For necessity in the class number 2 case (Baker 1971; Stark 1975), genus theory implies that the fundamental discriminant d_K = -Δ of an imaginary quadratic field with h(d_K) = 2 has exactly two distinct prime factors, so d_K = d_1 d_2 with d_1 > 0 and d_2 < 0 coprime fundamental discriminants. By Kronecker's limit formula and the factorization L(s, χ_{d_1}) L(s, χ_{d_2}) = L_K(s, ψ) for the unique non-trivial genus character ψ, one obtains a linear form in logarithms of algebraic numbers (involving fundamental units of real quadratic fields and special values of modular functions) that is exponentially small in √|d_K|. Applying Baker's effective lower bounds for linear forms in logarithms (Baker 1971) together with Stark's refinement for linear forms in two/three logarithms (Stark 1975; see also Montgomery–Weinberger 1974) reduces |d_K| to an explicit finite bound (around 10^{103} originally, improved to 10^{12} and then covered by direct computation / Lehmer's sieve), yielding the exact 18 discriminants with |d_K| ≤ 427.
+
+For necessity in the class number 3 case (Oesterlé 1985; Arno–Robinson–Wheeler 1998), genus theory forces d_K = -p for a prime p ≡ 3 (mod 4). Goldfeld (1976) proved that the existence of a modular elliptic curve E/ℚ whose L-function vanishes to order at least 3 at s = 1 yields an effective lower bound h(d_K) ≫ log |d_K| · ∏_{q | d_K, q ≠ |d_K|} (1 - ⌊2√q⌋ / (q + 1)), and Gross–Zagier (1986) established that the rank-3 elliptic curve of conductor 5077 satisfies ord_{s=1} L(E, s) = 3. Oesterlé (1985) made the Goldfeld–Gross–Zagier bound fully explicit, showing h(d_K) ≥ (1/55) log |d_K| · ∏_{q | d_K, q ≠ |d_K|} (1 - ⌊2√q⌋ / (q + 1)) (with the empty product equal to 1 when d_K = -p is prime), which implies h(-p) = 3 forces log p ≤ 165, i.e., p ≤ e^{165} ≈ 4.56 × 10^{71} < 10^{72}. Combining this effective upper bound with modular/elliptic-unit divisibility criteria and explicit sieving (and the Montgomery–Weinberger / Arno–Robinson–Wheeler computations using Siegel-zero repulsion for small ranges) eliminates all primes p > 907, leaving precisely the 16 primes listed in `classNumberThreeDiscriminants`.
+"""
