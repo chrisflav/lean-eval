@@ -1,0 +1,57 @@
+id = "anscombe_fehm_existential_ake"
+title = "Existential Ax-Kochen-Ershov Transfer for Equicharacteristic Henselian Valued Fields"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.ModelTheory.EquicharHenselianExistential"
+holes = ["realize_existential_of_henselian_equalChar"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "S. Anscombe and A. Fehm, The existential theory of equicharacteristic henselian valued fields, Algebra & Number Theory 10 (2016), no. 3, 665-683, DOI: 10.2140/ant.2016.10.665 (Theorem 1.1 and Corollary 1.2)"
+notes = """
+Formalizes the existential Ax-Kochen-Ershov transfer principle for nontrivial equicharacteristic
+Henselian valued fields of arbitrary characteristic (Anscombe-Fehm 2016).
+
+Uses Mathlib's `ValuationSubring`, `HenselianLocalRing`, `IsLocalRing.ResidueField`, `ringChar`,
+`FirstOrder.Language.ring`, `FirstOrder.Ring.compatibleRingOfRing`, and
+`FirstOrder.Language.BoundedFormula.IsExistential`. Three lightweight local definitions
+(`valRelLang`, `valuedRing`, and `valStructure`) expand `FirstOrder.Language.ring` by a single
+unary relation symbol interpreted as membership in the valuation subring.
+"""
+informal_solution = """
+Let (K, A) and (L, B) be nontrivial equicharacteristic Henselian valued fields with
+Th_exists(k_A) subseteq Th_exists(k_B), where k_A and k_B denote their residue fields.
+
+Step 1 (Reduction to equal existential residue theories): By compactness, Th_exists(k_A) subseteq
+Th_exists(k_B) yields an elementary extension k_B* of k_B into which k_A embeds as a subfield.
+The field embedding k_A -> k_B* induces a valued-field embedding of formal Laurent series fields
+(k_A((t)), k_A[[t]]) -> (k_B*((t)), k_B*[[t]]), hence
+Th_exists(k_A((t)), k_A[[t]]) subseteq Th_exists(k_B*((t)), k_B*[[t]]). It therefore suffices to
+show that for every nontrivial equicharacteristic Henselian valued field (K, A) with residue field
+k, Th_exists(K, A) = Th_exists(k((t)), k[[t]]), and more generally that Th_exists(K, A) depends
+only on Th_exists(k) (equivalently, when Th_exists(k_A) = Th_exists(k_B), we have
+Th_exists(K, A) = Th_exists(L, B)).
+
+Step 2 (Lifting the residue field and embedding k((t))): Passing to a sufficiently saturated
+elementary extension (L*, B*) of (L, B), every finitely generated subfield of the residue field is
+separably generated over the prime field (by Mac Lane's theorem) and hence lifts into B* by
+Hensel's lemma; by saturation, the entire residue field k_B* lifts to a subfield of B*. Choosing
+a nonzero element t in the maximal ideal of B* (using nontriviality B != top) and working in a
+saturated elementary extension embeds the discrete valued field (k_B((t)), k_B[[t]]) (via its
+Henselization and complete discrete structure / coarsening) so that
+Th_exists(k_B((t)), k_B[[t]]) subseteq Th_exists(L, B).
+
+Step 3 (Embedding into a tame extension and descent via Kuhlmann's theory): For the reverse
+direction Th_exists(K, A) subseteq Th_exists(k_A((t)), k_A[[t]]) (which is subtle in positive
+characteristic when (K, A) may have defect and k_A may be imperfect), Anscombe and Fehm pass from
+(K, A) to a saturated elementary extension and exploit Kuhlmann's structure and embedding theory
+for tame valued fields together with Hahn generalized power series fields F((Gamma)) and
+coarsening decompositions. Specifically, in characteristic p > 0, they embed into a tame extension
+with perfect residue field and p-divisible value group, analyze relative existential closedness
+inside Hahn series fields over perfect hulls, and descend existential sentences back to the
+original residue field to show that every existential L_val-sentence holding in (K, A) already
+holds in (k_A((t)), k_A[[t]]). Combining the inclusions gives Th_exists(K, A) subseteq
+Th_exists(L, B).
+"""
