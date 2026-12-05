@@ -1,0 +1,59 @@
+id = "rickard_keller_derived_invariance_hochschild_cohomology"
+title = "Rickard–Keller Derived Invariance of Hochschild Cohomology"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.RingTheory.RickardKellerHochschildInvariance"
+holes = ["rickard_derivedInvariant_hochschildBimoduleCohomology"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "J. Rickard, Derived equivalences as derived functors, J. London Math. Soc. (2) 43 (1991), 37–48, Proposition 2.5 and Theorem 3.3, DOI 10.1112/jlms/s2-43.1.37; B. Keller, Deriving DG categories, Ann. Sci. École Norm. Sup. (4) 27 (1994), 63–102, §4, DOI 10.24033/asens.1689; A. Zimmermann, Representation Theory: A Homological Algebra Point of View, Springer (2014), Theorem 6.3.20, DOI 10.1007/978-3-319-07968-4"
+notes = """
+Formalizes the Rickard–Keller theorem on derived Morita invariance of algebraic Hochschild
+cohomology `HHⁿ(A, A)` for associative `R`-algebras `A` and `B` that are projective as modules
+over a commutative ring `R`.
+
+Reuses canonical TauCeti definitions:
+- `TauCeti.hochschildBimoduleCohomology` (`TauCeti.RingTheory.HochschildCohomology.Bimodule`)
+  for algebraic Hochschild cohomology `HHⁿ(A, A)` computed from the standard multilinear
+  bimodule cochain complex;
+- `TauCeti.finiteProjectiveModules` (`TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic`) for
+  the full subcategory `proj-A` of finitely generated projective left `A`-modules;
+- `TauCeti.HomotopyCategory.Bounded` (`TauCeti.Algebra.Homology.HomotopyCategory.Bounded.Basic`)
+  for the bounded homotopy category `K^b(proj-A)`.
+
+Defines locally only the thin wrapper `DerivedMoritaEquivalence` and predicate
+`IsDerivedMoritaEquivalent` packaging an `R`-linear triangulated equivalence
+`K^b(proj-A) ≌ K^b(proj-B)` (using Mathlib's scoped `ModuleCat.Algebra` `R`-linear structure).
+"""
+informal_solution = """
+Let `R` be a commutative ring and let `A`, `B` be `R`-projective associative `R`-algebras
+admitting an `R`-linear triangulated equivalence `F : K^b(proj-A) ≌ K^b(proj-B)`.
+
+1. **Two-sided tilting complex (Rickard 1991, Theorem 3.3; Keller 1994, §4)**:
+   The image `T := F⁻¹(B[0])` is a tilting complex in `K^b(proj-A)` with
+   `End_{K^b(proj-A)}(T) ≅ Bᵒᵖ` as `R`-algebras. Because `A` and `B` are `R`-projective, the
+   differential graded endomorphism algebra `C = End_A^•(T)` is a bounded complex of
+   `R`-projective modules whose cohomology vanishes outside degree `0`, where `H⁰(C) ≅ Bᵒᵖ`.
+   Its canonical truncation `τ_{≤ 0} C` consists of `R`-projective modules and admits
+   quasi-isomorphisms `C ← τ_{≤ 0} C → Bᵒᵖ`, allowing `T` to be lifted to a two-sided tilting
+   bimodule complex `X ∈ D^b(A ⊗_R Bᵒᵖ)` with quasi-inverse `X^∨ = RHom_A(X, A) ∈ D^b(B ⊗_R Aᵒᵖ)`
+   satisfying `X ⊗_B^L X^∨ ≃ A` in `D(A ⊗_R Aᵒᵖ)` and `X^∨ ⊗_A^L X ≃ B` in `D(B ⊗_R Bᵒᵖ)`.
+
+2. **Bar resolution and derived `Ext` identification**:
+   Since `A` is `R`-projective, every tensor power `A^{⊗_R n}` is `R`-projective, so the
+   standard bar complex `B_•(A)` with `B_n(A) = A ⊗_R A^{⊗_R n} ⊗_R A` is a projective
+   resolution of the diagonal bimodule `A` over the enveloping algebra `Aᵉ = A ⊗_R Aᵒᵖ`.
+   Applying `Hom_{Aᵉ}(-, A)` recovers the algebraic Hochschild cochain complex of `R`-multilinear
+   maps `Aⁿ → A`, giving canonical `R`-linear isomorphisms
+   `HHⁿ(A, A) ≃ Ext^n_{Aᵉ}(A, A) ≃ Hom_{D(Aᵉ)}(A, A[n])`, and similarly for `B`.
+
+3. **Derived equivalence of enveloping algebras (Rickard 1991, Proposition 2.5)**:
+   Two-sided derived tensoring `X^∨ ⊗_A^L (-) ⊗_A^L X` defines an `R`-linear triangulated
+   equivalence `D(Aᵉ) ≃ D(Bᵉ)` (using `R`-projectivity of `A` and `B` to preserve flatness of
+   bimodule resolutions) sending the diagonal bimodule `A` to `X^∨ ⊗_A^L A ⊗_A^L X ≃ B`.
+   Hence `Hom_{D(Aᵉ)}(A, A[n]) ≃ₗ[R] Hom_{D(Bᵉ)}(B, B[n])`, yielding
+   `HHⁿ(A, A) ≃ₗ[R] HHⁿ(B, B)` in every degree `n`.
+"""
