@@ -1,0 +1,64 @@
+id = "nash_williams_multigraph_immersion_wqo"
+title = "Nash-Williams multigraph immersion well-quasi-ordering theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.NashWilliamsMultigraphImmersion"
+holes = ["wellQuasiOrdered_finMultigraphImmersionRel"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Neil Robertson and Paul Seymour, \"Graph Minors. XXIII. Nash-Williams' immersion conjecture\", Journal of Combinatorial Theory, Series B 100 (2010), no. 2, 181-205, DOI: 10.1016/j.jctb.2009.07.003 (conjectured by C. St. J. A. Nash-Williams, 1965)."
+notes = """
+Formalizes Robertson and Seymour's theorem resolving Nash-Williams' multigraph immersion conjecture:
+finite loopless multigraphs are well-quasi-ordered under the (weak) immersion relation.
+
+Reuses Mathlib's `Graph`, `Graph.Loopless`, and `WellQuasiOrdered`, together with TauCeti's
+edge-labelled multigraph walks `Graph.Walk` (`TauCeti.Combinatorics.Graph.Connectivity.Walk.Basic`).
+Local definitions consist only of the canonical finite loopless multigraph carrier
+`FinLooplessGraph` (bundling `Graph (Fin numVerts) (Fin numEdges)` with full vertex/edge sets and
+looplessness, capturing all finite loopless multigraphs up to isomorphism), the immersion
+predicates `IsImmersion` and `HasImmersion` (an injective vertex map together with an unoriented
+family of pairwise edge-disjoint trails realizing every edge of the pattern graph; equivalent to
+pairwise edge-disjoint simple paths via `Graph.Walk.bypass`), and the induced preorder
+`finMultigraphImmersionRel`.
+"""
+informal_solution = """
+Robertson and Seymour (Graph Minors. XXIII, J. Combin. Theory Ser. B 100, 2010, pp. 181-205) prove
+Nash-Williams' weak immersion conjecture not by working directly with graph immersions, but by
+establishing a broader well-quasi-ordering theorem for finite hypergraphs under a structural
+relation called a collapse (simulation) and then applying it to transpose hypergraphs.
+
+1. Hypergraph collapse (simulation) and WQO (Theorems 1.2 and 1.4 of GM XXIII):
+View a finite hypergraph H as a vertex set V(H), a hyperedge set E(H), and an incidence relation
+between V(H) and E(H) (equivalently, its bipartite incidence graph). Roughly, a collapse of a
+hypergraph G' to a hypergraph H' maps E(H') injectively into E(G') and assigns to each vertex
+u in V(H') a connected subhypergraph C_u of G' (pairwise disjoint on V(G') across distinct
+u in V(H')) such that whenever u is incident to f in H', the subhypergraph C_u meets the image
+hyperedge of f in G'. Restricted to loopless multigraphs viewed as 2-uniform hypergraphs, a
+collapse recovers the ordinary graph minor relation (so Theorem 1.2 encompasses Wagner's graph
+minor theorem). Robertson and Seymour prove that finite hypergraphs (and more generally hypergraphs
+with vertices/hyperedges labelled from a WQO) are well-quasi-ordered under collapse. The proof
+translates hypergraphs to bipartite incidence graphs and builds on the Graph Minors WQO machinery
+(including bounded tree-width / labelled tree decompositions, surface-embedding and vortex
+structure theorems, and tangle-based decompositions from earlier papers in the Graph Minors
+series, notably GM IV, XVI, XX, and XXI) via a minimal bad sequence induction.
+
+2. Reduction of weak immersion to collapse via the transpose hypergraph (Theorem 1.3):
+Given a finite loopless multigraph G, form its transpose hypergraph G^T by swapping vertices and
+edges (V(G^T) = E(G), E(G^T) = V(G)) while preserving the incidence relation. Given any infinite
+sequence G_0, G_1, ... of finite loopless multigraphs, apply the hypergraph collapse WQO theorem
+to the sequence of transpose hypergraphs G_0^T, G_1^T, ... to obtain indices m < n such that G_n^T
+collapses to G_m^T. Unpacking this collapse on the original multigraphs:
+- the injective map E(G_m^T) -> E(G_n^T) is an injective vertex map f : V(G_m) -> V(G_n);
+- for each edge e in E(G_m) = V(G_m^T) with endpoints x, y in V(G_m), the connected subhypergraph
+  C_e of G_n^T corresponds to a connected set of edges in G_n incident to both f(x) and f(y),
+  which therefore contains a path (hence trail) P_e in G_n between f(x) and f(y);
+- because the vertex sets V(C_e) subset V(G_n^T) = E(G_n) are pairwise disjoint for distinct edges
+  e in E(G_m), the trails P_e are pairwise edge-disjoint in G_n (while being allowed to share
+  internal vertices of G_n, including images of other branch vertices).
+
+Hence G_n contains a weak immersion of G_m, proving that finite loopless multigraphs are
+well-quasi-ordered under the immersion relation.
+"""
