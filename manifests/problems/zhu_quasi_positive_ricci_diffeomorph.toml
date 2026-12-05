@@ -1,0 +1,55 @@
+id = "zhu_quasi_positive_ricci_diffeomorph"
+title = "Zhu's diffeomorphism theorem for open 3-manifolds with quasi-positive Ricci curvature"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Geometry.ZhuQuasiPositiveRicci"
+holes = ["zhu_diffeomorph_euclideanSpace_three"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "S.-H. Zhu, On open three manifolds of quasi-positive Ricci curvature, Proc. Amer. Math. Soc. 120(2) (1994), 569–572, DOI: 10.1090/S0002-9939-1994-1166362-2; R. Schoen and S.-T. Yau, Complete three dimensional manifolds with positive Ricci curvature and scalar curvature, Ann. of Math. Stud. 102, Princeton Univ. Press (1982), 209–228, ISBN: 978-0-691-08296-7; G. Liu, 3-manifolds with nonnegative Ricci curvature, Invent. Math. 193(2) (2013), 367–375, DOI: 10.1007/s00222-012-0428-x."
+notes = """
+Every complete, connected, noncompact, smooth (C^∞) boundaryless Riemannian 3-manifold (M, g) with
+nonnegative Ricci curvature everywhere (Ric(v, v) ≥ 0 for all x ∈ M and v ∈ T_x M) and strictly
+positive Ricci curvature at at least one point p ∈ M (Ric_p(v, v) > 0 for all 0 ≠ v ∈ T_p M) is
+smoothly diffeomorphic to ℝ³.
+
+No custom helper definitions are introduced: the statement directly reuses Mathlib's smooth manifold
+and Riemannian geometry API (ModelWithCorners.Boundaryless, IsManifold, RiemannianBundle,
+IsContMDiffRiemannianBundle, IsRiemannianManifold, CompleteSpace, Diffeomorph,
+CovariantDerivative.leviCivitaConnection) together with TauCeti's CovariantDerivative.ricciTensor
+(which uses the positive-on-spheres sign convention, so round spheres have Ric > 0) and the
+smoothness instance for the Levi-Civita connection. Note that connectedness, metrizability, and
+finite dimensionality automatically imply local compactness and second countability, and
+IsContMDiffRiemannianBundle I ∞ implies continuity of the Riemannian metric.
+"""
+informal_solution = """
+1. By the Cheeger–Gromoll splitting theorem, no complete Riemannian manifold (nor any Riemannian
+   cover of it) with nonnegative Ricci curvature everywhere and strictly positive Ricci curvature
+   at some point p can contain a geodesic line, since an isometric splitting N × ℝ forces
+   Ric(∂_t, ∂_t) = 0 identically at every point, contradicting strict positivity at any lift of p.
+   In particular, M has a single end, and its universal cover M̃ cannot split isometrically as
+   N² × ℝ.
+2. In the framework of Schoen–Yau (1982), Zhu (1994), and Liu (2013), one studies the topology of
+   complete noncompact 3-manifolds with Ric ≥ 0 via minimal surface theory (building on
+   Fischer-Colbrie–Schoen 1980 and Meeks–Simon–Yau 1982). Any complete two-sided stable minimal
+   surface Σ in a complete 3-manifold with Ric ≥ 0 must be totally geodesic, flat (K_Σ ≡ 0), and
+   satisfy Ric(ν, ν) ≡ 0 along Σ.
+3. Liu (2013) proved the sharp dichotomy that for any complete connected noncompact 3-manifold
+   (M, g) with Ric ≥ 0, either M is diffeomorphic to ℝ³ or its universal cover M̃ splits
+   isometrically as N² × ℝ (where N² is a complete surface with nonnegative Gaussian curvature).
+   Roughly, if M fails to be exhausted by simply connected compact regions bounded by 2-spheres
+   (for instance, if M has nontrivial π₁, nontrivial π₂, or fails to be simply connected at
+   infinity), area-minimization / Plateau constructions along an exhaustion of M (or M̃) produce a
+   complete stable minimal surface Σ, and infinitesimal rigidity / normal foliation via the
+   maximum principle propagates the splitting globally on M̃ to yield M̃ ≅ N² × ℝ.
+4. Because strict positivity of Ricci curvature at p rules out any isometric splitting of M̃, M
+   must be orientable, irreducible, simply connected, and exhausted by nested compact simply
+   connected 3-submanifolds with S² boundary.
+5. By Perelman's resolution of the three-dimensional Poincaré conjecture (Morgan–Tian 2007;
+   Kleiner–Lott 2008) together with uniqueness of smooth structures in dimension 3, each compact
+   simply connected 3-submanifold with S² boundary is smoothly diffeomorphic to the closed 3-ball
+   B³, and an increasing union of nested smooth 3-balls is smoothly diffeomorphic to ℝ³.
+"""
