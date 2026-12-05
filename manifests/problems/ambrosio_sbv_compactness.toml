@@ -1,0 +1,62 @@
+id = "ambrosio_sbv_compactness"
+title = "Ambrosio's SBV Compactness and Lower Semicontinuity Theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.AmbrosioSBVCompactness"
+holes = ["ambrosio_sbv_compactness"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "L. Ambrosio, A compactness theorem for a new class of functions of bounded variation, Boll. Un. Mat. Ital. B (7) 3 (1989), no. 4, 857-881, Theorem 2.1; L. Ambrosio, Existence theory for a new class of variational problems, Arch. Ration. Mech. Anal. 111 (1990), no. 4, 291-322, §§2-3, DOI: 10.1007/BF00376024; L. Ambrosio, N. Fusco, and D. Pallara, Functions of Bounded Variation and Free Discontinuity Problems, Oxford University Press, 2000, Ch. 4, Theorems 4.7 and 4.8, ISBN: 978-0-19-850245-6, DOI: 10.1093/oso/9780198502456.001.0001."
+notes = """
+States Ambrosio's compactness and lower semicontinuity theorem in SBV(Ω) on a bounded open domain
+Ω in a finite-dimensional real inner product space E of dimension at least 1, for a convex,
+nondecreasing, superlinear bulk integrand θ : [0, ∞) → [0, ∞) with θ(0) = 0 and the
+(d - 1)-dimensional Euclidean Hausdorff measure of the approximate discontinuity set.
+
+Reuses canonical Mathlib and TauCeti definitions:
+- `MeasureTheory.Measure.euclideanHausdorffMeasure` (`μHE[d]`) from Mathlib;
+- `TauCeti.MemBV`, `TauCeti.variationMeasure`, and `TauCeti.acDerivativeDensity` from
+  `TauCeti.Analysis.BoundedVariation`;
+- `TauCeti.CountablyRectifiable` from `TauCeti.Geometry.MeasureTheory.Rectifiable.Basic`;
+- `TauCeti.essentialExterior` from `TauCeti.MeasureTheory.Covering.EssentialBoundary.Basic`.
+
+Local helper definitions (`MemSBV`, `HasApproxLimitAt`, `bvApproxDiscontinuitySet`) capture the
+Ambrosio-Fusco-Pallara definitions of SBV(Ω) (vanishing Cantor part, i.e. singular variation
+concentrated on a countably (d - 1)-rectifiable set) and the approximate discontinuity set S_u
+(which for L^∞(Ω) functions agrees pointwise with the L¹ Lebesgue-point approximate discontinuity
+set).
+"""
+informal_solution = """
+1. Uniform BV bound and L¹ compactness: Since θ is convex, nondecreasing, θ(0) = 0, and
+   θ(t)/t → +∞ as t → +∞, there exists T > 0 with t ≤ T + θ(t) for all t ≥ 0. Integrating over the
+   bounded open set Ω gives a uniform L¹ bound on the approximate gradients ∇u_k. Because each
+   u_k ∈ SBV(Ω) satisfies |u_k| ≤ M a.e., the Federer-Vol'pert structure theorem gives
+   |D^s u_k|(Ω) = ∫_{S_{u_k}} |u_k^+ - u_k^-| dℋ^{d-1} ≤ 2M ℋ^{d-1}(S_{u_k}) ≤ 2MC. Hence
+   (u_k) is uniformly bounded in BV(Ω). By Rellich-Kondrachov/BV compactness on compact subsets
+   and the uniform L^∞ bound on the finite-volume domain Ω (via dominated convergence along an
+   a.e.-convergent subsequence), there exists a subsequence (u_{φ(j)}) converging strongly in
+   L¹(Ω) and pointwise a.e. to some u₀ ∈ BV(Ω) with |u₀| ≤ M a.e.
+
+2. One-dimensional case (d = 1): Each u_{φ(j)} has at most ⌊C⌋ jump points in Ω, and its
+   derivatives are equi-integrable on the complementary intervals by the Dunford-Pettis theorem
+   (from superlinearity of θ). Passing to a further subsequence, the finite jump sets converge
+   (jumps may merge or exit to ∂Ω, yielding lower semicontinuity of #S_{u_k}), and on each
+   complementary open interval the functions converge weakly in W^{1,1}, so the limit lies in
+   SBV(Ω) with weak L¹ convergence of derivatives and lower semicontinuity of ∫ θ(|u'|) dx by
+   convexity of θ.
+
+3. Higher-dimensional case (d ≥ 2) by slicing: For every unit vector ξ ∈ S^{d-1}, one slices u_k
+   along lines parallel to ξ. By the BV/SBV slicing theorems (Ambrosio-Fusco-Pallara §§3.11, 4.1),
+   almost every 1D slice belongs to SBV, and the directional bulk energy and jump count integrate
+   over ξ^⊥ to control the directional gradient and the integral-geometric projection of S_{u_k}.
+   Applying Fatou's lemma and the 1D closure/l.s.c. theorem to a countable dense set of directions
+   ξ shows that D^c u₀ = 0 (so u₀ ∈ SBV(Ω)), ∇u_{φ(j)} ⇀ ∇u₀ weakly in L¹(Ω; E), and for every
+   unit direction ξ, ∫_{S_{u₀}} |⟪ν_{u₀}, ξ⟫| dℋ^{d-1} ≤ liminf_j ∫_{S_{u_{φ(j)}}} |⟪ν, ξ⟫| dℋ^{d-1}.
+   Taking the supremum over finite partitions of Ω and unit directions (localization lemma for
+   measures) yields ℋ^{d-1}(S_{u₀}) ≤ liminf_j ℋ^{d-1}(S_{u_{φ(j)}}), while weak L¹ convergence
+   of approximate gradients together with convexity, monotonicity, and continuity of θ on [0, ∞)
+   (so v ↦ θ(‖v‖) is convex and continuous) gives lower semicontinuity of ∫_Ω θ(‖∇u‖) dx.
+"""
