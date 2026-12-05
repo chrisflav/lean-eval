@@ -1,0 +1,58 @@
+id = "giga_matsui_sasayama_similarity_blow_up_rate"
+title = "Giga–Matsui–Sasayama uniform Type-I similarity blow-up rate bound"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.GigaMatsuiSasayamaSimilarityBlowUpRate"
+holes = ["gigaMatsuiSasayama_similarity_blowUp_rate"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Y. Giga, S. Matsui, and S. Sasayama, Blow up rate for semilinear heat equations with subcritical nonlinearity, Indiana Univ. Math. J. 53 (2004), no. 2, 483–514, Theorem 1.1 & Section 5 (DOI: 10.1512/iumj.2004.53.2401); Y. Giga and R. V. Kohn, Characterizing blowup using similarity variables, Indiana Univ. Math. J. 36 (1987), no. 1, 1–40, Theorem 1 & Section 5 (DOI: 10.1512/iumj.1987.36.36001); Y. Giga and R. V. Kohn, Asymptotically self-similar blow-up of semilinear heat equations, Comm. Pure Appl. Math. 38 (1985), no. 3, 297–319 (DOI: 10.1002/cpa.3160380304); V. T. Nguyen, On the blow-up results for a class of strongly perturbed semilinear heat equations, Discrete Contin. Dyn. Syst. 35 (2015), no. 8, 3585–3626, Section 2 (DOI: 10.3934/dcds.2015.35.3585)"
+notes = """
+Standalone formalization of the Giga–Matsui–Sasayama (2004), Giga–Kohn (1987), and Nguyen (2015)
+uniform Type-I similarity-variable blow-up rate bound for classical solutions of the
+Sobolev-subcritical perturbed semilinear heat equation `∂_t u = Δ u + |u|^(p - 1) u + g(u)` on
+`ℝ^n × [0, T)`.
+
+Reuses `TauCeti.heatKernel 1` for the normalized Ornstein–Uhlenbeck Gaussian weight
+`ρ(y) = (4π)^(-n/2) exp(-‖y‖² / 4)` and Mathlib's `Laplacian.laplacian` (`Δ`), `gradient` (`∇`),
+`deriv`, `fderiv`, `ContDiff`, `EuclideanSpace`, and `intervalIntegral`. Defines four concise,
+sorry-free local helpers: `IsSobolevSubcritical`, `IsSubpowerPerturbation`,
+`IsClassicalPerturbedHeatSolution`, and `similarityProfile`. The variable-terminal-time hypotheses
+across `T' ∈ [T₀, T]` capture the exact Gaussian time-dissipation and `L^{p+1}_ρ`–`H^1_ρ` bounds
+needed in the full Sobolev-subcritical range `1 < p`, `(n - 2) p < n + 2` without sign assumptions
+on `u`.
+"""
+informal_solution = """
+Suppose for contradiction that `|w_{b, T}(y, s)|` is unbounded on `ℝ^n × [s₀ + 1, ∞)` across
+`b ∈ ℝ^n`. Because `w_{b, T}(y, s) = w_{b + e^{-s/2} y, T}(0, s) = (T - t)^{1/(p - 1)} u(b + √(T - t) y, t)`
+with `t = T - e^{-s}`, and `u` is bounded on `ℝ^n × [0, t₁]` for every `t₁ < T`, this means
+`limsup_{t → T^-} (T - t)^{1/(p - 1)} M(t) = +∞`, where `M(t) = sup_{0 ≤ τ ≤ t, x ∈ ℝ^n} |u(x, τ)|`.
+
+Choose sequences `t_k → T^-` and `x_k ∈ ℝ^n` with `M_k = |u(x_k, t_k)| ≥ (1/2) M(t_k)`,
+`λ_k = M_k^{-(p - 1)/2} → 0`, and `(T - t_k) / λ_k^2 → +∞`. By comparison of the bounded classical
+solution `u` against the ODE `y' = (1 + ε) y^p + C_ε` (using `g ∈ C^1` and the subpower bound
+`|g(z)| ≤ ε |z|^p + C_ε`), there exists a universal `c₀ > 0` such that `|u(x, t)| ≤ 4 M_k` on
+`ℝ^n × [0, t_k + c₀ λ_k^2]` for all large `k`. The rescaled functions
+`v_k(ξ, τ) = λ_k^{2/(p - 1)} u(x_k + λ_k ξ, t_k + λ_k^2 τ)` satisfy `|v_k| ≤ 4`, `|v_k(0, 0)| = 1`,
+and `∂_τ v_k = Δ v_k + |v_k|^{p - 1} v_k + λ_k^{2p/(p - 1)} g(λ_k^{-2/(p - 1)} v_k)` on
+`ℝ^n × [-t_k / λ_k^2, c₀]`, where the perturbation vanishes uniformly as `k → ∞` by the subpower
+condition. By interior parabolic `W^{2,1}_q` and Schauder estimates, a subsequence converges locally
+uniformly to a bounded classical ancient solution `v` of `∂_τ v = Δ v + |v|^{p - 1} v` on
+`ℝ^n × (-∞, c₀ / 2]` with `|v(0, 0)| = 1`.
+
+Applying the uniform dissipation bound at `T' = T` and `b = x_k` with scaling ratio
+`μ_k = λ_k / √(T - t_k) → 0` yields
+`∫_{-A}^0 ∫_{|ξ| ≤ L} |∂_τ v_k|^2 dξ dτ ≲ B · μ_k^{((n + 2) - (n - 2) p) / (p - 1)} → 0`
+since `(n - 2) p < n + 2`, forcing `∂_τ v ≡ 0`; hence `v(ξ, τ) = φ(ξ)` is stationary. Next, for
+any fixed `R > 0`, set the intermediate terminal time `T_k = t_k + R λ_k^2 ∈ [T₀, T]` (for large
+`k`). Integrating the uniform `L^{p + 1}_ρ` domination bound at `(x_k, T_k)` over the logarithmic
+time interval `s ∈ [-log(2 R λ_k^2), -log(R λ_k^2)]` (corresponding to `τ ∈ [-R, 0]`) and applying
+the uniform dissipation bound gives `∫_{s₁}^{s₂} ∫ |w_{x_k, T_k}|^{p + 1} ρ dy ds ≤ B log 2 + B^2`.
+Changing variables back to `(ξ, τ)` and letting `k → ∞` via Fatou's lemma yields
+`R^γ ∫_0^1 (1 + θ)^{γ - 1} ∫_{ℝ^n} (4π)^{-n/2} exp(-|ξ|^2 / (4 R (1 + θ))) |φ(ξ)|^{p + 1} dξ dθ ≤ B log 2 + B^2`,
+where `γ = ((n + 2) - (n - 2) p) / (2 (p - 1)) > 0`. Dividing by `R^γ` and letting `R → +∞` forces
+`∫_{ℝ^n} |φ|^{p + 1} = 0`, hence `φ ≡ 0`, contradicting `|φ(0)| = 1`.
+"""
