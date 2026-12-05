@@ -1,0 +1,79 @@
+id = "bauer_furuta_stolz_bound"
+title = "Pin(2)-equivariant 10/8 + 4 bound for smooth simply connected spin 4-manifolds"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Topology.BauerFurutaStolzBound"
+holes = ["bauer_furuta_stolz_bound"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "M. Furuta, 'Monopole equation and the 11/8-conjecture', Math. Res. Lett. 8 (2001), no. 3, 279–291, Theorem 1, DOI: 10.4310/mrl.2001.v8.n3.a5; M. Furuta, Y. Kametani, and H. Matsue, 'Spin 4-manifolds with signature = -32', Math. Res. Lett. 8 (2001), no. 3, 293–301, DOI: 10.4310/mrl.2001.v8.n3.a6; S. Bauer and M. Furuta, 'A stable cohomotopy refinement of Seiberg–Witten invariants: I', Invent. Math. 155 (2004), no. 1, 1–19, DOI: 10.1007/s00222-003-0288-5; S. Stolz, 'The level of real projective spaces', Comment. Math. Helv. 64 (1989), 661–674, DOI: 10.1007/bf02564700; M. J. Hopkins, J. Lin, X. D. Shi, and Z. Xu, 'Intersection forms of spin 4-manifolds and the Pin(2)-equivariant Mahowald invariant', Comm. Amer. Math. Soc. 2 (2022), 22–132, DOI: 10.1090/cams/4."
+notes = """
+Formalizes the Pin(2)-equivariant `10/8 + 4` refinement of Furuta's `10/8`-inequality for closed,
+simply connected, oriented smooth `4`-manifolds with even intersection form and nonzero signature
+`|σ(M, o)| = 16k` (`k ≥ 1`).
+
+The statement reuses canonical Mathlib and TauCeti infrastructure:
+- Smooth closed simply connected `4`-manifolds via Mathlib's `TopologicalSpace`, `T2Space`,
+  `CompactSpace`, `SimplyConnectedSpace`, `ChartedSpace (EuclideanSpace ℝ (Fin 4)) M`, and
+  `IsManifold (𝓡 4) ∞ M` (with `M : Type`, matching TauCeti's `TopCat.{0}` cohomology and
+  fundamental class API).
+- Homological orientation, fundamental class evaluation, and integral singular cohomology with cup
+  product via TauCeti's `TauCeti.HomologicalOrientation`, `evalFundamentalClass`,
+  `TopCat.integralCohomology`, and `TopCat.integralCup`.
+- Sylvester inertia indices and second Betti number via Mathlib's `LinearMap.BilinForm.baseChange`,
+  `sigPos`, `sigNeg`, and `Module.finrank ℚ (ℚ ⊗[ℤ] H²(M; ℤ))`.
+
+Local helper definitions (`intersectionForm`, `b2Pos`, `b2Neg`, `signature`, `b2`, and
+`stolzOffsetFour`) are minimal wrappers around these canonical objects. For a closed simply
+connected smooth `4`-manifold, `H²(M; ℤ)` is finitely generated and torsion-free, so `Q_M` is even
+iff `M` is spin (`w₂(M) = 0`), `b₂(M) = b₂⁺(M, o) + b₂⁻(M, o)`, and the bound yields
+`b₂(M) ≥ (10/8)|σ(M, o)| + 2` for `k ≡ 0, 1 (mod 4)` (sharp at `K3`, `k = 1`) and
+`b₂(M) ≥ (10/8)|σ(M, o)| + 4` for `k ≡ 2, 3 (mod 4)` (sharp at `K3 # K3`, `k = 2`, and ruling out
+`4(-E₈) ⊕ 5H` and `6(-E₈) ⊕ 7H`). Reversing orientation `o ↦ -o` negates `signature o` and leaves
+`|signature o|`, `b2 M`, and evenness unchanged.
+"""
+informal_solution = """
+1. **Reduction to negative signature and spin structure**: Since `M` is closed, simply connected,
+   and oriented, `H₁(M; ℤ) = 0`, so `H²(M; ℤ)` is finitely generated and free abelian, and the
+   intersection form `Q_M` is unimodular and symmetric by Poincaré duality. By Wu's formula, evenness
+   of `Q_M` is equivalent to `w₂(M) = 0`, so `M` admits a unique spin structure. Replacing `o` by `-o`
+   if necessary (which negates `σ(M, o)` and preserves `b₂(M)` and evenness), assume `σ(M, o) = -16k`
+   with `k ≥ 1`. Since `b₂ = b₂⁺ + b₂⁻` and `b₂⁻ - b₂⁺ = 16k`, we have `b₂ = 2b₂⁺ + 16k`, and the
+   target inequality `10|σ| + 16c ≤ 8 b₂` (`c ∈ {1, 2}`) is equivalent to `b₂⁺ ≥ 2k + c`.
+2. **Bauer–Furuta finite-dimensional approximation**: Fix a Riemannian metric on `M` and consider
+   the Seiberg–Witten monopole map for the spin structure, which is equivariant with respect to
+   `Pin(2) = S¹ ∪ j·S¹ ⊂ Sp(1)`. By the Atiyah–Singer index theorem, the spin Dirac operator `D⁺` has
+   complex index `ind_ℂ(D⁺) = -σ(M)/8 = 2k`, hence quaternionic index `ind_ℍ(D⁺) = -σ(M)/16 = k`.
+   Because `b₁(M) = 0`, the linearized monopole operator is Fredholm with `Pin(2)`-equivariant index
+   `[k·ℍ - b₂⁺·ℝ̃] ∈ RO(Pin(2))`, where `ℍ` is the standard quaternionic representation and `ℝ̃` is
+   the nontrivial real `1`-dimensional representation on which `S¹` acts trivially and `j` acts by
+   `-1`. Applying finite-dimensional approximation (Furuta 2001; Bauer–Furuta 2004) to the monopole
+   map produces a `Pin(2)`-equivariant pointed map between representation spheres
+   `f : S^{p·ℍ ⊕ q·ℝ̃} → S^{p'·ℍ ⊕ q'·ℝ̃}`
+   with `p - p' = k` and `q' - q = b₂⁺`, whose `S¹`-fixed-point map `f^{S¹} : S^{q·ℝ̃} → S^{q'·ℝ̃}`
+   is `C₂`-equivariantly homotopic to the canonical linear inclusion `S^{q·ℝ̃} ↪ S^{q'·ℝ̃}`. In
+   particular, its `Pin(2)`-fixed-point map `f^{Pin(2)} : S⁰ → S⁰` (the `C₂`-fixed-point map of
+   `f^{S¹}`) has degree `±1` (odd degree), so stabilizing yields a `Pin(2)`-equivariant stable map
+   `S^{k·ℍ} → S^{b₂⁺·ℝ̃}` whose `Pin(2)`-fixed-point map `S⁰ → S⁰` has odd degree.
+3. **Furuta's `10/8 + 2` bound (`c = 1`, all `k ≥ 1`)**: Applying `Pin(2)`-equivariant `K`-theory
+   (or `KO`-theory) and the Lefschetz fixed-point / Bott cannibalistic class computation on the
+   representation ring `R(Pin(2))` to the `Pin(2)`-equivariant map `f` shows that the existence of
+   such a map with `k ≥ 1` forces `b₂⁺ ≥ 2k + 1` (Furuta 2001, Theorem 1), giving
+   `10|σ(M, o)| + 16 ≤ 8 b₂(M)` for all `k ≥ 1` (in particular for `k ≡ 0, 1 (mod 4)`).
+4. **The `10/8 + 4` refinement (`c = 2`, `k ≡ 2, 3 (mod 4)`)**: Passing from `K`-theory to
+   `Pin(2)`-equivariant `KO`-theory and stable cohomotopy strengthens the obstruction on the
+   `Pin(2)`-equivariant stable map `S^{k·ℍ} → S^{b₂⁺·ℝ̃}`:
+   - For `k = 2` (`σ = -32`), Furuta–Kametani–Matsue (2001) use `Pin(2)`-equivariant `KO`-theory
+     (specifically, the Adams operations and `KO_{Pin(2)}`-degree) to rule out `b₂⁺ = 5`, proving
+     `b₂⁺ ≥ 6` (`b₂ ≥ 44`).
+   - For general `k ≡ 2, 3 (mod 4)` (and indeed all `k ≥ 2`), Hopkins–Lin–Shi–Xu (2022) analyze the
+     `Pin(2)`-equivariant stable homotopy groups of representation spheres via the
+     `Pin(2)`-equivariant Mahowald invariant and `ko`/`j`-based Atiyah–Hirzebruch and Adams spectral
+     sequence computations on Thom spectra of `BPin(2)`, showing that no `Pin(2)`-equivariant stable
+     map `S^{k·ℍ} → S^{(2k+1)·ℝ̃}` whose `Pin(2)`-fixed-point map `S⁰ → S⁰` has odd degree can exist
+     for `k ≥ 2`. Hence `b₂⁺ ≥ 2k + 2`, i.e., `10|σ(M, o)| + 32 ≤ 8 b₂(M)` whenever
+     `k ≡ 2, 3 (mod 4)`.
+"""
