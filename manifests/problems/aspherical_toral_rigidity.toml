@@ -1,0 +1,46 @@
+id = "aspherical_toral_rigidity"
+title = "Aspherical Toral Rigidity Theorem (Borel Conjecture for ℤⁿ)"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Dynamics.AsphericalToralRigidity"
+holes = ["nonempty_homeomorph_unitAddTorus_of_aspherical"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "W. C. Hsiang and C. T. C. Wall, On Homotopy Tori II, Bull. London Math. Soc. 1 (1969), no. 3, 341–342, doi:10.1112/blms/1.3.341; C. T. C. Wall, Surgery on Compact Manifolds, 2nd ed., Math. Surveys Monogr. 69, AMS (1999), doi:10.1090/surv/069; M. H. Freedman and F. Quinn, Topology of 4-Manifolds, Princeton Math. Series 39, Princeton Univ. Press (1990), doi:10.1515/9781400861064; F. Waldhausen, On irreducible 3-manifolds which are sufficiently large, Ann. of Math. (2) 87 (1968), 56–88, doi:10.2307/1970594; J. Hempel, 3-Manifolds, AMS Chelsea Publishing 349 (2004), doi:10.1090/chel/349; B. Kleiner and J. Lott, Notes on Perelman's papers, Geom. Topol. 12 (2008), 2587–2855, doi:10.2140/gt.2008.12.2587; E. E. Moise, Geometric Topology in Dimensions 2 and 3, GTM 47, Springer (1977), doi:10.1007/978-1-4612-9906-6."
+notes = """
+Formalizes the topological rigidity of closed aspherical K(ℤⁿ, 1) manifolds across all dimensions
+n : ℕ: any compact, connected, Hausdorff topological n-manifold without boundary
+(`ChartedSpace (EuclideanSpace ℝ (Fin n)) M`) admitting a contractible universal cover and having
+fundamental group isomorphic to `ℤⁿ` is homeomorphic to Mathlib's canonical n-torus
+`UnitAddTorus (Fin n)` (= `Fin n → AddCircle (1 : ℝ)`). Uses only canonical Mathlib definitions
+(`ChartedSpace`, `EuclideanSpace`, `IsCoveringMap`, `ContractibleSpace`, `SimplyConnectedSpace`,
+`LocallyPathConnectedSpace`, `PathConnectedSpace`, `FundamentalGroup`, `UnitAddTorus`), with three
+concise local predicate definitions (`IsUniversalCoveringMap`, `AdmitsContractibleUniversalCover`,
+`HasFreeAbelianFundamentalGroup`).
+"""
+informal_solution = """
+A closed connected topological n-manifold M with contractible universal cover and π₁(M) ≅ ℤⁿ is a
+compact ANR (hence has the homotopy type of a CW complex) and an Eilenberg–MacLane space K(ℤⁿ, 1),
+so by Whitehead's theorem M is homotopy equivalent to the n-torus Tⁿ. Topological rigidity
+M ≃ₜ Tⁿ is established by dimension:
+- n = 0: M and T⁰ are singletons.
+- n = 1: classification of compact connected 1-manifolds gives M ≃ₜ S¹ = T¹.
+- n = 2: by Radó's triangulation theorem and the classification of closed surfaces, π₁(M) ≅ ℤ²
+  uniquely identifies M as the 2-torus T².
+- n = 3: by Moise's theorem M is triangulable/smoothable; contractibility of the universal cover
+  implies π₂(M) = 0, and combined with Perelman's resolution of the Poincaré conjecture every
+  embedded 2-sphere bounds a 3-ball so M is irreducible. Moreover H³(M; ℤ) ≅ H³(ℤ³; ℤ) ≅ ℤ implies
+  M is orientable, and b₁(M) = 3 implies M is sufficiently large (Haken). By Waldhausen's rigidity
+  theorem (1968), any homotopy equivalence M → T³ is homotopic to a homeomorphism.
+- n = 4: ℤ⁴ is a poly-(finite or cyclic) ("good") group in the sense of Freedman–Quinn (1990), so
+  the 4-dimensional topological surgery exact sequence applies to T⁴. Using Bass–Heller–Swan
+  (Wh(ℤ⁴) = 0) and iterated Shaneson splitting of L-groups, the surgery assembly map
+  [T⁴, G/TOP] → L₄(ℤ⁴) is injective and [T⁴ × I rel ∂, G/TOP] → L₅(ℤ⁴) is surjective, forcing the
+  topological structure set S^{TOP}(T⁴) to be trivial; hence M ≃ₜ T⁴.
+- n ≥ 5: by Hsiang–Wall (1969) and Wall (1970/1999), the same topological surgery exact sequence
+  with Wh(ℤⁿ) = 0 and iterated Shaneson splitting shows S^{TOP}(Tⁿ) = {*}, so every closed
+  topological n-manifold homotopy equivalent to Tⁿ is homeomorphic to Tⁿ.
+"""
