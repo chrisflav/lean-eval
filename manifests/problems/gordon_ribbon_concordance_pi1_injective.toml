@@ -1,0 +1,38 @@
+id = "gordon_ribbon_concordance_pi1_injective"
+title = "Gordon's Ribbon Concordance Fundamental-Group Injectivity"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.KnotTheory.GordonRibbonConcordance"
+holes = ["gordon_ribbonConcordance_pi1_injective"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "C. McA. Gordon, Ribbon concordance of knots in the 3-sphere, Mathematische Annalen 257 (1981), 157–170, Lemma 3.1, DOI: 10.1007/BF01458281; M. Gerstenhaber and O. S. Rothaus, The solution of sets of equations in groups, Proceedings of the National Academy of Sciences 48 (1962), 1531–1533, DOI: 10.1073/pnas.48.9.1531; J. Hempel, Residual finiteness for 3-manifolds, in Combinatorial Group Theory and Topology, Annals of Mathematics Studies 111, Princeton University Press, 1987, 379–396, DOI: 10.1515/9781400882083-018."
+notes = """
+Formalizes Gordon's fundamental-group injectivity theorem for smooth ribbon concordances between knots in S³ (Gordon 1981, Lemma 3.1, combined with residual finiteness of classical knot groups via Hempel 1987 and the Gerstenhaber–Rothaus theorem 1962).
+
+The statement reuses canonical Mathlib and TauCeti definitions:
+- `TauCeti.SmoothCircleEmbedding (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)` for smooth (C^∞) embeddings of `Circle` into the unit 3-sphere S³ ⊂ ℝ⁴;
+- `TauCeti.SmoothEmbedding.Concordance` for globally collared smooth concordances `F : S¹ × ℝ ↪ S³ × ℝ` restricting to `K₀ × id` near `t = 0` and `K₁ × id` near `t = 1` and mapping `S¹ × (0, 1)` into `S³ × (0, 1)`;
+- `TauCeti.IsMorse`, `TauCeti.criticalPoints`, and `TauCeti.manifoldMorseIndex` for the Morse theory of the height function;
+- Mathlib's `FundamentalGroup.map` for the induced homomorphism on `π₁`.
+
+Local helper definitions in `LeanEval.KnotTheory.GordonRibbonConcordance`:
+- `concordanceComplSet` and `concordanceCompl`: the complement `(S³ × [0, 1]) ∖ range F` (which coincides with `(S³ × [0, 1]) ∖ F(S¹ × [0, 1])` by the collared-track condition);
+- `mem_concordanceComplSet_zero_iff` and `concordanceComplInclBottom`: the continuous inclusion `S³ ∖ K₀(S¹) ↪ concordanceCompl F` at `t = 0`;
+- `concordanceHeight`: the height projection `p ↦ (F p).2` on `S¹ × ℝ`;
+- `IsRibbonConcordance`: `concordanceHeight F` is Morse with no critical points of Morse index `2` (equivalently, all critical points have index `0` or `1`, i.e., no local maxima).
+"""
+informal_solution = """
+Let F : S¹ × ℝ ↪ S³ × ℝ be a collared smooth ribbon concordance from K₀ to K₁, and let C = F(S¹ × [0, 1]) ⊂ S³ × [0, 1] be the properly embedded smooth concordance annulus. By the smooth tubular neighborhood theorem, removing an open tubular neighborhood N(C) of C (extending open tubular neighborhoods N(K₀) and N(K₁) at t = 0, 1) yields the compact smooth 4-manifold exterior X = (S³ × [0, 1]) ∖ N(C) and the compact smooth 3-manifold knot exterior M₀ = S³ ∖ N(K₀), with deformation retractions from the concordance complement (S³ × [0, 1]) ∖ C onto X and from S³ ∖ K₀(S¹) onto M₀ compatible with the bottom boundary inclusion.
+
+Since the height function h(p) = (F p).2 on C is a Morse function with no critical points of index 2 (only local minima of index 0 and saddles of index 1), and C is a compact annulus with χ(C) = 0, h has the same number n of index-0 critical points and index-1 critical points (all lying in the interior S¹ × (0, 1) because F is collared near t = 0, 1). Pushing the handle decomposition of C into the complement shows that X is obtained from M₀ × [0, 1] by attaching n 4-dimensional 1-handles (one for each index-0 birth of a circle component) and n 4-dimensional 2-handles (one for each index-1 saddle/band fusion), with no 3-handles.
+
+Consequently, π₁(X) is obtained from G = π₁(M₀) by adjoining n free generators x₁, ..., xₙ and imposing n relations r₁ = 1, ..., rₙ = 1, where each rᵢ lies in the free product G * ⟨x₁, ..., xₙ⟩. By Alexander duality and Mayer–Vietoris (as C ≅ S¹ × [0, 1] is a concordance), the inclusion M₀ ↪ X induces an isomorphism on integral homology, so H_*(X, M₀; ℤ) = 0. Therefore the n × n integer matrix (aᵢⱼ) of exponent sums of xⱼ in rᵢ is invertible over ℤ, hence has determinant ±1.
+
+Now let φ : G → H be any homomorphism to a finite group H. Embedding H into a unitary group U(m) (a connected compact Lie group), the theorem of Gerstenhaber and Rothaus (Proc. Nat. Acad. Sci. USA 48 (1962), 1531–1533) implies that the system of equations rᵢ(x₁, ..., xₙ) = 1 with coefficients φ(g) ∈ U(m) has a solution in U(m) whenever det(aᵢⱼ) ≠ 0. Thus every homomorphism G → H to a finite group extends to a homomorphism π₁(X) → U(m) factoring through the inclusion-induced map ι_* : G → π₁(X). In particular, ker(ι_*) is contained in ker(φ) for every finite quotient φ of G.
+
+Finally, by Hempel's theorem on residual finiteness of Haken 3-manifolds (J. Hempel, 1987, using Thurston's geometrization theorem; the unknot case G ≅ ℤ is immediate), every classical knot group G = π₁(S³ ∖ K₀(S¹)) is residually finite: the intersection of kernels of all homomorphisms from G to finite groups is trivial. Hence ker(ι_*) = 1, so ι_* : π₁(S³ ∖ K₀(S¹)) → π₁((S³ × [0, 1]) ∖ C) is injective.
+"""
