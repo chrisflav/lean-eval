@@ -1,0 +1,24 @@
+id = "todorcevic_mm_banach_biorthogonal"
+title = "Todorčević's Martin's Maximum Theorem on Biorthogonal Systems in Nonseparable Banach Spaces"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.SetTheory.TodorcevicMMBanachBiorthogonal"
+holes = ["todorcevic_exists_omega_one_isBiorthogonal_of_mm"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "S. Todorčević, Biorthogonal systems and quotient spaces via Baire category methods, Math. Ann. 335 (2006), no. 3, 687–715, DOI: 10.1007/s00208-006-0762-7; P. Hájek, V. Montesinos Santalucía, J. Vanderwerff, and V. Zizler, Biorthogonal Systems in Banach Spaces, CMS Books in Mathematics, Springer, New York, 2008, Chapter 4, DOI: 10.1007/978-0-387-68915-9; M. Foreman, M. Magidor, and S. Shelah, Martin's Maximum, saturated ideals, and non-regular ultrafilters. Part I, Ann. of Math. (2) 127 (1988), no. 1, 1–47, DOI: 10.2307/1971415"
+notes = """
+Formalizes Todorčević's theorem that under Foreman–Magidor–Shelah's Martin's Maximum (MM), every nonseparable real Banach space X admits an ω₁-indexed continuous biorthogonal system.
+
+Uses Mathlib's `NormedAddCommGroup`, `NormedSpace`, `CompleteSpace`, `StrongDual`, `TopologicalSpace.SeparableSpace`, `Ordinal.omega`, `Cardinal.aleph`, `Order.PFilter`, `Order.IsSuccLimit`, `IsLowerSet`, and `IsStationary` (club/stationary sets on `Set.Iio (Ordinal.omega 1)`).
+
+Local helper definitions provide continuous biorthogonality (`IsBiorthogonal`), basic forcing-preorder notions (`IsDense`, `IsDenseBelow`, `IsGeneric`), an order-theoretic formulation of forcing ω₁-club names (`IsForcingClubName`) and stationary-preserving preorders (`PreservesStationaryOmegaOne`) that is equivalent in ZFC to preserving stationary subsets of ω₁ without metamathematical forcing syntax, and Martin's Maximum (`MartinsMaximumAt`, `MartinsMaximum`).
+"""
+informal_solution = """
+First, reduce to a closed subspace Y ⊆ X of density ℵ₁: since X is nonseparable, Riesz's lemma applied recursively along ω₁ yields an ω₁-indexed family at uniform positive distance from previous closed linear spans, whose closed linear span Y has density ℵ₁; by the Hahn–Banach theorem, any continuous biorthogonal system in Y extends to X.
+
+Next, Martin's Maximum (MM) implies Martin's Axiom at ℵ₁ (since every ccc forcing preserves stationary subsets of ω₁) as well as strong reflection and dichotomy principles (in particular, the P-ideal dichotomy and Todorčević's Baire-category / semiproper forcing consequences). Specifically, Todorčević's argument analyzes the weak*-compact dual unit ball B_{Y*} and finite-dimensional / rational functional approximations of Y: either one extracts an uncountable discrete separated family in B_{Y*} yielding a continuous biorthogonal system directly via Hahn–Banach and MA(ℵ₁), or the dichotomy produces a quotient of Y with a long Schauder basis of length ω₁, whose coordinate functionals and lifted basis vectors pull back to an ω₁-indexed continuous biorthogonal system in Y and hence in X.
+"""
