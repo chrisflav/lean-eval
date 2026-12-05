@@ -1,0 +1,78 @@
+id = "lieb_thirring_optimal_ratio"
+title = "Optimal Lieb–Thirring ratio: Aizenman–Lieb monotonicity and Laptev–Weidl sharpness"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.LiebThirringOptimalRatio"
+holes = ["lieb_thirring_optimal_ratio"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "G. V. Rozenblum, Distribution of the discrete spectrum of singular differential operators, Dokl. Akad. Nauk SSSR 202 (1972), 1012–1015; E. H. Lieb, Bounds on the eigenvalues of the Laplace and Schrödinger operators, Bull. Amer. Math. Soc. 82 (1976), 751–753, DOI: 10.1090/S0002-9904-1976-14149-3; E. H. Lieb and W. E. Thirring, Inequalities for the moments of the eigenvalues of the Schrödinger Hamiltonian and their relation to Sobolev inequalities, Studies in Mathematical Physics: Essays in Honor of Valentine Bargmann, Princeton Univ. Press, 1976, pp. 269–303, Theorem 1, DOI: 10.1515/9781400868940-014; M. Cwikel, Weak type estimates for singular values and the number of bound states of Schrödinger operators, Ann. of Math. (2) 106 (1977), no. 1, 93–100, DOI: 10.2307/1971160; M. Aizenman and E. H. Lieb, On semi-classical bounds for eigenvalues of Schrödinger operators, Phys. Lett. A 66 (1978), no. 6, 427–429, Theorem 1, DOI: 10.1016/0375-9601(78)90385-7; T. Weidl, On the Lieb–Thirring constants L_{γ,1} for γ ≥ 1/2, Comm. Math. Phys. 178 (1996), no. 1, 135–146, DOI: 10.1007/BF02104912; A. Laptev and T. Weidl, Sharp Lieb–Thirring inequalities in high dimensions, Acta Math. 184 (2000), no. 1, 87–111, Theorem 1 & Corollary 3, DOI: 10.1007/BF02392782; R. L. Frank, A. Laptev, and T. Weidl, Schrödinger Operators: Eigenvalues and Lieb–Thirring Inequalities, Cambridge Studies in Advanced Mathematics 200, Cambridge Univ. Press, 2022, Theorems 4.38, 5.1, and 5.2, DOI: 10.1017/9781009218436."
+notes = """
+Unifies the Lieb–Thirring (1976), Cwikel–Lieb–Rozenblum (1972/1976/1977), Weidl (1996),
+Aizenman–Lieb (1978), and Laptev–Weidl (2000) theorems for the optimal Lieb–Thirring constant
+L_{γ, d} of Schrödinger operators -Δ + V on a finite-dimensional real inner product space E of
+dimension d ≥ 1 equipped with its canonical orthonormal-basis Lebesgue measure volume.
+
+Reuses TauCeti.W1p (from TauCeti.Analysis.Sobolev.W1p.Basic) for the first-order Sobolev space
+W^{1,2}(E) and its L² value and weak-gradient projections, together with Mathlib's Gamma function
+(Mathlib.Analysis.SpecialFunctions.Gamma.Basic) and canonical inner-product-space Haar measure
+(Mathlib.MeasureTheory.Measure.Haar.OfBasis).
+
+Three lightweight local definitions are introduced:
+- `liebThirringAdmissibleExponents d`: the admissible exponent set (γ ≥ 1/2 for d = 1, γ > 0 for
+  d = 2, γ ≥ 0 for d ≥ 3).
+- `liebThirringClassicalConst γ d`: the classical phase-space constant
+  (4π)^{-d/2} Γ(γ + 1) / Γ(γ + d/2 + 1).
+- `IsLiebThirringConst E γ L`: the predicate that L is a valid Lieb–Thirring constant of order γ
+  for all form-integrable real potentials V with V_- ∈ L^{γ + d/2}(E) and all finite L²-orthonormal
+  families of negative-energy weak eigenfunctions in W^{1,2}(E).
+
+Requiring `IsLeast {L : ℝ | IsLiebThirringConst E γ L} (R γ * liebThirringClassicalConst γ d)`
+fixes R(γ) uniquely on all admissible exponents as the optimal ratio L_{γ, d} / L_{γ, d}^{cl},
+making the semiclassical lower bound 1 ≤ R(γ), Aizenman–Lieb monotonicity of R, and the
+Laptev–Weidl sharp threshold R(3/2) = 1 (and hence R(γ) = 1 for all γ ≥ 3/2) all genuine,
+unforgeable assertions about the sharp constant.
+"""
+informal_solution = """
+1. By linear isometry E ≃ ℝ^d (via an orthonormal basis), `volume`, `W^{1,2}(E)`, and the weak
+   Schrödinger bilinear form transfer isometrically to Euclidean ℝ^d with Lebesgue measure.
+2. For any form-integrable V with V_- ∈ L^{γ + d/2}(ℝ^d) (for admissible (d, γ)), Sobolev embedding
+   and Hölder's inequality imply that V_- is infinitesimally form-bounded with respect to -Δ on
+   H^1(ℝ^d), so H_{-V_-} = -Δ - V_- is a well-defined lower-semibounded self-adjoint operator with
+   form domain H^1(ℝ^d) and discrete negative spectrum. Any finite L²-orthonormal family of
+   negative-energy weak eigenfunctions u_1, ..., u_m ∈ H^1(ℝ^d) of -Δ + V with eigenvalues
+   λ_1 ≤ ... ≤ λ_m < 0 spans nested subspaces on which q_{-V_-}(v) ≤ q_V(v) ≤ λ_k ‖v‖₂², so by the
+   min-max principle the k-th negative eigenvalue μ_k of -Δ - V_- satisfies μ_k ≤ λ_k < 0 and
+   ∑ (-λ_j)^γ ≤ Tr(-Δ - V_-)_-^γ. Conversely, every V ∈ C_c^∞(ℝ^d) is form-integrable with finitely
+   many negative eigenvalues achieved by real H² ⊂ H¹ weak eigenfunctions, so the least constant
+   L_{γ, d} in `IsLiebThirringConst` coincides with the standard optimal Lieb–Thirring constant
+   sup_{V ∈ C_c^∞} Tr(-Δ + V)_-^γ / ∫ V_-^{γ + d/2}.
+3. Finiteness of L_{γ, d} on all admissible exponents:
+   - For d = 1, γ = 1/2: proved by Weidl (1996) (and sharpened to L_{1/2, 1} = 1/2 by
+     Hundertmark–Lieb–Thomas, 1998) via Birman–Schwinger estimates.
+   - For d ≥ 3, γ = 0 (Cwikel–Lieb–Rozenblum): proved via the Birman–Schwinger principle
+     N(-Δ - V_-) ≤ # {eigenvalues of V_-^{1/2} (-Δ)^{-1} V_-^{1/2} ≥ 1} together with
+     Cwikel's weak-trace estimate, Lieb's path-integral bound, or Rozenblum's dyadic cube covering.
+   - For all d ≥ 1 and γ > 0: proved by Lieb–Thirring (1976) via Birman–Schwinger trace bounds
+     (or deduced from the endpoints via Aizenman–Lieb for d ≠ 2 and directly for d = 2, γ > 0).
+4. Semiclassical lower bound (R(γ) ≥ 1): taking V = -α W for a fixed nonnegative W ∈ C_c^∞(ℝ^d)
+   with ∫ W^{γ + d/2} > 0, Weyl's semiclassical asymptotics yield
+   lim_{α → ∞} α^{-(γ + d/2)} Tr(-Δ - α W)_-^γ = L_{γ, d}^{cl} ∫ W^{γ + d/2}, hence
+   L_{γ, d} ≥ L_{γ, d}^{cl}.
+5. Aizenman–Lieb monotonicity (1978): for admissible 0 ≤ γ_1 < γ_2, writing
+   (-λ)^{γ_2} = c_{γ_1, γ_2} ∫_0^∞ τ^{γ_2 - γ_1 - 1} (λ + τ)_-^{γ_1} dτ via the Beta function,
+   applying the γ_1 Lieb–Thirring bound to the shifted potential V + τ, and integrating in τ by
+   Tonelli's theorem gives Tr(-Δ + V)_-^{γ_2} ≤ L_{γ_1, d} (L_{γ_2, d}^{cl} / L_{γ_1, d}^{cl})
+   ∫ V_-^{γ_2 + d/2}, hence L_{γ_2, d} / L_{γ_2, d}^{cl} ≤ L_{γ_1, d} / L_{γ_1, d}^{cl}.
+6. Laptev–Weidl sharp threshold at γ = 3/2 (2000): first establish the sharp 1D operator-valued
+   Lieb–Thirring inequality at γ = 3/2 for matrix/operator-valued potentials W : ℝ → B(ℋ) via
+   trace identities / commutation (Darboux / double-commutation) methods (generalizing the scalar
+   d = 1 Lieb–Thirring trace formula L_{3/2, 1} = 3/16 = L_{3/2, 1}^{cl}); then lift dimension by
+   induction on d, viewing -Δ_{ℝ^d} + V(x', x_d) as a 1D Schrödinger operator in x_d with
+   operator-valued potential (-Δ_{ℝ^{d-1}} + V(·, x_d))_- on L²(ℝ^{d-1}), yielding
+   L_{3/2, d} ≤ L_{3/2, 1}^{cl} · L_{3/2 + 1/2, d-1} = ... = L_{3/2, d}^{cl} and hence R(3/2) = 1.
+   Combining R(3/2) = 1 with R(γ) ≥ 1 and antitonicity forces R(γ) = 1 for all γ ≥ 3/2.
+"""
