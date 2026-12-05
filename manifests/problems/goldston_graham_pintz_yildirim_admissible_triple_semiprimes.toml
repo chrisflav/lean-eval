@@ -1,0 +1,45 @@
+id = "goldston_graham_pintz_yildirim_admissible_triple_semiprimes"
+title = "Goldston-Graham-Pintz-Yildirim Theorem for Admissible Triples and Squarefree Semiprimes"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.GGPYAdmissibleTripleSemiprimes"
+holes = ["exists_infinite_pair_e2Set_of_admissible_triple"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "D. A. Goldston, S. W. Graham, J. Pintz, and C. Y. Yildirim, 'Small gaps between products of two primes', Proc. Lond. Math. Soc. (3) 98 (2009), no. 3, 741-774, Theorem 3, DOI: 10.1112/plms/pdn046; D. A. Goldston, S. W. Graham, J. Pintz, and C. Y. Yildirim, 'Small gaps between almost primes, the parity problem, and some conjectures of Erdos on consecutive integers', Int. Math. Res. Not. IMRN 2011, no. 7, 1439-1450, Theorem 2.1, DOI: 10.1093/imrn/rnq124"
+notes = """
+Formalizes the Goldston-Graham-Pintz-Yildirim theorem asserting that for any admissible triple of
+integer linear forms L_i(n) = a_i * n + b_i (i in Fin 3) with positive slopes a_i > 0, nonnegative
+integer intercepts b_i, and nonzero discriminant E(a, b) != 0, and any prime-factor threshold C,
+at least two of the three forms simultaneously take squarefree-semiprime values in E_2(C) for
+infinitely many positive integers n.
+
+Uses Mathlib definitions of `Nat.Prime`, `Finset`, and `Set.Infinite`, together with four concise
+local helper definitions: `e2Set` (squarefree semiprimes with both prime factors > C),
+`linearFormDiscriminant`, `linearFormSolutionCount`, and `IsAdmissibleLinearFormTuple`.
+"""
+informal_solution = """
+Apply the Goldston-Graham-Pintz-Yildirim (GPY) Selberg-type sieve method adapted to E_2-numbers
+(products of two distinct primes p_1 * p_2 with lower-bounded prime factors).
+
+1. Use admissibility and the Chinese Remainder Theorem (the W-trick) to pass to an arithmetic
+   progression n = W * m + n_0 where W is the product of all primes dividing E(a, b) and all primes
+   <= max(C, 3), ensuring that every shifted form A_i * m + B_i is automatically coprime to W
+   (hence has no prime factors <= C) and that the local density away from W is uniformly 3/p.
+2. Define a weighted indicator beta(m) for integers m = p_1 * p_2 in E_2 with p_1 in a suitable
+   power range (N^eta, N^delta) and p_2 prime, and form the GPY sieve expression
+   sum_{N < m <= 2N} (sum_{i=0}^2 beta(A_i * m + B_i) - 1) * (sum_{d | prod (A_i * m + B_i)} lambda_d)^2
+   with Selberg-GPY weights lambda_d supported on squarefree d <= R (R = N^{1/4 - eps}).
+3. Evaluate the unweighted sum via standard Selberg sieve asymptotics and evaluate each
+   beta(A_i * m + B_i)-weighted sum using the Bombieri-Vinogradov theorem (level of distribution 1/2)
+   for primes in arithmetic progressions, summed over the smaller prime factor p_1.
+4. For k = 3 linear forms and a suitable choice of sieve polynomial degree and prime-factor range
+   parameters (eta, delta), the asymptotic ratio of the sum of the three E_2-weighted terms to the
+   unweighted normalization strictly exceeds 1. Consequently, for all sufficiently large N there
+   exists m in (N, 2N] for which at least two of the three forms lie in E_2(C); by the pigeonhole
+   principle over the 3 pairs i < j, some fixed pair (i, j) satisfies the property for infinitely
+   many positive integers n.
+"""
