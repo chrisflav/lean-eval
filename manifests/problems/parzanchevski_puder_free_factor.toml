@@ -1,0 +1,73 @@
+id = "parzanchevski_puder_free_factor"
+title = "Parzanchevski–Puder free-factor characterization via uniform subgroup measures"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.GroupTheory.ParzanchevskiPuderFreeFactor"
+holes = ["parzanchevskiPuder_isFreeFactor_of_uniform_measure"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "D. Puder and O. Parzanchevski, Measure preserving words are primitive, Journal of the American Mathematical Society 28 (2015), no. 1, 63–97, https://doi.org/10.1090/S0894-0347-2014-00796-7 (arXiv:1202.3269)."
+notes = """
+A finitely generated subgroup H of a finitely generated free group F whose induced subgroup
+measure on Hom(H, K) is uniform for every finite group K is a free factor of F.
+
+The statement uses only canonical Mathlib definitions (`IsFreeGroup`, `Group.FG`, `Subgroup.FG`,
+`Monoid.Coprod.lift`, `Nat.card`) together with two concise local predicates:
+- `IsFreeFactor`: H ≤ G is a free factor if there exists a complementary subgroup K ≤ G such
+  that `Monoid.Coprod.lift H.subtype K.subtype : H ∗ K →* G` is bijective.
+- `HasUniformSubgroupMeasure`: for every finite group K (in `Type`, which suffices up to
+  isomorphism for finite groups in any universe) and all h₁, h₂ : H →* K, the restriction
+  fibers `{ f : F →* K // f.comp H.subtype = h₁ }` and `{ f : F →* K // f.comp H.subtype = h₂ }`
+  have equal `Nat.card`. Because `F` is finitely generated and `K` is finite, `F →* K` is finite,
+  so every fiber is finite and `Nat.card` agrees with its exact cardinality; moreover the trivial
+  homomorphism guarantees at least one nonempty fiber, so constant fiber cardinality is equivalent
+  to the pushforward of the uniform measure on `Hom(F, K)` being uniform on `Hom(H, K)`.
+"""
+informal_solution = """
+Fix a finite free basis of F ≅ F_k so that finitely generated subgroups of F correspond via
+Stallings' folding construction to finite, connected, basepointed core graphs Γ(H) labeled by
+the basis elements of F. By Nielsen–Schreier, H is free of some finite rank r = rank(H).
+
+1. Random covering maps and symmetric-group statistics:
+   Take K = S_n (the symmetric group on n letters). Choosing a uniformly random homomorphism
+   φ : F → S_n is equivalent to choosing a uniformly random n-sheeted labeled covering space of
+   the k-petal bouquet R_k (the core graph of F). Under a uniformly random homomorphism
+   ψ : H → S_n, the r basis elements of H map independently to uniform random permutations, so
+   each point in {1, ..., n} is fixed by ψ(H) with probability n^{-r}, giving expected number
+   of common fixed points E_unif[#fix(ψ(H))] = n^{1 - r} = n^{χ(Γ(H))}. Since H has uniform
+   subgroup measure in F, the restriction φ|_H is uniformly distributed in Hom(H, S_n), hence
+   E_{φ ∈ Hom(F, S_n)}[#fix(φ(H))] = n^{1 - r} for every n ≥ 1.
+
+2. Core-graph decomposition of expectations:
+   A homomorphism φ : F → S_n fixes 1 ∈ {1, ..., n} under φ(H) if and only if the Stallings
+   immersion Γ(H) → R_k lifts to the n-sheeted covering space corresponding to φ (sending the
+   basepoint of Γ(H) to the lift over 1). Grouping lifts according to the image subgraph Δ
+   inside the covering space expresses E[#fix(φ(H))] as a finite sum over all quotient morphisms
+   of core graphs η : Γ(H) → Δ through which Γ(H) → R_k factors. Each quotient Δ corresponds to
+   an intermediate subgroup H ≤ J = π_1(Δ) ≤ F. Counting extensions of a partial covering Δ to
+   an n-sheeted covering of R_k via falling factorials shows that each quotient Δ contributes a
+   rational function of n with leading term n^{χ(Δ)} = n^{1 - rank(J)}.
+
+3. Algebraic extensions and Möbius inversion:
+   An overgroup J ≥ H is an algebraic extension of H (written H ≤_alg J) if H is not contained
+   in any proper free factor of J. By Takahasi's theorem (established via Stallings foldings),
+   H has only finitely many algebraic extensions inside F, and every intermediate subgroup
+   H ≤ L ≤ F factors uniquely as H ≤_alg J ≤_* L (where ≤_* denotes being a free factor).
+   Applying Möbius inversion over the finite poset of core-graph morphisms / algebraic
+   extensions of Γ(H) isolates the contribution of free factors from genuine algebraic
+   extensions. Using Whitehead's theorem and the combinatorics of Stallings foldings, Puder
+   and Parzanchevski prove that the Möbius-inverted expectation Φ_{H, J}(n) vanishes for free
+   factors and has a strictly positive leading term for every proper algebraic extension
+   H <_alg J. Consequently, if H is not a free factor of F, the set Crit_F(H) of proper
+   algebraic extensions of H in F of minimal rank π_F(H) is nonempty, and
+     E_{φ ∈ Hom(F, S_n)}[#fix(φ(H))] = n^{1 - r} + |Crit_F(H)| · n^{1 - π_F(H)} + O(n^{-π_F(H)}).
+
+4. Conclusion:
+   If H were not a free factor of F, then |Crit_F(H)| ≥ 1 would yield
+   E_{φ ∈ Hom(F, S_n)}[#fix(φ(H))] > n^{1 - r} for all sufficiently large n, contradicting
+   the uniformity of the subgroup measure on S_n. Therefore H has no proper algebraic extensions
+   in F, which implies that H is a free factor of F.
+"""
