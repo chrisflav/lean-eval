@@ -1,0 +1,42 @@
+id = "reilly_euclidean_variation"
+title = "Reilly's First Variation Formula for Euclidean Volume and Curvature Integrals"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Geometry.ReillyEuclideanVariation"
+holes = ["reilly_euclidean_variation"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "R. C. Reilly, Variational properties of functions of the mean curvatures for hypersurfaces in space forms, J. Differential Geom. 8 (1973), 465–477, doi:10.4310/jdg/1214431802 (Theorem A); J. L. Barbosa, M. do Carmo, and J. Eschenburg, Stability of hypersurfaces of constant mean curvature in Riemannian manifolds, Math. Z. 197 (1988), 123–138, doi:10.1007/BF01161634."
+notes = """
+Formalizes the Euclidean first variation formulas of Reilly (1973, Theorem A) and Barbosa–do Carmo–Eschenburg (1988) for the enclosed volume and all normalized elementary symmetric curvature integrals `I_k(K) = ∫_{∂K} E_k(κ) dμ^n` (`0 ≤ k ≤ n`) of a smooth 1-parameter family of compact smooth domains `K t ⊆ ℝ^{n+1}` (`n ≥ 1`).
+
+Canonical definitions are reused from Mathlib and TauCeti:
+- `TauCeti.shapeOperator` (`TauCeti.Analysis.InnerProductSpace.ShapeOperator`) defines the Weingarten operator of a local orthonormal boundary chart with respect to the inward normal `-ν`, whose eigenvalues (`LinearMap.IsSymmetric.eigenvalues`) give the principal curvatures (positive for convex domains).
+- `TauCeti.normalizedEsymm` (`TauCeti.Analysis.MvPolynomial.NewtonMaclaurin`) gives the normalized elementary symmetric curvature functions `E_k(κ) = σ_k(κ) / binom(n, k)` (with `E_{n+1} = 0`).
+- `MeasureTheory.volume` and Mathlib's `n`-dimensional Euclidean Hausdorff measure `μHE[n]` give enclosed volume and hypersurface integration.
+
+Local definitions specify smooth outward boundary charts (`IsEuclideanBoundaryChart`, using genuine `C^∞` smoothness `ContDiffOn ℝ ∞`), compact smooth domains (`IsSmoothEuclideanDomain`), outward unit normal (`euclideanUnitNormal`), principal curvatures (`euclideanPrincipalCurvatures`), volume and curvature integrals (`euclideanVol`, `euclideanCurvIntegral`), and smooth 1-parameter domain families (`IsSmoothEuclideanFamily`).
+"""
+informal_solution = """
+Let `M = ∂K_{t₀} ⊂ ℝ^{n+1}` be the smooth compact closed hypersurface bounding `K_{t₀}`, with outward unit normal `ν`, shape operator `S` (positive on round spheres), and normal variation speed `u(p) = ⟪∂_t X(t₀, p), ν(p)⟫`.
+
+1. **Ambient isotopy and volume variation (Reynolds transport)**: Since `M` is compact and `X(t, ·)` is a smooth family of embeddings with `X(t₀, ·) = id`, for `t ∈ I` near `t₀` the boundaries `∂K_t = X(t, M)` lie as smooth normal graphs over `M` in a tubular neighborhood `M × (-δ, δ)`. The interior/exterior persistence hypothesis forces `K_t = Ψ_t(K_{t₀})` for a smooth ambient isotopy `Ψ_t` extending the normal graph displacement, whose boundary normal velocity is `u`. By the change-of-variables formula and the divergence theorem on `K_{t₀}`,
+   `(d/dt)|_{t=t₀} Vol(K_t) = ∫_{K_{t₀}} div(∂_t Ψ_{t₀}) dV = ∫_M ⟪∂_t Ψ_{t₀}, ν⟫ dμ^n = ∫_M u dμ^n`.
+
+2. **First variation of curvature integrals (Reilly 1973, Theorem A)**: Decomposing `∂_t X = ξ^⊤ + u ν`, the tangential flow `ξ^⊤` generates a family of diffeomorphisms of the closed hypersurface `M`, which leaves `I_k(K_t)` unchanged (equivalently, `∫_M div_M(σ_k ξ^⊤) dμ^n = 0`), so it suffices to treat a normal variation `∂_t X = u ν`.
+   Along a normal variation `∂_t X = u ν`:
+   - The induced metric `g` evolves by `∂_t g = 2 u II`, so the volume element evolves by `∂_t(dμ^n) = u σ_1(S) dμ^n`.
+   - The shape operator `S` evolves by `∂_t S = -∇² u - u S²` (where `∇² u` is the intrinsic Hessian on `M`).
+   - Letting `T_k = ∑_{j=0}^k (-1)^j σ_{k-j}(S) S^j` be the `k`-th Newton transformation (with `T_0 = I` and `T_k = σ_k I - S T_{k-1}`), the derivative of the unnormalized elementary symmetric function `σ_k(S)` is
+     `∂_t σ_k(S) = tr(T_{k-1} ∂_t S) = -tr(T_{k-1} ∇² u) - u tr(T_{k-1} S²)`.
+   - Using the algebraic Newton identities `tr(T_{k-1} S²) = σ_1 σ_k - (k + 1) σ_{k+1}` (with `σ_{n+1} = 0`), the volume-element term `u σ_1 σ_k` cancels:
+     `∂_t(σ_k dμ^n) = (-tr(T_{k-1} ∇² u) + (k + 1) u σ_{k+1}) dμ^n`.
+   - In a space of constant sectional curvature (here Euclidean space), the Codazzi equation implies that every Newton tensor `T_{k-1}` is divergence-free (`div_M T_{k-1} = 0`), so `tr(T_{k-1} ∇² u) = div_M(T_{k-1} ∇u)`.
+   - Integrating over the closed hypersurface `M` (which has empty boundary), the divergence term integrates to `0`, yielding
+     `(d/dt)|_{t=t₀} ∫_{∂K_t} σ_k dμ^n = (k + 1) ∫_M σ_{k+1} u dμ^n`.
+   - Dividing both sides by `binom(n, k)` and using `(k + 1) binom(n, k + 1) / binom(n, k) = n - k` for `0 ≤ k < n` (and `0 = 0` for `k = n`) gives
+     `(d/dt)|_{t=t₀} I_k(K_t) = (n - k) ∫_M E_{k+1}(κ) u dμ^n`.
+"""
