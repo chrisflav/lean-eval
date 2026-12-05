@@ -1,0 +1,71 @@
+id = "finitely_generated_field_interprets_int"
+title = "First-order interpretability of ℤ in infinite finitely generated fields"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.FinitelyGeneratedFieldInterpretsInt"
+holes = ["finitely_generated_field_interprets_int"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "B. Poonen, Uniform first-order definitions in finitely generated fields, Duke Math. J. 138 (2007), no. 1, 1–21, doi:10.1215/S0012-7094-07-13811-0; R. S. Rumely, Undecidability and definability for the theory of global fields, Trans. Amer. Math. Soc. 262 (1980), no. 1, 195–217, doi:10.1090/S0002-9947-1980-0583852-6; F. Pop, Elementary equivalence versus isomorphism, Invent. Math. 150 (2002), no. 2, 385–408, doi:10.1007/s00222-002-0238-7; P. Dittmann and F. Pop, Characterizing finitely generated fields by a single field axiom, Ann. of Math. 198 (2023), no. 3, 1203–1227, doi:10.4007/annals.2023.198.3.4."
+notes = """
+Standalone LeanEval formalization stating that for every infinite finitely generated field `F`
+(`Field.FG F` from `Mathlib.Algebra.Field.Subfield.Basic`) with `ringChar F ≠ 2`, the ring of
+integers `ℤ` is first-order interpretable with parameters in `F` in `FirstOrder.Language.ring`.
+
+The module reuses Mathlib's `FirstOrder.Language.ring`, `FirstOrder.Ring.compatibleRingOfRing`,
+`Set.Definable` (`Mathlib.ModelTheory.Definability`), `Field.FG`, and `ringChar`. Because Mathlib
+does not yet define model-theoretic interpretations, two short local definitions (`Interpretation`
+and `Interpretable`) formalize the standard textbook notion of a `dim`-dimensional first-order
+interpretation over a finite parameter set `A : Finset M`: an `A`-definable domain
+`domain ⊆ (Fin dim → M)` and a surjective map `coord : domain → N` whose kernel equivalence
+relation and the pullbacks of all `L₁`-function graphs and `L₁`-relations are `A`-definable in
+`(L₂, M)`. (For `FirstOrder.Language.ring`, which has finitely many symbols, this is also
+equivalent to requiring formula translation for all first-order formulas or allowing arbitrary
+parameter sets `A : Set M`.)
+
+The `[Infinite F]` hypothesis is sharp: finite fields such as `ZMod 3` satisfy `Field.FG` and
+`ringChar ≠ 2` but cannot interpret `ℤ`. Note that the stronger claim of *bi-interpretability* of
+infinite finitely generated fields with `ℕ` in Scanlon (JAMS 2008) was retracted in his 2011
+erratum; the one-way interpretability of `ℤ` stated here is unconditionally established in the
+cited literature (Poonen 2007 + Rumely 1980, as well as Pop 2002 / Dittmann–Pop 2023 away from
+characteristic 2).
+"""
+informal_solution = """
+Let F be an infinite finitely generated field (with char(F) ≠ 2). The interpretability of (ℤ, +, ·)
+in F with parameters in the language of rings can be established in two main stages:
+
+1. Defining a global subfield K ⊆ F (Pop 2002; Poonen 2007):
+   Using Pfister quadratic forms, quaternion-algebra local-global principles, and arithmetic of
+   elliptic curves / curves over finitely generated fields, Poonen (Duke Math. J. 2007, Theorems
+   1.3–1.4; building on Pop, Invent. Math. 2002) constructs first-order formulas ψ_n(x_1, ..., x_n)
+   in the language of rings that define algebraic dependence over the prime subfield F_0 of F.
+   - If char(F) = 0, taking n = 1 defines the relative algebraic closure K = F ∩ ℚ̄, which is a
+     number field (finite extension of ℚ), without any parameters.
+   - If char(F) = p > 0, since F is infinite and finitely generated over 𝔽_p, it has transcendence
+     degree at least 1, so there exists an element t ∈ F transcendental over 𝔽_p. Taking n = 2
+     with the single parameter t, the formula ψ_2(x, t) defines the relative algebraic closure
+     K = F ∩ 𝔽_p(t)̄, which is a global function field (finite extension of 𝔽_p(t)).
+
+   In either case, F first-order defines (with at most one parameter) a global subfield K ⊆ F.
+
+2. Interpreting ℤ in a global field K (Julia Robinson 1949, 1959; Rumely 1980):
+   - If K is a number field, Julia Robinson (1959) showed using norm forms and Hasse–Minkowski for
+     quadratic forms that the ring of integers O_K is first-order definable in K, and then that
+     ℤ ⊆ O_K is first-order definable in K (in fact uniformly by Rumely 1980, Trans. Amer. Math.
+     Soc. 262).
+   - If K is a global function field of characteristic p, Rumely (1980) uses quadratic/norm forms
+     and the Hasse principle for global function fields to uniformly define families of valuation
+     rings of K (cutting out discrete valuations v of K), which defines the divisibility relation
+     and allows interpreting the value group (ℤ, +) together with divisibility via powers of a
+     non-constant element t ∈ K (since t^n - 1 | t^m - 1 iff n | m). By Julia Robinson's theorem
+     (1949) that multiplication on ℕ is first-order definable from addition and divisibility, this
+     interprets the full ring (ℤ, +, ·) in K with parameters.
+
+3. Transitivity of interpretation:
+   Since K is a definable subfield of F (using at most one parameter) and (ℤ, +, ·) is interpretable
+   with parameters in K, relativizing quantifiers in K to the defining formula of K inside F yields
+   a first-order interpretation of (ℤ, +, ·) in F with finitely many parameters.
+"""
