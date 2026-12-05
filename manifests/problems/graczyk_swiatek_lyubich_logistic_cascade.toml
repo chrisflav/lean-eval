@@ -1,0 +1,57 @@
+id = "graczyk_swiatek_lyubich_logistic_cascade"
+title = "Hyperbolic Density and Period-Doubling Cascade Structure of the Logistic Family"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Dynamics.LogisticCascadeStructure"
+holes = ["graczykSwiatek_lyubich_logisticCascade_structure"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "J. Graczyk and G. Świątek, Generic hyperbolicity in the logistic family, Ann. of Math. (2) 146 (1997), no. 1, 1–52, DOI 10.2307/2951831; M. Lyubich, Dynamics of quadratic polynomials, I–II, Acta Math. 178 (1997), no. 2, 185–297, DOI 10.1007/bf02392694; W. de Melo and S. van Strien, One-Dimensional Dynamics, Springer-Verlag, 1993, DOI 10.1007/978-3-642-78043-1"
+notes = """
+Formalizes the density of hyperbolic periodic parameters in [0, 4] and the structural
+classification of period-doubling cascades (connected components of the stable periodic
+parameter locus) for the real logistic family L_r(x) = r x (1 - x) on [0, 1].
+Reuses `Function.forwardOrbit` from `TauCeti.Dynamics.ForwardOrbit` together with
+Mathlib's `Function.minimalPeriod`, `Function.IsPeriodicPt`, `deriv`, `Metric.infDist`,
+`Metric.cthickening`, `Metric.hausdorffDist`, and `connectedComponentIn`. Local helper
+definitions concisely introduce `logisticMap`, `HasDenseForwardOrbitOn`,
+`IsDiscreteAttractorOn`, `HasNondegSaddleNode`, `IsLogisticStablePeriodicAttractor`,
+`logisticPeriodicParamSet`, `logisticHyperbolicParamSet`, and `IsLogisticCascade`.
+"""
+informal_solution = """
+The real logistic family L_r(x) = r x (1 - x) for r in [1, 4] is affinely conjugate to the
+real quadratic family Q_c(z) = z^2 + c for c = r/2 - r^2/4 in [-2, 1/4], while for r in
+[0, 1] the fixed point 0 globally attracts [0, 1] (hyperbolically on [0, 1)).
+
+1. Density of hyperbolicity (Graczyk–Świątek 1997; Lyubich 1997): Combining real a priori
+   bounds (complex bounds for quadratic-like renormalizations, via negative Schwarzian
+   derivative and Koebe distortion) with inducing/Yoccoz puzzle rigidity (no invariant line
+   fields on the Julia set of non-renormalizable and infinitely renormalizable real
+   quadratic polynomials), one proves that every real quadratic polynomial without an
+   attracting periodic orbit is rigid and cannot have a nontrivial quasiconformal
+   deformation; hence hyperbolic parameters are dense in [-2, 1/4] and therefore in [0, 4].
+
+2. Cascade classification (Douady–Hubbard 1984–1985; Milnor–Thurston 1988; de Melo–van
+   Strien 1993): By Singer's theorem (negative Schwarzian derivative S L_r < 0), L_r has at
+   most one non-repelling periodic orbit in [0, 1], whose basin attracts the critical point
+   1/2 and is dense in [0, 1] (yielding uniqueness of the discrete attractor). Every
+   hyperbolic component of the real slice of the Mandelbrot set is an open interval on
+   which the multiplier varies monotonically from +1 to -1. At multiplier -1, negative
+   Schwarzian derivative forces a supercritical period-doubling bifurcation, so the
+   multiplier -1 orbit remains a discrete attractor on [0, 1] and joins adjacent period
+   k * 2^m and k * 2^(m+1) windows with Hausdorff continuity of the attracting orbit.
+   Thus each connected component C of the periodic parameter locus is a full
+   period-doubling cascade of periods k * 2^m converging to an infinitely renormalizable
+   Feigenbaum endpoint r_feig in (3, 4). At r_feig, the Cantor attractor omega(1/2) is
+   accumulated by repelling period-(k * 2^m) orbits on boundaries of restrictive intervals,
+   so no subset of [0, 1] is a discrete metric attractor. For k = 1 the cascade is
+   [0, r_feig). For every other cascade, k >= 3 and the left endpoint r_sn in (3, r_feig)
+   is the cusp of a primitive hyperbolic component undergoing a non-degenerate
+   (transverse, simple parabolic) saddle-node bifurcation at p_0 in (0, 1): its
+   semi-stable period-k orbit W_k repels on one side (so is not an attractor on [0, 1]),
+   while the attracting period-k orbit O(r) coalesces onto W_k in Hausdorff distance as
+   r -> r_sn^+.
+"""
