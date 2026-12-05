@@ -1,0 +1,63 @@
+id = "muller_quadratic_form_mean_square_higher"
+title = "Müller's Mean-Square Theorem for Quadratic Form Representation Numbers (m ≥ 3)"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.MullerQuadraticFormMeanSquare"
+holes = ["muller_gramReprCount_sq_sum_higher"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "W. Müller, The mean square of Dirichlet series associated with automorphic forms, Monatsh. Math. 113 (1992), no. 2, 121–159, Theorem 6.1, https://doi.org/10.1007/BF01303063."
+notes = """
+Standalone LeanEval formalization of Wolfgang Müller's higher-dimensional mean-square asymptotic
+theorem (1992, Theorem 6.1) for representation numbers of primitive positive-definite integral
+quadratic forms in `m ≥ 3` variables.
+
+The statement uses only Mathlib definitions (`Matrix`, `Matrix.IsSymm`, `Matrix.PosDef`,
+`Set.ncard`, `Finset.Icc`, `Nat.floor`, `Asymptotics.IsBigO`, `Real.rpow`) together with four
+concise local helper definitions:
+- `IsEvenPosDefGram`: symmetric integer matrices that are positive-definite over `ℝ` with even
+  diagonal entries (so `xᵀ Q x` is always even and positive for `x ≠ 0`).
+- `intGramQuad`: the half-Gram integer quadratic form `q_Q(x) = (xᵀ Q x) / 2` (exact integer
+  division by `2` for even symmetric `Q`).
+- `IsPrimitiveEvenPosDefGram`: `IsEvenPosDefGram Q` together with primitivity (no `d ≠ 1` divides
+  all values `intGramQuad Q x`).
+- `gramReprCount`: representation count `r_Q(n) = #{x ∈ ℤ^m | intGramQuad Q x = n}` via
+  `Set.ncard` (every norm shell is finite since `Q` is positive-definite).
+
+Because `3 ≤ m`, `m - 1 ≥ 2`, `4 * (m : ℝ) - 3 ≥ 9 > 0`, and the error exponent
+`((m : ℝ) - 1) * (4 * (m : ℝ) - 5) / (4 * (m : ℝ) - 3)` lies strictly between `m / 2` and
+`m - 1`.
+"""
+informal_solution = """
+Let `Q ∈ M_m(ℤ)` be a primitive even positive-definite symmetric Gram matrix in `m ≥ 3` variables,
+and let `θ_Q(z) = ∑_{n ≥ 0} r_Q(n) e^{2 π i n z}` be the associated theta series. By Poisson
+summation / transformation theory of lattice theta functions, `θ_Q` is a modular form of weight
+`k = m / 2` (integral for even `m`, half-integral for odd `m`) for a congruence subgroup `Γ_0(N)`
+with a Dirichlet/multiplier character.
+
+1. Analytic continuation via the Rankin–Selberg method:
+   Consider the Rankin–Selberg Dirichlet series `D_Q(s) = ∑_{n ≥ 1} r_Q(n)^2 n^{-s}`. Because
+   `θ_Q` is not a cusp form (its constant term at cusps is nonvanishing), one decomposes `θ_Q` or
+   applies the regularized Rankin–Selberg unfolding against the non-holomorphic Eisenstein series
+   for `Γ_0(N)` (in Müller's general framework of Dirichlet series associated with automorphic forms
+   of real weight `k = m / 2`). This yields meromorphic continuation of `D_Q(s)` to `ℂ` together
+   with a functional equation relating `s` to `m - 1 - s` (via a linear combination of shifted
+   Rankin–Selberg series at the cusps of `Γ_0(N)`).
+
+2. Poles and leading residue:
+   For `m ≥ 3`, `D_Q(s)` converges absolutely for `Re(s) > m - 1` and has a simple pole at
+   `s = m - 1` with positive residue `Res_{s = m - 1} D_Q(s) = (m - 1) B > 0`, arising from the
+   Eisenstein / Siegel genus contribution (local cusp constants at all cusps of `Γ_0(N)`). The next
+   rightmost possible pole lies at `s = m / 2` (which satisfies `m / 2 < (m - 1)(4 m - 5)/(4 m - 3)`
+   for all `m ≥ 3`).
+
+3. Mean-square / Landau–Chandrasekharan–Narasimhan contour bounds:
+   Applying Müller's general mean-square and Perron/Riesz-mean summation theorem for Dirichlet
+   series with automorphic functional equations (balancing the truncation height against the
+   convexity / Phragmén–Lindelöf vertical-line bounds and nonnegativity of `r_Q(n)^2`) extracts the
+   main term `B x^{m - 1}` from the pole at `s = m - 1` and bounds the remainder by
+   `O(x^{(m - 1)(4 m - 5) / (4 m - 3)})`.
+"""
