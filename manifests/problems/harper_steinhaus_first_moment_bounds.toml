@@ -1,0 +1,54 @@
+id = "harper_steinhaus_first_moment_bounds"
+title = "Harper's Steinhaus First-Moment Bounds"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.HarperSteinhausFirstMoment"
+holes = ["harper_steinhaus_first_moment_bounds"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "A. J. Harper, 'Moments of random multiplicative functions, I: Low moments, better than squareroot cancellation, and critical multiplicative chaos', Forum of Mathematics, Pi 8 (2020), e1, Theorem 1 (DOI: 10.1017/fmp.2019.7)"
+notes = """
+Formalizes the Steinhaus first-moment ($q = 1/2$) case of Theorem 1 of Harper (*Forum Math. Pi* 8,
+2020, e1), which resolves Helson's conjecture on better-than-squareroot cancellation with the exact
+order $\\sqrt{x} / (\\log \\log x)^{1/4}$. Uses `TauCeti.haarProb` (from
+`TauCeti.RepresentationTheory.Compact.Haar`) on the countable polytorus `ℕ → Circle` together with
+Mathlib's `PontryaginDual`, `Nat.nth`, `Nat.factorization`, `MeasureTheory.integral`, `Real.sqrt`,
+and `Real.log`. Defines `nthPrime`, `primeExpFinsupp`, `piCircleMonomial`, `steinhausChar`,
+`steinhausFirstMoment`, and `steinhausIntervalMoment` locally; the threshold `16 ≤ x` guarantees
+`log (log x) > 1 > 0` so all denominators and fractional powers are strictly positive without
+totalization edge cases.
+"""
+informal_solution = """
+To establish both the upper and lower bounds
+c sqrt(x) / (log log x)^{1/4} <= E|sum_{n <= x} f(n)| <= C sqrt(x) / (log log x)^{1/4}
+for a Steinhaus random multiplicative function f, Harper splits the integers n <= x according to
+their largest prime factor P(n) (or smooth/rough decomposition) and conditions on the values f(p)
+at smaller primes while averaging over the larger primes.
+
+For the upper bound, conditioning on primes up to a cutoff and applying Cauchy–Schwarz reduces the
+conditional first moment to the square root of a conditional second moment, which via Parseval's
+identity / mean-value estimates for Dirichlet polynomials is controlled by an integral of the
+random Euler product |F(1/2 + it)|^2 = prod_{p <= x} |1 - f(p) p^{-1/2 - it}|^{-2} over t. This
+integral behaves like the total mass of critical Gaussian multiplicative chaos: for each t, the
+logarithm log |F(1/2 + it)| evolves as a branching random walk across doubly exponential prime
+scales (log p on a logarithmic scale), with strong correlations over intervals of length
+~ 1 / log x. Using a barrier / ballot-theorem argument (restricting to the high-probability event
+where the random walk stays below a carefully tilted upper barrier at all scales, and computing
+the tilted expectation via a change of measure / Girsanov-type tilting), Harper proves that the
+typical size of the critical multiplicative chaos integral is of order 1 / sqrt(log log x), which
+after taking the 1/2-power yields E|sum_{n <= x} f(n)| << sqrt(x) / (log log x)^{1/4}.
+
+For the matching lower bound, Harper applies a multiplicative chaos lower-bound argument
+(Paley–Zygmund / modified second moment method restricted to a good barrier event on the random
+Euler product) combined with a lower bound relating E|sum_{n <= x} f(n)| to the 1/2-moment of the
+conditional variance (via Khintchine-type inequalities on the large-prime sum, or comparing
+fourth and second conditional moments using hypercontractivity / fourth-moment bounds on the
+good event). This shows that the random Euler product integral is at least of order
+1 / sqrt(log log x) with positive probability (and concentrates around this scale in low moments),
+producing E|sum_{n <= x} f(n)| >> sqrt(x) / (log log x)^{1/4}. Since 1 <= M_1(x) <= sqrt(x) for
+all x >= 16, extending from sufficiently large x to all x >= 16 follows by adjusting the absolute
+constants c and C.
+"""
