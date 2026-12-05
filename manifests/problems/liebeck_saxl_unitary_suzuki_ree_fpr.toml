@@ -1,0 +1,37 @@
+id = "liebeck_saxl_unitary_suzuki_ree_fpr"
+title = "Liebeck–Saxl Fixed-Point-Ratio Bound for Unitary, Suzuki, and Small Ree 2-Transitive Actions"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.GroupTheory.LiebeckSaxlUnitarySuzukiReeFpr"
+holes = ["liebeckSaxl_unitary_suzuki_ree_fpr"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "M. W. Liebeck and J. Saxl, Minimal degrees of primitive permutation groups, with an application to monodromy groups of covers of Riemann surfaces, Proc. London Math. Soc. (3) 63 (1991), no. 2, 266–314, Theorem 1, DOI: 10.1112/plms/s3-63.2.266."
+notes = """
+Formalizes the Liebeck–Saxl fixed-point-ratio upper bound `fpr(x) ≤ 4 / (3 * q)` for nonidentity elements `x` in finite faithful almost simple `2`-transitive permutation groups `(G, Ω)` with socle–degree pair `(PSU₃(q), q³ + 1)` (`q ≥ 3`), `(Sz(q), q² + 1)` (`q = 2^(2m+1)`, `m ≥ 1`), or `(²G₂(q), q³ + 1)` (`q = 3^(2m+1)`, `m ≥ 1`).
+
+Reuses Mathlib's `MulAction.IsMultiplyPretransitive` and `MulAction.fixedBy`, together with TauCeti's canonical group socle `Subgroup.socle` (`TauCeti.GroupTheory.NormalSubgroup.Socle`) and CFSG Lie-type group carriers `TauCeti.ValidLieTypeIndex.Group` (`TauCeti.GroupTheory.SpecificGroups.CFSG.Assembly.LieType`). Local helper definitions are limited to `IsAlmostSimple`, `fixedPointRatio`, and the three validated Lie-type index constructors `psuThreeIndex`, `suzukiIndex`, and `reeG2Index`.
+"""
+informal_solution = """
+Let `G` be a finite faithful almost simple `2`-transitive permutation group on `Ω` with socle `T = Soc(G)`. Because `G` is `2`-transitive (hence primitive), the nontrivial normal subgroup `T` acts transitively on `Ω`, so the point stabilizer `T_ω` has index `[T : T_ω] = |Ω|`. In each of the three rank-`1` twisted Lie-type families—`PSU₃(q)` of degree `q³ + 1`, `Sz(q)` of degree `q² + 1`, and `²G₂(q)` of degree `q³ + 1`—comparing orders shows that `T_ω` contains a Sylow `p`-subgroup `U` of `T` (where `p` is the defining characteristic). Since `T` has a split `(B, N)`-pair of rank `1`, the Borel subgroup `B = N_T(U)` is the unique proper subgroup containing `U` and has index `|Ω|`, so `T_ω = B` and the action of `G ≤ Aut(T)` on `Ω` is permutation-isomorphic to its natural action on the conjugacy class of Borel subgroups of `T` (equivalently, the Hermitian unital, Suzuki ovoid, or Ree unital).
+
+To bound `fpr(x)` for `1 ≠ x ∈ G`, it suffices to pass to a power of `x` of prime order `r`.
+
+1. `T = PSU₃(q)` (`q ≥ 3`, `|Ω| = q³ + 1`):
+   - Inner elements in `PGU₃(q)`: transvections fix `1` isotropic `1`-space, and semisimple pseudoreflections fix at most `q + 1` isotropic `1`-spaces (those in a nondegenerate `2`-dimensional Hermitian subspace).
+   - Outer automorphisms in `PΓU₃(q) ∖ PGU₃(q)`: the unique involutory field automorphism `x ↦ x^q` fixes a smooth conic (odd `q`) or a line (even `q`) of `q + 1` points in `ℙ²(𝔽_q)`. An odd-prime-order field automorphism `r` (`q = q₀^r`, `r ≥ 3`) fixes at most `q₀³ + 1 ≤ q + 1` points of a sub-unital.
+   Thus `|Fix_Ω(x)| ≤ q + 1`, giving `fpr(x) ≤ (q + 1) / (q³ + 1) = 1 / (q² - q + 1) ≤ 4 / (3q)` for all `q ≥ 3`.
+
+2. `T = Sz(q)` (`q = 2^(2m+1)`, `m ≥ 1`, `|Ω| = q² + 1`):
+   - Inner elements in `Sz(q)`: `Sz(q)` is a Zassenhaus group, so every nonidentity element fixes at most `2` points.
+   - Outer (field) automorphisms of odd prime order `r ∣ (2m + 1)` (`q = q₀^r`, `r ≥ 3`, `q₀ ≥ 2`): fix at most `q₀² + 1` points (the Suzuki sub-ovoid over `𝔽_{q₀}`).
+   Since `r ≥ 3` and `q₀ ≥ 2`, `3 q₀^r (q₀² + 1) ≤ 4 (q₀^(2r) + 1)`, so `fpr(x) ≤ (q₀² + 1) / (q² + 1) ≤ 4 / (3q)`.
+
+3. `T = ²G₂(q)` (`q = 3^(2m+1)`, `m ≥ 1`, `|Ω| = q³ + 1`):
+   - Inner elements in `²G₂(q)`: involutions fix `q + 1` points (with centralizer `2 × PSL₂(q)`), while nonidentity elements of odd order fix at most `2` points.
+   - Outer (field) automorphisms of odd prime order `r ∣ (2m + 1)` (`q = q₀^r`, `r ≥ 3`, `q₀ ≥ 3`): fix at most `q₀³ + 1 ≤ q + 1` points (the Ree sub-unital over `𝔽_{q₀}`).
+   Hence `fpr(x) ≤ (q + 1) / (q³ + 1) ≤ 4 / (3q)`.
+"""
