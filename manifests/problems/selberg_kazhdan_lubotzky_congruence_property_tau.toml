@@ -1,0 +1,26 @@
+id = "selberg_kazhdan_lubotzky_congruence_property_tau"
+title = "Selberg–Kazhdan–Lubotzky Congruence Property (τ) for SL(n, ℤ)"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.GroupTheory.SelbergKazhdanLubotzkyPropertyTau"
+holes = ["hasPropertyTauWRT_congruenceFamily_int"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "A. Selberg, On the estimation of Fourier coefficients of modular forms, Proc. Sympos. Pure Math. VIII, Amer. Math. Soc., 1965, pp. 1–15, DOI: 10.1090/pspum/008/0182610; D. A. Kazhdan, Connection of the dual space of a group with the structure of its closed subgroups, Funct. Anal. Appl. 1 (1967), 63–65, DOI: 10.1007/BF01075866; A. Lubotzky, Discrete Groups, Expanding Graphs and Invariant Measures, Progress in Mathematics 125, Birkhäuser, Basel, 1994, Theorem 4.3.2, DOI: 10.1007/978-3-0346-0332-4"
+notes = """
+Formalizes congruence property (τ) for the integral special linear group `SL(ι, ℤ)` (`2 ≤ Fintype.card ι`) with respect to its principal congruence subgroup family `Γ(N) = ker (SL(ι, ℤ) →* SL(ι, ZMod N))` (`N ≠ 0`).
+
+Uses Mathlib's `Matrix.SpecialLinearGroup`, `ZMod`, `Subgroup.FiniteIndex`, `ContRepresentation`, `ContRepresentation.invariants`, and `Submodule.orthogonal`, together with TauCeti's `ContRepresentation.IsUnitary` (`TauCeti.RepresentationTheory.Continuous.Unitary.Basic`). Local helper definitions (`FactorsThroughFamily`, `IsFamilyTauPair`, `HasPropertyTauWRT`, `principalCongruenceSubgroup`, and `congruenceFamily`) state Lubotzky's Definition 4.3.1 directly in the spectral-gap form. Because every vector in a representation factoring through a finite quotient generates a finite-dimensional cyclic subrepresentation, quantifying over Hilbert spaces in the same universe as `G` is equivalent to quantifying over all complex inner product spaces in all universes.
+"""
+informal_solution = """
+The proof splits into two regimes depending on the rank `n = Fintype.card ι ≥ 2`:
+
+1. **Rank `n = 2` (Selberg 1965; Lubotzky 1994, Theorem 4.3.2):**
+   Although `SL(2, ℤ)` does not have Kazhdan's property `(T)` or full property `(τ)` (its principal congruence subgroup `Γ(4)` lies inside Sanov's free subgroup of rank `2`), Selberg's `3/16` theorem shows that the first nonzero eigenvalue `λ₁(Γ(N) \\ ℍ)` of the hyperbolic Laplacian on the modular surface `Γ(N) \\ ℍ` satisfies `λ₁ ≥ 3/16` uniformly for all `N ≥ 1`. Equivalently, in the unitary dual of `SL(2, ℝ)`, the complementary series representations appearing in `L²(Γ(N) \\ SL(2, ℝ))` stay uniformly bounded away from the trivial representation (`s(1 - s) ≥ 3/16`). Discretizing this uniform spectral gap via a finite generating set `S` of `SL(2, ℤ)` (using the Brooks/Burger transfer between `λ₁(Γ(N) \\ ℍ)` and the Cayley/Schreier spectral gap on `SL(2, ℤ) / Γ(N)`) yields a uniform `(τ)`-pair `(S, ε)` for all unitary representations of `SL(2, ℤ)` factoring through any `Γ(N)` (`N ≠ 0`).
+
+2. **Rank `n ≥ 3` (Kazhdan 1967):**
+   The lattice `SL(n, ℤ)` has Kazhdan's property `(T)` for every `n ≥ 3` (proved originally by Kazhdan via the relative property `(T)` of `(ℤ² ⋊ SL(2, ℤ), ℤ²)` embedded into `SL(3, ℤ)` and induction on `n`, or alternatively via Shalom's bounded generation by elementary matrices). In particular, there exist a finite set `S ⊆ SL(n, ℤ)` and `ε > 0` satisfying the uniform spectral-gap inequality for *all* unitary representations of `SL(n, ℤ)`, and a fortiori for all unitary representations factoring through the principal congruence subgroup family `congruenceFamily`.
+"""
