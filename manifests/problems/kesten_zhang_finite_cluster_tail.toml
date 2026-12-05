@@ -1,0 +1,30 @@
+id = "kesten_zhang_finite_cluster_tail"
+title = "Kesten–Zhang supercritical finite-cluster tail bound"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Probability.KestenZhangFiniteClusterTail"
+holes = ["kesten_zhang_finite_cluster_tail"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "H. Kesten and Y. Zhang, 'The probability of a large finite cluster in supercritical Bernoulli percolation', The Annals of Probability 18(2) (1990), 537–555, Theorem 1, DOI: 10.1214/aop/1176990844; G. R. Grimmett and J. M. Marstrand, 'The supercritical phase of percolation is well behaved', Proceedings of the Royal Society of London, Series A 430(1879) (1990), 439–457, Theorem A, DOI: 10.1098/rspa.1990.0100; G. R. Grimmett, Percolation, 2nd ed., Grundlehren der mathematischen Wissenschaften 321, Springer, 1999, Theorem 8.65, ISBN 978-3-540-64902-1, DOI: 10.1007/978-3-662-03981-6."
+notes = """
+Formalizes the supercritical finite-cluster volume tail upper bound on the hypercubic lattice `ℤ^d` for all `d ≥ 2` and `p > p_c(d)`: there exist constants `C, c > 0` depending only on `d` and `p` such that for every vertex `x ∈ ℤ^d` and every `n ∈ ℕ`, `ℙ_p(|C(x)| < ∞ and |C(x)| ≥ n) ≤ C * exp(-c * n ^ ((d - 1) / d))`.
+
+Reuses canonical TauCeti and Mathlib definitions with zero custom helper definitions:
+- `TauCeti.bondPercolation d p`: the canonical Bernoulli bond percolation probability measure on `SimpleGraph (Fin d → ℤ)` induced by `TauCeti.latticeGraph d` and Mathlib's `setBer`;
+- `TauCeti.criticalProb d`: the bond percolation critical probability `p_c(d) = sSup {p ∈ [0, 1] | percolationProb d p = 0}`;
+- `(G.connectedComponentMk x).supp`: Mathlib's canonical connected component support representing the open cluster `C(x)` of `x` in `G`;
+- `Set.Finite` and `Set.ncard` to state finiteness and cardinality `n ≤ |C(x)| < ∞` without `ncard`-of-infinite totalization traps.
+
+At `n = 0`, since `2 ≤ d` implies `((d : ℝ) - 1) / d > 0`, `0 ^ (((d : ℝ) - 1) / d) = 0` and the right-hand side equals `C`. At `p = 1`, `bondPercolation d 1 = dirac (latticeGraph d)`, so every cluster is infinite and the finite-cluster probability is `0`.
+"""
+informal_solution = """
+1. **Planar case `d = 2` (duality and subcritical exponential decay)**: On `ℤ^2`, `p_c(2) = 1/2` (Kesten, 1980). If the open cluster `C(x)` is finite and has size at least `n`, its exterior edge boundary forms a closed circuit in the dual lattice `(ℤ^2)^*` surrounding `C(x)`. By the discrete planar isoperimetric inequality, this dual circuit has length at least `c_0 √n` (in fact `≥ 4 √n`). Since each dual edge is independently closed with probability `1 - p < 1/2 = p_c(2)`, a Peierls / subcritical exponential-decay count of dual circuits surrounding `x` of length `L ≥ c_0 √n` bounds the probability by `C exp(-c √n)`.
+
+2. **Reduction to the slab supercritical regime for `d ≥ 3` (Grimmett–Marstrand, 1990)**: By the Grimmett–Marstrand slab theorem (Theorem A), the critical probability `p_c(ℤ^d)` coincides with the limit `p_c^{slab}(ℤ^d) = lim_{k → ∞} p_c(ℤ^2 × {0, ..., k}^{d-2})` of slab critical probabilities. Hence for any `p > p_c(d)` there exists a finite slab thickness `k` such that `p > p_c(ℤ^2 × {0, ..., k}^{d-2})`, and even more strongly, on sufficiently large cubic blocks of side `N`, the probability that a block is "good" (contains a crossing cluster connected across adjacent blocks) can be made arbitrarily close to `1`.
+
+3. **Block renormalization and surface-order Peierls bound (Kesten–Zhang, 1990)**: Partition `ℤ^d` into macro-blocks of large side length `N` (depending on `d` and `p`). Declare a macro-block good if it contains a well-connected open cluster spanning its faces and connecting to neighboring good blocks; via Grimmett–Marstrand renormalization, the good-block process stochastically dominates high-density supercritical site percolation (or finite-range dependent percolation with arbitrarily small defect probability `ε(N) → 0`). Any finite open cluster `C(x)` of volume `≥ n` meets a lattice animal of macro-blocks whose exterior boundary in the coarse lattice consists of bad (blocking) macro-blocks separating `C(x)` from infinity. By the discrete Loomis–Whitney / isoperimetric inequality on `ℤ^d`, a finite connected cluster of volume `≥ n` induces a separating exterior surface of at least `c_1 (n / N^d)^{(d-1)/d}` bad macro-blocks (for `n` sufficiently large relative to `N^d`). Counting `*-connected` separating surfaces surrounding the origin (Kesten–Zhang's Peierls contour/surface-animal entropy bound `≤ K^m` for surfaces of `m` blocks) and multiplying by the `m`-block defect probability `ε(N)^m` (choosing `N` large enough that `K ε(N) < 1`) yields `ℙ_p(n ≤ |C(x)| < ∞) ≤ C exp(-c n^{(d-1)/d})`. Translation invariance of `bondPercolation d p` makes `C, c` independent of `x`.
+"""
