@@ -1,0 +1,48 @@
+id = "blanchet_dolbeault_perthame_subcritical_global"
+title = "Blanchet–Dolbeault–Perthame Subcritical Global Existence for 2D Patlak–Keller–Segel"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.BlanchetDolbeaultPerthameSubcriticalGlobal"
+holes = ["blanchet_dolbeault_perthame_subcritical_global"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "A. Blanchet, J. Dolbeault, and B. Perthame, Two-dimensional Keller-Segel model: Optimal critical mass and qualitative properties of the solutions, Electron. J. Differential Equations 2006 (2006), no. 44, 1–32, Theorem 1.1; D. Wei, Global well-posedness and blow-up for the 2-D Patlak–Keller–Segel equation, J. Funct. Anal. 274 (2018), no. 2, 388–401, DOI: 10.1016/j.jfa.2017.10.019"
+notes = """
+Formalizes the subcritical (`M < 8π`) global-in-time free-energy mild solution theorem for the
+two-dimensional parabolic–elliptic Patlak–Keller–Segel system on `EuclideanSpace ℝ (Fin 2)`.
+Reuses `TauCeti.heatKernel` from `TauCeti.Analysis.PDE.HeatKernel.Basic` along with Mathlib's
+Bochner integral, convolution, Fréchet derivative, and `Lp` norm (`MemLp`, `eLpNorm`). Local
+helper definitions specify the planar Newtonian gradient kernel (`planarDriftKernel`),
+chemoattractant gradient (`chemotacticGrad`), integrated-by-parts divergence-heat propagator
+(`heatDivConvolution`), weak-`L¹` continuity (`IsWeaklyContinuousL1On`), Kato-class nonnegative
+mild solutions (`IsTwoDPKSMildSolutionOn`, `IsNonnegTwoDPKSMildSolutionOn`,
+`IsNonnegTwoDPKSMildSolutionUpTo`), and the logarithmic free energy, second moment, and virial
+rate (`kellerSegelFreeEnergy`, `kellerSegelSecondMoment`, `kellerSegelVirialRate`).
+"""
+informal_solution = """
+Starting from a regularized/mollified approximation of the 2D Patlak–Keller–Segel system (with
+truncated or smoothed Newtonian kernel and smooth rapidly decaying initial data), one obtains
+smooth global-in-time nonnegative solutions preserving the total mass `M = ∫ ρ₀ < 8π`. Testing the
+PDE against `|x|²` and symmetrizing the nonlocal drift interaction yields the exact second-moment
+identity `I(t) = I(0) + 4 M (1 - M / (8π)) t`, giving uniform-in-time control of the second moment
+on every `[0, T]`.
+
+The key a priori bound comes from the logarithmic free energy
+`ℱ[ρ] = ∫ ρ log ρ + (4π)⁻¹ ∬ ρ(x) ρ(y) log |x - y| dy dx`, which is non-increasing along the flow
+(`(d/dt) ℱ[ρ] = -∫ ρ |∇ log ρ - ∇ c|² ≤ 0`). Applying the sharp two-dimensional logarithmic
+Hardy–Littlewood–Sobolev inequality of Carlen–Loss and Beckner on `ℝ²` yields a lower bound on
+the interaction term in terms of `(M / (8π)) ∫ ρ log ρ` plus constants depending on `M` and the
+second moment. Because `M < 8π`, the remaining positive factor `(1 - M / (8π))` provides uniform
+bounds on `∫ ρ |log ρ|` and on the Fisher information / entropy dissipation on `[0, T]`.
+
+Using the `L log L` equi-integrability bound to control hypercontractivity / Moser–Trudinger /
+Gagliardo–Nirenberg–Sobolev estimates (establishing uniform `L^p` bounds for `t > 0`, in
+particular the Kato-class `t^{1/4} ‖ρ(t)‖_{L^{4/3}}` bound) and Aubin–Lions compactness, one passes
+to the limit as the regularization parameter tends to zero. The limiting trajectory is a global
+nonnegative weak-`L¹` continuous Kato-class mild solution conserving mass, preserving finite
+second moment and entropy, satisfying the exact virial identity, and obeying the free-energy
+inequality `ℱ[ρ(t)] ≤ ℱ[ρ₀]` for all `t ≥ 0`.
+"""
