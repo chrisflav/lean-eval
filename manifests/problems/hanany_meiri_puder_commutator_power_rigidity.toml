@@ -1,0 +1,73 @@
+id = "hanany_meiri_puder_commutator_power_rigidity"
+title = "Hanany–Meiri–Puder commutator-power word profinite rigidity"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.GroupTheory.HananyMeiriPuderCommutatorPowerRigidity"
+holes = ["hanany_meiri_puder_commutator_power_rigidity"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "L. Hanany, C. Meiri, and D. Puder, Some orbits of free words that are determined by measures on finite groups, Journal of Algebra 555 (2020), 305–324, Theorem 1.4, https://doi.org/10.1016/j.jalgebra.2020.03.013 (arXiv:1908.03801)."
+notes = """
+For every nonzero integer d, the commutator power [x, y]^d in the rank-2 free group
+F₂ = FreeGroup (Fin 2) is profinitely rigid: any word u ∈ F₂ inducing the same word measures
+on all finite groups as [x, y]^d lies in the Aut(F₂)-orbit of [x, y]^d.
+
+This formalizes the F₂ commutator-power case of Hanany–Meiri–Puder (2020), Theorem 1.4
+(which states the result for d ≥ 1; negative exponents d < 0 reduce immediately to |d| ≥ 1 via
+the automorphism swapping the two generators, which sends [x, y]^{|d|} to
+[y, x]^{|d|} = [x, y]^{-|d|} = [x, y]^d).
+
+The formalization depends only on Mathlib (`FreeGroup`, `commutatorElement`, `Nat.card`,
+`MulAut`) and three concise local definitions: `SameWordMeasures` (equality of homomorphism
+fiber cardinalities `{φ : FreeGroup α →* G // φ u = g}` over all finite groups G in `Type`
+and all g ∈ G, which suffices for all finite groups by transferring group structures along
+bijections to `Fin |G|`), `IsWordProfinitelyRigid`, and `commutatorWord`. Because `[Finite α]`
+and `[Finite G]` guarantee finiteness of `FreeGroup α →* G ≃ (α → G)`, `Nat.card` always
+computes the exact finite cardinality without hitting its infinite-set default.
+"""
+informal_solution = """
+By the automorphism of F₂ swapping x and y (which maps [x, y] to [y, x] = [x, y]⁻¹), one may
+assume d ≥ 1. The proof of Hanany–Meiri–Puder (J. Algebra 555 (2020), Theorem 1.4) combines
+profinite group theory with word-measure invariants on finite groups in three main steps:
+
+1. Characterization via automorphisms of the profinite completion (Theorem 2.2):
+   Two words u, w in a finitely generated free group F induce the same word measures on every
+   finite group if and only if they lie in the same Aut(F̂)-orbit inside the profinite
+   completion F̂ of F. Indeed, matching fiber counts on every finite quotient F / K (for
+   characteristic finite-index subgroups K ◁ F), together with Möbius inversion over subgroups
+   and Gaschütz's lemma, yields compatible automorphisms of F / K carrying w mod K to u mod K;
+   by compactness of the inverse system of finite automorphism sets, these assemble into a
+   continuous automorphism φ̂ ∈ Aut(F̂) with φ̂(w) = u.
+
+2. Reduction from proper powers w^d to non-power roots w (Section 4):
+   For any nontrivial element v ∈ F, its centralizer in F̂ equals the closure of its discrete
+   centralizer: C_{F̂}(v) = cl(C_F(v)) ≅ ℤ̂ (Lemma 4.3, deduced from centralizer structure in
+   free profinite groups). Consequently, F is closed under taking d-th roots in F̂: if
+   g ∈ F̂ satisfies g^d = u ∈ F ∖ {1}, then g commutes with u, so g lies in C_{F̂}(u) = cl(⟨r⟩)
+   where r ∈ F is the unique non-power root of u (with u = r^k); solving d·α = k in the
+   torsion-free group ℤ̂ forces d ∣ k and g = r^{k/d} ∈ F. Applying this to g = φ̂([x, y])
+   when φ̂([x, y]^d) = u shows g ∈ F is a non-power in F with u = g^d and φ̂([x, y]) = g, so
+   g induces the same word measures on all finite groups as [x, y]. This reduces the problem
+   to d = 1.
+
+3. Profinite rigidity of the commutator [x, y] in F₂:
+   Let g ∈ F₂ induce the same word measures on all finite groups as [x, y]. Evaluating on
+   finite abelian quotients forces g ∈ [F₂, F₂]. By Puder–Parzanchevski's asymptotic formula
+   for word measures on symmetric groups S_N (proved via Stallings core graphs and Möbius
+   inversion on the poset of algebraic extensions of free groups), the expected number of fixed
+   points satisfies E_w[fix_{S_N} - 1] = |Crit(w)| / N^{π(w) - 1} + O(N^{-π(w)}), where π(w)
+   is the primitivity rank and Crit(w) is the set of critical subgroups of rank π(w). Since
+   π([x, y]) = 2 and Crit([x, y]) = {F₂} has size 1, the same holds for g. Furthermore,
+   analyzing the [x, y]-measures on finite groups (including symmetric groups and wreath
+   products, or equivalently using the commutator-length/surface-character invariants extracted
+   from finite-group word measures in Hanany–Meiri–Puder) shows that g has commutator length 1,
+   i.e. g = [a, b] for some a, b ∈ F₂ (in fact, even more generally, the unique Aut(F₂)-orbit
+   in [F₂, F₂] with the same finite-group measures as [x, y] is that of [x, y]). Since
+   H = ⟨a, b⟩ ≤ F₂ has rank 2 and contains g = [a, b] ∈ [H, H] imprimitively, H ∈ Crit(g);
+   because Crit(g) = {F₂}, we obtain ⟨a, b⟩ = F₂. By the Hopfian property of F₂, {a, b} is a
+   basis of F₂, so there is φ ∈ Aut(F₂) mapping x ↦ a, y ↦ b, whence φ([x, y]) = g and
+   φ([x, y]^d) = g^d = u.
+"""
