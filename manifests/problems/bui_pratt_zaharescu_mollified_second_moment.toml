@@ -1,0 +1,46 @@
+id = "bui_pratt_zaharescu_mollified_second_moment"
+title = "Bui–Pratt–Zaharescu Mollified Second Moment under an Exceptional Character"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.BuiPrattZaharescuMollifiedSecondMoment"
+holes = ["buiPrattZaharescu_mollified_second_moment"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "H. M. Bui, K. Pratt, and A. Zaharescu, Exceptional characters and nonvanishing of Dirichlet L-functions, Mathematische Annalen 380 (2021), no. 1–2, 593–642, DOI: 10.1007/s00208-020-02136-9."
+notes = """
+Formalizes the mollified second-moment estimate of Bui, Pratt, and Zaharescu (2021) for products
+`L(1/2, χ) * L(1/2, χ ⊠ ψ)` twisted by a primitive quadratic character `ψ` modulo a squarefree
+fundamental discriminant `D > 1` as `χ` varies over nonprincipal characters modulo a prime `q`
+satisfying `D^300 ≤ q ≤ D^C`.
+
+Reuses Mathlib's `DirichletCharacter.LFunction`, `DirichletCharacter.rootNumber`,
+`DirichletCharacter.IsPrimitive`, `MulChar.IsQuadratic`, `Int.IsFundamentalDiscr`, and
+`ArithmeticFunction.moebius`, together with TauCeti's `DirichletCharacter.coprimeLevelEquiv`
+for the Chinese remainder product `χ ⊠ ψ` at level `q * D`. Local helper definitions introduce
+only the nonprincipal character finset `nonprincipalFinset`, the twisted Möbius convolution
+`twistedMoebius` (`μ * (μ · ψ)`), the length-`X` Dirichlet polynomial mollifier
+`exceptionalMollifier`, and the unit-modulus Blaschke phase `blaschkePhase` (`z / star z` for
+`z ≠ 0`, `1` at `0`).
+"""
+informal_solution = """
+Write `L(1/2, χ) L(1/2, χ ⊠ ψ)` via the approximate functional equation as
+`A(χ) + ε(χ) ε(χ ⊠ ψ) conj(A(χ))`, where `A(χ) = ∑_n (1 * ψ)(n) χ(n) n^(-1/2) V(n / (q √D))`
+with a real-valued smooth cutoff `V`. Because `M(χ)` is a Dirichlet polynomial with real
+coefficients `(μ * μψ)(n)` (since `ψ` is quadratic), multiplying by `M(χ)` gives
+`L(1/2, χ) L(1/2, χ ⊠ ψ) M(χ) - (1 + ε(χ) ε(χ ⊠ ψ) u(M(χ))) = E(χ) + ε(χ) ε(χ ⊠ ψ) u(M(χ)) conj(E(χ))`,
+where `E(χ) = A(χ) M(χ) - 1` and `u(M(χ)) = blaschkePhase (M(χ))`. Since `|ε(χ) ε(χ ⊠ ψ) u(M(χ))| = 1`,
+this reduces the second moment to bounding `∑_{χ ≠ 1} |A(χ) M(χ) - 1|^2`.
+
+Expanding the Dirichlet product `A(χ) M(χ) - 1`, all terms with `1 < n ≤ X = D^20` and `D ∤ n`
+cancel identically because `(1 * ψ) * (μ * μψ) = e`, up to the negligible deviation `V(a / (q √D)) - 1`.
+The remaining sum over `n > X` (and multiples of `D`) is split into ranges and evaluated via
+orthogonality of characters modulo `q`. The diagonal terms and short-range sums are bounded using
+the lacunarity of `1 * ψ` in the presence of small `L(1, ψ)` (controlled by `L(1, ψ) (log q)^O(1)`
+plus the `1 / log q` cutoff error). The off-diagonal terms `m ≡ n (mod q)` with `m ≠ n` are treated
+using Kloosterman sum bounds (Weil's bound / shifted convolution estimates) and the range
+`D^300 ≤ q ≤ D^C` with mollifier length `X = D^20`, yielding the stated upper bound
+`K * (L(1, ψ) q (log q)^(25 + ε) + q / (log q)^(1 - ε))`.
+"""
