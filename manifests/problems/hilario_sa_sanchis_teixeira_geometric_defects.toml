@@ -1,0 +1,53 @@
+id = "hilario_sa_sanchis_teixeira_geometric_defects"
+title = "Quenched survival of oriented bond percolation with geometric time-layer defects"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Probability.HilarioSaSanchisTeixeiraGeometricDefects"
+holes = ["hilario_sa_sanchis_teixeira_geometric_defects"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "M. R. Hilário, M. Sá, R. Sanchis, and A. Teixeira, \"Percolation on stretched lattices: a static renormalization approach,\" Probab. Theory Related Fields 195 (2026), 451–496, Theorem 8.2, DOI: 10.1007/s00440-026-01470-4."
+notes = """
+Formalizes Theorem 8.2 of Hilário, Sá, Sanchis, and Teixeira (2026) on quenched survival of
+two-dimensional oriented bond percolation with i.i.d. geometric time-layer defects.
+
+Uses Mathlib's `ProbabilityTheory.geometricMeasure`, `ProbabilityTheory.bernoulliMeasure`,
+`MeasureTheory.Measure.infinitePi`, and `unitInterval`. Local helper definitions introduce the
+rotated even space-time lattice `EvenLatticeSite` (equivalently rotating the paper's horizontal
+orientation `(i, j) -> (i + 1, j ± 1)` to vertical time `(x, n) -> (x ± 1, n + 1)`), the origin
+`originEvenSite`, directed step targets `stepTarget`, infinite open oriented bond rays
+`HasInfiniteOrientedBondRay`, the i.i.d. geometric defect law `geometricDefectMeasure`, and the
+quenched bond percolation measure `quenchedDefectBondMeasure`. Note that `c < 1` and `θ ≤ c`
+guarantee `unitInterval.symm θ ≠ 0`, so `geometricMeasure (unitInterval.symm θ)` always has the
+exact geometric weights `(1 - θ) * θ ^ k` on `ℕ`.
+"""
+informal_solution = """
+The proof in Hilário, Sá, Sanchis, and Teixeira (2026, Section 8, adapting the static multiscale
+renormalization scheme of Sections 3–7) proceeds by defining a hierarchy of scales `L_k` growing
+super-exponentially (e.g., `L_{k+1} = L_k^α` with `L_0 = L` large) and partitioning space-time
+into overlapping oriented boxes of scale `L_k`.
+
+1. **Defect environment control**: At each scale `k`, a time interval is classified as "good"
+   (or "bad") depending on the number and severity of geometric defect spikes `ζ_n` occurring
+   inside it. Because the `ζ_n` are i.i.d. `Geom(1 - θ)` with tail parameter `θ` sufficiently
+   small, bad intervals at scale `k` satisfy a rapid super-exponential probability decay via a
+   static renormalization recursion on the environment, ensuring by Borel–Cantelli that almost
+   every environment `ζ` has a nested hierarchy of good boxes with rare, well-separated defects.
+
+2. **Quenched crossing recursion**: Given a realization of the environment `ζ`, one tracks
+   quenched crossing events across oriented boxes (connecting entrance and exit segments inside
+   a box of scale `L_k` via open oriented paths). Because a defect layer `n` lowers each outgoing
+   bond probability to `p^{1 + ζ_n}` uniformly along the layer, when `p` is sufficiently close
+   to `1` and `ζ_n` is bounded on good intervals, base-scale crossings succeed with probability
+   close to `1`. Using positive association (FKG inequality) and the independence of disjoint
+   boxes, crossing failure probabilities across good scale-`k` boxes satisfy a quadratic-type
+   renormalization inequality that drives failure probabilities super-exponentially to `0` as
+   `k → ∞`, even across isolated bad time intervals that are absorbed at the next scale.
+
+3. **Infinite ray construction**: Concatenating overlapping good scale-`k` box crossings from
+   the origin yields, for almost every environment `ζ`, a strictly positive quenched probability
+   of an infinite open oriented bond ray starting at `(0, 0)`.
+"""
