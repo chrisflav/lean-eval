@@ -1,0 +1,63 @@
+id = "seeley_ivrii_hormander_variational_weyl_remainder"
+title = "Sharp O(λ^{(d-1)/2}) Weyl remainder for variational Laplacians on smooth bounded domains"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.SeeleyIvriiHormanderWeylRemainder"
+holes = ["seeley_ivrii_hormander_variational_weyl_remainder"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "R. Seeley, A sharp asymptotic remainder estimate for the eigenvalues of the Laplacian in a domain of R^3, Adv. Math. 29 (1978), no. 2, 244–269, Theorem 1, DOI: 10.1016/0001-8708(78)90013-0; R. Seeley, An estimate near the boundary for the spectral function of the Laplace operator, Amer. J. Math. 102 (1980), no. 5, 869–902, DOI: 10.2307/2374196; V. Ya. Ivrii, Second term of the spectral asymptotic expansion of the Laplace–Beltrami operator on manifolds with boundary, Funct. Anal. Appl. 14 (1980), no. 2, 98–106, DOI: 10.1007/BF01086550; Pham The Lai, Meilleures estimations asymptotiques des restes de la fonction spectrale et des valeurs propres relatifs au laplacien, Math. Scand. 48 (1981), 5–38; L. Hörmander, The Analysis of Linear Partial Differential Operators IV, Grundlehren der mathematischen Wissenschaften 275, Springer, 1985, Chapter XXIX, Section 29.3, Theorem 29.3.3, DOI: 10.1007/978-3-642-00136-9; Yu. Safarov and D. Vassiliev, The Asymptotic Distribution of Eigenvalues of Partial Differential Operators, AMS Translations of Mathematical Monographs 155, 1996, Chapter 1, Theorem 1.6.1 and Corollary 1.6.2, ISBN 978-0-8218-0921-1, DOI: 10.1090/mmono/155."
+notes = """
+Formalizes the sharp O(λ^{(d-1)/2}) Weyl counting-function remainder estimate of Seeley (1978,
+1980), Ivrii (1980), Pham The Lai (1981), Hörmander (1985), and Safarov–Vassiliev (1996) in a
+unified variational form covering the Dirichlet, Neumann, and nonnegative-parameter Robin
+Laplacians (and any intermediate variational boundary condition) on nonempty smooth bounded open
+domains Ω ⊆ ℝ^d (d ≥ 1).
+
+Reuses `TauCeti.W1p`, `TauCeti.W1p.value`, `TauCeti.W1p.gradient`, and `TauCeti.w1p0Submodule`
+(from `TauCeti.Analysis.Sobolev.W1p.Zero` and `TauCeti.Analysis.Sobolev.W1p.Basic`) together with
+Mathlib's `HilbertBasis`, `Lp`, `ContDiff`, `gradient`, `Real.Gamma`, `Set.ncard`, and
+`Asymptotics.IsBigO`.
+
+Three lightweight local definitions are introduced:
+- `IsSmoothBoundedDomain`: bounded open subset Ω ⊆ ℝ^d admitting local C^∞ defining functions
+  with nonvanishing gradient along frontier Ω.
+- `eigenvalueCountingLe`: sublevel eigenvalue counting function `#{k : ℕ | ev k ≤ lam}`.
+- `semiclassicalConst`: the semiclassical Weyl constant
+  `L_{γ, d} = Γ(γ + 1) / ((4π)^{d/2} Γ(γ + 1 + d/2))`, whose value at γ = 0 is `(2π)^{-d} ω_d`.
+"""
+informal_solution = """
+1. By the smoothness of the boundary, Ω decomposes into finitely many smooth connected bounded open
+   components with pairwise disjoint closures, and the Rellich–Kondrachov embedding
+   W^{1,2}(Ω) ↪ L²(Ω) is compact. Consequently, both the Dirichlet Laplacian (form domain
+   W^{1,2}_0(Ω)) and the Neumann Laplacian (form domain W^{1,2}(Ω)) have discrete spectra tending
+   to +∞, with counting functions N_D(λ) and N_N(λ) respectively.
+2. Variational bracketing: for any subspace W^{1,2}_0(Ω) ⊆ V ⊆ W^{1,2}(Ω), symmetric bilinear form
+   B on V satisfying ‖∇v‖²_{L²(Ω)} ≤ B(v, v) on V and B(v, v) ≤ ‖∇v‖²_{L²(Ω)} on W^{1,2}_0(Ω),
+   and L²(Ω)-orthonormal eigenbasis (u_k) in V with nondecreasing eigenvalues ev_k:
+   - Any finite span of eigenfunctions with ev_k ≤ λ satisfies ‖∇v‖² ≤ B(v, v) ≤ λ ‖v‖²_{L²(Ω)} in
+     W^{1,2}(Ω), so min-max comparison with the Neumann Laplacian shows {k | ev_k ≤ λ} is finite
+     and N_B(λ) ≤ N_N(λ).
+   - For any x ∈ V and N ∈ ℕ, nonnegativity of B(x - ∑_{k < N} c_k u_k, x - ∑_{k < N} c_k u_k)
+     (with c_k = ⟪basis_k, x⟫_{L²}) gives ∑_{k < N} ev_k c_k² ≤ B(x, x). Combining this with
+     Parseval's identity for `basis` shows that if x ∈ W^{1,2}_0(Ω) is L²-orthogonal to the first
+     r = N_B(λ) eigenfunctions, then ev_r ‖x‖²_{L²} ≤ B(x, x) ≤ ‖∇x‖². Min-max comparison with
+     the Dirichlet Laplacian then yields N_D(λ) ≤ N_B(λ).
+   Hence N_D(λ) ≤ N_B(λ) ≤ N_N(λ) for all λ ∈ ℝ.
+3. Sharp Weyl remainder for Dirichlet and Neumann Laplacians on smooth bounded domains:
+   - In dimension d = 1, Ω is a finite union of disjoint bounded open intervals (a_i, b_i), where
+     the explicit Dirichlet and Neumann spectra yield |N_D(λ) - (|Ω|/π) λ^{1/2}| = O(1) and
+     |N_N(λ) - (|Ω|/π) λ^{1/2}| = O(1).
+   - For d ≥ 2, the wave-equation / Tauberian method of Seeley (1978, 1980), Ivrii (1980),
+     Pham The Lai (1981), Hörmander (1985, Vol. IV, Theorem 29.3.3), and Safarov–Vassiliev
+     (1996, Theorem 1.6.1 & Corollary 1.6.2) analyzes the short-time trace of the wave group
+     cos(t √(-Δ)) via microlocal parametrix construction in the interior and near the smooth
+     boundary ∂Ω (using reflection/boundary parametrices and finite propagation speed). A
+     Tauberian argument then yields N_D(λ) = L_{0,d} |Ω| λ^{d/2} + O(λ^{(d-1)/2}) and
+     N_N(λ) = L_{0,d} |Ω| λ^{d/2} + O(λ^{(d-1)/2}) as λ → ∞.
+4. Squeezing N_D(λ) ≤ N_B(λ) ≤ N_N(λ) immediately gives
+   N_B(λ) - L_{0,d} |Ω| λ^{d/2} = O(λ^{(d-1)/2}) as λ → ∞.
+"""
