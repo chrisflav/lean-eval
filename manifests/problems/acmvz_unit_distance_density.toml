@@ -1,0 +1,22 @@
+id = "acmvz_unit_distance_density"
+title = "Ambrus–Csiszárik–Matolcsi–Varga–Zsámboki upper bound for planar unit-distance-free density"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.ACMVZUnitDistanceDensity"
+holes = ["acmvz_unit_distance_density"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "G. Ambrus, A. Csiszárik, M. Matolcsi, D. Varga, P. Zsámboki, *The density of planar sets avoiding unit distances*, Mathematical Programming 207 (2024), 303–327 (published online 2023), doi:10.1007/s10107-023-02012-9, arXiv:2207.14179."
+notes = """
+Formalizes the main theorem of Ambrus, Csiszárik, Matolcsi, Varga, and Zsámboki (2023/2024), which proves that every Lebesgue measurable unit-distance-free subset of the Euclidean plane ℝ² has upper density at most 247 / 1000 = 0.2470, resolving Paul Erdős's conjecture (arising from Leo Moser's 1966 problem) that the supremal density m₁ is strictly less than 1 / 4.
+
+The plane is modeled by Mathlib's `EuclideanSpace ℝ (Fin 2)` with its canonical Euclidean metric `dist` and Lebesgue measure `MeasureTheory.volume`; Lebesgue measurability is stated via Mathlib's `NullMeasurableSet A volume`. Two concise local helper definitions are introduced: `IsUnitDistFree` (no pair of points at Euclidean distance 1) and `upperDensity` (the real-radius open-ball upper density `Filter.limsup` as `r → ∞` of `vol(A ∩ B(0, r)) / vol(B(0, r))`, whose ratios lie in `[0, 1]` for all `r > 0`).
+"""
+informal_solution = """
+Given a Lebesgue measurable unit-distance-free set A ⊆ ℝ² of upper density δ = upperDensity A, take a sequence of radii r_k → ∞ attaining the upper density and construct the radially symmetrized autocorrelation function f : ℝ² → [0, 1] as a subsequential limit of the normalized overlap densities of A ∩ B(0, r_k). Because B(0, r) is a Følner sequence, f is continuous, radial, positive definite, satisfies f(0) = δ, f(x) = 0 whenever ‖x‖ = 1, and obeys linear inequalities derived from finite point configurations in ℝ² (via the Larman–Rogers / independence-number inequalities on the unit-distance graph).
+
+By Bochner's theorem for radial positive-definite functions on ℝ², f admits a spectral representation f(x) = ∫₀^∞ J₀(t ‖x‖) dμ(t) against a finite nonnegative Borel measure μ on [0, ∞) (where J₀ is the zeroth Bessel function of the first kind), with f(0) = ∫ dμ and δ² ≤ μ({0}). Combining this Fourier-analytic positivity constraint with three-point and higher-order correlation inequalities (in particular, linear constraints coming from a carefully selected 23-vertex planar unit-distance graph and averaging over rigid motions), one formulates a linear program whose dual feasible witness rigorously certifies an upper bound of 0.2470 = 247 / 1000 on δ.
+"""
