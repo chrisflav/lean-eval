@@ -1,0 +1,62 @@
+id = "iiyori_yamaki_frobenius_conjecture"
+title = "Iiyori–Yamaki theorem (Frobenius's 1895 conjecture)"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.GroupTheory.IiyoriYamakiFrobenius"
+holes = ["exists_subgroup_coe_eq_pow_eq_one"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "N. Iiyori and H. Yamaki, On a conjecture of Frobenius, Bull. Amer. Math. Soc. (N.S.) 25 (1991), no. 2, 413-416, DOI: 10.1090/S0273-0979-1991-16084-2; N. Iiyori and H. Yamaki, Prime graph components of the simple groups of Lie type over the field of even characteristic, J. Algebra 155 (1993), no. 2, 335-343, DOI: 10.1006/jabr.1993.1048."
+notes = """
+In any finite group G, if n divides |G| and the solution set S_n(G) = {x ∈ G | x^n = 1} has
+cardinality exactly n, then S_n(G) is the underlying set of a subgroup of G.
+
+Stated directly using canonical Mathlib definitions with zero custom helper definitions:
+`Group`, `Finite`, `Subgroup`, and `Nat.card` (from `Mathlib.Algebra.Group.Subgroup.Defs` and
+`Mathlib.SetTheory.Cardinal.Finite`). Because `G` is finite and nonempty, `Nat.card G ≥ 1`, so
+`hdvd : n ∣ Nat.card G` automatically excludes `n = 0`, and `Nat.card {x : G | x ^ n = 1}` is the
+exact finite cardinality without totalization artifacts. Any subgroup `H` with
+`(H : Set G) = {x : G | x ^ n = 1}` is automatically unique, characteristic (hence normal), and of
+cardinality `n`. Both numerical hypotheses are sharp (in S_3 of order 6, |S_4(S_3)| = 4 with
+4 ∤ 6 and |S_2(S_3)| = 4 ≠ 2 with 2 ∣ 6, and neither locus is a subgroup), as is finiteness
+(in S_3 × ℤ, Nat.card (S_3 × ℤ) = 0 is divisible by 4 and |S_4(S_3 × ℤ)| = 4, yet S_4(S_3 × ℤ)
+is not a subgroup).
+"""
+informal_solution = """
+Let S_n(G) = {x ∈ G | x^n = 1}. First observe two elementary facts: (i) if S_n(G) is a subgroup
+of G, it is automatically characteristic (hence normal), because every automorphism of G preserves
+the equation x^n = 1; (ii) if G contains any subgroup H of order n, then Lagrange's theorem gives
+H ⊆ S_n(G), and equality of cardinalities |H| = n = |S_n(G)| forces H = S_n(G). Thus the theorem
+is equivalent to the existence of a subgroup of order n whenever n ∣ |G| and |S_n(G)| = n.
+
+Suppose for contradiction that (G, n) is a counterexample of minimal group order |G|. The boundary
+cases n = 1 (yielding {1}) and n = |G| (yielding G) hold trivially, so 1 < n < |G|. By (ii), G
+has no subgroup of order n; in particular, n is not a prime power (by Sylow's theorem) and G is
+not nilpotent. Moreover, G = ⟨S_n(G)⟩: for every prime power p^a ∥ n, Sylow's theorem yields a
+subgroup P ≤ G of order p^a contained in S_n(G) ⊆ ⟨S_n(G)⟩, so n ∣ |⟨S_n(G)⟩| while
+S_n(⟨S_n(G)⟩) = S_n(G), forcing ⟨S_n(G)⟩ = G by minimality. Similarly, no nontrivial normal
+subgroup N ⊴ G satisfies |N| ∣ n: otherwise every element in the preimage of S_{n/|N|}(G / N)
+satisfies (x^{n/|N|})^{|N|} = 1 and thus lies in S_n(G), so Frobenius's 1895 divisibility theorem
+(|S_{n/|N|}(G / N)| ≥ n/|N|) forces |S_{n/|N|}(G / N)| = n/|N| and identifies S_n(G) with the full
+preimage of the subgroup S_{n/|N|}(G / N) obtained by minimality.
+
+Using Frobenius's 1895 theorem (m ∣ |S_m(H)| whenever m ∣ |H|), Hall's subgroup theory for
+solvable groups (which resolves the solvable case), and structural analysis of minimal normal
+subgroups and centralizers, R. A. Zemlin (1954), J. Rust (1966), and M. Murai (1983) reduced
+Frobenius's conjecture to finite almost simple groups S ⊴ G ≤ Aut(S) with S a non-abelian finite
+simple group.
+
+The remaining case analysis proceeds via the Classification of Finite Simple Groups (CFSG),
+completed across alternating groups, the 26 sporadic simple groups (Yamaki 1983), and finite
+simple groups of Lie type in odd and even characteristic (Yamaki 1985-1986; Iiyori and Yamaki
+1991, 1993). A key structural ingredient for groups of Lie type is the determination of the
+connected components of the prime graph (Gruenberg-Kegel graph) Γ(S) — extending J. S. Williams
+(1981) and A. S. Kondrat'ev (1989) to simple groups of Lie type in even characteristic — together
+with explicit bounds on element-order counts, maximal tori, and centralizers of elements, which
+show that no non-abelian finite simple group S (or almost simple extension thereof) admits a
+proper nontrivial divisor n with |S_n(G)| = n. Hence no minimal counterexample exists, and S_n(G)
+is always a subgroup of G.
+"""
