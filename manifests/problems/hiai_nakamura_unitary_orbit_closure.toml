@@ -1,0 +1,22 @@
+id = "hiai_nakamura_unitary_orbit_closure"
+title = "Hiai–Nakamura norm–ultraweak closure theorem for unitary orbits"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.HiaiNakamuraUnitaryOrbitClosure"
+holes = ["hiaiNakamura_ultraweakClosure_convexHull_unitaryOrbit_eq_closure"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "F. Hiai and Y. Nakamura, \"Closed convex hulls of unitary orbits in von Neumann algebras\", Trans. Amer. Math. Soc. 323 (1991), no. 1, 1–38, Theorem 6.4. DOI: 10.1090/S0002-9947-1991-0984856-9."
+notes = """
+Formalizes Theorem 6.4 of Hiai and Nakamura (1991): for every self-adjoint operator y in a σ-finite concrete von Neumann algebra M ⊆ B(H), the ultraweak closure of the convex hull of the unitary orbit of y in M coincides with its operator-norm closure.
+
+Uses Mathlib's `VonNeumannAlgebra`, `IsSelfAdjoint`, `IsStarProjection`, `unitary`, `convexHull`, and `closure`, together with TauCeti's `TauCeti.ContinuousLinearMapUltraweak` (for the ultraweak operator topology on bounded operators) and `TauCeti.Analysis.VonNeumannAlgebra.Basic` (for the inherited C*-algebra and normed-space structure on M). Three concise local definitions live in the module namespace: `unitaryOrbit`, `ultraweakClosure`, and `IsSigmaFinite` (countable decomposability: every family of pairwise orthogonal nonzero projections in M is countable).
+"""
+informal_solution = """
+The inclusion of the operator-norm closure in the ultraweak closure is immediate because the operator-norm topology is finer than the ultraweak operator topology. For the reverse inclusion, let M be a σ-finite von Neumann algebra and let y ∈ M be self-adjoint. Using central projections, one decomposes M into finite, properly infinite semifinite, and type III direct summands and reduces to factors (and direct integrals over the center, using σ-finiteness).
+
+In a finite factor with faithful normal tracial state τ, both the ultraweak and operator-norm closed convex hulls of the unitary orbit of y are characterized by tracial majorization (x ≺_τ y, i.e., τ(x) = τ(y) and τ((x - r·1)_+) ≤ τ((y - r·1)_+) for all r ∈ ℝ): approximating x and y in norm by operators with finite spectrum reduces the norm-approximation to finite-dimensional matrix subalgebras via Hardy–Littlewood–Pólya / Birkhoff majorization and unitary averaging. In a σ-finite properly infinite semifinite factor, the closed convex hull is characterized via generalized s-numbers and spectral scales (the essential spectrum and discrete eigenvalues outside it). In a σ-finite type III factor, every nonzero projection is Murray–von Neumann equivalent to 1, so both closures coincide with the operator-order interval [min σ(y)·1, max σ(y)·1]. Assembling these approximations across the central decomposition yields uniform norm approximation of every element in the ultraweak closed convex hull of the unitary orbit of y.
+"""
