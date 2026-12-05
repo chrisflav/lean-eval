@@ -1,0 +1,30 @@
+id = "epstein_periodic_flow_three"
+title = "Epstein's Periodic Flow Theorem on Compact Three-Manifolds"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Dynamics.EpsteinPeriodicFlow"
+holes = ["epstein_periodic_flow_three"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "D. B. A. Epstein, 'Periodic flows on three-manifolds', Ann. of Math. (2) 95 (1972), no. 1, 66–82, DOI:10.2307/1970854."
+notes = """
+Formalizes Epstein's 1972 theorem asserting that every smooth R-flow on a compact Hausdorff boundaryless C^∞ 3-manifold whose orbits are all periodic circles arises, up to a strictly positive orbit-preserving smooth reparametrization of time, from a smooth circle action without fixed points.
+
+The statement uses zero custom helper definitions, relying entirely on canonical Mathlib and TauCeti APIs:
+- `Flow ℝ M` and `Flow UnitAddCircle M` (`Mathlib.Dynamics.Flow`) together with `Flow.orbit` for continuous flows, circle actions of `UnitAddCircle = ℝ ⧸ ℤ`, and their orbits;
+- `Flow.minimalPeriod` and `Flow.periods` (`TauCeti.Dynamics.Flow.ClosedOrbit`), where on a `T2Space` the hypothesis `∀ x, 0 < ϕ.minimalPeriod x` is equivalent to every point having a minimal positive period (so every orbit is a circle, excluding rest points);
+- `Flow.generator` (`TauCeti.Dynamics.Flow.Generator`) and `TauCeti.Manifold.curveVelocity` (`TauCeti.Geometry.Manifold.MFDeriv.Curve`) for the infinitesimal generators of the real flow and the circle action;
+- `AddCircle.instChartedSpace` (`TauCeti.Geometry.Manifold.Instances.AddCircle`) for the smooth manifold structure on `UnitAddCircle = AddCircle (1 : ℝ)`.
+
+All hypotheses are essential: dimension 3 is sharp (Sullivan 1976 and Epstein–Vogt 1978 constructed smooth periodic flows with unbounded periods on compact manifolds of dimension ≥ 4), compactness is sharp (Epstein 1972, §7 constructs a smooth periodic flow on a non-compact 3-manifold with unbounded periods), and `0 < ϕ.minimalPeriod x` excludes rest points (such as the stationary flow on `S² × S¹`).
+"""
+informal_solution = """
+Let M be a compact Hausdorff boundaryless smooth 3-manifold and let ϕ be a smooth R-flow on M such that every orbit is a circle (i.e., every point x has a minimal positive period λ(x) > 0). Because ϕ is smooth and has no fixed points, its infinitesimal generator X is a nowhere-vanishing smooth vector field, and by compactness λ is uniformly bounded below away from zero.
+
+Epstein's key topological step (Ann. of Math. 95 (1972), §§3–5) proves that the minimal period function λ is locally bounded—and hence globally bounded on compact M. Let B be the "bad set" of points where λ fails to be locally bounded; B is closed and flow-invariant, and by a Baire-category argument one selects a point x ∈ B where λ|_B is continuous at x (in fact locally bounded on B). Taking a small smooth transverse 2-disk D through x and passing to the first-return Poincaré map P on a neighborhood of x in D, one analyzes the dynamics of P on the 2-disk D (using Jordan curve / separation properties in dimension 2, Montgomery's theorem on pointwise periodic homeomorphisms, and carefully constructed invariant tubes around orbits in B) to derive a contradiction unless B = ∅.
+
+Once λ is bounded on M, the first-return map P on a small transverse 2-disk around any point x ∈ M is a smooth diffeomorphism of finite order m = m(x) ≥ 1 fixing x (by Newman's / Montgomery's theorem and Bochner's linearization theorem, locally conjugate to an orthogonal rotation or reflection in O(2)). Summing the smooth first-return time r along the m-fold P-orbit yields a smooth strictly positive flow-invariant function τ_U(y) = ∑_{j=0}^{m-1} r(P^j(y)) such that ϕ_{τ_U(y)}(y) = y everywhere on U and τ_U(y) = λ(y) on the open dense set of regular points in U. On each connected component of M, these local functions agree on the dense open set of regular points and therefore glue to a global smooth strictly positive ϕ-invariant period function τ : M → (0, ∞) with ϕ_{τ(x)}(x) = x for all x ∈ M (Epstein §6). Defining α([t], x) = ϕ_{t · τ(x)}(x) yields a smooth UnitAddCircle-action on M with no fixed points, identical orbits to ϕ, and infinitesimal generator τ(x) · X(x) with τ(x) > 0.
+"""
