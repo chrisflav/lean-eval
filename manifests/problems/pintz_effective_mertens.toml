@@ -1,0 +1,31 @@
+id = "pintz_effective_mertens"
+title = "Pintz's effective criterion for disproving the Mertens conjecture"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.PintzEffectiveMertens"
+holes = ["pintz_effective_mertens"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "J. Pintz, 'An effective disproof of the Mertens conjecture', Astérisque 147–148 (1987), 325–333 (zbMATH 0623.10031), Lemma 4 and Theorem."
+notes = """
+Formalizes János Pintz's effective Gaussian-smoothed criterion for counterexamples to the Mertens conjecture (Pintz 1987, Astérisque 147–148, 325–333, Lemma 4 and Theorem): for every `y ∈ [exp 7, exp 50000]` satisfying `1 + exp (-40) < |pintzSum y|`, there exists `x ∈ (1, exp (y + 2 * √(1.5e-6 * y)))` with `|pintzSum y| - exp (-40) < |M(x) / √x|`.
+
+The statement reuses TauCeti's canonical Mertens function `TauCeti.moebiusSum` (from `TauCeti.NumberTheory.Explicit.MultiplicativeFunctions.Moebius.Basic`, matching `LeanEval.NumberTheory.HurstMertensOscillation`) and Mathlib's `riemannZeta`, `deriv`, `Complex.arg`, `Real.exp`, `Real.sqrt`, and `IsCompact.inter_riemannZetaZeros_finite` (from `Mathlib.NumberTheory.LSeries.ZetaZeros`). Local helper definitions are limited to the finite set `riemannZetaUpperZerosFinset T` of upper-half-plane nontrivial zeta zeros of height `< T` (proved finite unconditionally via `finite_riemannZetaUpperZerosBelow`) and Pintz's Gaussian-damped zero sum `pintzSum y`. All square roots and divisions are strictly guarded: `y ≥ exp 7 > 0` ensures `(3 / (2 * 10^6)) * y > 0`, `x > 1` ensures `√x > 0`, and all nontrivial zeros of `ζ(s)` with `0 < Im(ρ) < 14000` are unconditionally known to be simple so `ρ * deriv riemannZeta ρ ≠ 0`.
+"""
+informal_solution = """
+Pintz's proof (Astérisque 147–148, 1987, 325–333) combines Gaussian-kernel Mellin inversion of `1 / (s ζ(s))` with effective oscillation lower bounds from any hypothetical violation of the Riemann Hypothesis:
+
+1. **Gaussian-smoothed Mellin transform**: Set `k = 1.5 × 10^{-6}` and `X = exp(y + 2√(k y))`. Starting from the Mellin identity `∫_1^∞ M(x) x^{-s-1} dx = 1 / (s ζ(s))` valid for `Re(s) > 1`, integrate against the Gaussian kernel `(2π i)^{-1} e^{k (s - 1/2)^2 + y (s - 1/2)}` along `Re(s) = 2` to obtain
+   `J(y) := (4π k)^{-1/2} ∫_0^∞ (M(e^u) / e^{u/2}) e^{-(u - y)^2 / (4k)} du = (2π i)^{-1} ∫_{(2)} e^{k (s - 1/2)^2 + y (s - 1/2)} / (s ζ(s)) ds`.
+
+2. **Upper bound on `|J(y)|` from a bounded quotient on `(1, X)`**: Suppose for contradiction that `|M(x) / √x| ≤ C := |h_P(y)| - e^{-40}` for all `x ∈ (1, X)`. On `u ∈ (0, y + 2√(k y))`, the Gaussian density integrates to less than `1`, contributing at most `C` to `|J(y)|`. On the tail `u ≥ y + 2√(k y)`, the trivial bound `|M(e^u)| ≤ e^u` yields a contribution bounded by `e^{-y/2 + √(k y)} ≤ e^{-548} ≪ e^{-40}` since `y ≥ e^7`.
+
+3. **Case split on zeros of `ζ(s)`**:
+   - **High-height zero off the critical line**: By van de Lune–te Riele–Winter (1986), all nontrivial zeros of `ζ(s)` with `0 < γ ≤ T_0 = 5.45 × 10^8` are simple and satisfy `Re(ρ) = 1/2`. If there exists a zero `ρ_0 = β_0 + i γ_0` with `β_0 > 1/2` (hence `γ_0 > T_0`) and `y (β_0 - 1/2) ≥ (1/2) k γ_0^2`, then `y (β_0 - 1/2) ≥ (1/2) k T_0^2 > 2.2 × 10^{11}`, while `y ≤ e^{50000}` forces `(log γ_0)^2 ≪ 50000^2 ≪ 2.2 × 10^{11}`. Pintz's effective oscillation theorem (via Turán's power-sum method, Lemmas 1–3) then produces an `x ∈ (1, e^y)` with `|M(x) / √x| ≫ exp(10^{10}) > |h_P(y)|`, contradicting the assumption.
+   - **Contour shift to the left**: Otherwise, every zero with `γ > T_0` satisfies `y (β - 1/2) < (1/2) k γ^2` and contributes at most `e^{-k γ^2 / 2} ≪ e^{-10^{11}}`. Shifting the contour of `J(y)` left past the critical strip up to height `T_1 ≈ √(2y/k)` extracts the residue sum over the simple critical-line zeros `0 < γ < 14000`, which equals exactly `h_P(y) = 2 ∑_{0 < γ < 14000} |ρ ζ'(ρ)|^{-1} e^{-k γ^2} cos(γ y - arg(ρ ζ'(ρ)))`. Because `k · 14000^2 = 294`, the contribution of the zeros with `γ ≥ 14000`, the residue at `s = 0`, and the shifted contour integral together are strictly smaller than `e^{-40} - e^{-500}`.
+
+Combining Steps 2 and 3 gives `|h_P(y)| < C + e^{-40} = |h_P(y)|`, a contradiction. Hence there exists `x ∈ (1, exp(y + 2√(1.5 × 10^{-6} y)))` with `|M(x) / √x| > |h_P(y)| - e^{-40}`.
+"""
