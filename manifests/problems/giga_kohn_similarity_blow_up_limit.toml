@@ -1,0 +1,60 @@
+id = "giga_kohn_similarity_blow_up_limit"
+title = "Giga–Kohn Self-Similar Blow-Up Rigidity and Nondegeneracy"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.GigaKohnSimilarityBlowUpLimit"
+holes = ["gigaKohn_similarity_blowUp_limit"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Y. Giga and R. V. Kohn, Asymptotically self-similar blow-up of semilinear heat equations, Comm. Pure Appl. Math. 38 (1985), no. 3, 297–319, DOI 10.1002/cpa.3160380304; Y. Giga and R. V. Kohn, Characterizing blowup using similarity variables, Indiana Univ. Math. J. 36 (1987), no. 1, 1–40, Theorem 1 and Section 5, DOI 10.1512/iumj.1987.36.36001; Y. Giga and R. V. Kohn, Nondegeneracy of blowup for semilinear heat equations, Comm. Pure Appl. Math. 42 (1989), no. 6, 845–884, Theorem 2.1 and Theorem 5.2, DOI 10.1002/cpa.3160420607; V. T. Nguyen, On the blow-up results for a class of strongly perturbed semilinear heat equations, Discrete Contin. Dyn. Syst. 35 (2015), no. 8, 3585–3626, Section 2, DOI 10.3934/dcds.2015.35.3585"
+notes = """
+Standalone LeanEval formalization of the Giga–Kohn self-similar blow-up convergence and
+nondegeneracy theorem for Sobolev-subcritical perturbed semilinear heat equations
+`∂_t u = Δ u + |u|^(p - 1) u + g(u)` on `ℝ^n × [0, T)`.
+
+Reuses Mathlib's `Laplacian` (`Δ`), `gradient` (`∇`), `ContDiff`, `EuclideanSpace`, Bochner
+and interval integration, and `TendstoUniformlyOn`, together with TauCeti's Gaussian heat kernel
+`TauCeti.heatKernel` (`TauCeti.Analysis.PDE.HeatKernel.Basic`) at `t = 1` as the Ornstein–Uhlenbeck
+Gaussian weight `ρ(y) = (4π)^(-n/2) exp(-‖y‖^2 / 4)`.
+
+Local helper definitions encode Sobolev subcriticality (`IsSobolevSubcritical`), the homogeneous
+ODE blow-up constant `κ(p) = (p - 1)^(-1/(p - 1))` (`blowUpKappa`), subpower `C¹` perturbations
+(`IsSubpowerPerturbation`), classical slab solutions (`IsClassicalPerturbedHeatSolution`), the
+spatial supremum norm (`spatialSupNorm`), finite-time blow-up (`IsFiniteTimeBlowUp`), blow-up
+points (`IsBlowUpPoint`), and Giga–Kohn similarity profiles (`similarityProfile`).
+"""
+informal_solution = """
+In similarity variables `w(y, s) = e^(-s/(p - 1)) u(b₀ + e^(-s/2) y, T - e^(-s))`, the perturbed
+semilinear heat equation transforms to
+`∂_s w = Δ w - (1/2) y · ∇ w - w/(p - 1) + |w|^(p - 1) w + e^(-ps/(p - 1)) g(e^(s/(p - 1)) w)`.
+
+1. **Parabolic compactness and stationary limit**: The uniform bound `|w(y, s)| ≤ M` on
+   `ℝ^n × [s₀, ∞)` together with the subpower growth `|g(z)| ≤ ε |z|^p + C_ε` implies that the
+   rescaled perturbation `e^(-ps/(p - 1)) g(e^(s/(p - 1)) w)` vanishes uniformly on `ℝ^n` as
+   `s → +∞`, and the right-hand side of the parabolic equation is uniformly bounded. Standard
+   interior parabolic `W^{2,1}_q` estimates yield precompactness of time-shifts
+   `w_k(y, τ) = w(y, s_k + τ)` in `C^0_loc(ℝ^n × [0, 1])` and in `L²_ρ(ℝ^n)`. The finite Gaussian
+   time dissipation `∫_{s₀}^∞ ∫_{ℝ^n} (∂_s w)^2 ρ dy ds ≤ B` forces `∂_τ w_k → 0` in
+   `L²(ℝ^n × [0, 1], ρ dy dτ)`, so every subsequential limit `w_∞` is time-independent, bounded,
+   and solves the stationary elliptic equation
+   `Δ w_∞ - (1/2) y · ∇ w_∞ - w_∞/(p - 1) + |w_∞|^(p - 1) w_∞ = 0` on `ℝ^n`.
+
+2. **Sobolev-subcritical Liouville rigidity (Giga–Kohn 1985, 1987)**: Using a Gaussian-weighted
+   Pohozaev identity in the Sobolev-subcritical regime `1 < p` and `(n - 2) p < n + 2`, every
+   bounded solution of the stationary equation on `ℝ^n` is constant, hence `w_∞ ∈ {0, κ(p), -κ(p)}`.
+   Because `s ↦ w(·, s)` is continuous and precompact in `L²_ρ(ℝ^n)`, its `ω`-limit set is
+   connected and therefore a singleton `{0}`, `{κ(p)}`, or `{-κ(p)}`.
+
+3. **Nondegeneracy of blow-up (Giga–Kohn 1989)**: If `w(·, s) → 0` locally uniformly as `s → +∞`,
+   then at a sufficiently large time `s₁` (corresponding to `t₁ = T - e^(-s₁)`) the rescaled
+   solution is arbitrarily small on an arbitrarily large ball `B_R(0)` while globally satisfying
+   the Type-I bound `|u(x, t)| ≤ M (T - t)^(-1/(p - 1))`. Parabolic `ε`-regularity (or a dyadic
+   parabolic barrier iteration on shrinking concentric spatial cubes over time intervals
+   `[T - 2^(-k)(T - t₁), T - 2^(-(k+1))(T - t₁)]`) implies that `u` stays uniformly bounded on a
+   space-time neighborhood `B_δ(b₀) × [t₁, T)`, contradicting that `b₀` is a blow-up point. Hence
+   `w(·, s) → σ κ(p)` for a unique sign `σ ∈ {1, -1}` both in `L²_ρ(ℝ^n)` and uniformly on compact
+   subsets of `ℝ^n`.
+"""
