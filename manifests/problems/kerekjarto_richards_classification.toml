@@ -1,0 +1,42 @@
+id = "kerekjarto_richards_classification"
+title = "Kerékjártó–Richards Classification of Orientable Surfaces"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Topology.KerekjartoRichardsClassification"
+holes = ["kerekjarto_richards_classification"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Ian Richards, On the Classification of Noncompact Surfaces, Transactions of the American Mathematical Society 106 (1963), 259–269, Theorem 1 (DOI: 10.1090/S0002-9947-1963-0143186-0); Béla von Kerékjártó, Vorlesungen über Topologie I, Springer, Berlin, 1923 (DOI: 10.1007/978-3-642-50825-7)"
+notes = """
+Formalizes the orientable case of the Kerékjártó–Richards classification theorem for connected
+boundaryless surfaces (compact or noncompact, of finite or infinite genus).
+
+Reuses `ChartedSpace` and `Circle` from Mathlib, and `TauCeti.EndComponents`,
+`TauCeti.HomologicalOrientation`, and `TauCeti.Isotopic` from TauCeti. Local helper definitions
+endow `TauCeti.EndComponents X` with its standard zero-dimensional cylinder topology
+(`endCylinder`, `instTopologicalSpaceEndComponents`), realize end component neighborhoods
+(`endComponentSet`), define the `ℕ∞`-valued topological genus (`noncompactSurfaceGenus`) via
+maximal nonseparating families of disjoint pairwise non-isotopic embedded simple loops
+(`EmbeddedSimpleLoop`, `IsNonseparatingLoopFamily`), and separate ends into planar and
+genus-accumulated ends (`IsPlanarEnd`, `planarEnds`, `nonPlanarEnds`).
+"""
+informal_solution = """
+By Radó's triangulation theorem, every connected second-countable Hausdorff boundaryless
+`2`-manifold admits a triangulation. Taking an exhaustion `A₁ ⊆ A₂ ⊆ ⋯` by compact connected
+bordered subsurfaces whose complementary components are all noncompact (each with a single
+boundary circle), one obtains a canonical tree of compact subsurfaces whose space of ends is the
+ideal boundary `B(S)` equipped with the closed subspace `B'(S)` of non-planar ends (those having no
+genus-zero neighborhood).
+
+Given two orientable surfaces `S` and `S'` with equal genus `g ∈ ℕ ∪ {∞}` and a homeomorphism of
+end pairs `(B(S), B'(S)) ≃ (B(S'), B'(S'))`, Richards's proof constructs compatible canonical
+exhaustions `A₁ ⊆ A₂ ⊆ ⋯` of `S` and `A'₁ ⊆ A'₂ ⊆ ⋯` of `S'` by induction, using the
+classification of compact bordered orientable surfaces at each step: matching the clopen
+partitions of `(B(S), B'(S))` induced by complementary components, allocating handles either to the
+finite total genus `g` (when `B'(S) = ∅`) or inductively into neighborhoods of non-planar ends
+(when `g = ∞`), and extending homeomorphisms `hₙ : Aₙ ≃ A'ₙ` step by step so that `hₙ₊₁` extends
+`hₙ`. The union `⋃ₙ hₙ` yields a global homeomorphism `S ≃ₜ S'`.
+"""
