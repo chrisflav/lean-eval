@@ -1,0 +1,38 @@
+id = "chuzhoy_tan_excluded_grid"
+title = "Chuzhoy–Tan polynomial excluded grid theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.ChuzhoyTanExcludedGrid"
+holes = ["chuzhoy_tan_excluded_grid"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "J. Chuzhoy and Z. Tan, Towards tight(er) bounds for the excluded grid theorem, Journal of Combinatorial Theory, Series B 146 (2021), 219–265, Theorem 1.1, DOI: 10.1016/j.jctb.2020.09.010"
+notes = """
+Formalizes Theorem 1.1 of Chuzhoy and Tan (2021), establishing the O(r^9 polylog r) polynomial
+Excluded Grid Theorem. Uses Mathlib's `SimpleGraph`, `SimpleGraph.IsTree`, `SimpleGraph.Connected`,
+`SimpleGraph.Preconnected`, `SimpleGraph.pathGraph`, `SimpleGraph.boxProd` (so the r x r grid graph
+is canonically `SimpleGraph.boxProd (SimpleGraph.pathGraph r) (SimpleGraph.pathGraph r)`),
+`Set.ncard`, and `Real.log`. Local definitions specify connected branch-set graph minor models
+(`IsMinorModel`, `IsMinor`) and Robertson–Seymour tree decompositions and treewidth
+(`IsTreeDecomposition`, `IsTreeDecompositionOfWidthLe`, `HasTreewidthLe`, `treewidth`).
+"""
+informal_solution = """
+Starting from a finite graph G of treewidth k = Ω(r^9 polylog r), one first extracts a well-linked
+vertex set of size Ω(k) and reduces to a bounded-degree (e.g., maximum degree 3) subgraph with large
+well-linkedness / treewidth. Chuzhoy and Tan replace the heavy path-of-sets machinery of earlier
+polynomial excluded-grid proofs with a recursive routing structure called a *crossbar*: a collection
+of vertex-disjoint subgraphs (clusters) together with a large family of vertex-disjoint paths
+connecting designated interface vertices across an ordered sequence of clusters.
+
+By repeatedly applying cut-matching / expander-embedding arguments and well-linked decompositions
+(using either a large expander minor or routing across sparse cuts), one constructs a tree-like
+hierarchy of routers and extracts either a large grid minor directly or a clean crossbar of
+polynomial parameters. Combining a collection of well-linked clusters with a linkage system between
+their boundaries yields a wall (a subdivision of the hexagonal grid, or equivalently a grid minor)
+of side length r, while controlling the polynomial loss in treewidth across the stages to
+O(r^9 polylog r). For the boundary case r = 1, treewidth at least C ≥ 1 implies G has at least one
+vertex, trivially containing the 1 x 1 grid as a minor.
+"""
