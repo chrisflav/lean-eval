@@ -1,0 +1,26 @@
+id = "matveev_linear_forms_logarithms"
+title = "Matveev's Theorem on Linear Forms in Logarithms"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.MatveevLinearForms"
+holes = ["matveev_linear_forms_logarithms"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "E. M. Matveev, 'An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II', Izvestiya: Mathematics 64 (2000), no. 6, 1217-1269, Corollary 2.3 (p. 1221). DOI: 10.1070/IM2000v064n06ABEH000314."
+notes = """
+Formalizes Corollary 2.3 of E. M. Matveev (2000) in full generality for arbitrary number of logarithms n >= 1, arbitrary number field L of degree D = [L : Q] with complex embedding sigma : L ->+* C, real-embedding index kappa(sigma) in {1, 2}, and arbitrary fixed determinations ell_i of log(sigma(alpha_i)). Uses Mathlib's canonical absolute logarithmic Weil height NumberField.absLogHeight₁ and field degree Module.finrank Q L, together with three small local definitions (embeddingRealIndex, matveevConst, matveevLowerBoundRHS). Faithfully follows Matveev (2000, Section 2 & Corollary 2.3) using the full degree D = [L : Q], field real-embedding index kappa(sigma), and exact constant C_1(n, kappa) = min{(1/kappa)(e n / 2)^kappa 30^(n+3) n^(3.5), 2^(6n+20)}, correcting PaperLib's unproved reduced-degree variant.
+"""
+informal_solution = """
+Matveev (2000, Corollary 2.3) is deduced from his main lower bound for homogeneous linear forms in logarithms (Theorem 2.1 for Q-linearly independent logarithms, extended to possibly dependent logarithms in Theorem 2.2) together with Liouville's inequality for small B (and n = 1).
+
+1. Base case and small B: When n = 1 or B <= D, if |Lambda| >= 1/2 the bound is trivial; otherwise exp(Lambda) - 1 = sigma(prod alpha_i^{b_i} - 1) is nonzero and satisfies |exp(Lambda) - 1| <= 2 |Lambda|. Applying Liouville's inequality to beta = prod alpha_i^{b_i} - 1 in L gives log |sigma(beta)| >= -D h(beta) >= -D log 2 - sum |b_i| D h(alpha_i) >= -D log 2 - B sum A_i, which is much stronger than the claimed bound.
+
+2. Main case (Theorem 2.1 -> Theorem 2.2): Assuming by contradiction that |Lambda| is smaller than the stated bound, one first reduces (in Theorem 2.2) to a maximal Z-linearly independent subset of logarithms via a lattice reduction / Minkowski geometry-of-numbers step, absorbing the eliminated variables into the factor max(1, n/6) and the lower threshold 0.16 on each A_j.
+
+3. Auxiliary function and Kummer descent (Theorem 2.1): Following Baker's method refined by Waldschmidt, Philippon-Waldschmidt, and Matveev's own Part I (1998) interpolation determinants and Kummer-theoretic radical-extension descent, one constructs a nonzero interpolation determinant (or auxiliary exponential polynomial) vanishing to high order along the direction of Lambda at integer multiples of the point (ell_1, ..., ell_n). Using the multiplicity estimate on commutative algebraic groups (Philippon-Nesterenko-Waldschmidt), an archimedean Schwarz lemma extrapolation gives an upper bound on the modulus of a nonzero algebraic value in L, while Liouville's inequality combined with Kummer descent (exploiting the fact that extracting prime roots of alpha_i enlarges the field degree in a controlled way) produces a contradicting lower bound.
+
+4. Simplification to Corollary 2.3: Optimizing the auxiliary parameters for B >= D yields C(n, kappa) max(1, n/6) C_0 W_0 D^2 Omega < C_1(n, kappa) D^2 Omega log(e D) log(e B) with C_1(n, kappa) = min{(1/kappa)(e n / 2)^kappa 30^(n+3) n^(3.5), 2^(6n+20)}, completing the proof.
+"""
