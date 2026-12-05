@@ -1,0 +1,42 @@
+id = "bbbf_local_young_connected_interior"
+title = "Local Sharp Young Inequality on Connected Lie Groups"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.MeasureTheory.BBBFLocalYoungLie"
+holes = ["bbbf_local_young_connected_interior"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "J. Bennett, N. Bez, S. Buschenhenke, M. G. Cowling, and T. C. Flock, On the nonlinear Brascamp-Lieb inequality, Duke Math. J. 169 (2020), no. 17, 3291-3338, Corollary 2.4, DOI: 10.1215/00127094-2020-0027 (MR4173156)."
+notes = """
+Formalizes Corollary 2.4 of Bennett-Bez-Buschenhenke-Cowling-Flock (2020) directly on top of
+Mathlib's `LieGroup (𝓡 d) ∞ G`, `Measure.IsHaarMeasure`, `Measure.modularCharacter`, and `eLpNorm`.
+Local helper definitions define Beckner's squared exponent factor (`becknerFactor`), the
+`d`-dimensional Euclidean sharp Young constant (`becknerEuclideanYoungConst`), and the
+modular-character-twisted convolution (`modularTwistedConv`, using `Δ(y) = (Measure.modularCharacter y)⁻¹`
+to match the standard harmonic analysis convention `μ (A * y) = Δ(y) * μ A`).
+"""
+informal_solution = """
+Work in exponential (or smooth local) coordinates centered at the identity `1 ∈ G`, identifying a
+small neighborhood `U` of `1` diffeomorphically with an open ball around `0 ∈ ℝ^d`. Under this
+identification, the left Haar measure `μ` has a smooth positive density `w(x)` with `w(0) = 1`
+(after normalizing `μ`, since the inequality is invariant under positive rescaling of `μ`), and
+the modular factor `Δ(y)^{1 - 1/p₁}` is smooth and equals `1` at the identity.
+
+Writing the `L^p` norm of `φ₁ ⋆_{p₁} φ₂` by duality against `φ₃ ∈ L^{p'}` expresses the local
+Young inequality as a trilinear nonlinear Brascamp-Lieb inequality on a neighborhood of `0 ∈ ℝ^{2d}`
+associated to the three smooth submersions `B₁(x, y) = x`, `B₂(x, y) = x⁻¹ * y`, and `B₃(x, y) = y`
+with exponents `(1/p₁, 1/p₂, 1/p')`. At the origin `(0, 0)`, the differentials of `(B₁, B₂, B₃)` are
+the linear maps `(u, v) ↦ u`, `(u, v) ↦ v - u`, and `(u, v) ↦ v`, which constitute the classical
+Euclidean Young Brascamp-Lieb datum whose sharp constant is Beckner's constant `Y_{ℝ^d}(p₁, p₂)`.
+
+The local nonlinear Brascamp-Lieb theorem of Bennett-Bez-Buschenhenke-Cowling-Flock (Theorem 1.1,
+proved by an induction-on-scales argument using the stability of the linear Brascamp-Lieb constant
+under small perturbations of the linear datum and near-extremal Gaussian localization) implies that
+for any `ε > 0`, on a sufficiently small neighborhood of `(0, 0)` the nonlinear Brascamp-Lieb
+inequality holds with constant `(1 + ε) Y_{ℝ^d}(p₁, p₂)`. Absorbing the `1 + o(1)` Jacobian, Haar
+density, and modular-character factors on a sufficiently small open identity neighborhood `V ∋ 1`
+yields the desired local bound with constant `Y₀ > Y_{ℝ^d}(p₁, p₂)`.
+"""
