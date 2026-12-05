@@ -1,0 +1,46 @@
+id = "right_triangle_periodic_billiards"
+title = "Density of periodic billiard orbits in right triangles"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Dynamics.RightTrianglePeriodicBilliards"
+holes = ["right_triangle_periodic_billiard_orbits_dense"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "B. A. Cipra, R. M. Hanson, and A. Kolan, *Periodic trajectories in right-triangle billiards*, Phys. Rev. E **52** (1995), no. 2, 2066–2071 (DOI: 10.1103/PhysRevE.52.2066); Ya. B. Vorobets, G. A. Galperin, and A. M. Stepin, *Periodic billiard trajectories in polygons: generating mechanisms*, Russian Math. Surveys **47** (1992), no. 3, 5–80 (DOI: 10.1070/RM1992v047n03ABEH000893); G. A. Galperin and D. Zvonkine, *Periodic billiard trajectories in right triangles and right-angled tetrahedra*, Regul. Chaotic Dyn. **8** (2003), no. 1, 29–44 (DOI: 10.1070/RD2003v008n01ABEH000224); S. Troubetzkoy, *Periodic billiard orbits in right triangles*, Ann. Inst. Fourier **55** (2005), no. 1, 29–46 (DOI: 10.5802/aif.2088)."
+notes = """
+Formalizes the theorem that in every right Euclidean triangle `T` in `ℂ`, the boundary reflection
+points of nonsingular periodic billiard orbits are dense in the perimeter of `T`.
+
+Uses Mathlib's `Affine.Triangle ℝ ℂ` and reuses TauCeti's canonical polygonal billiard table
+infrastructure (`Affine.Triangle.toSimplePolygon`, `TauCeti.PolygonalTable.ofSimplePolygon`,
+`TauCeti.PolygonalTable.PointsInward`, `TauCeti.PolygonalTable.collisionState`, and
+`TauCeti.PolygonalTable.vertexSet`). Two lightweight local predicates are defined:
+`IsRightTriangle` (orthogonality of the two emanating edge vectors at some vertex under the real
+inner product on `ℂ`) and `IsPeriodicBoundaryOrbit` (a boundary state `(x, v)` off the vertices
+pointing inward whose iterated billiard collision map returns to `(x, v)` after `n > 0`
+vertex-avoiding reflections). Since the boundary reflection points form a subset of the closed
+perimeter `frontier P.carrier`, equality of the closure with `frontier P.carrier` expresses
+precisely that they are dense in the perimeter (and in particular nonempty).
+"""
+informal_solution = """
+Let `T` be a right Euclidean triangle with right angle at `C`, legs `CA` and `CB`, and hypotenuse
+`AB`. Reflecting `T` across its two legs unfolds it into a rhombus whose sides are parallel in
+pairs, and any billiard trajectory starting perpendicularly from a leg and subsequently hitting
+any side perpendicularly retraces its path by time-reversal symmetry and is therefore periodic.
+
+By Cipra–Hanson–Kolan (1995), following Vorobets–Galperin–Stepin (1992) (and further analyzed by
+Galperin–Zvonkine (2003) and Troubetzkoy (2005)), for every right triangle (rational or
+irrational), almost every trajectory launched perpendicularly from either leg is periodic:
+tracking parallel beams of perpendicular trajectories under unfolding shows that beams split only
+at vertices and the measure of trajectories that fail to return perpendicularly to a side vanishes.
+In particular, periodic reflection points have full 1-dimensional Lebesgue measure—and hence are
+dense—in both legs `CA` and `CB`. Moreover, a ray leaving leg `CA` perpendicularly at an interior
+point travels parallel to `CB` and strikes the open hypotenuse `AB` at its very first bounce via an
+affine bijection between the open leg `CA` and the open hypotenuse `AB`. Consequently, the first
+bounces of these perpendicular periodic orbits also cover a full-measure (hence dense) subset of
+the hypotenuse `AB`. Taking the union over all three sides shows that boundary reflection points
+of nonsingular periodic billiard orbits are dense in the entire perimeter of `T`.
+"""
