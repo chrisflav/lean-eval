@@ -1,0 +1,57 @@
+id = "ge_ling_four_gdd_two_pow_one"
+title = "Ge–Ling existence theorem for 4-GDDs of type 2^u m^1"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.GeLingFourGDD"
+holes = ["exists_isUniformSetGDD_four_of_isAdmissibleFourGDDParam"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "G. Ge and A. C. H. Ling, \"Group divisible designs with block size four and group type g^u m^1 for small g\", Discrete Mathematics 285 (2004), no. 1–3, 97–120, DOI: 10.1016/j.disc.2004.04.003; G. Ge, \"Group Divisible Designs\", in Handbook of Combinatorial Designs, 2nd ed., C. J. Colbourn and J. H. Dinitz (eds.), Chapman & Hall/CRC, Boca Raton, FL, 2007, pp. 255–260, ISBN: 978-1-58488-506-1, DOI: 10.1201/9781420010541."
+notes = """
+Formalizes the Ge–Ling (2004) existence theorem for uniform 4-GDDs of mixed exponential group type
+2^u m^1 across all admissible parameter pairs (u, m) outside the known non-existent case (6, 5)
+and the five possible exceptions (21, 17), (33, 23), (33, 29), (39, 35), and (57, 44).
+
+Uses only `Mathlib.Data.Fintype.Card` (no TauCeti dependencies, as TauCeti currently covers
+2-designs and symmetric designs rather than group divisible designs) together with five concise,
+decidability-free local predicates: `IsParallelClass`, `IsSetGDD`, `IsUniformSetGDD`,
+`HasGroupTypeTwoPowOne`, and `IsAdmissibleFourGDDParam`.
+"""
+informal_solution = """
+A 4-GDD of type 2^u m^1 consists of a point set X of size 2u + m partitioned into u groups of
+size 2 and one group G_0 of size m, together with a family of 4-element blocks meeting each group
+in at most one point such that every pair of points from distinct groups lies in a unique block.
+
+Necessary conditions (for u >= 1):
+- Each point x in G_0 meets 2u points outside G_0 in blocks of size 4, so 3 | 2u, i.e., 3 | u.
+- Each point y outside G_0 meets 2u + m - 2 points outside its own size-2 group, so
+  3 | (2u + m - 2), hence m = 2 (mod 3) and m >= 2.
+- Each point y outside G_0 lies in m distinct blocks meeting G_0 and in (2u + m - 2)/3 blocks
+  total, yielding m <= (2u + m - 2)/3, i.e., m <= u - 1.
+- When u = 3, the only possibility is m = 2 (uniform type 2^4), which does not exist; hence
+  u >= 6. The boundary case (u, m) = (6, 5) is also provably non-existent.
+
+Existence (Ge and Ling 2004; summarized in Ge 2007):
+1. Boundary and small-m regimes:
+   - The uniform case m = 2 (type 2^{u+1} for u + 1 = 1 (mod 3), u + 1 >= 7) was established by
+     Brouwer, Schrijver, and Hanani (1977), Discrete Mathematics 20, 1-10.
+   - The extremal case m = u - 1 (maximum group size) and general g^u m^1 families were treated
+     by Ge, Rees, and Zhu (2002), J. Combin. Theory Ser. A 98, 357-376, and Ge and Rees (2002),
+     Des. Codes Cryptogr. 27, 5-24.
+2. Direct constructions:
+   - Small admissible orders and ingredients (4-GDDs of types 2^u m^1, 6^u m^1, and incomplete
+     4-GDDs / holey designs) are built directly via cyclic and abelian difference families (base
+     blocks developed modulo a group with infinite points forming the long group G_0).
+3. Recursive constructions:
+   - Starting from transversal designs TD(k, n) with truncated groups (giving {4, 5, ...}-GDDs
+     with controlled group types), Wilson's Fundamental Construction inflates points with weights
+     in {0, 2, 3, 6} using small 4-GDDs and 4-IGDDs as master and ingredient designs.
+   - Filling in groups of inflated designs with previously constructed 4-GDDs of type 2^r s^1
+     (with s matching a common hole of size m or an auxiliary size) covers all sufficiently large
+     admissible (u, m), and a systematic case analysis of small u modulo 3 and 6 reduces the
+     remaining cases to explicit direct constructions, leaving at most the five possible
+     exceptions (21, 17), (33, 23), (33, 29), (39, 35), and (57, 44).
+"""
