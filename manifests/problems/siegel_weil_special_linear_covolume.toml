@@ -1,0 +1,48 @@
+id = "siegel_weil_special_linear_covolume"
+title = "Siegel-Weil Covolume Formula for SL_n(Z) \\ SL_n(R)"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.SiegelWeilSpecialLinearCovolume"
+holes = ["siegel_weil_specialLinear_covolume"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "C. L. Siegel, A Mean Value Theorem in Geometry of Numbers, Annals of Mathematics (2) 46 (1945), no. 2, 340-347, doi:10.2307/1969027; A. Weil, Adeles and Algebraic Groups, Progress in Mathematics 23, Birkhäuser, Boston, 1982, Chapter III, doi:10.1007/978-1-4684-9156-2"
+notes = """
+States the Siegel-Weil covolume formula for the arithmetic lattice SL_n(Z) inside SL_n(R)
+with respect to the canonical gauge-form Haar measure, expressing the covolume as the product
+of Riemann zeta values prod_{k=2}^n zeta(k) (equivalently, Tamagawa number tau(SL_{n,Q}) = 1).
+
+The formalization uses Mathlib's `Matrix.SpecialLinearGroup`, `MeasureTheory.covolume`, and
+product Lebesgue measure on `Matrix (Fin n) (Fin n) ℝ`, with three short local definitions:
+- `siegelSLConeSet`: the positive-determinant unit cone {A in M_n(R) | 0 < det A <= 1};
+- `siegelSLProj`: the radial projection A |-> (det A)^(-1/n) * A from the cone to SL_n(R);
+- `siegelSLHaarMeasure`: n times the pushforward of Lebesgue measure restricted to the cone
+  along `siegelSLProj`, matching the invariant gauge form omega_{SL_n} with dA = d(det A) ^ omega_{SL_n}.
+
+For n = 1, the product over Finset.Icc 2 1 is empty (equal to 1) and the covolume equals 1.
+For n >= 2, each factor sum_{m=0}^infty ((m+1)^k)^(-1) converges in ENNReal to zeta(k).
+"""
+informal_solution = """
+Siegel (1945) proved the formula by induction on n using his mean value theorem in the geometry
+of numbers. Given an integrable compactly supported function f on R^n, let F(g) = sum_{v in Z^n \\ {0}} f(g v)
+be its Siegel transform on X_n = SL_n(Z) \\ SL_n(R), and let F_prim(g) be the sum restricted to
+primitive integer vectors v in Z^n. By uniqueness of SL_n(R)-invariant Borel measures on R^n \\ {0},
+the integral of F_prim over X_n with respect to the canonical Haar measure mu_n is a constant
+multiple c_n of int_{R^n} f(x) dx. Evaluating F(g) via the Mobius inversion relation between all
+nonzero lattice vectors and primitive ones yields int_{X_n} F(g) dmu_n(g) = zeta(n) * c_n * int_{R^n} f(x) dx,
+while unfolding against the stabilizer of e_1 in SL_n(Z) (isomorphic to SL_{n-1}(Z) semidirect Z^{n-1})
+expresses int_{X_n} F_prim in terms of the covolume V_{n-1} of SL_{n-1}(Z) \\ SL_{n-1}(R). Comparing
+the two evaluations gives c_n = V_{n-1} and shows that integrating over a ball of radius R grows
+like V_n * vol(B_R) / zeta(n), establishing the recurrence V_n = zeta(n) * V_{n-1} with base case
+V_1 = 1, hence V_n = prod_{k=2}^n zeta(k).
+
+Equivalently, in Weil's adelic formulation (1982, Ch. III), the invariant algebraic gauge form
+omega_{SL_n} yields local measures omega_p(SL_n(Z_p)) = |SL_n(F_p)| / p^{n^2 - 1} = prod_{k=2}^n (1 - p^{-k})
+at every prime p. Using Poisson summation on adelic spaces (or Eisenstein series / Siegel's
+induction), Weil proved that the Tamagawa number tau(SL_n) = vol(SL_n(Q) \\ SL_n(A_Q)) equals 1.
+By strong approximation for SL_n, this gives V_n * prod_p omega_p(SL_n(Z_p)) = 1, and taking
+the Euler product yields V_n = prod_{k=2}^n zeta(k).
+"""
