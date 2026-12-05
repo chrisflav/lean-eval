@@ -1,0 +1,29 @@
+id = "haviv_regev_orthonormal_l2_discretization"
+title = "Bourgain and Haviv-Regev L2-Universal Discretization for Bounded Orthonormal Systems"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.HavivRegevOrthonormalL2Discretization"
+holes = ["haviv_regev_orthonormal_l2_discretization"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "J. Bourgain, 'An improved estimate in the restricted isometry problem', Lecture Notes in Math. 2116 (2014), 65-70, DOI: 10.1007/978-3-319-09477-9_5; I. Haviv and O. Regev, 'The restricted isometry property of subsampled Fourier matrices', Lecture Notes in Math. 2169 (2017), 163-179, Theorem 4.5, DOI: 10.1007/978-3-319-45282-1_11; S. Brugiapaglia, S. Dirksen, H. C. Jung, and H. Rauhut, 'Sparse recovery in bounded Riesz systems with applications to numerical methods for PDEs', Appl. Comput. Harmon. Anal. 53 (2021), 231-269, DOI: 10.1016/j.acha.2021.01.004"
+notes = """
+Formalizes the Bourgain and Haviv-Regev L2-universal sampling discretization theorem (equivalently, the Restricted Isometry Property with constant 1/2) for finite measurable uniformly bounded orthonormal systems on arbitrary probability spaces.
+
+Uses Mathlib's `MeasureTheory.Measure`, `MeasureTheory.IsProbabilityMeasure`, `MeasureTheory.lpNorm`, and `Real.log`. Defines five lightweight local helper predicates/sets: `subspaceOfSupport` (coordinate subspace spanned by a finite support `J`), `sparseSet` (union of `u`-sparse coordinate subspaces), `IsSparseLpUniversalDiscretization` (uniform empirical L_p norm equivalence with constants 1/2 and 3/2 over `u`-sparse combinations), `IsUniformlyBoundedSystem` (pointwise uniform bound `‖D i x‖ ≤ 1`), and `IsOrthonormalSystem` (finite Parseval identities in `L_2(Ω, μ)`).
+"""
+informal_solution = """
+Let (Ω, μ) be a probability space and D = (D_i)_{i ∈ I} be a finite measurable orthonormal system of cardinality N = |I| satisfying |D_i(x)| ≤ 1 for all i and x. Draw m independent random sample points ξ_1, ..., ξ_m ~ μ and consider the random m × N sampling matrix A with entries A_{j,i} = m^{-1/2} D_i(ξ_j). By orthonormality, any u-sparse function f = ∑_{i ∈ J} a_i D_i (|J| ≤ u) satisfies ‖f‖_{L^2(μ)}^2 = ‖a‖_2^2 and m^{-1} ∑_{j=1}^m |f(ξ_j)|^2 = ‖A a‖_2^2. Thus L_2-universal discretization with constants (1/2, 3/2) is equivalent to the Restricted Isometry Property (RIP) of order u with constant δ_u ≤ 1/2:
+  sup_{‖a‖_2 ≤ 1, ‖a‖_0 ≤ u} |‖A a‖_2^2 - ‖a‖_2^2| ≤ 1/2.
+
+To bound the expectation of this supremum, apply standard Rademacher symmetrization to reduce the problem to bounding the expected supremum of a conditional Rademacher process over the set T_u of unit-norm u-sparse vectors in ℂ^I, indexed by the random metric d_X(a, b) = max_{1 ≤ j ≤ m} |⟨X_j, a - b⟩| where X_j = (overline{D_i(ξ_j)})_{i ∈ I} satisfies ‖X_j‖_∞ ≤ 1. Following Bourgain (2014) and the refined analysis of Haviv and Regev (2017) (extended to general bounded orthonormal and Riesz systems by Brugiapaglia, Dirksen, Jung, and Rauhut, 2021), one bounds Dudley's entropy integral (or Talagrand's γ_2 functional) for (T_u, d_X) by combining:
+1. Maurey's empirical method at large scales, giving covering number estimates log N(T_u, d_X, t) ≲ (u / t^2) log(N) for intermediate scales;
+2. A sharpened small-scale / multiscale covering bound (Haviv-Regev's dyadic decomposition of sparse vectors by coordinate magnitudes and restricted isometry / net arguments via Rudelson's lemma), which removes an extra log(u) factor compared to the earlier Rudelson-Vershynin O(u log^3(u) log(N)) bound.
+
+Integrating the resulting covering bounds yields
+  E[δ_u(A)] ≤ C_0 (√(u (log(2u))^2 log(max(2, N)) / m) + u (log(2u))^2 log(max(2, N)) / m)
+for an absolute constant C_0 > 0. Choosing a sufficiently large universal constant C > 0 so that E[δ_u(A)] ≤ 1/4 whenever m ≥ C u (log(2u))^2 log(max(2, N)), Markov's inequality (or simply inf ≤ E) guarantees the existence of a deterministic tuple ξ : Fin m → Ω with δ_u(A) ≤ 1/2, which provides the desired sparse L_2-universal discretization.
+"""
