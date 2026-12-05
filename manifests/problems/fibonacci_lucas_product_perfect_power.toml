@@ -1,0 +1,22 @@
+id = "fibonacci_lucas_product_perfect_power"
+title = "Perfect-power bounds for Fibonacci–Lucas products"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.FibonacciLucasProductPerfectPower"
+holes = ["fib_mul_lucasV_eq_pow_bounds"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "F. Luca and V. Patel, On perfect powers that are sums of two Fibonacci numbers, J. Number Theory 189 (2018), 90–96, Theorem 1, DOI: 10.1016/j.jnt.2018.02.003; Y. Bugeaud, M. Mignotte, and S. Siksek, Classical and modular approaches to exponential Diophantine equations I. Fibonacci and Lucas perfect powers, Ann. of Math. 163 (2006), no. 3, 969–1018, Theorems 1 and 2, DOI: 10.4007/annals.2006.163.969; Y. Bugeaud, M. Mignotte, and S. Siksek, Sur les nombres de Fibonacci de la forme q^k y^p, C. R. Math. Acad. Sci. Paris 339 (2004), no. 5, 327–330, DOI: 10.1016/j.crma.2004.06.007; Y. Bilu, G. Hanrot, and P. M. Voutier, Existence of primitive divisors of Lucas and Lehmer numbers, J. Reine Angew. Math. 539 (2001), 75–122, DOI: 10.1515/crll.2001.080."
+notes = """
+Sharp upper bounds on the indices of any perfect-power product F_a · L_b = y^j with a > 0 and j > 1: one must have a ≤ 24 and b ≤ 12, with both bounds attained simultaneously at F_24 · L_12 = 46368 · 322 = 14930496 = 3864^2 = F_36 + F_12. The formalization uses only canonical library definitions—Mathlib's `Nat.fib` (`Mathlib.Data.Nat.Fib.Basic`) and TauCeti's companion Lucas sequence `TauCeti.lucasV (1 : ℤ) (-1)` (`TauCeti.NumberTheory.LucasSequence.Basic`)—with no local helper definitions. Because `Nat.fib a > 0` for `a > 0` and `TauCeti.lucasV (1 : ℤ) (-1) b > 0` for all `b`, quantifying over `y : ℤ` is equivalent to `y : ℕ` (negative `y` only occurs when `j` is even, where `y^j = |y|^j`). Specializing to `b = 1` (`L_1 = 1`) and `a = 1` (`F_1 = 1`) directly implies the Bugeaud–Mignotte–Siksek (2006) classifications of Fibonacci and Lucas perfect powers.
+"""
+informal_solution = """
+Without loss of generality replace `j` by a prime divisor `p ≥ 2` and `y` by a positive integer. By the identity `F_a L_b = F_{a + b} + (-1)^b F_{a - b}` (for Fibonacci numbers extended to `ℤ` via `F_{-k} = (-1)^{k + 1} F_k`), whenever `(a, b) ≢ (0, 1) (mod 2)` the product `F_a L_b` is a sum `F_n + F_m` of two Fibonacci numbers with indices `n = a + b` and `m = ±(a - b)` of the same parity `n ≡ m (mod 2)` and `y > 0`. Luca and Patel (2018, Theorem 1) prove that every nonzero solution of `F_n + F_m = y^p` with `n ≡ m (mod 2)` and `p ≥ 2` satisfies `max(|n|, |m|) ≤ 36`, hence `a + b ≤ 36`, combining the 2-adic gcd analysis of `F_a` and `L_b` with Bugeaud–Mignotte–Siksek (2004, 2006), Baker's lower bounds for linear forms in logarithms, modular level-lowering via Frey curves, and primitive divisor bounds (Bilu–Hanrot–Voutier 2001).
+
+For the remaining parity class `a` even and `b` odd, write `a = 2^r a'` with `r ≥ 1` and `a'` odd; repeated application of `F_{2k} = F_k L_k` yields `F_a L_b = F_{a'} · (L_{a'} L_b) · ∏_{t=1}^{r-1} L_{2^t a'} = y^p`. Because `a'` and `b` are odd while `2^t a'` (`t ≥ 1`) is even, the three factors `F_{a'}`, `L_{a'} L_b`, and each `L_{2^t a'}` have pairwise gcds dividing `2`. Thus `F_{a'} = 2^e u^p` (`e ∈ {0, 1}`), which by Bugeaud–Mignotte–Siksek (2004, 2006) forces `a' ∈ {1, 3}`. If `a' = 1`, then `F_{2^r}` is odd, so `L_b = v^p` (`b ∈ {1, 3}`) and `L_{2^t} = w_t^p` forces `r = 1` (`a = 2`, since `L_2 = 3` is not a perfect power). If `a' = 3`, then `L_6 = 18 = 2 · 3^2`, `L_{12} = 322 = 2 · 7 · 23`, and `L_{24} = 2 · 47 · 1103` restrict `r ≤ 2`: for `r = 2` (`a = 12`), `144 L_b = y^p` forces `p = 2` and `L_b = w^2` (`b ∈ {1, 3}`); for `r = 1` (`a = 6`), `8 L_b = y^p` gives either `3 ∤ b` (`p = 3`, `L_b = v^3`, so `b = 1`) or `3 ∣ b` (`v_2(L_b) = 2`, `p = 5`, `L_b = 4 v^5`), and factoring `L_{3m} = L_m (L_m^2 + 3)` with `gcd(L_m, L_m^2 + 3) = 1` for odd `m` reduces `L_b = 4 v^5` via `L_m = u_1^5` (Bugeaud–Mignotte–Siksek 2006, Theorem 2) and `L_9 = 4 · 19` to `b = 3`.
+
+Finally, checking the finite set of pairs `(a, b)` with `1 ≤ a` and `a + b ≤ 36` shows that all solutions satisfy `a ≤ 24` and `b ≤ 12`, with the extreme case `(a, b) = (24, 12)` giving `F_24 L_12 = 3864^2`.
+"""
