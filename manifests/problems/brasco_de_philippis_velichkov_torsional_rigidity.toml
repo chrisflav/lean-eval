@@ -1,0 +1,74 @@
+id = "brasco_de_philippis_velichkov_torsional_rigidity"
+title = "Brasco–De Philippis–Velichkov sharp quantitative Saint-Venant inequality"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.QuantitativeSaintVenant"
+holes = ["brasco_de_philippis_velichkov_torsional_rigidity"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "L. Brasco, G. De Philippis, and B. Velichkov, Faber–Krahn inequalities in sharp quantitative form, Duke Math. J. 164 (2015), no. 9, 1777–1831, DOI: 10.1215/00127094-3120167."
+notes = """
+Formalizes the sharp quantitative stability version of the Pólya–Saint-Venant torsional rigidity
+inequality proved by Brasco, De Philippis, and Velichkov (2015): in every dimension d ≥ 2, there
+exists a dimensional constant C > 0 such that for every open set Ω ⊆ ℝ^d of finite positive
+Lebesgue measure and every open ball B(x₀, R) (R > 0),
+
+  C * α(Ω)² ≤ |B(x₀, R)|^{-(d + 2) / d} T(B(x₀, R)) - |Ω|^{-(d + 2) / d} T(Ω),
+
+where α(Ω) is the Fraenkel asymmetry of Ω and T(Ω) is the Saint-Venant torsional rigidity. The
+exponent 2 on the Fraenkel asymmetry is sharp (saturated by small volume-preserving ellipsoidal
+perturbations of a ball).
+
+Reuses `TauCeti.W1p`, `TauCeti.W1p0`, `TauCeti.W1p.value`, and `TauCeti.W1p.gradient` from
+`TauCeti.Analysis.Sobolev.W1p.Zero`, together with Mathlib's `EuclideanSpace`, canonical Lebesgue
+measure `volume`, `Metric.ball`, `symmDiff`, and `Module.finrank`.
+
+Seven lightweight local definitions are introduced:
+- `dirichletEnergy`, `torsionPairing`, `torsionFunctional`, and `torsionalRigidity`: the Dirichlet
+  energy ∫_Ω ‖∇u‖², linear pairing ∫_Ω u, quadratic torsion functional 2 ∫_Ω u - ∫_Ω ‖∇u‖², and
+  elasticity-normalized torsional rigidity T(Ω) = 4 sup_{u ∈ W^{1,2}_0(Ω)} (2 ∫_Ω u - ∫_Ω ‖∇u‖²)
+  (differing from the PDE normalization ∫_Ω u_Ω by the positive factor 4, which only rescales C).
+- `ballOpen`: open Euclidean ball bundled as `Opens (EuclideanSpace ℝ (Fin d))`.
+- `symmetrizedRadius` and `fraenkelAsymmetry`: the equimeasurable ball radius
+  (|Ω| / |B(0, 1)|)^{1/d} and the Fraenkel asymmetry inf_{x ∈ ℝ^d} |Ω △ B(x, r_Ω)| / |Ω|.
+"""
+informal_solution = """
+1. By translation and scaling invariance of both α(Ω) and |Ω|^{-(d + 2) / d} T(Ω), it suffices to
+   normalize |Ω| = |B₁| (where B₁ = B(0, 1) ⊆ ℝ^d) and prove
+     T(B₁) - T(Ω) ≥ c_d α(Ω)²
+   for open sets Ω ⊆ ℝ^d with |Ω| = |B₁|. Moreover, it suffices to prove the estimate when the
+   deficit δ(Ω) := T(B₁) - T(Ω) is sufficiently small (otherwise α(Ω) ≤ 2 immediately gives a
+   trivial bound).
+2. Nearly spherical domains (Fuglede-type quantitative analysis): if Ω = {(1 + φ(θ)) θ : θ ∈ S^{d-1}}
+   with ‖φ‖_{C^{2,α}(S^{d-1})} small, |Ω| = |B₁|, and barycenter at the origin, expand the torsion
+   functional (or equivalently the Dirichlet energy of the torsion function u_Ω solving -Δu_Ω = 1
+   in Ω, u_Ω = 0 on ∂Ω) to second order in φ via domain variation and spherical harmonics. Because
+   the volume and barycenter constraints eliminate the ℓ = 0 and ℓ = 1 modes (up to higher-order
+   terms), the second variation is strictly coercive in the H^{1/2}(S^{d-1}) norm of φ, and in
+   particular controls ‖φ‖_{L^1(S^{d-1})}^2 ≳ α(Ω)².
+3. Reduction to bounded domains of uniformly controlled diameter (concentration-compactness /
+   cutting): for a general open set Ω with |Ω| = |B₁| and small deficit, the torsion function u_Ω
+   cannot split its mass across far-apart pieces without losing a quantitative fraction of T(B₁)
+   (since torsional rigidity scales superlinearly as |Ω|^{(d+2)/d}); iteratively trimming small
+   tail components reduces to sets Ω contained in a fixed large ball B_R.
+4. Penalized selection principle (inspired by Cicalese–Leonardi 2012): argue by contradiction from
+   a sequence Ω_k with |Ω_k| = |B₁|, α(Ω_k) → 0, and (T(B₁) - T(Ω_k)) / α(Ω_k)² → 0. Replace Ω_k
+   by minimizers U_k (or their torsion functions u_k) of a penalized variational problem of the
+   form
+     min { E(u) + Λ | |{u > 0}| - |B₁| | + σ √((α({u > 0}) - α_k)² + ε_k²) },
+   where E(u) = (1/2) ∫ |∇u|² - ∫ u is the torsion energy, α_k = α(Ω_k), and Λ, σ > 0 are suitably
+   chosen constants.
+5. Free-boundary regularity for the penalized minimizers: the minimizers u_k are quasi-minimizers
+   of an Alt–Caffarelli-type one-phase Bernoulli functional (with right-hand side f = 1 and a
+   Lipschitz volume/asymmetry perturbation). Using nondegeneracy, Lipschitz regularity, density
+   estimates, and convergence of u_k to the ball torsion function u_{B₁} in H¹ and locally
+   uniformly, the free boundaries ∂{u_k > 0} become flat and hence uniformly C^{2,α}-close to
+   ∂B₁ (via Alt–Caffarelli / Briançon–Lamboley / De Silva free-boundary regularity and Schauder
+   estimates).
+6. Contradiction: for large k, the regularized sets U_k = {u_k > 0} are nearly spherical with
+   uniformly small C^{2,α} norm and α(U_k) ≈ α_k, so Step 2 applies to U_k and contradicts the
+   minimality comparison against Ω_k as (T(B₁) - T(Ω_k)) / α_k² → 0.
+"""
