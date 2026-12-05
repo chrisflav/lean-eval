@@ -1,0 +1,65 @@
+id = "nonlocal_alexandrov_sphere_rigidity"
+title = "Nonlocal Alexandrov Sphere Rigidity"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Geometry.NonlocalAlexandrovSphereRigidity"
+holes = ["nonlocal_alexandrov"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "G. Ciraolo, A. Figalli, F. Maggi, and M. Novaga, 'Rigidity and sharp stability estimates for hypersurfaces with constant and almost-constant nonlocal mean curvature', J. Reine Angew. Math. 741 (2018), 275–294, Theorem 1.1, DOI: 10.1515/crelle-2015-0088; X. Cabré, M. M. Fall, J. Solà-Morales, and T. Weth, 'Curves and surfaces with constant nonlocal mean curvature: Meeting Alexandrov and Delaunay', J. Reine Angew. Math. 745 (2018), 253–280, Theorem 1.1, DOI: 10.1515/crelle-2015-0117."
+notes = """
+Formalizes the nonlocal Alexandrov theorem for hypersurfaces of constant fractional mean curvature
+(Ciraolo–Figalli–Maggi–Novaga 2018, Theorem 1.1; Cabré–Fall–Solà-Morales–Weth 2018, Theorem 1.1):
+for `2 ≤ n`, `s ∈ (0, 1 / 2)`, and `γ ∈ [2s, 1)`, any bounded nonempty `C^{1,γ}` open set
+`Ω ⊆ ℝ^n` (without assuming connectedness) whose normalized principal-value nonlocal mean curvature
+is constant along `frontier Ω` is a single open Euclidean ball of positive radius.
+
+Built purely on Mathlib (`EuclideanSpace ℝ (Fin n)`, canonical Lebesgue measure `volume`,
+`Measure.toSphere`, `ContDiffOn`, `gradient`, `frontier`, and `Tendsto` along `𝓝[>] 0`) using six
+concise local definitions: `signedIndicator`, `unitSphereArea`,
+`nonlocalMeanCurvatureUnnormTrunc`, `nonlocalMeanCurvatureTrunc`, `HasNonlocalMeanCurvature`, and
+`IsC1HolderBoundedOpen`.
+"""
+informal_solution = """
+The proof adapts Alexandrov's method of moving planes to the nonlocal fractional mean curvature
+operator (Ciraolo–Figalli–Maggi–Novaga 2018, Section 2; Cabré–Fall–Solà-Morales–Weth 2018,
+Section 2):
+
+1. **Regularity and monotonicity:** Since `HasNonlocalMeanCurvature n s Ω p H₀` holds at every
+   `p ∈ ∂Ω`, the pointwise monotonicity of the truncated principal-value integral implies that `Ω`
+   is a viscosity solution of `H_s^Ω = H₀` along its `C^{1,γ}` boundary (`γ ≥ 2s`). In particular,
+   bootstrap regularity for constant nonlocal mean curvature boundaries (Caffarelli–Roquejoffre–
+   Savin 2010; Barrios–Figalli–Valdinoci 2014) upgrades `∂Ω` to `C^∞` (and Ciraolo–Figalli–Maggi–
+   Novaga also carry out the moving-planes comparison directly at `C^{1,2s}` regularity).
+
+2. **Method of moving planes in an arbitrary direction `e ∈ S^{n-1}`:** Consider hyperplanes
+   `T_λ = {x ∈ ℝ^n | ⟨x, e⟩ = λ}`, the upper cap `Ω_λ^+ = Ω ∩ {⟨x, e⟩ > λ}`, and its reflection
+   `Σ_λ = R_λ(Ω_λ^+)` across `T_λ`. Because `Ω` is bounded and `C^1`, `Σ_λ ⊆ Ω` for `λ` slightly
+   below `max_{x ∈ closure Ω} ⟨x, e⟩`. Decrease `λ` to the critical value `λ₀` where `Σ_λ` first
+   fails to remain strictly inside `Ω`.
+
+3. **Interior touching case (`p ∈ ∂Σ_{λ₀} ∩ ∂Ω` with `⟨p, e⟩ < λ₀`):** Let `p' = R_{λ₀}(p) ∈ ∂Ω`.
+   By reflection symmetry of the kernel and constancy `H_s^Ω(p') = H_s^Ω(p) = H₀`, pairing each
+   `x ∈ H^-` with `R_{λ₀}(x) ∈ H^+` yields
+   `0 = H_s^{R_{λ₀}(Ω)}(p) - H_s^Ω(p) = 2 ω_{n-2}⁻¹ ∫_{(Ω ∩ H^-) ∖ Σ_{λ₀}} (|x - p|^{-(n+2s)} - |R_{λ₀}(x) - p|^{-(n+2s)}) dx`.
+   Because `|x - p| < |R_{λ₀}(x) - p|` strictly for all `x, p ∈ H^-`, the integrand is strictly
+   positive everywhere on the open set `(Ω ∩ H^-) ∖ Σ_{λ₀}`, forcing `(Ω ∩ H^-) ∖ Σ_{λ₀} = ∅` and
+   hence full reflection symmetry `R_{λ₀}(Ω) = Ω` across `T_{λ₀}`. Crucially, because the kernel
+   is strictly positive globally, this forces symmetry across all connected components of `Ω` at
+   once, ruling out multiple components.
+
+4. **Boundary (non-transversal) touching case (`p ∈ T_{λ₀} ∩ ∂Ω` with `ν(p) ⊥ e`):** Applying a
+   nonlocal Hopf boundary-point lemma (equivalently, differentiating `H_s^Ω` tangentially along `e`
+   at `p` on the difference of the reflected and unreflected local boundary graphs) again forces
+   the global integral over `(Ω ∩ H^-) ∖ Σ_{λ₀}` to vanish, giving `R_{λ₀}(Ω) = Ω`.
+
+5. **Conclusion:** Since `Ω` is symmetric with respect to a hyperplane orthogonal to every unit
+   direction `e ∈ S^{n-1}` and is nonempty, open, bounded, and `C^1`, the intersection of `n`
+   orthogonal symmetry hyperplanes is a common center `c` about which `Ω` is radially symmetric.
+   Connectedness of each concentric sphere combined with non-vanishing normal gradient (or the
+   strict inequality of `H_s` on concentric annuli / multiple shells via the same moving-planes
+   argument) shows `Ω = Metric.ball c r` for a unique `r > 0`.
+"""
