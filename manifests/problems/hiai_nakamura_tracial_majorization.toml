@@ -1,0 +1,24 @@
+id = "hiai_nakamura_tracial_majorization"
+title = "Hiai–Nakamura tracial majorization theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.HiaiNakamuraTracialMajorization"
+holes = ["hiaiNakamura_tracial_majorization_iff"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "F. Hiai and Y. Nakamura, \"Closed convex hulls of unitary orbits in von Neumann algebras\", Trans. Amer. Math. Soc. 323 (1991), no. 1, 1–38, Theorem 2.1. DOI: 10.1090/S0002-9947-1991-0984856-9. See also E. Kamei, \"Majorization in finite factors\", Math. Japon. 28 (1983), no. 4, 495–499, Theorem 2."
+notes = """
+Formalizes Theorem 2.1 of Hiai and Nakamura (1991) (see also Kamei 1983): in a concrete factor M ⊆ B(H) equipped with a faithful normal tracial state ψ, a self-adjoint operator x ∈ M lies in the ultraweak closure of the convex hull of the unitary orbit of a self-adjoint operator y ∈ M if and only if x is tracially majorized by y with respect to ψ, i.e., ψ(x) = ψ(y) and Re ψ((x - r·1)_+) ≤ Re ψ((y - r·1)_+) for all r ∈ ℝ.
+
+Reuses Mathlib's `VonNeumannAlgebra`, `IsSelfAdjoint`, `unitary`, `convexHull`, `cfc`, and `PositiveContinuousLinearMap` (`→P[ℂ]`), together with TauCeti's `VonNeumannAlgebra.IsFactor`, `VonNeumannAlgebra.IsNormalFunctional`, `PositiveContinuousLinearMap.IsTracialState`, `PositiveContinuousLinearMap.IsFaithfulTrace`, `TauCeti.ContinuousLinearMapUltraweak`, and the inherited C*-algebra and star-ordered ring instances from `TauCeti.Analysis.VonNeumannAlgebra.Basic`. Four concise local definitions live in the module namespace: `unitaryOrbit`, `ultraweakClosure`, `shiftedPosPart` (defined via the unital real continuous functional calculus `cfc (fun t ↦ max (t - r) 0) x`), and `IsTraciallyMajorizedBy`.
+"""
+informal_solution = """
+Let M be a factor with a faithful normal tracial state ψ, and let x, y ∈ M be self-adjoint.
+
+For the forward implication, suppose x belongs to the ultraweak closure of conv(U(y)), where U(y) = {u y u* : u ∈ U(M)}. Because ψ is a normal tracial state, ψ is ultraweakly continuous and constant on U(y), hence constant on the ultraweak closed convex hull of U(y); thus ψ(x) = ψ(y). Moreover, for every r ∈ ℝ, the shifted positive part satisfies the variational identity Re ψ((z - r·1)_+) = sup { Re ψ(e (z - r·1)) : e ∈ M, 0 ≤ e ≤ 1 } for self-adjoint z ∈ M (attained at the spectral projection of z for [r, ∞)). As a pointwise supremum of ultraweakly continuous real-affine functionals, z ↦ Re ψ((z - r·1)_+) is convex and ultraweakly lower semicontinuous on M_sa, and it is unitarily invariant by traciality of ψ. Hence Re ψ((x - r·1)_+) ≤ Re ψ((y - r·1)_+) for every r ∈ ℝ, i.e., x ≺_ψ y.
+
+For the converse, suppose x ≺_ψ y. Since M is a factor admitting a faithful normal tracial state, M is a finite factor (either type I_n or type II_1). In a type I_n factor M ≅ M_n(ℂ), ψ is the normalized trace and x ≺_ψ y is classical eigenvalue majorization λ(x) ≺ λ(y); by the Hardy–Littlewood–Pólya theorem and Birkhoff's theorem on doubly stochastic matrices, x ∈ conv(U(y)). In a type II_1 factor, one applies Hahn–Banach separation in the ultraweak topology: if x ∉ cl_{uw}(conv(U(y))), there exists a self-adjoint operator a ∈ L¹(M, ψ) (in fact, by approximating in L¹(M, ψ), a self-adjoint element of M) such that Re ψ(a x) > sup_{u ∈ U(M)} Re ψ(a u y u*). Using spectral scales / decreasing rearrangements μ_t and the Hardy–Littlewood rearrangement inequality, Re ψ(a x) ≤ ∫₀¹ μ_t(a) μ_t(x) dt, while in a II_1 factor (where the trace is atomless on projections) the unitary supremum attains ∫₀¹ μ_t(a) μ_t(y) dt (approximating a and y by finite-spectrum operators and matching spectral projections of equal trace). Since x ≺_ψ y is equivalent to ∫₀^s μ_t(x) dt ≤ ∫₀^s μ_t(y) dt for all s ∈ [0, 1] with equality at s = 1, Abel summation / integration by parts gives ∫₀¹ μ_t(a) μ_t(x) dt ≤ ∫₀¹ μ_t(a) μ_t(y) dt, a contradiction. (Alternatively, one approximates x and y in norm by finite-spectrum operators with dyadic spectral weights, embeds them into a common matrix subalgebra M_{2^k}(ℂ) ⊆ M, and applies the finite-dimensional Birkhoff/Hardy–Littlewood–Pólya theorem.)
+"""
