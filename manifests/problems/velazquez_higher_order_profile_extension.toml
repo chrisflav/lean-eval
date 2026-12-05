@@ -1,0 +1,47 @@
+id = "velazquez_higher_order_profile_extension"
+title = "Velázquez–Nguyen higher-order flat blow-up profile extension for semilinear heat equations"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.VelazquezHigherOrderProfileExtension"
+holes = ["velazquez_higherOrder_profile_extension"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "J. J. L. Velázquez, Higher-dimensional blow up for semilinear parabolic equations, Comm. Partial Differential Equations 17 (1992), no. 9–10, 1567–1596, Theorem 2 & Proposition 2.6 (doi:10.1080/03605309208820896); J. J. L. Velázquez, Classification of singularities for blowing up solutions in higher dimensions, Trans. Amer. Math. Soc. 338 (1993), no. 1, 441–464, Theorem 1 (doi:10.2307/2154464); V. T. Nguyen, On the blow-up results for a class of strongly perturbed semilinear heat equations, Discrete Contin. Dyn. Syst. 35 (2015), no. 8, 3585–3626, Proposition 3.4 (doi:10.3934/dcds.2015.35.3585)."
+notes = """
+Standalone formalization of Velázquez (1992, 1993) and Nguyen (2015)'s higher-order flat blow-up
+outer profile extension theorem for Sobolev-subcritical perturbed semilinear heat equations in
+Giga–Kohn similarity variables.
+
+Reuses Mathlib's `Laplacian` (`Δ`), `gradient` (`∇`), `EuclideanSpace`, `Finset.Nat.antidiagonalTuple`,
+and `TendstoUniformlyOn`, together with TauCeti's unit-time heat kernel `TauCeti.heatKernel 1` (the
+normalized Ornstein–Uhlenbeck Gaussian weight `(4π)^(-n/2) exp(-‖y‖² / 4)`) and real probabilists'
+Hermite polynomials `TauCeti.hermiteℝ`. Defines six concise local helpers: `IsSobolevSubcritical`,
+`blowUpKappa`, `ornsteinUhlenbeckDriftOp`, `rescaledHermite`, `mvRescaledHermite`, and
+`higherHermiteMode`. Expresses the outer profile convergence via `TendstoUniformlyOn` on every
+closed ball `Metric.closedBall 0 K₀` alongside `Even m` and global nonnegativity of the homogeneous
+degree-`m` polynomial `P(ξ) = ∑_{|α| = m} c_α ξ^α`.
+"""
+informal_solution = """
+Write `V(y, s) = w(y, s) - φ(s)`, which solves the linearized Ornstein–Uhlenbeck equation
+`∂_s V = ℒ V + ω(s) V + F(s, V)` with `ℒ = Δ - (1/2) y · ∇ + 1`, integrable linearized potential
+`|ω(s)| ≤ C_g / s^(1 + δ)`, and quadratic leading nonlinearity `F(s, z) = c_0 z^2 + O(z^2 / s^a + |z|^3)`
+near `z = 0`. By the `L^2_ρ` assumption `V(·, s) = H_{m, c}(·, s) + o(e^((1 - m/2) s))` and parabolic
+smoothing for the Ornstein–Uhlenbeck semigroup in shifted Gaussian norms `L^{2, r}_ρ` (Velázquez 1992,
+Proposition 2.3; Nguyen 2015, Lemma 3.3), the inner approximation propagates outward along expanding
+balls `|y| ≤ R e^((1/2 - 1/m) s)` for small `R > 0`: setting `W(ξ, s) = w(e^((1/2 - 1/m) s) ξ, s)`,
+the rescaled field satisfies
+`∂_s W = e^(-(1 - 2/m) s) Δ_ξ W - (1/m) ξ · ∇_ξ W - W / (p - 1) + |W|^(p - 1) W + O(s^(-a))`.
+In the intermediate matching zone `|ξ| = ε` (small and fixed), `W(ξ, s) = κ(p) - P(ξ) + o(1)` as
+`s → ∞`, where `P(ξ) = ∑_{|α| = m} c_α ξ^α`. Integrating forward over an `O(1)` time shift along
+the transport characteristics of `∂_s + (1/m) ξ · ∇_ξ` with vanishing viscosity `e^(-(1 - 2/m) s) Δ_ξ`
+and vanishing perturbation `O(s^(-a))`, comparison with the exact stationary transport-reaction profile
+`U(ξ) = κ(p) (1 + κ(p)^(-p) P(ξ))^(-1 / (p - 1))` yields uniform convergence `W(·, s) → U` on any
+compact ball where `1 + κ(p)^(-p) P(ξ) > 0`. If `P(ξ₀) < 0` for some `ξ₀`, rescaling `ξ₀` approaches
+the singularity `1 + κ(p)^(-p) P(ξ) = 0` where `U(ξ) → +∞`, contradicting the global uniform bound
+`|w| ≤ M₀`. Hence `P(ξ) ≥ 0` for all `ξ ∈ ℝ^n`, which for a nonzero homogeneous polynomial of degree
+`m` forces `m` to be even, and therefore `1 + κ(p)^(-p) P(ξ) ≥ 1` everywhere so uniform convergence
+holds on `‖ξ‖ ≤ K₀` for every `K₀ > 0`.
+"""
