@@ -1,0 +1,36 @@
+id = "kadison_ringrose_center_valued_trace"
+title = "Existence and uniqueness of the center-valued trace on finite von Neumann algebras"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.KadisonRingroseCenterValuedTrace"
+holes = ["kadisonRingrose_centerValuedTrace_exists"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "R. V. Kadison and J. R. Ringrose, \"Fundamentals of the Theory of Operator Algebras. Volume II: Advanced Theory\", Graduate Studies in Mathematics, Vol. 16, American Mathematical Society, 1997 (originally Academic Press, 1986), Theorems 8.2.8, 8.4.3, and 8.4.4, DOI: 10.1090/gsm/016. See also F. J. Murray and J. von Neumann, \"On Rings of Operators\", Ann. of Math. 37 (1936), no. 1, 116–229, DOI: 10.2307/1968693, and \"On Rings of Operators. II\", Trans. Amer. Math. Soc. 41 (1937), no. 2, 208–248, DOI: 10.1090/s0002-9947-1937-1501899-4."
+notes = """
+Formalizes Theorems 8.2.8, 8.4.3, and 8.4.4 of Kadison and Ringrose (Vol. II, 1986/1997): every finite concrete von Neumann algebra `M ⊆ B(H)` admits a unique normal faithful center-valued trace `τ : M →ₗ[ℂ] Z(M)` onto its center `Z(M) = M ⊓ M'`, and two projections `p, q ∈ M` are Murray–von Neumann equivalent (resp. subequivalent) in `M` if and only if `τ p = τ q` (resp. `τ p ≤ τ q` in the Loewner order on `Z(M)`).
+
+Reuses Mathlib's `VonNeumannAlgebra`, together with TauCeti's `VonNeumannAlgebra.IsFinite` (`TauCeti.Analysis.VonNeumannAlgebra.Finite`), the complete lattice `VonNeumannAlgebra H` (`TauCeti.Analysis.VonNeumannAlgebra.Lattice`), the inherited C*-algebra and Loewner star-ordered ring instances on `M.toStarSubalgebra` (`TauCeti.Analysis.VonNeumannAlgebra.Basic`), the complete ortholattice of bundled projections `M.Projection` (`TauCeti.Analysis.VonNeumannAlgebra.Projection.Basic`), and Murray–von Neumann equivalence `VonNeumannAlgebra.ProjectionEquivalent` (`TauCeti.Analysis.VonNeumannAlgebra.Projection.Equivalence`). Three concise local definitions live in the module namespace: `center` (`M ⊓ M.commutant`), `ProjectionSubequivalent` (`∃ r ≤ q, p ∼ r`), and `IsCenterValuedTrace` (packaging unitality, positivity, faithfulness on `x* x`, traciality, `Z(M)`-linearity, contractivity, `*`-preservation, and order-continuity on nonempty upward-directed sets of projections).
+"""
+informal_solution = """
+Let M ⊆ B(H) be a finite concrete von Neumann algebra with center Z = M ∩ M'.
+
+1. Existence and uniqueness of the center-valued trace (Kadison–Ringrose, Vol. II, Theorem 8.2.8, §8.2–§8.3):
+First, by Dixmier's approximation theorem (Theorem 8.3.5), for every operator A ∈ M the norm-closed convex hull K_M(A) = cl_‖·‖(conv {U A U* : U ∈ U(M)}) intersects the center Z. Using the finiteness of M (every isometry in M is unitary, equivalently 1 is a finite projection), one shows that K_M(A) ∩ Z consists of a unique element τ(A) ∈ Z. (In Kadison–Ringrose's direct construction in §8.2, one first uses a Zorn's lemma / central-projection exhaustion argument to decompose M into a direct sum of σ-finite / countably decomposable finite summands admitting faithful families of normal states, constructs faithful normal tracial states via the Ryll-Nardzewski / Dixmier fixed-point method or via finite-trace weight construction on projections using comparability and halving, and assembles τ : M → Z via the Radon–Nikodym theorem on the abelian von Neumann algebra Z.)
+
+Because K_M(A) ∩ Z = {τ(A)} is a singleton:
+- τ is complex-linear, maps 1 to 1, preserves positivity and adjoints, satisfies ‖τ(A)‖ ≤ ‖A‖, is Z-linear (τ(Z₀ A) = Z₀ τ(A) for Z₀ ∈ Z), and is tracial (τ(U A U*) = τ(A) for all unitaries U ∈ M, whence τ(AB) = τ(BA) since M is linearly spanned by its unitaries).
+- Uniqueness follows immediately from Dixmier's approximation theorem: any norm-continuous unital Z-linear tracial map τ' : M → Z is constant on conv{U A U* : U ∈ U(M)} and equals the identity on Z, so τ'(A) = τ'(τ(A)) = τ(A).
+- Normality and faithfulness: for every normal state ρ on Z, the composite ρ ∘ τ is a tracial state on M; using the construction of normal tracial states (or decomposing into countably decomposable central summands and showing that a maximal orthogonal family of projections on which τ is completely additive sums to 1, Kadison–Ringrose Proposition 8.2.6–Theorem 8.2.8), τ is ultraweakly continuous (hence normal on directed families of projections) and faithful (if A ≠ 0 then 0 ∉ K_M(A* A) by finiteness, so τ(A* A) ≠ 0).
+
+2. Projection comparison via τ (Kadison–Ringrose, Vol. II, Theorems 8.4.3 and 8.4.4):
+Let p, q ∈ M be projections.
+- If p ∼ q via a partial isometry v ∈ M (v* v = p, v v* = q), traciality gives τ(p) = τ(v* v) = τ(v v*) = τ(q). If p ≾ q, there is a projection r ≤ q with p ∼ r, so τ(p) = τ(r) ≤ τ(q) by positivity of τ.
+- Conversely, suppose τ(p) ≤ τ(q). By the Comparison Theorem (Kadison–Ringrose Theorem 6.2.7), there exists a central projection z ∈ Z such that z p ≾ z q and (1 - z) q ≾ (1 - z) p. Let r ≤ (1 - z) p be a projection with (1 - z) q ∼ r. Then (1 - z) p - r is a positive projection in M satisfying
+    τ((1 - z) p - r) = (1 - z) τ(p) - (1 - z) τ(q) = (1 - z)(τ(p) - τ(q)) ≤ 0.
+  By positivity of τ we have τ((1 - z) p - r) = 0, and by faithfulness (1 - z) p = r ∼ (1 - z) q. Adding the orthogonal subequivalences z p ≾ z q and (1 - z) p ∼ (1 - z) q yields p ≾ q.
+- Finally, if τ(p) = τ(q), then τ(p) ≤ τ(q) and τ(q) ≤ τ(p), so p ≾ q and q ≾ p, whence p ∼ q by the Schröder–Bernstein theorem for projections (Kadison–Ringrose Proposition 6.2.4).
+"""
