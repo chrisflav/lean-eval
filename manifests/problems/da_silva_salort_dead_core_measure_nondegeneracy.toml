@@ -1,0 +1,49 @@
+id = "da_silva_salort_dead_core_measure_nondegeneracy"
+title = "da Silva–Salort Dead-Core Measure Non-Degeneracy Estimate"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.DeadCoreMeasureNondegeneracy"
+holes = ["daSilvaSalort_deadCore_measure_nondegeneracy"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "J. V. da Silva and A. M. Salort, Sharp regularity estimates for quasi-linear elliptic dead core problems and applications, Calc. Var. Partial Differential Equations 57 (2018), no. 3, Paper No. 83, Theorem 4.4, DOI: 10.1007/s00526-018-1344-8"
+notes = """
+Formalizes Theorem 4.4 of da Silva and Salort (2018) for weak Sobolev solutions `u ∈ W^{1,p}(Ω)`
+of the dead-core `p`-Laplace equation `-Δ_p u + λ₀ u_+^q = 0` (`2 ≤ p`, `0 ≤ q < p - 1`) on a
+bounded open domain `Ω ⊆ ℝ^N` (`N ≥ 1`) with bounded, strictly positive, Lipschitz absorption
+coefficient `λ₀`.
+
+Uses `TauCeti.W1p`, `TauCeti.W1p.value`, and `TauCeti.W1p.gradient` from
+`TauCeti.Analysis.Sobolev.W1p.Basic` together with Mathlib's test functions `𝓓(Ω, ℝ)`,
+Euclidean space `EuclideanSpace ℝ (Fin N)`, gradient `∇`, and Lebesgue measure `volume.real`.
+Defines two lightweight local helpers: the vector `p`-Laplace nonlinearity
+`pLaplaceVec p ξ = ‖ξ‖ ^ (p - 2) • ξ` and the positive-part power absorption
+`posPowerAbsorption q t = if t ≤ 0 then 0 else t ^ q` (which uniformly covers both the
+discontinuous obstacle limit `q = 0` and the strong absorption range `0 < q < p - 1`).
+"""
+informal_solution = """
+Let `γ = p / (p - 1 - q)` be the sharp dead-core scaling exponent. The proof combines optimal
+regularity along the free boundary `∂{v > 0} ∩ Ω` with differential / energy estimates for the
+flux `F = |∇u|^{p-2} ∇u` (following the Lee–Shahgholian strategy for `p ≥ 2` and Alt–Phillips
+for `p = 2`):
+
+1. **Optimal growth and gradient estimates**: By geometric tangential compactness and scaling
+   for `-Δ_p u + λ₀ u_+^q = 0`, nonnegative bounded solutions satisfy sharp `C^γ` growth away
+   from the dead core `{v = 0}`, together with the local gradient bound
+   `|∇u(x)| ≤ C v(x)^{(1+q)/p}` on compact subsets `K ⊆ Ω`. Consequently, on the sublevel set
+   `{0 < v < ρ^γ}`, one has `|∇u|^{p-1} ≤ C ρ^{γ q + 1}`.
+
+2. **Energy / second-derivative estimate for `p ≥ 2`**: Since `2 ≤ p` and `λ₀` is Lipschitz
+   and bounded below by `λ_min > 0`, differentiating the equation on `{v > 0}` (via difference
+   quotients and regularization) and testing against truncated nonlinearities `g_ε(∂_k u)` or
+   `g_ε(F_k)` localized by a cutoff `η ∈ C_c^∞(Ω)` equal to `1` on `K` controls the integral of
+   `|div F|^2 = (λ₀ v^q)^2` over dyadic shells `E_j = K ∩ {(ρ/2^{j+1})^γ ≤ v < (ρ/2^j)^γ}`.
+
+3. **Dyadic measure summation**: On each dyadic shell `E_j`, `λ₀ v^q ≍ (ρ / 2^j)^{γ q}` while
+   the flux threshold scales like `(ρ / 2^j)^{γ q + 1}`, yielding
+   `volume(E_j) ≤ C (ρ / 2^j)`. Summing the geometric series over `j ≥ 0` gives
+   `volume(K ∩ {0 < v < ρ^γ}) ≤ κ ρ` for all sufficiently small `ρ ∈ (0, ρ₀]`.
+"""
