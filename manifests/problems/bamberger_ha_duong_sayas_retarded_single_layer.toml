@@ -1,0 +1,64 @@
+id = "bamberger_ha_duong_sayas_retarded_single_layer"
+title = "Bamberger–Ha Duong–Sayas Causal Retarded Single-Layer Representation and Solvability"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.BambergerHaDuongSayasRetardedSingleLayer"
+holes = ["bamberger_ha_duong_sayas_retarded_single_layer"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "A. Bamberger and T. Ha-Duong, Formulation variationnelle espace-temps pour le calcul par potentiel retardé de la diffraction d'une onde acoustique (I), Math. Methods Appl. Sci. 8 (1986), no. 1, 405–435, Theorems 1–2, DOI: 10.1002/mma.1670080127; F.-J. Sayas, Retarded Potentials and Time Domain Boundary Integral Equations: A Road Map, Springer Series in Computational Mathematics, vol. 50, Springer, 2016, Propositions 1.4.2, 1.5.1, 2.5.1 and Theorem 3.3.1, ISBN 978-3-319-26643-5, DOI: 10.1007/978-3-319-26645-9."
+notes = """
+Formalizes the causal Kirchhoff retarded single-layer potential representation, boundary density
+uniqueness, and smooth causal solvability for the 3D exterior Dirichlet acoustic wave equation
+`c⁻² ∂_{tt} u - Δ_x u = 0` on a nonempty bounded Lipschitz domain `D ⊂ ℝ³` with connected exterior
+`(closure D)ᶜ` and wave speed `c > 0`.
+
+Reuses `Set.IsLipschitzDomain` and `TauCeti.normalCylinder` from
+`TauCeti.Analysis.Sobolev.LipschitzDomain.Basic`, Mathlib's Euclidean Laplacian `Δ`
+(`Mathlib.Analysis.InnerProductSpace.Laplacian`), Mathlib's 2-dimensional Euclidean Hausdorff
+surface measure `μHE[2]` (`Mathlib.Geometry.Euclidean.Volume.Measure`), and `MeasureTheory.MemLp`.
+Local helper definitions specify `C^n` epigraph domains (`IsContDiffDomain`), the acoustic wave
+operator (`acousticWaveOp`) and classical wave equation (`SatisfiesClassicalWaveEq`), the Kirchhoff
+retarded single-layer potential (`retardedSingleLayerPotential`) and its Dirichlet BIE
+(`SolvesRetardedSingleLayerBIE`), and causal classical exterior Dirichlet wave solutions with finite
+local `L²` energy up to `frontier D` (`IsCausalExteriorWaveSolution`).
+"""
+informal_solution = """
+Fix any finite time horizon `T ∈ ℝ`. Because the retarded kernel `g(t - c⁻¹ ‖x - y‖, y) / (4π ‖x - y‖)`
+only samples `g` at times `τ ≤ t`, all three claims reduce on `(-∞, T]` to compactly supported
+causal data via smooth temporal cutoff above `T` and causal temporal mollification `ρ_ε *_t ·`.
+
+1. **Kirchhoff representation**: Given a causal classical exterior solution `u` with finite local
+`L²` energy up to `Γ = frontier D` and a continuous causal density `g` solving `𝒮_D g = -uInc` on
+`Γ × ℝ`, cut off `g` above `T` to `g_T` and mollify both `u` and `g_T` causally in time. The
+mollified potential `𝒮_D g_{T,ε}` is a smooth causal solution of `□_c v = 0` on `(ℝ³ ∖ Γ) × ℝ` with
+compact spatial support on `(-∞, T]`, finite local `H¹` energy up to `Γ`, and boundary trace equal
+to `u_ε` on `Γ × (-∞, T]`. Hence `w_ε = u_ε - 𝒮_D g_{T,ε}` solves the homogeneous exterior wave
+equation on `(closure D)ᶜ × (-∞, T]` with zero Dirichlet trace on `Γ`, zero values for `t ≪ 0`,
+and finite local energy up to `Γ`. By the backward light-cone energy estimate (finite speed of
+propagation), `w_ε ≡ 0` on `(interior D)ᶜ × (-∞, T]`. Letting `ε → 0⁺` yields `u = 𝒮_D g` on
+`(interior D)ᶜ × (-∞, T]`, and hence for all `t ∈ ℝ`.
+
+2. **Uniqueness of the causal density**: For `g = g₁ - g₂`, `𝒮_D g = 0` on `Γ × ℝ`. Truncating
+above `T` and mollifying causally in time gives `v_ε = 𝒮_D g_{T,ε}`, which is continuous across
+`Γ`, vanishes on `Γ × (-∞, T]` and for `t ≪ 0`, and has finite energy in both `D` and
+`(closure D)ᶜ`. Energy conservation on both the interior `D` and exterior `(closure D)ᶜ` forces
+`v_ε ≡ 0` on `ℝ³ × (-∞, T]`. By the distributional jump relation `□_c (𝒮_D g_{T,ε}) = g_{T,ε} δ_Γ`,
+it follows that `g_{T,ε} = 0` on `(-∞, T) × Γ`; letting `ε → 0⁺` and `T → ∞` gives `g₁ = g₂`
+pointwise on `ℝ × Γ`.
+
+3. **Smooth causal solvability**: When `D` is `C^∞` and `uInc` is `C^∞` near `Γ × ℝ` and vanishes
+for `t ≤ t₀`, all compatibility conditions at `t = t₀` hold to infinite order. Standard hyperbolic
+IBVP theory (or Bamberger–Ha Duong coercivity in Laplace–Sobolev spaces `H^{1/2}_σ(ℝ; H^{1/2}(Γ))`
+and `H^{-1/2}(Γ)` together with elliptic-hyperbolic regularity) produces unique global `C^∞`
+causal solutions `u_+` on `(interior D)ᶜ × ℝ` and `u_-` on `closure D × ℝ` solving `□_c u_± = 0`
+with Dirichlet trace `-uInc` on `Γ × ℝ` and vanishing for `t ≤ t₀`. Defining `g` on `ℝ × Γ` as the
+jump of the normal derivative across `Γ` yields a `C^∞` causal density vanishing for `t ≤ t₀` such
+that `u_+ = 𝒮_D g` on `(interior D)ᶜ × ℝ` and `𝒮_D g = -uInc` on `Γ × ℝ`. Because `[t₀, T] × Γ`
+is compact and `Γ` is a compact smooth embedded submanifold of `ℝ³`, smoothness of `g` immediately
+gives uniform temporal and ambient spatial Lipschitz constants `Kt, Ky ≥ 0` on `(-∞, T] × Γ` for
+every horizon `T ∈ ℝ`.
+"""
