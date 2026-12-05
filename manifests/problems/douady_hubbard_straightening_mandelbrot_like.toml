@@ -1,0 +1,62 @@
+id = "douady_hubbard_straightening_mandelbrot_like"
+title = "Douady–Hubbard Straightening Theorem for Mandelbrot-Like Families"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Dynamics.DouadyHubbardStraightening"
+holes = ["douadyHubbard_straightening_mandelbrotLike"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "A. Douady and J. H. Hubbard, On the dynamics of polynomial-like mappings, Ann. Sci. Éc. Norm. Supér. (4) 18 (1985), no. 2, 287–343, Theorem 1 (p. 296) and Ch. IV / Theorem 4 (pp. 324–326), DOI: 10.24033/asens.1491."
+notes = """
+States the Douady–Hubbard Straightening Theorem for Mandelbrot-like analytic families of degree 2
+in complex dynamics.
+
+Uses Mathlib (`IsSimplyConnected`, `DifferentiableOn`, `deriv`, `Bornology.IsBounded`, `Set.ncard`,
+`Homeomorph`) together with canonical TauCeti definitions:
+- `TauCeti.IsJordanDomain` (`TauCeti.Analysis.Complex.Conformal.Jordan.Domain`),
+- `TauCeti.IsPiecewiseC1On` (`TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On`),
+- `TauCeti.Contour.windingNumber` (`TauCeti.Analysis.Contour.Winding.Number.Basic`).
+
+Local helper definitions define the complex quadratic map `quadraticMap`, the filled Julia set
+`filledJuliaSet`, the Mandelbrot set `mandelbrotSet`, the domain-relative filled Julia set
+`filledJuliaSetOn` (with forward invariance `mapsTo_filledJuliaSetOn`), polynomial-like maps
+`IsPolynomialLike` and `IsPolynomialLikeDegTwo`, the connectedness locus `nonEscapingParamSet`,
+and Mandelbrot-like families `IsMandelbrotLikeFamily`.
+"""
+informal_solution = """
+The proof follows Douady and Hubbard (1985), Chapters I and IV:
+
+1. **Individual Straightening (Theorem 1):** For each degree-2 polynomial-like map
+   $f \\colon U' \\to U$, choose a slightly smaller smooth Jordan domain $V$ inside $U$ containing
+   $\\overline{U'}$ and set $V' = f^{-1}(V)$. Glue an exterior conformal disc $\\widehat{\\mathbb{C}}
+   \\setminus \\overline{\\mathbb{D}}$ with the dynamics $z \\mapsto z^2$ onto $V$ via a
+   quasiconformal diffeomorphism of the fundamental annulus $V \\setminus V'$ that conjugates $f$
+   on $\\partial V'$ to $z^2$ on $\\partial \\mathbb{D}$. Pull back the standard complex structure
+   on the exterior by iterates of the glued map, and set it to the standard structure on $K(f)$.
+   Because orbits enter the fundamental annulus at most once, the resulting invariant Beltrami
+   differential has uniformly bounded dilatation. By the Measurable Riemann Mapping Theorem
+   (Ahlfors–Bers), integrating this Beltrami differential produces a quasiconformal homeomorphism
+   $\\varphi$ conjugating $f$ to a degree-2 holomorphic branched covering of $\\widehat{\\mathbb{C}}$
+   with a totally invariant fixed point at $\\infty$, i.e., a quadratic polynomial $q_c(z) = z^2 + c$,
+   with $\\bar{\\partial}\\varphi = 0$ a.e. on $K(f)$ (hybrid equivalence). When $K(f)$ is connected,
+   $c \\in \\mathcal{M}$ is unique.
+
+2. **Straightening Map for Analytic Families (Ch. IV, Theorem 4):** For a Mandelbrot-like family
+   $F_\\lambda \\colon U'_\\lambda \\to U_\\lambda$ over $\\Lambda \\supseteq W$, shrink $(U', U)$
+   slightly near $W$ so that the critical value $F_\\lambda(c(\\lambda))$ lies strictly inside
+   $V_\\lambda \\setminus \\overline{V'_\\lambda}$ on $\\partial W$, and construct a continuous
+   tubing trivializing the fundamental annuli over $W$. Performing the quasiconformal surgery with
+   the tubing yields a straightening map $\\chi \\colon W \\to \\mathbb{C}$ whose restriction to
+   $M(F)$ is independent of the tubing and satisfies $\\chi^{-1}(\\mathcal{M}) = M(F)$. Using
+   compactness of $K$-quasiconformal maps, holomorphic dependence of multipliers of periodic cycles
+   (and external rays in the complement), and the argument principle, Douady and Hubbard show that
+   $\\chi|_{M(F)} \\colon M(F) \\to \\mathcal{M}$ is continuous and that its mapping degree over
+   $\\mathcal{M}$ equals the winding number of $F_{\\gamma(t)}(c(\\gamma(t))) - c(\\gamma(t))$
+   around $0$ along $\\partial W$. Since this winding number is $1$, $\\chi|_{M(F)}$ is a continuous
+   bijection between compact Hausdorff spaces, hence a homeomorphism $M(F) \\simeq_t \\mathcal{M}$.
+   Extending $\\chi$ on $\\Lambda \\setminus M(F)$ by individual straightening (Theorem 1) gives the
+   full coupled conclusion.
+"""
