@@ -1,0 +1,39 @@
+id = "harper_almost_sure_large_fluctuations"
+title = "Harper's Almost Sure Large Fluctuations of Random Multiplicative Functions"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.HarperAlmostSureLargeFluctuations"
+holes = ["harper_almost_sure_large_fluctuations"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "A. J. Harper, 'Almost Sure Large Fluctuations of Random Multiplicative Functions', International Mathematics Research Notices (IMRN) 2023, no. 3, 2095–2138, Theorem 1 (DOI: 10.1093/imrn/rnab299)"
+notes = """
+Formalizes Theorem 1 of Harper (IMRN 2023) for both Steinhaus and Rademacher random multiplicative
+functions. Uses `TauCeti.haarProb` on `Circle` (from `TauCeti.RepresentationTheory.Compact.Haar`)
+for the uniform unit-circle prime marginal in the Steinhaus model, together with Mathlib's
+`ProbabilityTheory.iIndepFun`, `Squarefree`, `Real.sqrt`, `Real.log`, and `Filter.Tendsto`.
+Defines `IsSteinhausRandomMult`, `IsRademacherRandomMult`, `IsRandomMultiplicative`, and
+`partialSum` locally (noting that either model automatically forces `μ` to be a probability measure).
+"""
+informal_solution = """
+To prove that |M_f(x)| ≥ sqrt(x) (log log x)^{1/4} / V(x) for arbitrarily large x almost surely,
+Harper considers a rapidly growing sequence of scales X_k and, within each block [X_k^{8/7}, X_k^{4/3}],
+selects a well-spaced family of evaluation points x_j. Conditioning on the prime values f(p) for all
+primes p below a cutoff (leaving the largest primes random), the partial sums M_f(x_j) decompose into
+sums over integers with a large prime factor, which behave like a multivariate complex/real Gaussian
+vector whose conditional covariance matrix is governed by twisted Euler-product integrals of critical
+multiplicative chaos type.
+
+Using mean-value estimates for Dirichlet polynomials, high mixed moments of random Euler products, and
+random-walk barrier arguments (in the spirit of critical Gaussian multiplicative chaos), Harper shows
+that with high probability the conditional variances are sufficiently large (of order
+x / sqrt(log log x), with occasional boosts) while the off-diagonal conditional covariances across the
+chosen sequence of x_j are small enough to yield near-independence. Applying a multivariate Gaussian
+comparison / normal approximation lemma then produces a Gaussian maximum across roughly log X_k points
+that boosts the typical conditional standard deviation by a factor of sqrt(log log x), reaching
+sqrt(x) (log log x)^{1/4} / V(x) with positive probability on each independent block, and a Borel–Cantelli
+argument concludes that such fluctuations occur infinitely often almost surely.
+"""
