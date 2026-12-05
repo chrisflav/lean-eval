@@ -1,0 +1,60 @@
+id = "freitas_siksek_mod_p_irreducibility"
+title = "Uniform mod-p Galois irreducibility over totally real Galois fields"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.FreitasSiksekModPIrreducibility"
+holes = ["freitas_siksek_mod_p_irreducibility"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "N. Freitas and S. Siksek, Criteria for irreducibility of mod p representations of Frey curves, Journal de Théorie des Nombres de Bordeaux 27 (2015), no. 1, 67–76, Theorem 2, DOI: 10.5802/jtnb.894; L. Merel, Bornes pour la torsion des courbes elliptiques sur les corps de nombres, Inventiones Mathematicae 124 (1996), 437–449, DOI: 10.1007/s002220050059"
+notes = """
+Formalizes Theorem 2 of Freitas–Siksek (2015): for any totally real Galois number field K/ℚ,
+there is a constant C depending only on K such that for every prime p > C and every elliptic
+curve W/K that is semistable at all primes of 𝓞 K above p, the mod-p Galois representation of W
+is irreducible.
+
+Local semistability at a height-one prime v of 𝓞 K is stated directly using Mathlib's
+`WeierstrassCurve.minimal` and `WeierstrassCurve.HasAdditiveReduction` over
+`Localization.AtPrime v.asIdeal` (with the discrete valuation ring and fraction ring instances
+provided by `TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Semistable`, where
+`¬ (W.minimal _).HasAdditiveReduction _` is proved equivalent to good or multiplicative reduction).
+The local helper predicate `IsModPIrreducible` states that `W(K̄)[p]` has no nontrivial proper
+`Gal(K̄/K)`-invariant additive subgroup under TauCeti's canonical Galois action
+`WeierstrassCurve.torsionGaloisAction`. Since `CharZero K` and `p` is prime, `W(K̄)[p] ≅ 𝔽_p²`,
+so additive subgroups coincide with `𝔽_p`-linear subspaces; moreover, because `K` is totally real
+and `p` is odd (for large `C`), complex conjugation has determinant `-1` on `W(K̄)[p]`, making
+irreducibility over `𝔽_p` equivalent to absolute irreducibility.
+"""
+informal_solution = """
+Suppose p ≥ 17 is a rational prime unramified in the totally real Galois number field K of degree
+d = [K : ℚ] and class number h, and let W/K be an elliptic curve semistable at all primes v | p
+whose mod-p Galois representation ρ̄_{W,p} is reducible: its semisimplification is θ ⊕ θ' with
+θ θ' = χ_p (the mod-p cyclotomic character).
+
+1. Ramification away from p: At every finite prime q ∤ p, the inertia image of W[p] either is
+   unipotent up to a quadratic character (potential multiplicative reduction) or factors through
+   the automorphism group of a reduced elliptic curve of order dividing 24; since ρ̄_{W,p} is
+   reducible and p ≥ 5, the diagonal inertia action has exponent dividing 12. At real infinite
+   places complex conjugation has order 2. Hence θ^12 is unramified outside p and at ∞.
+
+2. Ramification at primes above p: Since p is unramified in K and W is semistable at every v | p,
+   good supersingular reduction cannot occur when ρ̄_{W,p} is reducible (Serre's description of
+   tame inertia via fundamental characters of level 2), while in the good ordinary and
+   multiplicative cases the inertia action on θ at v is χ_p^{r_v} for some r_v ∈ {0, 1}.
+
+3. Class field theory and Minkowski units: Because K/ℚ is totally real and Galois, 𝓞_K^× contains
+   a Minkowski unit u whose Gal(K/ℚ)-conjugates satisfy only the norm relation. By Artin
+   reciprocity applied to θ^12, the signature (r_v)_{v | p} satisfies a nontrivial congruence
+   ∏_σ σ(u)^{12 r_σ} ≡ 1 (mod v_0). If the signature is non-constant, this congruence forces p to
+   divide a nonzero integer B depending only on K.
+
+4. Constant signature and Merel's bound: For p ∤ B the signature is constant. Replacing θ by
+   θ' = χ_p θ^{-1} if necessary, we may assume r_v = 0 for all v | p. Then θ^12 is unramified
+   everywhere, so it factors through the Hilbert class field of K and hence θ^{12h} = 1. The
+   kernel of θ defines an extension L/K of degree dividing 12h (so [L : ℚ] ≤ 12dh) over which W
+   acquires a rational p-torsion point. By Merel's uniform boundedness theorem (explicitly
+   Oesterlé's bound p ≤ (1 + 3^{6dh})^2), p is bounded by an explicit constant depending only on K.
+"""
