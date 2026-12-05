@@ -1,0 +1,52 @@
+id = "chudnovsky_order_one_grothendieck_katz"
+title = "Chudnovsky–Chudnovsky Order-One Grothendieck–Katz Theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.RingTheory.ChudnovskyOrderOneGrothendieckKatz"
+holes = ["chudnovsky_order_one"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "D. V. Chudnovsky and G. V. Chudnovsky, Applications of Padé approximations to the Grothendieck conjecture on linear differential equations, in Number Theory (New York, 1983–84), Lecture Notes in Math. 1135, Springer-Verlag, Berlin, 1985, pp. 52–100, Theorem 8.1 (doi:10.1007/bfb0074601); N. M. Katz, Algebraic solutions of differential equations (p-curvature and the Hodge filtration), Invent. Math. 18 (1972), 1–118 (doi:10.1007/bf01389714); Y. André, G-Functions and Geometry, Aspects of Mathematics E13, Vieweg, Braunschweig, 1989 (doi:10.1007/978-3-663-14108-2)."
+notes = """
+Formalizes the order-one linear case of the Grothendieck–Katz p-curvature conjecture
+(Chudnovsky–Chudnovsky 1985, Theorem 8.1): if a formal power series f ∈ ℚ⟦X⟧ is algebraic over
+ℚ[X] and the first-order homogeneous linear differential equation y' = f y has zero p-curvature
+for all sufficiently large primes p, then its normalized fundamental solution y_f = exp(∫₀ˣ f)
+is algebraic over ℚ[X].
+
+Uses Mathlib's `PowerSeries`, `IsAlgebraic`, formal derivative `d⁄dX`, `PowerSeries.exp`, and
+`PowerSeries.subst` (with the canonical `Algebra ℚ[X] ℚ⟦X⟧` instance), together with TauCeti's
+normalized formal antiderivative `PowerSeries.primitive` from
+`TauCeti.RingTheory.PowerSeries.Primitive`. Three concise local helper definitions are provided
+in the file:
+- `locSubring p`: the p-local subring ℤ_(p) = {x ∈ ℚ | gcd(x.den, p) = 1} of ℚ;
+- `odeFundSol f`: the normalized fundamental solution `(exp ℚ).subst (primitive f)` of y' = f y;
+- `HasZeroPCurvature p f`: the condition that f ∈ ℤ_(p)⟦X⟧ and f^(p-1) + f^p ∈ p ℤ_(p)⟦X⟧
+  (Jacobson's criterion for vanishing p-curvature of ∂_X - f modulo p).
+"""
+informal_solution = """
+Let C be the smooth projective curve over ℚ whose function field is L = ℚ(X, f), equipped with
+the meromorphic 1-form ω = f dX. The differential equation y' = f y corresponds to the rank-one
+integrable connection ∇ = d - ω on the trivial line bundle over a Zariski-open subset of C.
+
+1. By Jacobson's identity in characteristic p, the p-curvature of ∂_X - f vanishes modulo p if
+   and only if f^(p-1) + f^p ≡ 0 (mod p). Since f is algebraic over ℚ[X], Eisenstein's theorem
+   ensures that f ∈ ℤ[1/N]⟦X⟧ for some N ≥ 1, and for all sufficiently large primes p the
+   vanishing of the p-curvature on the formal neighborhood of X = 0 implies vanishing of the
+   p-curvature of ∇ on the special fiber C_{𝔽_p}.
+2. Local analysis of zero p-curvature for infinitely many primes (Katz 1972) implies that ω has
+   at most simple poles with rational residues at every point of C. In particular, for a suitable
+   positive integer m, the form m ω has integer residues at all poles, so it defines a logarithmic
+   differential of the third kind on C with integral residue divisor D.
+3. The Chudnovsky brothers (1985, Theorem 8.1) prove algebraicity of y_f = exp(∫ f) using
+   Hermite–Padé / Diophantine approximation and p-adic radius of convergence bounds (an
+   arithmetic algebraization criterion later generalized by André 1989 and Bost 2001): the
+   vanishing of the p-curvature for almost all primes p forces the p-adic radius of convergence
+   of y_f (and of the formal leaf of the foliation on C × 𝔾_m) to satisfy an adelic product
+   bound incompatible with transcendence (equivalently, the class of (C, m ω) in the generalized
+   Jacobian / multiplicative extension is torsion), so y_f^N ∈ ℚ(X, f) for some N ≥ 1, and hence
+   y_f is algebraic over ℚ[X].
+"""
