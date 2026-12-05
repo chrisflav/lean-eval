@@ -1,0 +1,33 @@
+id = "zeeman_triangulation_extension_subdivision"
+title = "Zeeman's triangulation extension lemma with boundary-collar interior placement"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.AlgebraicTopology.ZeemanTriangulationExtension"
+holes = ["zeeman_triangulation_extension_subdivision"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "E. C. Zeeman, *Seminar on Combinatorial Topology*, Institut des Hautes Études Scientifiques (1963), Chapter 1, Lemma 4; C. P. Rourke and B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Ergebnisse der Mathematik und ihrer Grenzgebiete 69, Springer-Verlag, Berlin (1972), Theorem 2.11 and Theorem 2.25, doi:10.1007/978-3-642-81735-9."
+notes = """
+Every simplexwise linear embedding `φ : |X| → M` of a finite simplicial complex `X` into a compact Hausdorff PL `d`-manifold `M` (possibly with boundary) extends, after subdividing `X` and pushing into the interior of `M` along a PL boundary collar when `d ≥ 1`, to a finite PL triangulation `M'` of `M` containing a subdivision `X''` of `X` (`PLHomeomorphic X'' X`) as a subcomplex of interior vertices.
+
+Canonical Mathlib and TauCeti definitions reused:
+- `ModelWithCorners`, `ChartedSpace`, `HasGroupoid`, and `Module.finrank` from Mathlib;
+- `TauCeti.PLGroupoid`, `TauCeti.IsPLOn`, and `TauCeti.IsConvexPolyhedron` from TauCeti for PL manifolds modelled on a polyhedral-range model with corners `I` (covering both boundaryless Euclidean models and half-space/corner models with boundary);
+- `PreAbstractSimplicialComplex`, `AbstractSimplicialComplex.Realization`, `PreAbstractSimplicialComplex.realizedCoords`, `PreAbstractSimplicialComplex.PLHomeomorphic`, `PreAbstractSimplicialComplex.link`, `PreAbstractSimplicialComplex.IsCombinatorialManifold`, and `PreAbstractSimplicialComplex.IsCombinatorialSphere` from TauCeti.
+
+Three concise local predicates (`IsPLTriangulation`, `IsPLEmbedding`, and `IsSimplexwiseLinearEmbedding`) package PL triangulations and PL / simplexwise-linear embeddings of weak polyhedra into `PLGroupoid I`-manifolds.
+"""
+informal_solution = """
+Let `M` be a compact Hausdorff PL `d`-manifold modelled on a full-dimensional convex polyhedron `range I ⊆ E ≅ ℝ^d`, and let `φ : |X| → M` be a simplexwise linear embedding of a finite simplicial complex `X`.
+
+1. **Zero-dimensional case (`d = 0`).** Since `Module.finrank ℝ E = 0`, `M` is a finite discrete space and `|X|` embeds into `M`, so `X` consists of finitely many isolated vertices. Choosing one vertex per point of `M` gives a finite 0-dimensional combinatorial manifold `M'` triangulating `M`, with `X''` the subcomplex corresponding to `range φ`; the positive-dimension interior-vertex clause holds vacuously.
+
+2. **Reduction to a standard PL manifold (possibly with boundary) (`d = n + 1 ≥ 1`).** Since `range I` is a convex polyhedron with nonempty interior in `E ≅ ℝ^d`, at every point `p ∈ range I` its local polyhedral cone is PL-homeomorphic either to `ℝ^d` (if `p ∈ interior (range I)`) or to the closed half-space `ℝ^n × [0, ∞)` (if `p ∈ frontier (range I)`). Thus `M` carries an equivalent PL atlas modelled on `ℝ^d_+`, and since `M` is compact Hausdorff it is covered by finitely many compact polyhedral coordinate charts.
+
+3. **Triangulation and boundary collaring.** By the existence of finite triangulations of compact PL manifolds (Zeeman 1963, Chapter 1; Rourke–Sanderson 1972, Chapter 2, Theorem 2.11), `M` admits a finite PL triangulation `K` (whose vertex links are combinatorial `n`-spheres at interior points and combinatorial `n`-balls at boundary points). By the PL Collar Neighborhood Theorem (Rourke–Sanderson 1972, Theorem 2.25; Zeeman 1963, Chapter 1), the boundary `∂M` admits a PL collar `c : ∂M × [0, 1] ↪ M` with `c(x, 0) = x`. Pushing `M` into its interior along the collar yields a PL embedding `h : M ↪ int(M)` (isotopic to `id_M`), so `ψ = h ∘ φ : |X| → int(M)` is a PL embedding of the compact polyhedron `|X|` into the interior of `M`.
+
+4. **Relative triangulation extension.** Working inside `M` equipped with its PL structure, the image `P = ψ(|X|) ⊂ int(M)` is a compact subpolyhedron of the compact polyhedron `M`. By Zeeman's relative triangulation lemma (Zeeman 1963, Chapter 1, Lemma 4; Rourke–Sanderson 1972, Addendum 2.12 / Theorem 2.11), there exists a finite triangulation `M'` of `M` (a subdivision of `K`, hence still a finite PL triangulation and combinatorial `d`-manifold) in which `P` is triangulated as a subcomplex `X'' ≤ M'`. Since `ψ : |X| ≃_PL |X''|`, we have `PLHomeomorphic X'' X`. Finally, because `|X''|` maps into `int(M)` under the PL triangulation `|M'| ≃_PL M`, no vertex `v` of `X''` can lie on `∂M`, so its link `link M' {v}` cannot be a combinatorial `n`-ball and must therefore be a combinatorial `n`-sphere.
+"""
