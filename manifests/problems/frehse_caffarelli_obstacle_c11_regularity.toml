@@ -1,0 +1,50 @@
+id = "frehse_caffarelli_obstacle_c11_regularity"
+title = "Frehse–Caffarelli Optimal Interior C^{1,1} Regularity for the Classical Obstacle Problem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.FrehseCaffarelliObstacleC11"
+holes = ["frehse_caffarelli_obstacle_c11_regularity"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "J. Frehse, On the regularity of the solution of a second order variational inequality, Boll. Un. Mat. Ital. (4) 6 (1972), 312–315; D. Kinderlehrer and G. Stampacchia, An Introduction to Variational Inequalities and Their Applications, Pure and Applied Mathematics 88, Academic Press, New York, 1980, Chapter IV, §6, ISBN 0-12-407350-6; L. A. Caffarelli, The obstacle problem revisited, J. Fourier Anal. Appl. 4 (1998), 383–402, Theorem 2, DOI 10.1007/BF02498216."
+notes = """
+Formalizes the Frehse–Caffarelli optimal interior C^{1,1} regularity theorem for the classical
+(Laplacian) obstacle problem on an arbitrary open set Ω ⊆ ℝ^N (N ≥ 1).
+
+Uses TauCeti's canonical first-order Sobolev spaces `W1p volume Ω 2` and `w1p0Submodule volume Ω 2`
+(`TauCeti.Analysis.Sobolev.W1p.Zero`) together with Mathlib's `ContDiffOn`, `fderiv`, and
+`LipschitzOnWith`. Two local definitions (`obstacleAdmissibleSet` and `IsVariationalObstacleSol`)
+encode the Kinderlehrer–Stampacchia admissible convex set K_{ψ, g}(Ω) and the homogeneous
+Stampacchia variational inequality 0 ≤ ∫_Ω ⟪∇u, ∇(v - u)⟫. Since `closedBall x₀ r` is a compact
+subset of the open ball `ball x₀ R`, `ContDiffOn ℝ 1 u_rep (ball x₀ R)` together with
+`∃ K : ℝ≥0, LipschitzOnWith K (fderiv ℝ u_rep) (closedBall x₀ r)` is equivalent to membership in
+`C^{1,1}(closedBall x₀ r)`.
+"""
+informal_solution = """
+Localize to a concentric ball B_{R'}(x₀) with r < R' < R so that closure (B_{R'}(x₀)) ⊂ Ω and
+ψ ∈ C²(closure (B_{R'}(x₀))). Testing the variational inequality against perturbations supported
+in B_{R'}(x₀) shows that u|_{B_{R'}(x₀)} is the unique variational obstacle solution on
+B_{R'}(x₀) with its own boundary trace.
+
+By the Lewy–Stampacchia / penalization method (Kinderlehrer–Stampacchia 1980, Ch. IV),
+approximate u by smooth solutions u_ε of the penalized semilinear equation
+-Δ u_ε + β_ε(u_ε - ψ) = 0, obtaining uniform W^{2,p}_{loc} (1 < p < ∞) and hence C^{1,α}_{loc}
+estimates, as well as the distributional Lewy–Stampacchia bound 0 ≤ -Δ u ≤ (-Δ ψ)_+ on
+B_{R'}(x₀) and Δ u = 0 on the open non-coincidence set {u > ψ}.
+
+To upgrade from C^{1,α} to optimal C^{1,1} regularity (Frehse 1972 and Kinderlehrer–Stampacchia
+1980, Ch. IV, §6 via difference quotients and discrete second-derivative barriers, or Caffarelli
+1998, Theorem 2 via quadratic growth from the contact set): around any contact point
+z ∈ {u = ψ} ∩ B_{(r+R')/2}(x₀), subtracting the first-order Taylor polynomial
+L_z(x) = ψ(z) + ⟪∇ψ(z), x - z⟫ of ψ gives a superharmonic function u - L_z bounded below by
+-C ‖x - z‖² (since ψ ∈ C²) and vanishing at z. Applying the superharmonic mean-value inequality
+together with the subharmonicity of (u - ψ) + C ‖x - z‖² yields the quadratic growth estimate
+sup_{B_ρ(z)} |u - L_z| ≤ C' ρ². For any point y ∈ {u > ψ} at distance d = dist(y, {u = ψ}) from
+the contact set (with nearest contact point z), u is harmonic on B_d(y) and satisfies
+|u - L_z| ≤ C'' d² there; interior Hessian estimates for harmonic functions then yield
+‖D² u(y)‖ ≤ C''' uniformly in d. Combined with D² u = D² ψ a.e. on {u = ψ}, this shows
+D² u ∈ L^∞(B_{(r+R')/2}(x₀)), hence ∇u is Lipschitz on closedBall x₀ r.
+"""
