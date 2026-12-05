@@ -1,0 +1,47 @@
+id = "fujii_tsang_zeta_arg_second_moment"
+title = "Fujii–Tsang Second Moment of Zeta Argument Increments"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.FujiiZetaArgSecondMoment"
+holes = ["fujii_riemannZetaArg_second_moment"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "A. Fujii, 'On the Zeros of Dirichlet L-Functions. I', Trans. Amer. Math. Soc. 196 (1974), 225–235 (DOI: 10.2307/1997025); A. Fujii, 'On the Zeros of Dirichlet L-Functions. II', Trans. Amer. Math. Soc. 267 (1981), no. 1, 33–40 (DOI: 10.2307/1998566); K.-M. Tsang, 'The Distribution of the Values of the Riemann Zeta-Function', Ph.D. Thesis, Princeton University (1984), Chapter 13; K.-M. Tsang, 'Some Omega-theorems for the Riemann zeta-function', Acta Arith. 46 (1986), no. 4, 369–395 (DOI: 10.4064/aa-46-4-369-395)"
+notes = """
+Formalizes the unconditional Fujii–Tsang asymptotic second-moment formula for short-interval
+increments S(t + h) - S(t) of the argument function S(t) = (1 / π) arg ζ(1/2 + it) of the
+Riemann zeta function.
+
+Built directly on Mathlib's `riemannZeta`, `logDeriv`, `MeasureTheory.integral`, and `limUnder`,
+with three concise local helper definitions:
+- `riemannZetaHorizontalArg`: the horizontal logarithmic-derivative integral
+  `-(1 / π) ∫_{1/2}^∞ Im(ζ'/ζ(σ + it)) dσ`.
+- `riemannZetaArg`: the right-continuous limit `S(T) = lim_{t → T⁺} riemannZetaHorizontalArg t`
+  (which agrees with `riemannZetaHorizontalArg` away from the countable set of zero ordinates and
+  matches the standard right-continuous convention in the Riemann–von Mangoldt formula).
+- `logScale`: the logarithmic zero-density scale `L(T) = log T / (2 * π)`.
+"""
+informal_solution = """
+Following Selberg's method for moments of S(t) as adapted by Fujii (1974, 1981) and refined by
+Tsang (1984, 1986), one approximates S(t) unconditionally (without assuming the Riemann Hypothesis)
+by a short Dirichlet polynomial over primes and prime powers
+-(1 / π) ∑_{p^m ≤ x} (Λ_x(p^m) / (m log p)) p^{-m/2} sin(t m log p)
+with x = T^θ (for a small fixed θ > 0) and a carefully chosen smoothing weight Λ_x, while
+controlling the approximation error R_x(t) in L^2([0, T]) using Selberg's zero-density estimate
+N(σ, T) ≪ T^{1 - c(σ - 1/2)} log T near the critical line.
+
+Taking the difference S(t + h) - S(t) replaces sin(t log p) by 2 cos((t + h/2) log p) sin((h/2) log p),
+whose mean square over t ∈ [0, T] is evaluated via standard mean-value theorems for Dirichlet
+polynomials (diagonal terms give
+(2 / π^2) T ∑_{p ≤ x} (sin^2((h/2) log p) / p) + O(T),
+while off-diagonal terms are negligible for x = T^θ with θ small). By Mertens' theorem and partial
+summation,
+∑_{p ≤ x} (sin^2((h/2) log p) / p) = (1 / 2) log(2 + h log T) + O(1),
+yielding the main term (T / π^2) log(2 + h L(T)). Combining this with the L^2 bound
+∫_0^T |R_x(t + h) - R_x(t)|^2 dt ≪ T via Cauchy–Schwarz yields the error term
+O(T √(log(2 + h L(T)))) uniformly for T ≥ 3 and 0 < h ≤ 1 (with bounded T and very small
+h ≤ 1 / log T covered by local boundedness of S and monotonicity of N(t)).
+"""
