@@ -1,0 +1,74 @@
+id = "shelah_pcf_covering_bound_ssh"
+title = "Shelah's PCF covering bound at countable cofinality under SSH"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.SetTheory.ShelahPcfCoveringSSH"
+holes = ["shelah_cof_countableSubsetPoset_le_succ_of_ssh"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Saharon Shelah, \"Cardinal Arithmetic\", Oxford Logic Guides 29, Oxford University Press (1994), Chapter II, Theorem 5.4 and Conclusion 5.5, DOI: 10.1093/oso/9780198537854.001.0001; Saharon Shelah, \"Advances in Cardinal Arithmetic\", in Finite and Infinite Combinatorics in Sets and Logic (Banff 1991), Kluwer Academic Publishers (1993), pp. 355–383, DOI: 10.1007/978-94-011-2080-7_25; see also Cristina Chis, M. Vicenta Ferrer, Salvador Hernández, and Boaz Tsaban, \"The character of topological groups, via bounded systems, Pontryagin–van Kampen duality and pcf theory\", Journal of Algebra 420 (2014), pp. 86–119, DOI: 10.1016/j.jalgebra.2014.06.040."
+notes = """
+Formalizes Shelah's PCF covering bound at countable cofinality under Shelah's Strong Hypothesis
+(SSH): if `pp(λ) = λ⁺` for every singular cardinal `λ`, then every uncountable cardinal `τ > ℵ₀`
+with `cf(τ) = ℵ₀` satisfies `cof([τ]^{≤ω}) ≤ τ⁺`.
+
+Uses canonical Mathlib definitions (`Order.cof`, `Order.Ideal`, `Order.Ideal.IsProper`,
+`Cardinal.IsRegular`, `Cardinal.IsSingular`, `Cardinal.ord`, `Ordinal.ToType`, `Ordinal.cof`,
+`Order.succ`, `Set.Countable`) and five minimal local definitions:
+- `CountableSubsetPoset`: abbreviation for `{C : Set X // C.Countable}` with the induced inclusion
+  partial order.
+- `IdealLt`: Shelah's strict ideal comparison `f <_J g` on dependent products.
+- `IsTrueCofinality`: existence of a strictly `<_J`-increasing cofinal sequence of regular length `κ`
+  for a proper ideal `J`.
+- `pseudoPower`: Shelah's pseudo-power `pp(λ)` as the supremum of true cofinalities
+  `tcf(∏_i a_i / J)` with `#ι ≤ cf(λ)`, `#ι < λ`, `a_i < λ` regular, and `lim_J a_i = λ`.
+- `ShelahStrongHypothesis`: `∀ λ, λ.IsSingular → pseudoPower λ = Order.succ λ`.
+
+Notice that allowing a non-injective family `a : ι → Cardinal` in `pseudoPower` produces the exact
+same supremum as restricting to sets of regular cardinals: for any maximal ideal `M ⊇ J`, fibers
+above `cf(λ)` have cardinality `≤ #ι ≤ cf(λ) < a_i`, so pulling back along `a` embeds the reduced
+product over `range a` cofinally into the reduced product over `ι`. On singular cardinals `λ`, the
+set in `pseudoPower` is nonempty and bounded above by `λ ^ cf(λ) ≤ 2 ^ λ`, so `sSup` is a genuine
+supremum without totalization artifacts.
+"""
+informal_solution = """
+We prove by transfinite induction on all uncountable cardinals τ > ℵ₀ that under Shelah's Strong
+Hypothesis (SSH: pp(λ) = λ⁺ for every singular cardinal λ), the cofinality cof([τ]^{≤ω}) of the
+poset of countable subsets of τ satisfies:
+  - cof([τ]^{≤ω}) = τ if cf(τ) > ℵ₀, and
+  - cof([τ]^{≤ω}) ≤ τ⁺ (in fact = τ⁺) if cf(τ) = ℵ₀.
+
+Base case and uncountable cofinality:
+1. For τ = ℵ₁, the initial segments α < ω₁ form a cofinal family of countable subsets of size ℵ₁.
+2. If cf(τ) > ℵ₀ and every μ with ℵ₀ < μ < τ satisfies cof([μ]^{≤ω}) ≤ μ⁺, then every countable
+   subset X ⊆ τ is bounded below some α < τ. Since |α| < τ, choosing a cofinal family P_α of
+   countable subsets of α of size ≤ max(1, |α|⁺) ≤ τ and taking ⋃_{α < τ} P_α yields a cofinal
+   family in [τ]^{≤ω} of size ≤ τ · τ = τ.
+
+Countable cofinality (the PCF core, Shelah 1994, Ch. II, Theorem 5.4 & Conclusion 5.5):
+Suppose τ > ℵ₀ has cf(τ) = ℵ₀ (so τ is singular) and the inductive bound holds for all μ < τ.
+Let cov(τ, τ, ℵ₁, 2) denote the minimal cardinality of a family P ⊆ [τ]^{<τ} such that every
+countable subset of τ is contained in a single member of P. If cov(τ, τ, ℵ₁, 2) ≤ τ⁺, then
+replacing each P ∈ P (which has |P| < τ) by a cofinal family Q_P ⊆ [P]^{≤ω} of size ≤ τ (by the
+inductive hypothesis) produces ⋃_{P ∈ P} Q_P ⊆ [τ]^{≤ω}, which is cofinal in [τ]^{≤ω} and has
+cardinality ≤ τ⁺ · τ = τ⁺.
+
+It therefore suffices to bound cov(τ, τ, ℵ₁, 2) ≤ τ⁺ using Shelah's pcf theory under SSH:
+- For any progressive set A of regular cardinals (|A| < min(A)), Shelah's PCF Generator Theorem
+  (Shelah 1994, Ch. II, §1–§3) assigns to each θ ∈ pcf(A) a generator B_θ ⊆ A generating the
+  ideal J_{≤θ}[A] over J_{<θ}[A], together with a transitive sequence of generators and scales
+  <f_α^θ : α < θ> witnessing tcf(∏ B_θ / J_{<θ}[A]) = θ.
+- Using Shelah's PCF Covering Theorem (Ch. II, Theorem 5.4 and Conclusion 5.5), one constructs
+  from transitive pcf generators (or via elementary submodels closed under the generator
+  assignments and scale steps) a family of subsets of τ of size < τ covering every countable
+  subset of τ, whose cardinality is bounded by the supremum of max pcf(a) over countable sets a
+  of regular cardinals ≤ τ (with min(a) > ℵ₀).
+- For every countable set a of regular cardinals with ℵ₀ < min(a) and sup(a) = μ ≤ τ, either a
+  has a maximum element (so max pcf(a) = max(a) ≤ τ) or μ is singular of countable cofinality, in
+  which case max pcf(a) is the true cofinality of ∏ a modulo an ideal containing the bounded sets
+  and hence max pcf(a) ≤ pp(μ) = μ⁺ ≤ τ⁺ by SSH.
+- Consequently cov(τ, τ, ℵ₁, 2) ≤ τ⁺, which by the inductive step yields cof([τ]^{≤ω}) ≤ τ⁺.
+"""
