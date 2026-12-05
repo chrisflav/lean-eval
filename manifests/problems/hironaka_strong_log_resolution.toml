@@ -1,0 +1,49 @@
+id = "hironaka_strong_log_resolution"
+title = "Hironaka's Strong Log Resolution with Simple Normal Crossings Boundary"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.AlgebraicGeometry.HironakaStrongLogResolution"
+holes = ["hironaka_strong_log_resolution"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "H. Hironaka, Resolution of singularities of an algebraic variety over a field of characteristic zero. I, II, Ann. of Math. (2) 79 (1964), 109-203 and 205-326, DOI:10.2307/1970486, DOI:10.2307/1970547, Main Theorems I & II; E. Bierstone and P. D. Milman, Canonical desingularization in characteristic zero by blowing up the maximum strata of a local invariant, Invent. Math. 128 (1997), 207-302, DOI:10.1007/s002220050141, Theorems 1.6 & 1.10; J. Włodarczyk, Simple Hironaka resolution in characteristic zero, J. Amer. Math. Soc. 18 (2005), no. 4, 779-822, DOI:10.1090/S0894-0347-05-00493-5, Theorems 1.0.1 & 1.0.2; J. Kollár, Lectures on Resolution of Singularities, Ann. of Math. Stud., vol. 166, Princeton Univ. Press, 2007, ISBN 978-0-691-12923-5, Theorems 3.26 & 3.36"
+notes = """
+Formalizes Hironaka's unified characteristic-zero strong log resolution of singularities with
+simple normal crossings boundary on a reduced, separated scheme `X` of finite type over a field `k`
+of characteristic zero, with boundary ideal sheaf `D` (simple normal crossings on `X.regularLocus`)
+and nowhere-dense ideal sheaf `I`.
+
+Reuses canonical Mathlib scheme/ideal-sheaf API (`Scheme`, `Scheme.Over`, `Scheme.IdealSheafData`,
+`IsReduced`, `IsSeparated`, `QuasiCompact`, `LocallyOfFiniteType`) and TauCeti definitions
+(`TauCeti.AlgebraicGeometry.IsModification`, `TauCeti.AlgebraicGeometry.IsRegular`,
+`AlgebraicGeometry.Scheme.regularLocus`, `AlgebraicGeometry.Scheme.Hom.isoLocus`,
+`AlgebraicGeometry.Scheme.Hom.centre` — with exceptional locus `f ⁻¹' f.centre` —,
+`Scheme.IdealSheafData.IsEffectiveCartier`, `Scheme.IdealSheafData.blowup`,
+`Scheme.IdealSheafData.blowupToBase`, and `TauCeti.SmoothPair.AlgebraicChart`).
+
+Local helper definitions are limited to `IsNormalCrossings` (Zariski-local étale coordinate
+hyperplane charts via `AlgebraicChart`), `IsDesingularization`, `IsPrincipalization`,
+`IsLogResolution`, and `IsBlowupTower`.
+"""
+informal_solution = """
+The theorem combines Hironaka's Main Theorems I and II (and their canonical/functorial
+simplifications by Villamayor, Bierstone–Milman, Włodarczyk, and Kollár). First, functorial strong
+desingularization in characteristic zero resolves the reduced finite-type `k`-scheme `X` via a
+finite sequence of blowups along smooth centers supported over the singular locus `X \\ X.regularLocus`
+(constructed locally by embedding into smooth ambient spaces and descending an upper semicontinuous
+resolution invariant via hypersurfaces of maximal contact and induction on dimension, then gluing
+globally by étale functoriality). Next, on the resulting smooth `k`-scheme `Y₀`, one applies
+Szabó / Bierstone–Milman / Hironaka boundary desingularization along smooth centers contained in
+the non-snc locus of the pullback of `D` (which lies over `X \\ X.regularLocus`) so that the reduced
+total boundary becomes a global simple normal crossings divisor `F₁`. Finally, embedded
+principalization with simple normal crossings boundary (Kollár Theorem 3.26 / Włodarczyk
+Theorem 1.0.2) resolves the pullback of `I` together with the vanishing ideal of the singular locus
+by a further finite tower of blowups along smooth centers having simple normal crossings with the
+existing boundary and supported away from `X.regularLocus \\ V(I)`. The composite blowup tower
+`f : Y ⟶ X` is a log resolution of `(X, I)` over `k`, restricts to an isomorphism over
+`X.regularLocus \\ V(I)`, and has purely divisorial simple normal crossings exceptional locus `E`
+such that `((I.comap f) * (D.comap f) * E).radical` is simple normal crossings over `k`.
+"""
