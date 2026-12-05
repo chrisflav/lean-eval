@@ -1,0 +1,50 @@
+id = "kim_liao_uniform_inhomogeneous_dimension"
+title = "Kim–Liao Hausdorff Dimension Formula for Uniform Inhomogeneous Irrational Rotations"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.KimLiaoUniformInhomogeneousDimension"
+holes = ["kim_liao_dimH_uniformInhomApproxSet"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "D. H. Kim and L. Liao, Dirichlet uniformly well-approximated numbers, International Mathematics Research Notices (IMRN) 2019 (2019), no. 24, 7691–7732, Theorem 1, DOI: 10.1093/imrn/rny015."
+notes = """
+Formalizes Theorem 1 of Kim and Liao (2019) computing the exact Hausdorff dimension of the set
+`uniformInhomApproxSet α τ` of Dirichlet uniformly well-approximated inhomogeneous targets
+`γ ∈ [0, 1)` for an irrational rotation `α ∈ [0, 1)` with Diophantine exponent `w(α) > 1` across
+all four open regimes `0 < τ < 1 / w(α)`, `1 / w(α) < τ < 1`, `1 < τ < w(α)`, and `τ > w(α)`.
+
+Uses `TauCeti.distInt` (`TauCeti.NumberTheory.CircleMethod.AdditiveCharacter`) for the nearest-integer
+distance, `TauCeti.simultaneousExponent` (`TauCeti.NumberTheory.DiophantineApproximation.SimultaneousExponent`)
+for the Diophantine exponent `w(α) = μ(α) - 1`, Mathlib's `Real.convergent` for continued fraction
+convergents, `Nat.nth` for enumerating the subcritical and supercritical convergent-denominator
+subsequences `kimLiaoSubseqSub` and `kimLiaoSubseqSup`, and Mathlib's `dimH` for Hausdorff dimension.
+"""
+informal_solution = """
+For an irrational α ∈ [0, 1) with continued fraction convergents p_j / q_j and distances
+δ_j = ‖q_j α‖_ℤ, the orbit {n α mod 1 : 1 ≤ n ≤ Q} for Q between q_j and q_{j+1} is structured by
+the Three-Distance Theorem into q_j clusters of arithmetic progressions with step δ_j.
+
+1. When 0 < τ < 1 / w(α), for all sufficiently large j one has q_j δ_j^τ ≥ 1, so the covering
+   balls of radius Q^{-τ} around {1α, ..., Qα} cover the entire torus [0, 1) for all large Q,
+   yielding U_τ[α] = [0, 1) and dim_H(U_τ[α]) = 1.
+2. When τ > w(α), the orbit gaps eventually exceed Q^{-τ} away from orbit points so strongly that
+   every γ ∈ U_τ[α] must belong to the countable forward orbit {n α mod 1 : n ≥ 1}, hence
+   dim_H(U_τ[α]) = 0.
+3. In the subcritical regime 1 / w(α) < τ < 1, the set of convergent denominators with
+   q_j δ_j^τ < 1 is infinite; let (n_k) be its increasing enumeration. At each scale n_k, the
+   uniform condition for Q ∈ [n_k, δ_k^{-1}] restricts surviving points to intervals of length
+   comparable to (δ_k / n_k)^{τ / (1 + τ)} around the n_k orbit blocks, while intermediate
+   convergents with q_j δ_j^τ ≥ 1 impose no further cuts. A homogeneous Cantor-set mass distribution
+   argument (Feng–Wu–Liang / mass distribution principle) combined with optimal coverings at scales
+   L_k = (δ_k / n_k)^{τ / (1 + τ)} yields the exact liminf formula, with the common factor τ / (1 + τ)
+   cancelling between numerator and denominator.
+4. In the supercritical regime 1 < τ < w(α), the set of convergent denominators with
+   q_j^τ δ_j < 2 is infinite; let (n_k) be its increasing enumeration. At each scale n_k, the
+   condition at the balancing scale R_k = (n_k / δ_k)^{1 / (τ + 1)} restricts surviving targets to
+   clusters of m_k ≈ R_k / n_k = (n_k δ_k^{1 / τ})^{-τ / (τ + 1)} points of total span R_k^{-τ} =
+   (δ_k / n_k)^{τ / (τ + 1)}. Applying the mass distribution principle and covering at these cluster
+   scales yields the supercritical liminf formula, again with the factor τ / (τ + 1) cancelling.
+"""
