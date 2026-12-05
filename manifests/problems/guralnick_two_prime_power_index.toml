@@ -1,0 +1,61 @@
+id = "guralnick_two_prime_power_index"
+title = "Guralnick's two-prime-power-index characterization of PSL(2, 7)"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.GroupTheory.GuralnickPrimePowerIndex"
+holes = ["guralnick_two_prime_power_index"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "R. M. Guralnick, Subgroups of prime power index in a simple group, Journal of Algebra 81 (1983), no. 2, 304–311, https://doi.org/10.1016/0021-8693(83)90190-4 (consequence of Theorem 1)."
+notes = """
+If a finite simple group G admits proper subgroups H and K of prime-power indices
+[G : H] = p^a and [G : K] = q^b for distinct primes p ≠ q, then G ≅ PSL(2, 7).
+
+The formalization introduces no local definitions and uses only canonical Mathlib
+declarations: `IsSimpleGroup`, `Subgroup.index`, `Nat.Prime`, `ZMod`, and the
+`MatrixGroups` notation `PSL(2, ZMod 7)` for `Matrix.ProjectiveSpecialLinearGroup (Fin 2) (ZMod 7)`.
+
+Because `H ≠ ⊤` and `K ≠ ⊤` in a finite group G imply `H.index ≥ 2` and `K.index ≥ 2`,
+the exponents satisfy `a ≥ 1` and `b ≥ 1` automatically. Moreover, no finite abelian simple
+group can satisfy the hypotheses (its only proper subgroup is trivial, forcing `p = q`), so
+G is necessarily nonabelian. The proper-subgroup formulation is trivially equivalent to the
+maximal-subgroup formulation (passing from H to a maximal overgroup preserves divisibility
+of the index by a single prime).
+"""
+informal_solution = """
+First, G cannot be abelian: a finite abelian simple group has prime order r and its only
+proper subgroup is trivial, which would force p^a = r = q^b and hence p = q, contradicting
+p ≠ q.
+
+Thus G is a finite nonabelian simple group possessing proper subgroups of prime-power index
+for two distinct primes p ≠ q. By Theorem 1 of Guralnick (1983) — proved using the
+Classification of Finite Simple Groups (CFSG) together with detailed analysis of subgroups
+of prime-power index in alternating, Lie-type, and sporadic simple groups — every pair
+(G, H) with G finite nonabelian simple and [G : H] = r^k (r prime, k ≥ 1) belongs to one
+of five cases:
+  (a) G ≅ A_n, H ≅ A_{n-1}, with [G : H] = n = r^k (n ≥ 5);
+  (b) G ≅ PSL_n(s), H the stabilizer of a line or hyperplane in F_s^n, with
+      [G : H] = (s^n - 1) / (s - 1) = r^k (n prime);
+  (c) G ≅ PSL_2(11), H ≅ A_5, with [G : H] = 11;
+  (d) G ≅ M_{23} with H ≅ M_{22} ([G : H] = 23), or G ≅ M_{11} with H ≅ M_{10} ([G : H] = 11);
+  (e) G ≅ PSU_4(2) ≅ PSp_4(3) with H a parabolic subgroup of index 27 = 3^3.
+
+Each presentation on this list determines a unique prime r. Therefore, for G to have proper
+subgroups of prime-power indices for two distinct primes p ≠ q, G must admit two distinct
+presentations on the list corresponding to different primes. Checking all exceptional
+isomorphisms among finite simple groups:
+  - A_5 ≅ PSL_2(4) ≅ PSL_2(5): indices 5 (from A_5 and PSL_2(4)) and 6 (not a prime power,
+    from PSL_2(5)) yield only the single prime 5.
+  - A_6 ≅ PSL_2(9): neither 6 nor 10 is a prime power.
+  - A_8 ≅ PSL_4(2): 8 = 2^3 gives prime 2, while (2^4 - 1)/(2 - 1) = 15 is not a prime power.
+  - PSL_2(11): case (c) gives index 11, while case (b) gives (11^2 - 1)/(11 - 1) = 12, not a
+    prime power.
+  - M_{11}, M_{23}, and PSU_4(2) are not isomorphic to any other group on the list.
+  - PSL_2(7) ≅ PSL_3(2): case (b) gives (7^2 - 1)/(7 - 1) = 8 = 2^3 (prime 2) and
+    (2^3 - 1)/(2 - 1) = 7 = 7^1 (prime 7).
+
+Hence G ≅ PSL(2, 7) is the unique finite simple group satisfying the hypotheses.
+"""
