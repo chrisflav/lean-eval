@@ -1,0 +1,82 @@
+id = "haussmann_pardoux_reverse_diffusion"
+title = "Haussmann–Pardoux Diffusion Time Reversal and Girsanov Relative-Entropy Stability"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Probability.HaussmannPardouxReverseDiffusion"
+holes = ["haussmann_pardoux_reverse_diffusion"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "U. G. Haussmann and E. Pardoux, 'Time Reversal of Diffusions', The Annals of Probability 14(4) (1986), 1188–1205, DOI: 10.1214/aop/1176992362; B. D. O. Anderson, 'Reverse-time diffusion equation models', Stochastic Processes and their Applications 12(3) (1982), 313–326, DOI: 10.1016/0304-4149(82)90051-5; P. Cattiaux, G. Conforti, I. Gentil, and C. Léonard, 'Time reversal of diffusion processes under a finite entropy condition', Annales de l'Institut Henri Poincaré, Probabilités et Statistiques 59(4) (2023), 1844–1881, DOI: 10.1214/22-AIHP1320 (see also R. S. Liptser and A. N. Shiryaev, Statistics of Random Processes I, 2nd ed., Springer, 2001, Ch. 7, ISBN 978-3-540-63929-9; D. W. Stroock and S. R. S. Varadhan, Multidimensional Diffusion Processes, Springer, 2006, Chs. 6–7, ISBN 978-3-540-28998-2)."
+notes = """
+Formalizes the time-reversal theorem for multidimensional additive-noise Itô diffusions on `[0, T]`
+together with forward and reverse Kullback–Leibler divergence stability under a uniformly accurate
+approximate score function `sHat` and a mutually absolutely continuous initial law `ν₀`.
+
+Reuses canonical TauCeti and Mathlib definitions:
+- `TauCeti.Probability.IsBrownianVector` for `Fin d`-indexed mutually independent driving Brownian
+  motions with a.s. continuous sample paths;
+- `TauCeti.Probability.IsItoIntegral` for the stochastic integral terms in the forward and reverse
+  additive-noise SDE realizations;
+- `InformationTheory.klDiv` for forward and reverse Kullback–Leibler divergence in `ℝ≥0∞`;
+- `gradient`, `ContDiffOn`, `Measure.withDensity`, `Filtration`, `Adapted`, `Indep`, `MemLp`, and
+  `intervalIntegral` from Mathlib.
+
+Defines concise local structures and functions:
+- `IsFilteredBrownianVector`: extends `TauCeti.Probability.IsBrownianVector` with `ℱ`-adaptedness
+  and independence of joint increments over `[s, t]` from `ℱ s`;
+- `logDensityScore p t x`: spatial score `∇_x log p(t, x)` on `EuclideanSpace ℝ (Fin d)`;
+- `girsanovScorePenalty b T δ`: path-space Girsanov penalty
+  `ENNReal.ofReal ((1 / 2) * δ ^ 2 * ∫ t in 0..T, b t ^ 2)`;
+- `IsForwardAdditiveSDE`, `IsReverseAdditiveSDE`, and `IsHaussmannPardouxRegular`: pathwise
+  continuous forward/reverse additive-noise SDE realizations and uniform ellipticity, global
+  Lipschitz drift, positive `C¹` marginal density, and locally Lipschitz / linear-growth score
+  regularity hypotheses.
+"""
+informal_solution = """
+1. **Exact time reversal (Haussmann–Pardoux 1986, Theorem 2.1)**: Let `X` solve the forward
+   additive-noise SDE `dX_t = a(X_t, t) dt + b(t) dB_t` on `[0, T]` under `P_F`. Since `a` is
+   globally Lipschitz in `x` with linear growth and `b` is continuous and uniformly elliptic
+   (`0 < bMin ≤ |b(t)| ≤ bMax`), the forward SDE enjoys pathwise uniqueness, making `X` a Markov
+   diffusion whose marginal densities `p(t, x)` (`t ∈ (0, T]`) solve the Fokker–Planck equation
+   `∂_t p = -∇_x · (a p) + (1 / 2) b(t)^2 Δ_x p` in the distributional sense. Since `p` is positive
+   and `C¹` on `(0, T] × ℝ^d`, the local Sobolev integrability condition of Haussmann–Pardoux holds
+   on `[ε, T] × B_R` for every `ε ∈ (0, T)` and `R > 0`. Consequently, the time-reversed process
+   `X̄_τ = X_{T - τ}` (`τ ∈ [0, T]`) solves the martingale problem on `[0, T - ε]` for the reverse
+   generator with drift `-a(x, T - τ) + b(T - τ)^2 ∇_x log p(T - τ, x)` and diffusion `b(T - τ) I_d`.
+   By the martingale representation theorem (extending the driving Brownian motion beyond `τ = T`
+   using an independent Brownian factor), on an augmented filtered probability space
+   `(Ω', mΩ', P_0, ℱ')` carrying a filtered coordinate Brownian motion `W̄`, the process `Y = X̄`
+   has continuous sample paths on `[0, T]`, starts from `P_F.map (X T)`, ends at `P_F.map (X 0)`,
+   and solves the exact reverse SDE on `[0, T - ε]` for every `ε ∈ (0, T)`.
+
+2. **Initial-law reweighting**: Because `ν₀` and `P_F.map (X T)` are mutually absolutely continuous,
+   let `f₀ = dν₀ / d(P_F.map (X T)) > 0` a.e. and define `dP̃ = f₀(Y_0) dP_0`. Since `f₀(Y_0)` is
+   `ℱ'_0`-measurable and strictly positive a.s., `W̄` remains an `ℱ'`-Brownian motion under `P̃`,
+   `Y` still satisfies the exact reverse SDE on `[0, T - ε]` with initial law `P̃.map (Y 0) = ν₀`
+   (and `Y 0 ∈ L²(P̃)` since `MemLp id 2 ν₀`), and the path-space relative entropies between `P̃`
+   and `P_0` match `klDiv ν₀ (P_F.map (X T))` and `klDiv (P_F.map (X T)) ν₀`.
+
+3. **Girsanov change of measure for the approximate score**: Define the bounded predictable shift
+   `θ_τ = b(T - τ) (sHat(T - τ, Y_τ) - logDensityScore p (T - τ) (Y_τ))` for `τ ∈ [0, T)` and
+   `θ_τ = 0` for `τ ≥ T`. Since `‖sHat - logDensityScore p‖ ≤ δ` and `|b| ≤ bMax`, `‖θ_τ‖^2 ≤ δ^2 b(T - τ)^2`
+   is uniformly bounded, so Novikov's condition holds unconditionally and the Doléans–Dade
+   exponential `Z_T = exp(∫_0^T ⟨θ_τ, dW̄_τ⟩ - (1 / 2) ∫_0^T ‖θ_τ‖^2 dτ)` is strictly positive a.s.
+   with `E_{P̃}[Z_T | ℱ'_0] = 1`. Set `dP_R = Z_T dP̃ = Z_T f₀(Y_0) dP_0` and
+   `W'_τ = W̄_τ - ∫_0^{τ ∧ T} θ_u du`. By Girsanov's theorem, `W'` is a filtered coordinate Brownian
+   motion under `P_R`, `P_R.map (Y 0) = ν₀`, and `Y` satisfies the approximate reverse SDE with
+   score `sHat` on `[0, T - ε]` for all `ε ∈ (0, T)` and has continuous sample paths on `[0, T]`.
+
+4. **Mutual absolute continuity and two-sided KL bounds**: Since `Z_T f₀(Y_0) > 0` a.s., `P_R` and
+   `P_0` are mutually absolutely continuous, so their pushforwards `P_R.map (Y T)` and
+   `P_0.map (Y T) = P_F.map (X 0)` are mutually absolutely continuous. By the data processing
+   inequality for `klDiv`,
+   `klDiv (P_R.map (Y T)) (P_F.map (X 0)) ≤ klDiv P_R P_0 = klDiv ν₀ (P_F.map (X T)) + (1 / 2) E_{P_R}[∫_0^T ‖θ_τ‖^2 dτ]`
+   and symmetrically
+   `klDiv (P_F.map (X 0)) (P_R.map (Y T)) ≤ klDiv P_0 P_R = klDiv (P_F.map (X T)) ν₀ + (1 / 2) E_{P_0}[∫_0^T ‖θ_τ‖^2 dτ]`.
+   Using `‖θ_τ‖^2 ≤ δ^2 b(T - τ)^2` and substituting `t = T - τ` yields the upper bound
+   `girsanovScorePenalty b T δ = ENNReal.ofReal ((1 / 2) * δ ^ 2 * ∫ t in 0..T, b t ^ 2)` in both
+   directions.
+"""
