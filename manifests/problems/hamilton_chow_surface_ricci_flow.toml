@@ -1,0 +1,56 @@
+id = "hamilton_chow_surface_ricci_flow"
+title = "Hamilton–Chow global existence and convergence of normalized Ricci flow on closed surfaces"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Geometry.HamiltonChowSurfaceRicciFlow"
+holes = ["hamilton_chow_surface_normalizedRicciFlow"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "R. S. Hamilton, The Ricci flow on surfaces, in Mathematics and General Relativity, Contemp. Math. 71, Amer. Math. Soc., Providence, RI (1988), 237–262, DOI: 10.1090/conm/071/954419; B. Chow, The Ricci flow on the 2-sphere, J. Differential Geom. 33(2) (1991), 325–334, DOI: 10.4310/jdg/1214446319; B. Chow and D. Knopf, The Ricci Flow: An Introduction, Math. Surveys Monogr. 110, Amer. Math. Soc., Providence, RI (2004), Chapter 5, Theorem 5.1, DOI: 10.1090/surv/110."
+notes = """
+For every smooth (C^∞) Riemannian metric g₀ on a compact, connected, boundaryless smooth 2-manifold
+M, there exist a global smooth normalized Ricci flow g(t) on [0, ∞) starting at g(0) = g₀ and a
+smooth limiting Riemannian metric g_bar of constant scalar curvature equal to the initial average
+scalar curvature r_{g₀} such that g(t) converges uniformly in metric ratio to g_bar as t → ∞.
+
+The formalization directly reuses Mathlib's smooth Riemannian metric API
+(Bundle.ContMDiffRiemannianMetric) and TauCeti's canonical definitions for smooth 1-parameter
+metric families (TauCeti.IsSmoothMetricFamilyOn), Ricci curvature
+(Bundle.ContMDiffRiemannianMetric.ricciTensor), scalar curvature
+(Bundle.ContMDiffRiemannianMetric.scalarCurvature), Riemannian volume measure
+(TauCeti.riemannianVolume), and total volume (TauCeti.riemannianTotalVolume). Two small local
+definitions are introduced: averageScalarCurvature (the mean scalar curvature (∫ R_g dV_g) /
+Vol(M, g), well-defined with positive denominator on compact connected M) and
+IsNormalizedRicciFlowOn (modeled directly on TauCeti.IsRicciFlowOn with HasDerivWithinAt on the
+time domain s).
+"""
+informal_solution = """
+1. By passing to the 2-sheeted orientable double cover if M is non-orientable (and using
+   diffeomorphism equivariance and uniqueness of normalized Ricci flow), it suffices to treat
+   closed connected oriented surfaces (M, g₀).
+2. In dimension 2, Ric_g = (1/2) R_g g, so the normalized Ricci flow ∂_t g = -2 Ric_g + r_g g
+   reduces to the conformal equation ∂_t g = (r_g - R_g) g, preserving the conformal class and
+   total area Vol(M, g(t)) = Vol(M, g₀). By the Gauss–Bonnet theorem, the average scalar curvature
+   r_g = 4 π χ(M) / Vol(M, g₀) is constant in time.
+3. Short-time existence and uniqueness follow from parabolic PDE theory (writing g(t) = e^{2u(t)} g₀
+   yields a scalar strictly parabolic equation for u). The scalar curvature evolves by
+   ∂_t R = Δ R + R (R - r).
+4. Introduce the curvature potential f solving Δ f = R - r (with zero mean) and the trace-free
+   Hessian M_{ij} = ∇_i ∇_j f - (1/2)(Δ f) g_{ij}. Applying the maximum principle to the evolution
+   of R and of H = R - r + |∇ f|² yields a priori upper and lower bounds on R on any finite time
+   interval [0, T), preventing finite-time curvature blow-up and establishing long-time existence on
+   [0, ∞) via Shi-type higher derivative estimates.
+5. For r ≤ 0 (χ(M) ≤ 0), the maximum principle directly yields exponential decay of |R - r| and
+   exponential C^∞ convergence of g(t) to a smooth metric g_bar of constant scalar curvature r.
+6. For r > 0 (M ≅ S²), Chow (1991) proved using the modified Harnack / entropy-type quantity and
+   maximum principle that R becomes strictly positive in finite time. Once R > 0, Hamilton (1988)
+   established monotonicity of the entropy functional ∫ R log R dV and the differential Harnack
+   inequality, obtaining uniform curvature and diameter bounds, ruling out non-constant shrinking
+   solitons via the Kazdan–Warner obstruction, and proving exponential convergence of the modified
+   Ricci flow (and its generating conformal vector fields) so that the unmodified flow g(t)
+   converges smoothly, hence uniformly in metric ratio, to a smooth metric g_bar of constant scalar
+   curvature r = r_{g₀}.
+"""
