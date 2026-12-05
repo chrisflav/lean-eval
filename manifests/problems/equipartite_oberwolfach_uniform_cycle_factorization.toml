@@ -1,0 +1,60 @@
+id = "equipartite_oberwolfach_uniform_cycle_factorization"
+title = "Complete equipartite uniform Oberwolfach theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.EquipartiteOberwolfachUniform"
+holes = ["completeEquipartiteGraph_hasCycleFactorization_iff"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "B. Alspach, P. J. Schellenberg, D. R. Stinson, and D. Wagner, \"The Oberwolfach problem and factors of uniform odd length cycles\", Journal of Combinatorial Theory, Series A 52 (1989), no. 1, 20–43, Theorem 1, DOI: 10.1016/0097-3165(89)90059-9; J. Liu, \"The equipartite Oberwolfach problem with uniform tables\", Journal of Combinatorial Theory, Series A 101 (2003), no. 1, 20–34, Theorem 1.2, DOI: 10.1016/s0097-3165(02)00011-0."
+notes = """
+Formalizes the unified complete equipartite uniform Oberwolfach theorem characterizing when the
+complete equipartite graph `SimpleGraph.completeEquipartiteGraph y x` (`y ≥ 2` parts of size
+`x ≥ 1`) admits a uniform `m`-cycle factorization (`m ≥ 3`), combining Alspach–Schellenberg–
+Stinson–Wagner (1989) for `x = 1` (complete graphs) with Liu (2003) for `x ≥ 2`.
+
+Uses Mathlib's canonical `SimpleGraph.completeEquipartiteGraph` and `SimpleGraph.cycleGraph`
+together with three concise local definitions (`IsHFactor`, `HasHFactorization`,
+`HasCycleFactorization`) capturing spanning `H`-factors and edge-disjoint `H`-factorizations
+without any TauCeti dependencies.
+"""
+informal_solution = """
+Necessity:
+Suppose K_{y; x} (y >= 2 parts of size x >= 1, with x * y vertices and uniform vertex degree
+x * (y - 1)) admits a C_m-factorization (m >= 3). Each C_m-factor partitions the x * y vertices
+into disjoint m-cycles, so m | x * y, and contributes degree 2 at every vertex, so x * (y - 1)
+must be even. When y = 2, K_{2; x} = K_{x, x} is bipartite and contains no odd cycles, forcing
+m to be even. For the four sporadic exceptions:
+- (2, 3, 3): K_{3; 2} = K_6 - I (the octahedron) has no C_3-factorization, since removing any
+  pair of vertex-disjoint triangles leaves a bipartite subgraph between the two blocks.
+- (6, 3, 3): A C_3-factorization of K_{3; 6} = K_{6, 6, 6} is equivalent to a resolvable
+  transversal design RTD(3, 6), hence to a pair of mutually orthogonal Latin squares of order 6,
+  which does not exist (Tarry 1900).
+- (2, 6, 3): K_{6; 2} = K_{12} - I admits no C_3-factorization (the known Oberwolfach exception
+  OP(3, 3, 3, 3) on 12 vertices, ruled out by exhaustive/structural analysis).
+- (6, 2, 6): K_{2; 6} = K_{6, 6} admits no C_6-factorization (Piotrowski 1991).
+
+Sufficiency:
+The proof combines several foundational constructions and recursive blowup reductions:
+1. Complete graphs (x = 1, y odd, m odd with m | y): Alspach, Schellenberg, Stinson, and Wagner
+   (1989) construct C_m-factorizations of K_y using Kirkman triple systems (Ray-Chaudhuri and
+   Wilson 1971) for m = 3, wreath-product/blowup factorizations (Alspach and Haggkvist 1985;
+   Haggkvist 1985), and direct cyclic/starter constructions for small odd multiples of m.
+2. Complete graphs minus a 1-factor (x = 2, y >= 3): Handled for odd m by Alspach, Schellenberg,
+   Stinson, and Wagner (1989) and for even m by Alspach and Haggkvist (1985) and Hoffman and
+   Schellenberg (1991), yielding existence for all admissible (2, y, m) except (2, 3, 3) and
+   (2, 6, 3).
+3. Complete bipartite graphs (y = 2, x even, m even with m | 2x): Piotrowski (1991) established
+   that K_{x, x} has a C_m-factorization for all admissible (x, 2, m) != (6, 2, 6).
+4. General complete equipartite graphs (x >= 2, y >= 3): Liu (2000, J. Combin. Des. 8, 42-49)
+   resolved all even cycle lengths m (and most odd cases), and Liu (2003) completed all remaining
+   odd cycle lengths m.
+   Using lexicographic blowups (K_y[x] = K_y[x/d][d]), Kotzig's K_2-factorization of K_n[2],
+   resolvable group divisible designs (Rees and Stinson), frames, and direct difference-method
+   constructions for base cases (notably prime-power and small-part-count instances), every
+   admissible parameter triple (x, y, m) outside the four sporadic exceptions is reduced to solved
+   base graphs and assembled into a uniform C_m-factorization.
+"""
