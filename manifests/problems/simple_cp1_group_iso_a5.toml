@@ -1,0 +1,72 @@
+id = "simple_cp1_group_iso_a5"
+title = "Classification of simple non-solvable CP₁-groups"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.GroupTheory.SimpleCP1Group"
+holes = ["nonempty_mulEquiv_alternatingGroup_fin_five_of_prime_orderOf"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "M. Suzuki, On a class of doubly transitive groups, Ann. of Math. 75 (1962), no. 1, 105–145, DOI: 10.2307/1970423; W. Feit and J. G. Thompson, Solvability of groups of odd order, Pacific J. Math. 13 (1963), no. 3, 775–1029, DOI: 10.2140/pjm.1963.13.775; M. Deaconescu, Classification of finite groups with all elements of prime order, Proc. Amer. Math. Soc. 106 (1989), no. 3, 625–629, DOI: 10.1090/S0002-9939-1989-0969518-2; K. N. Cheng, M. Deaconescu, M.-L. Lang, and W. J. Shi, Corrigendum and addendum to 'Classification of finite groups with all elements of prime order', Proc. Amer. Math. Soc. 117 (1993), no. 4, 1205–1207, DOI: 10.1090/S0002-9939-1993-1116270-7."
+notes = """
+Every finite simple non-solvable group `G` in which every non-identity element has prime order
+(a simple non-solvable CP₁-group, also called an EPO-group) is isomorphic to the alternating
+group `A₅`.
+
+The statement requires zero custom definitions and uses only canonical Mathlib declarations:
+`Group`, `Finite`, `IsSimpleGroup`, `orderOf`, `Nat.Prime`, `Group.IsSolvable`, `MulEquiv`,
+and `alternatingGroup (Fin 5)`. For finite groups, `orderOf x` is always positive and equals the
+exact multiplicative order of `x`, so excluding `x = 1` (which has `orderOf 1 = 1`) captures
+the CP₁ condition faithfully with no totalization edge cases.
+
+The conclusion is non-vacuous (`A₅` has element orders `{1, 2, 3, 5}`) and the hypotheses
+`[Finite G]`, `hprime`, and `hns` are each sharp: Ol'shanskii's Tarski monster groups `T(p)`
+are infinite simple non-solvable groups in which every non-identity element has prime order `p`;
+cyclic groups of prime order `C_p` are finite simple solvable CP₁-groups not isomorphic to `A₅`;
+and `A₆` is a finite simple non-solvable group containing elements of composite order `4`.
+(As shown by Deaconescu 1989 and Cheng–Deaconescu–Lang–Shi 1993, the simplicity hypothesis can
+subsequently be removed via elementary Frobenius-group and `Aut(A₅) ↪ S₅` extension reductions,
+making this theorem the deep simple-group pillar of the classification of non-solvable CP₁-groups.)
+"""
+informal_solution = """
+Let `G` be a finite simple non-solvable group in which every non-identity element has prime order.
+
+1. Centralizer structure (CN-group and CIT-group): For any non-identity element `x ∈ G`, let `p`
+   be its prime order. If `y ∈ C_G(x)` is a non-identity element of prime order `q ≠ p`, then `xy`
+   has order `pq`, contradicting that every non-identity element of `G` has prime order. Hence
+   `C_G(x)` is a finite `p`-group of exponent `p` — in particular, `C_G(x)` is nilpotent. Thus `G`
+   is a CN-group (every centralizer of a non-identity element is nilpotent).
+
+2. Existence of an involution: By the Feit–Hall–Thompson theorem (1960) on CN-groups of odd order
+   (or the general Feit–Thompson odd-order theorem, 1963), every finite CN-group of odd order is
+   solvable. Since `G` is non-solvable, `|G|` is even, so `G` contains an involution `t`. By Step 1,
+   the centralizer `C_G(t)` of every involution `t` is an elementary abelian `2`-group (in
+   particular a `2`-group), so `G` is a finite non-abelian simple CIT-group (and its Sylow
+   `2`-subgroups are elementary abelian).
+
+3. Suzuki's classification of simple CIT-groups: By Suzuki's theorem (Ann. of Math. 75, 1962,
+   Theorem 16; see also Suzuki, Trans. Amer. Math. Soc. 99, 1961), every finite non-abelian simple
+   CIT-group is isomorphic to one of:
+   - `PSL(2, 2^n)` for `n ≥ 2`;
+   - `PSL(2, p)` for a Fermat or Mersenne prime `p > 3`;
+   - `PSL(2, 9) ≅ A₆`;
+   - `PSL(3, 4)`;
+   - a Suzuki group `Sz(2^(2k+1))` for `k ≥ 1`.
+
+4. Elimination of composite element orders:
+   - `PSL(2, 2^n)` (`n ≥ 2`) contains cyclic subgroups of orders `2^n - 1` and `2^n + 1`. Since
+     `3 ∤ 2^n`, one of `2^n - 1` or `2^n + 1` is divisible by `3`. For `n ≥ 3`, both exceed `3`,
+     so one is composite and `PSL(2, 2^n)` has an element of composite order. Only `n = 2` remains,
+     yielding `PSL(2, 4) ≅ A₅`.
+   - `PSL(2, p)` for an odd prime `p > 3` contains cyclic subgroups of consecutive orders
+     `(p - 1) / 2` and `(p + 1) / 2`. For `p ≥ 7`, one of these two integers is even and at least
+     `4`, hence composite. Only `p = 5` remains, again giving `PSL(2, 5) ≅ A₅`.
+   - `PSL(2, 9) ≅ A₆` contains elements of order `4` (products of a `4`-cycle and a disjoint
+     transposition).
+   - `PSL(3, 4)` and `Sz(2^(2k+1))` (`k ≥ 1`) have non-abelian Sylow `2`-subgroups of exponent `4`,
+     so they contain elements of order `4`.
+
+Therefore `G ≅ A₅`.
+"""
