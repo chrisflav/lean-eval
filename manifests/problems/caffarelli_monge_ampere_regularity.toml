@@ -1,0 +1,55 @@
+id = "caffarelli_monge_ampere_regularity"
+title = "Caffarelli Interior Regularity for the Real Monge–Ampère Equation"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.CaffarelliMongeAmpere"
+holes = ["caffarelli_monge_ampere_regularity"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "L. A. Caffarelli, 'A localization property of viscosity solutions to the Monge-Ampère equation and their strict convexity', Ann. of Math. (2) 131 (1990), no. 1, 129-134, DOI: 10.2307/1971509; L. A. Caffarelli, 'Interior W^{2,p} estimates for solutions of the Monge-Ampère equation', Ann. of Math. (2) 131 (1990), no. 1, 135-150, Theorem 2, DOI: 10.2307/1971510; L. A. Caffarelli, 'Some regularity properties of solutions of Monge Ampère equation', Comm. Pure Appl. Math. 44 (1991), no. 8-9, 965-969, DOI: 10.1002/cpa.3160440809; A. Figalli, The Monge-Ampère Equation and Its Applications, EMS, 2017, Chapter 3, DOI: 10.4171/170; C. E. Gutiérrez, The Monge-Ampère Equation, 2nd ed., Birkhäuser, 2016, Chapters 5-6, DOI: 10.1007/978-3-319-43374-5."
+notes = """
+Formalizes Caffarelli's interior strict convexity, C^{1,α}, and C^{2,β} Schauder regularity
+theorems for Aleksandrov solutions of the real Monge–Ampère equation with homogeneous Dirichlet
+boundary data on a bounded open convex domain Ω in a finite-dimensional real inner product space E
+(dim E ≥ 1).
+
+Uses TauCeti's `TauCeti.mongeAmpereMeasure` (via a 3-line wrapper `mongeAmpereMeasureOn` extending
+`u` by `⊤` outside `Ω` without requiring a `DecidablePred` instance) together with Mathlib's
+`ConvexOn`, `StrictConvexOn`, `ContDiffOn`, `HolderOnWith`, `gradient` (`∇`), `fderiv`, and the
+canonical Lebesgue measure `volume` on finite-dimensional real inner product spaces.
+"""
+informal_solution = """
+The proof follows Caffarelli's three-stage interior regularity theory (see Figalli, Chapter 3, or
+Gutiérrez, Chapters 5–6):
+
+1. **Strict convexity (Caffarelli, Ann. of Math. 1990, 129–134):** Let L be a supporting hyperplane
+   to u at an interior point x₀ ∈ Ω, and let Σ = {x ∈ Ω̄ | u(x) = L(x)} be the contact set. Because
+   μ_u ≥ λ dx > 0 on Ω and u = 0 on ∂Ω, u < 0 on Ω; hence L(x₀) < 0 while L = u = 0 on Σ ∩ ∂Ω, so
+   Σ cannot be contained in the convex hull of Σ ∩ ∂Ω and must have an extreme point inside Ω.
+   Caffarelli's localization theorem — established via John's lemma to normalize sections
+   S_h(x) = {y ∈ Ω | u(y) < L(y) + h} to balanced convex bodies, the Aleksandrov maximum principle,
+   and an affine blow-up / barrier comparison — rules out any exposed point of Σ inside Ω unless
+   Σ is a singleton. Thus Σ = {x₀}, proving that u is strictly convex on Ω.
+
+2. **C^{1,α} regularity (Caffarelli, Ann. of Math. 1990 / CPAM 1991):** Once u is strictly convex,
+   sections S_h(x) centered at points x ∈ K ⊆ Ω are compactly contained in Ω for small h > 0.
+   Applying the Aleksandrov maximum principle, the doubling property of μ_u on sections (from the
+   pinching λ ≤ det D²u ≤ Λ), and the engulfing property of sections yields geometric decay of the
+   eccentricity / oscillation of subgradients across nested sections S_{h/2}(x) ⊂ S_h(x). This gives
+   a uniform exponent α = α(n, λ, Λ) ∈ (0, 1) such that u ∈ C^{1,α}(K) for every compact K ⊆ Ω,
+   and in particular u ∈ C¹(Ω).
+
+3. **C^{2,β} Schauder regularity (Caffarelli, Ann. of Math. 1990, 135–150, Theorem 2):** Suppose
+   now that μ_u = f dx with f ∈ C^{0,β}(Ω), λ ≤ f ≤ Λ. After affine normalization of a small
+   section S_h(x₀) around x₀ ∈ K to a balanced domain comparable to the unit ball B₁, compare u on
+   normalized sections with the smooth solution w of the constant-coefficient Dirichlet problem
+   det D²w = f(x₀) with w = u on ∂S_h(x₀), for which Pogorelov's interior C² and Evans–Krylov C^{2,γ}
+   estimates provide uniform bounds. Because f is β-Hölder, |f - f(x₀)| = O(h^{β/2}), and the
+   Aleksandrov maximum principle bounds ‖u - w‖_{L^∞} on the normalized section. Iterating this
+   perturbation across dyadic scales r_k = ρ^k produces a sequence of quadratic polynomials Q_k
+   converging to the second-order Taylor polynomial of u at x₀ with error O(r_k^{2+β}), yielding
+   u ∈ C²(Ω) and β-Hölder continuity of D²u = fderiv ℝ (∇ u) on every compact K ⊆ Ω.
+"""
