@@ -1,0 +1,57 @@
+id = "ramsey_four_color_triangle_upper_bound"
+title = "Fettes–Kramer–Radziszowski upper bound R(3, 3, 3, 3) ≤ 62"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.RamseyFourColorTriangleUpperBound"
+holes = ["ramseyNumber_four_three_le"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Susan E. Fettes, Richard L. Kramer, and Stanisław P. Radziszowski, \"An Upper Bound of 62 on the Classical Ramsey Number R(3, 3, 3, 3)\", Ars Combinatoria 72 (2004), 41–63, MR2079784; also recorded in Stanisław P. Radziszowski, \"Small Ramsey Numbers\", Electronic Journal of Combinatorics, Dynamic Survey DS1, DOI: 10.37236/21."
+notes = """
+Formalizes the Fettes–Kramer–Radziszowski upper bound `R(3, 3, 3, 3) ≤ 62` for the four-colour
+classical triangle Ramsey number directly using `TauCeti.ramseyNumber` from
+`TauCeti.Combinatorics.Ramsey.Basic` (`177c994b`), with no local helper definitions.
+
+In TauCeti, `TauCeti.ramseyNumber (fun _ : Fin 4 ↦ 3)` is the infimum of all `n : ℕ` satisfying
+`TauCeti.RamseyProp (fun _ : Fin 4 ↦ 3) n`. By `TauCeti.ramseyProp_iff_ramseyNumber_le`, the
+inequality `TauCeti.ramseyNumber (fun _ : Fin 4 ↦ 3) ≤ 62` is equivalent to the assertion that
+every `4`-colouring of the edges of the complete graph `K₆₂` contains a monochromatic `3`-clique
+(triangle) in at least one of the four colours. Together with F. R. K. Chung's 1973 lower-bound
+construction `R(3, 3, 3, 3) ≥ 51`, this gives the best-known range `51 ≤ R(3, 3, 3, 3) ≤ 62`.
+"""
+informal_solution = """
+Suppose for contradiction that there exists a `(3, 3, 3, 3; 62)`-colouring, i.e., a `4`-edge-colouring
+of the complete graph `K₆₂` containing no monochromatic triangle.
+
+1. Local neighbourhood reduction via `R(3, 3, 3) = 17`: For every vertex `v` and every colour
+   `c ∈ {0, 1, 2, 3}`, the open neighbourhood `N_c(v)` of `v` in colour `c` contains no edges of
+   colour `c` (otherwise `v` together with such an edge forms a monochromatic triangle in colour
+   `c`). Hence the induced edge-colouring on `N_c(v)` uses only the remaining three colours and is
+   triangle-free. Since the three-colour Ramsey number is `R(3, 3, 3) = 17` (Greenwood and Gleason,
+   1955), every vertex has degree `deg_c(v) ≤ 16` in every colour `c`.
+
+2. Degree constraints and critical `16`-vertex neighbourhoods: Because the four colour degrees at
+   each vertex sum to `61` and each is at most `16`, every vertex has degree `16` in at least one
+   colour (for instance, degree tuple `(16, 15, 15, 15)` or `(16, 16, 15, 14)` or higher). Up to
+   isomorphism and permutation of the three colours, Kalbfleisch and Stanton (1968) proved that
+   there are only two triangle-free `3`-colourings of `K₁₆`: the untwisted (Clebsch/Cayley over
+   `𝔽₁₆`) colouring and the twisted colouring. In both colourings, every colour class is
+   `5`-regular and strongly structured.
+
+3. Structural constraints, global counting, and computer-assisted elimination: Building on earlier
+   upper bounds (`R(3, 3, 3, 3) ≤ 65` by Folkman 1974 and `≤ 64` by Sánchez-Flores 1995) and
+   Richard L. Kramer's global structural analysis (1995), Fettes, Kramer, and Radziszowski (2004)
+   analyse how vertices outside a `16`-vertex monochromatic neighbourhood `N_c(v)` can attach to
+   `N_c(v)` without creating a monochromatic triangle. For each external vertex `w`, its colour-`c`
+   neighbours in `N_c(v)` must form a triangle-free configuration with respect to the other three
+   colours, imposing tight constraints on edge counts, degree sequences, and the coexistence of
+   twisted versus untwisted `16`-vertex neighbourhoods (as well as `15`-vertex and `14`-vertex
+   triangle-free `3`-colourings). Combining these global double-counting and relation-algebraic
+   bounds with exhaustive computer-assisted verification of all surviving local extension cases
+   eliminates every hypothetical `(3, 3, 3, 3; 62)`-colouring.
+
+Hence no triangle-free `4`-edge-colouring of `K₆₂` exists, proving `R(3, 3, 3, 3) ≤ 62`.
+"""
