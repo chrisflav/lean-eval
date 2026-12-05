@@ -1,0 +1,85 @@
+id = "orientable_surface_word_profinite_rigidity"
+title = "Profinite Rigidity of Orientable Surface Words"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.GroupTheory.OrientableSurfaceWordProfiniteRigidity"
+holes = ["orientableSurfaceWord_isWordProfinitelyRigid"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "H. Wilton, \"On the profinite rigidity of surface groups and surface words\", C. R. Math. Acad. Sci. Paris 359(2) (2021), 119-122, doi:10.5802/crmath.121; A. Jaikin-Zapirain and I. Morales, \"Prosolvable rigidity of surface groups\", Selecta Math. (N.S.) 31 (2025), art. 86, doi:10.1007/s00029-025-01082-1 (prosolvable strengthening); cf. M. Magee and D. Puder, \"Surface words are determined by word measures on groups\", Israel J. Math. 241 (2021), 749-774, doi:10.1007/s11856-021-2113-5 (compact-group version)."
+notes = """
+Formalizes the profinite rigidity (determination by word measures on all finite groups) of the
+standard closed orientable surface word `∏_{i=1}^g a_i⁻¹ b_i⁻¹ a_i b_i` in the free group
+`FreeGroup (Fin g ⊕ Fin g)` of rank `2g` for every genus `g ≥ 1`.
+
+Reuses `TauCeti.SurfaceGroup.orientableWord` from `TauCeti.GroupTheory.SurfaceGroup.Basic`
+together with Mathlib's `FreeGroup`, `MulAut`, and `Nat.card`. Defines two concise local
+predicates:
+* `SameWordMeasures u w`: equality of homomorphism fiber cardinalities
+  `Nat.card { φ : FreeGroup α →* G // φ u = g }` over every finite group `G` and `g : G`.
+* `IsWordProfinitelyRigid w`: every word with the same word measures on all finite groups lies
+  in the `MulAut (FreeGroup α)`-orbit of `w`.
+
+Note that the commutator convention `[a, b] = a⁻¹ b⁻¹ a b` used by
+`TauCeti.SurfaceGroup.orientableWord` lies in the same `MulAut`-orbit as `a b a⁻¹ b⁻¹` (via
+inverting all generators), and `w⁻¹` also lies in the `MulAut`-orbit of `w` (via reversing the
+order of handles and swapping each `a_i` with `b_i`).
+"""
+informal_solution = """
+Let `F = FreeGroup (Fin g ⊕ Fin g)` have rank `2g` (`g ≥ 1`), let
+`w = ∏_{i=1}^g a_i⁻¹ b_i⁻¹ a_i b_i ∈ F` be the standard closed orientable surface word, and
+suppose `u ∈ F` induces the same word measures as `w` on every finite group.
+
+1. **Matching profinite completions of the doubles `D(u)` and `D(w)`.**
+   Form the doubles `D(u) = F *_{⟨u⟩} F` and `D(w) = F *_{⟨w⟩} F`. Viewing `F` as the fundamental
+   group of the compact orientable surface `Σ_{g,1}` of genus `g` with one boundary component
+   represented by `w`, gluing two copies of `Σ_{g,1}` along their boundary identifies
+   `D(w) ≅ π_1(Σ_{2g})`, the closed orientable surface group of genus `2g`. By the universal
+   property of amalgamated free products, homomorphisms `D(u) → G` into any finite group `G`
+   correspond to pairs `(φ_1, φ_2) ∈ Hom(F, G)^2` with `φ_1(u) = φ_2(u)`. Summing the squares of
+   the fiber cardinalities over all `x ∈ G` and using `SameWordMeasures u w` yields
+   `|Hom(D(u), G)| = ∑_{x ∈ G} |{φ : F → G | φ(u) = x}|^2 = ∑_{x ∈ G} |{φ : F → G | φ(w) = x}|^2 = |Hom(D(w), G)|`.
+   By inclusion-exclusion on subgroups of `G`, the finitely generated groups `D(u)` and `D(w)`
+   have the same finite quotients (and the same finite solvable quotients), hence isomorphic
+   profinite completions `D̂(u) ≅ D̂(w) ≅ Σ̂_{2g}` (and isomorphic prosolvable completions
+   `D̂(u)^{sol} ≅ Σ̂_{2g}^{sol}`).
+
+2. **Non-triviality, non-proper-power, and limit-group structure of `D(u)`.**
+   Evaluating `SameWordMeasures u w` at `x = 1` gives `|Hom(Γ, G)| = |Hom(Σ_g, G)|` for every
+   finite group `G`, where `Γ = F / ⟨⟨u⟩⟩` and `Σ_g = F / ⟨⟨w⟩⟩`, so `Γ̂ ≅ Σ̂_g`.
+   First, `u ≠ 1`, since `w` does not vanish identically on `S_3` (sending `a_1 ↦ (12)`,
+   `b_1 ↦ (23)`, and all other generators to `1`).
+   Second, `u` cannot be a proper power `v^k` (`k ≥ 2`): otherwise `Γ = F / ⟨⟨v^k⟩⟩` is a
+   one-relator group with `k`-torsion, which is virtually torsion-free by
+   Fischer-Karrass-Solitar (1972); taking the normal core of a finite-index torsion-free subgroup
+   yields a finite quotient of `Γ` in which `v` has exact order `k ≥ 2`, producing nontrivial
+   torsion in `Γ̂`. This contradicts `Γ̂ ≅ Σ̂_g`, because `Σ_g` (`g ≥ 1`) is cohomologically good
+   of cohomological dimension `2`, so `Σ̂_g` has finite cohomological dimension at every prime
+   and is torsion-free.
+   Thus `u` is nontrivial and not a proper power, so `⟨u⟩` is a maximal cyclic (hence malnormal)
+   subgroup of `F`. By Baumslag (1962), the double `D(u) = F *_{⟨u⟩} F` is a limit group
+   (finitely generated and fully residually free; in particular residually finite and
+   residually-(finite solvable), with `cd(D(u)) = 2` and `b_2^{(2)}(D(u)) = 0`).
+
+3. **Profinite (and prosolvable) rigidity of surface groups applied to `D(u)`.**
+   Since `D(u)` is a limit group with `D̂(u) ≅ Σ̂_{2g}`, Wilton's profinite rigidity theorem for
+   surface groups among limit groups (Wilton, C. R. Math. Acad. Sci. Paris 359(2), 2021,
+   pp. 119-122) implies `D(u) ≅ π_1(Σ_{2g})`. (Equivalently, since `D(u)` is finitely generated
+   and residually-(finite solvable) with `cd(D(u)) = 2` and `b_2^{(2)}(D(u)) = 0`, Theorem B of
+   Jaikin-Zapirain and Morales, Selecta Math. 31 (2025), art. 86, gives `D(u) ≅ π_1(Σ_{2g})`
+   using only finite solvable quotients.)
+
+4. **From `D(u) ≅ π_1(Σ_{2g})` to the `Aut(F)`-orbit of `w`.**
+   By the double characterization of surface words (Gordon-Wilton / Wilton 2021, via the
+   geometricity of cyclic splittings of surface groups), a nontrivial word `u ∈ F_{2g}` whose
+   double `D(u) = F_{2g} *_{⟨u⟩} F_{2g}` is a closed surface group is a surface word in `F_{2g}`,
+   i.e. lies in the `Aut(F_{2g})`-orbit of either the orientable surface word `w` or the
+   nonorientable surface word `c_1^2 ⋯ c_{2g}^2`. Evaluating word measures on `G = ℤ/3ℤ`
+   separates the two orbits (`w ∈ [F, F]` maps identically to `0`, whereas `c_1^2 ⋯ c_{2g}^2`
+   takes the nonzero value `2` when `c_1 ↦ 1` and `c_i ↦ 0` for `i > 1`; orientability of
+   `D(u) ≅ π_1(Σ_{2g})` also excludes the nonorientable case directly). Therefore there exists
+   `φ ∈ Aut(F)` such that `φ(w) = u`.
+"""
