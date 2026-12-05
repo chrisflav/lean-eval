@@ -1,0 +1,40 @@
+id = "wei_twod_pks_dichotomy"
+title = "Wei's 8π critical-mass dichotomy for the 2D Patlak–Keller–Segel equation"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.WeiPatlakKellerSegelDichotomy"
+holes = ["wei_twod_pks_dichotomy"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Dongyi Wei, Global well-posedness and blow-up for the 2-D Patlak–Keller–Segel equation, Journal of Functional Analysis 274 (2018), no. 2, 388–401, DOI: 10.1016/j.jfa.2017.10.019."
+notes = """
+Formalizes Dongyi Wei's sharp critical-mass 8π dichotomy for nonnegative L¹(ℝ²) initial data of the
+two-dimensional parabolic–elliptic Patlak–Keller–Segel system ∂ₜn = Δn - ∇·(n∇c), -Δc = n,
+without second-moment or entropy assumptions. Reuses `TauCeti.heatKernel` from
+`TauCeti.Analysis.PDE.HeatKernel.Basic` together with Mathlib's Bochner integral, convolution,
+Fréchet derivative, and Lp space APIs. Local helper definitions introduce the planar Newtonian
+drift kernel `planarDriftKernel`, the chemoattractant gradient `chemotacticGrad`, the
+integrated-by-parts divergence-heat operator `heatDivConvolution`, weak-L¹ continuity
+`IsWeaklyContinuousL1On`, and finite-horizon / maximal nonnegative Kato-class mild solutions
+(`IsTwoDPKSMildSolutionOn`, `IsNonnegTwoDPKSMildSolutionOn`, `IsNonnegTwoDPKSMildSolutionUpTo`,
+`IsMaximalTwoDPKSMildSolution`).
+"""
+informal_solution = """
+Local existence, uniqueness, and maximal extension of nonnegative mild solutions for initial data
+n₀ ∈ L¹(ℝ²) follow from a Kato-space fixed-point contraction in the scaling-invariant norm
+sup_{0 < t < T} t^{1/4} ‖n(t)‖_{L^{4/3}} (cf. Bedrossian–Masmoudi 2014), together with a
+continuation criterion showing that finite-time blow-up requires mass concentration (at least 8π
+in small balls). Integrating the Duhamel formula yields total L¹ mass conservation
+∫ n(t, x) dx = M := ∫ n₀(x) dx on [0, T_star). For global existence when M ≤ 8π, Wei combines the
+logarithmic Hardy–Littlewood–Sobolev / free-energy structure with refined localized mass and
+equi-integrability estimates (handling the critical mass M = 8π without finite second moment or
+initial entropy) to rule out finite-time concentration and extend the solution globally. For
+finite-time blow-up when M > 8π without any second-moment assumption, Wei introduces the
+heat-kernel test functional F(t) = (p_{s-t} ⋆ n(t))(z) and derives the differential monotonicity
+inequality dF/dt ≥ (3M / (8π(s - t))) F(t) - M² / (16π²(s - t)²). Integrating this ODE along
+t ∈ (0, s) forces a finite-time contradiction against the Gaussian upper bound for M > 8π, proving
+T_star < ∞.
+"""
