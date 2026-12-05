@@ -1,0 +1,54 @@
+id = "andreotti_frankel_stein_cohomology_vanishing"
+title = "Andreotti–Frankel Stein Cohomology Vanishing Theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Geometry.AndreottiFrankelSteinCohomology"
+holes = ["andreotti_frankel_stein_cohomology_vanishing"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "A. Andreotti and T. Frankel, The Lefschetz theorem on hyperplane sections, Ann. of Math. (2) 69 (1959), no. 3, 713–717, Theorem 1, doi:10.2307/1970034; Y. Eliashberg, Topological characterization of Stein manifolds of dimension > 2, Internat. J. Math. 1 (1990), no. 1, 29–46, Section 1.1, doi:10.1142/s0129167x90000034; R. E. Gompf, Handlebody construction of Stein surfaces, Ann. of Math. (2) 148 (1998), no. 2, 619–693, Theorem 1.3, doi:10.2307/121005"
+notes = """
+The statement uses no custom local definitions and is formulated entirely on top of canonical
+Mathlib and TauCeti APIs:
+- `TauCeti.IsSteinManifold 𝓘(ℂ, Fin n → ℂ) W` (from `TauCeti.Geometry.Manifold.Complex.Stein.Basic`)
+  encodes holomorphic convexity (`IsCompact (mholomorphicHull I K)` for every compact `K`), global
+  holomorphic point separation (which implies `T2Space W` via `TauCeti.IsSteinManifold.t2Space`),
+  and local holomorphic coordinates given by global holomorphic maps with injective differential at
+  every point.
+- `[SecondCountableTopology W]` is included explicitly to match the standard definition of a Stein
+  manifold (e.g., Hörmander, Definition 5.1.3).
+- `TopCat.integralCohomology` (from `TauCeti.AlgebraicTopology.Cohomology.IntegralCup`) provides
+  integral singular cohomology `H^k(W; ℤ)` in `ModuleCat.{0} ℤ`, which fixes `W : Type`.
+"""
+informal_solution = """
+Let `W` be a second-countable Stein complex manifold of complex dimension `n`.
+
+1. **Smooth strictly plurisubharmonic exhaustion** (Grauert 1958; Hörmander, Theorem 5.1.6):
+   Using second countability and holomorphic convexity, exhaust `W` by a nested sequence of compact
+   holomorphically convex subsets `K_0 ⊆ int(K_1) ⊆ K_1 ⊆ int(K_2) ⊆ ...` with `⋃_j K_j = W`.
+   On each compact shell `K_{j+1} \\ int(K_j)`, holomorphic convexity yields finitely many global
+   holomorphic functions `f_{j,1}, ..., f_{j,m_j}` bounded in modulus on `K_j` (strictly less than
+   `1` after rescaling) and exceeding `1` on `K_{j+1} \\ int(K_j)`. Raising them to sufficiently
+   high powers makes the series `φ(x) = ∑_j ∑_r |f_{j,r}(x)|^{2 p_j}` converge in `C^∞` on
+   compact sets to a smooth, bounded-below, proper plurisubharmonic function. Adding a similarly
+   weighted convergent sum `∑_m c_m ‖F_m(x)‖²` of global holomorphic maps `F_m : W → ℂⁿ` whose
+   differentials are injective on a countable open cover makes `φ` everywhere strictly
+   plurisubharmonic (positive definite Levi form).
+
+2. **Complex Morse theory and CW homotopy model** (Andreotti–Frankel 1959; Milnor, *Morse Theory*,
+   §7): Perturb `φ` slightly in the strong Whitney topology to obtain a smooth proper bounded-below
+   strictly plurisubharmonic Morse exhaustion `g : W → ℝ`. At every critical point `p` of `g`, the
+   Levi form `L_p(v) = (1/4)(Hess_p g(v, v) + Hess_p g(i v, i v))` is positive definite, so the real
+   Hessian cannot be negative definite on any complex line; hence every negative-definite real
+   subspace has real dimension at most `n`, i.e., the Morse index of every critical point is at
+   most `n`. By Morse theory for proper bounded-below functions, `W` is homotopy equivalent to a CW
+   complex `X` whose `m`-cells correspond to the critical points of `g` of index `m`, and in
+   particular `X` has no cells of dimension strictly greater than `n`.
+
+3. **Cohomology vanishing**: Since singular cohomology is homotopy invariant and agrees with
+   cellular cohomology on CW complexes, and the cellular cochain complex `C^*_cell(X; ℤ)` vanishes
+   in all degrees `k > n`, it follows that `H^k(W; ℤ) ≅ H^k(X; ℤ) = 0` for every `k > n`.
+"""
