@@ -1,0 +1,24 @@
+id = "dore_maleva_universal_differentiability"
+title = "Doré–Maleva compact Lebesgue-null universal differentiability theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.DoreMalevaUniversalDifferentiability"
+holes = ["dore_maleva_exists_isCompact_volume_eq_zero_isUniversalDiffSet"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "M. Doré and O. Maleva, 'A compact null set containing a differentiability point of every Lipschitz function', Mathematische Annalen 351 (2011), no. 3, 633–663 (Theorem 1.2 & Corollary 1.3), DOI: 10.1007/s00208-010-0613-4. Builds on D. Preiss, 'Differentiability of Lipschitz functions on Banach spaces', Journal of Functional Analysis 91 (1990), no. 2, 312–345, DOI: 10.1016/0022-1236(90)90147-D."
+notes = """
+States the Doré–Maleva theorem: for every integer d ≥ 2, Euclidean space ℝ^d (`EuclideanSpace ℝ (Fin d)`) contains a compact subset C of d-dimensional Lebesgue measure zero (`MeasureTheory.volume C = 0`) such that every globally Lipschitz function f : ℝ^d → ℝ is Fréchet differentiable at some point of C.
+
+Uses Mathlib's `EuclideanSpace`, `IsCompact`, `MeasureTheory.volume`, `LipschitzWith`, and `DifferentiableAt`, together with a single local predicate `IsUniversalDiffSet` capturing the standard definition of a universal differentiability set in a real normed vector space.
+"""
+informal_solution = """
+Following Doré and Maleva (Math. Ann. 351, 2011), for any dimension d ≥ 2 one constructs a compact Lebesgue-null universal differentiability set C ⊂ ℝ^d by adapting Preiss's variational method for finding points of Fréchet differentiability of Lipschitz functions.
+
+Specifically, C is built as the intersection of a nested sequence of compact sets formed from finite unions of thin neighborhoods around line segments arranged across rapidly shrinking scales, with directions becoming asymptotically dense in the unit sphere S^{d-1} around every branch point. The radii and lengths at stage k are chosen so that the total d-dimensional Lebesgue measure of the k-th approximating set tends to 0 (in fact, C can even be constructed to have Hausdorff dimension 1), ensuring that C is compact and has Lebesgue measure zero.
+
+Given any globally Lipschitz function f : ℝ^d → ℝ, one iteratively constructs a sequence of points x_k ∈ C and unit directions e_k along segments in C at which the directional difference quotient of f along e_k approaches the local supremum of directional derivatives. Using Preiss's quantitative estimate controlling transverse oscillations near points of almost-maximal directional derivative—together with the directional richness and geometric regularity built into the compact tree of segments—the sequence (x_k) converges to a point x ∈ C where f is Fréchet differentiable.
+"""
