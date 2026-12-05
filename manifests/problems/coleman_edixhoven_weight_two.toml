@@ -1,0 +1,26 @@
+id = "coleman_edixhoven_weight_two"
+title = "Coleman–Edixhoven theorem in weight two"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.ColemanEdixhovenWeightTwo"
+holes = ["coleman_edixhoven_weight_two"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "R. F. Coleman and B. Edixhoven, 'On the semi-simplicity of the U_p-operator on modular forms', Math. Ann. 310 (1998), 119–127, Theorem 2.1, doi:10.1007/s002080050140."
+notes = """
+Formalizes Theorem 2.1 of Coleman–Edixhoven (1998) for cuspidal newforms of weight 2, arbitrary level N ≥ 1, and nebentypus χ: for every prime p ∤ N, the p-th Fourier coefficient satisfies a_p(f)² ≠ 4 χ(p) p, i.e., the Hecke polynomial X² − a_p(f) X + χ(p) p has simple roots. Since a_p(f) = χ(p) conj(a_p(f)) for p ∤ N, this is equivalently the strict Ramanujan–Petersson inequality |a_p(f)| < 2 √p.
+
+Uses TauCeti's `HeckeRing.GL2.Newform N 2` (`TauCeti.NumberTheory.ModularForms.Newforms.Newform`) together with Mathlib's `UpperHalfPlane.qExpansion` and `ZMod.unitOfCoprime`, with no local helper definitions.
+"""
+informal_solution = """
+Let f = ∑ a_n q^n ∈ S₂^{new}(Γ₁(N), χ) be a normalised weight-2 newform with Hecke eigenvalue field E = ℚ({a_n}), and let p ∤ N be a prime. Suppose for contradiction that a_p² = 4 χ(p) p, so that X² − a_p X + χ(p) p = (X − α)² with α = a_p / 2 ∈ E and α² = χ(p) p.
+
+By the Eichler–Shimura construction (Shimura 1971), attached to f is an abelian variety A_f / ℚ of dimension [E : ℚ], realized as a quotient of the Jacobian J₁(N) of X₁(N), equipped with an embedding E ↪ End⁰_ℚ(A_f). Since p ∤ N, X₁(N) has good reduction at p, and hence so do J₁(N) and A_f; let 𝒜 / ℤ_p be the Néron model of A_f over ℤ_p (an abelian scheme) with special fibre A_{f,𝔽_p}.
+
+By the Eichler–Shimura congruence relation, the Frobenius endomorphism F = Frob_p ∈ End_{𝔽_p}(A_{f,𝔽_p}) satisfies F² − a_p F + χ(p) p = 0 in End⁰_{𝔽_p}(A_{f,𝔽_p}), i.e., (F − α)² = 0. By Weil's theorem on the positivity of the Rosati involution, End⁰_{𝔽_p}(A_{f,𝔽_p}) is semisimple and F lies in its centre, so ℚ[F] is a finite product of fields; since char ℚ = 0, E[F] ⊆ End⁰_{𝔽_p}(A_{f,𝔽_p}) is reduced, forcing F = α in End⁰_{𝔽_p}(A_{f,𝔽_p}).
+
+Now consider the crystalline / de Rham cohomology lattice L = H¹_{cris}(A_{f,𝔽_p} / ℤ_p) ≅ H¹_{dR}(𝒜 / ℤ_p), a free ℤ_p-module of rank 2 dim(A_f), with saturated nonzero Hodge filtration Fil¹ L = H⁰(𝒜, Ω¹_{𝒜/ℤ_p}). Because α ∈ E ↪ End⁰_ℚ(A_f) preserves Fil¹ L ⊗ ℚ_p and F preserves the integral lattice L, F = α maps Fil¹ L into L ∩ (Fil¹ L ⊗ ℚ_p) = Fil¹ L. On the other hand, modulo p the induced action of absolute Frobenius kills H⁰(A_{f,𝔽_p}, Ω¹) = Fil¹ L / p Fil¹ L (equivalently, weak admissibility of the filtered φ-module D_{cris}(V_p(A_f)) forbids a φ-stable subspace Fil¹ of Newton slope 1/2 < 1 = Hodge slope), so F(Fil¹ L) ⊆ Fil¹ L ∩ p L = p Fil¹ L. Since χ(p) is a root of unity of finite order m ≥ 1, we have F^{2m} = α^{2m} = (χ(p) p)^m = p^m on Fil¹ L, giving p^m Fil¹ L = F^{2m}(Fil¹ L) ⊆ p^{2m} Fil¹ L, contradicting that Fil¹ L is a nonzero finitely generated free ℤ_p-module.
+"""
