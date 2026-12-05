@@ -1,0 +1,43 @@
+id = "baker_pairwise_coprime_moduli"
+title = "Baker's Bombieri–Vinogradov theorem for pairwise coprime moduli"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.BakerPairwiseCoprimeModuli"
+holes = ["bakerPairwiseCoprimeModuli"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Roger C. Baker, A theorem of Bombieri–Vinogradov type with few exceptional moduli, Acta Arith. 195 (2020), no. 3, 313–325, Theorem 1. https://doi.org/10.4064/aa190527-7-1"
+notes = """
+Formalizes Roger C. Baker's (2020) Bombieri–Vinogradov-type theorem with few exceptional moduli for
+pairwise coprime moduli in a dyadic interval `(Q, 2Q]` with `Q ≤ x^(9/40)`: for every `A > 0`,
+there exists `C > 0` such that for all `x ≥ 2`, all `Q ≤ x^(9/40)`, and every finite set `S` of
+pairwise coprime moduli in `(Q, 2Q]`, at most `C * (log x)^(34 + A)` moduli `q ∈ S` fail the
+bound `sup_{2 ≤ y ≤ x} max_{u ∈ (ZMod q)ˣ} |ψ(y; q, u) - y / φ(q)| ≤ x / (φ(q) * (log x)^A)`.
+
+Reuses `Chebyshev.psiAP` from `TauCeti.NumberTheory.Chebyshev.ResidueClass` together with canonical
+Mathlib definitions (`Nat.totient`, `Nat.Coprime`, `Set.Pairwise`, `Real.log`, `Real.rpow`).
+Local helper definitions define the pointwise coprime discrepancy `psiModError`, its guarded
+supremum `supPsiModError` over `[2, x]` (which is bounded above for every `q ≠ 0`), the dyadic
+pairwise coprime modulus predicate `IsPairwiseCoprimeDyadicModuliSet` (which forces `q ≥ 1` and
+`Q > 0` whenever `S` is nonempty), and the exceptional set `psiLinearExceptionalSet`.
+"""
+informal_solution = """
+Baker (2020) establishes the bound on the number of exceptional moduli in a pairwise coprime dyadic
+set S ⊂ (Q, 2Q] with Q ≤ x^(9/40) by combining Vaughan's identity, character orthogonality,
+zero-density / Siegel–Walfisz bounds for small conductors, and large-value estimates for Dirichlet
+polynomials twisted by primitive characters. First, for each exceptional modulus q ∈ E ⊆ S,
+orthogonality of Dirichlet characters reduces the discrepancy max_{2 ≤ y ≤ x} |ψ(y; q, a) - y/φ(q)|
+to sums of max_{2 ≤ y ≤ x} |ψ(y, χ)| over nonprincipal characters χ (mod q), passed to their
+primitive inducing characters χ* of conductor r | q. Because the moduli q ∈ S are pairwise coprime,
+distinct moduli q ∈ S have pairwise coprime primitive conductors r > 1, preventing multiplicities
+from accumulating across moduli. Conductors up to a polylogarithmic threshold (log x)^B are handled
+unconditionally by the Siegel–Walfisz theorem; for larger conductors, Vaughan's identity decomposes
+ψ(y, χ*) into Type I and Type II bilinear sums, which are bounded on average over the exceptional
+set via the large sieve and Halász–Montgomery / Huxley large-value estimates for Dirichlet
+polynomials. Optimizing the bilinear decomposition parameters yields the level of distribution
+Q ≤ x^(9/40) with at most O_A((log x)^(34 + A)) exceptional moduli (from which the prime-counting
+version for π(y; q, a) - li(y)/φ(q) also follows via partial summation).
+"""
