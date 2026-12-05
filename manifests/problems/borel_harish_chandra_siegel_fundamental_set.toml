@@ -1,0 +1,81 @@
+id = "borel_harish_chandra_siegel_fundamental_set"
+title = "Borel–Harish-Chandra Fundamental Theorem of Reduction Theory"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.RepresentationTheory.BorelHarishChandraSiegelFundamentalSet"
+holes = ["borel_harish_chandra_siegel_fundamental_set"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "A. Borel and Harish-Chandra, Arithmetic subgroups of algebraic groups, Annals of Mathematics (2) 75 (1962), 485-535, Theorems 6.5, 7.8, 9.4, and 11.8, DOI: 10.2307/1970210; A. Borel, Introduction aux groupes arithmétiques, Hermann, Paris (1969), Théorème 13.1 and Corollaire 13.2; V. Platonov and A. Rapinchuk, Algebraic Groups and Number Theory, Pure and Applied Mathematics 139, Academic Press, Boston (1994), Theorem 4.15, DOI: 10.1016/s0079-8169(08)x6121-5"
+notes = """
+Formalizes the Borel–Harish-Chandra fundamental theorem of reduction theory: for any smooth,
+geometrically connected, reductive linear algebraic `ℚ`-group `G = Spec(O(GL_{n, ℚ}) / I)` and any
+Haar measure `μ₁` on its unimodular real subgroup `G(ℝ)^1 = ⋂_{χ ∈ X^*(G)_ℚ} ker(|χ_ℝ|)`, there
+exist compact subsets `K, ω ⊆ G(ℝ)^1`, a finite family of `ℚ`-cocharacters `λ₁, …, λ_r : 𝔾_m → G`
+landing in `G(ℝ)^1`, and a threshold `t > 0` such that the Siegel set
+`𝔖 = K · A_t(λ₁, …, λ_r) · ω` covers `G(ℝ)^1` under left translation by the integral subgroup
+`G(ℤ)^1 = G(ℤ) ∩ G(ℝ)^1` and satisfies `μ₁(𝔖) < ∞`.
+
+Uses canonical Mathlib and TauCeti definitions throughout:
+- `TauCeti.GeneralLinear.coordinateHopfAlgebra`, `TauCeti.HopfIdeal`, and
+  `TauCeti.FiniteTypeCommHopfAlgCat.quotient` for the coordinate Hopf algebra `H = O(GL_{n, ℚ}) / I`,
+- `TauCeti.reductiveCommHopfAlgProperty` for smooth, geometrically connected reductivity over `ℚ`,
+- `TauCeti.GeneralLinear.hopfIdealPointsSubgroup` and
+  `TauCeti.GeneralLinear.hopfIdealPointsSubgroupMulEquiv` for the real Lie subgroup `G(ℝ) ≤ GL_n(ℝ)`,
+- `TauCeti.MultiplicativeGroup.pointsMulEquiv` and `LaurentPolynomial ℚ` for `ℚ`-cocharacters
+  `H →ₐc[ℚ] ℚ[T; T⁻¹]` and their real points `ℝˣ →* G(ℝ)`,
+- Mathlib's `GroupLike` for `ℚ`-rational characters `X^*(G)_ℚ`, `Matrix.GeneralLinearGroup.map`
+  for `GL_n(ℤ) →* GL_n(ℝ)`, and `MeasureTheory.Measure.IsHaarMeasure` for Haar measure on `G(ℝ)^1`.
+
+Concise local definitions (`generalLinearQuotient`, `realPointsSubgroup`, `realPointsMulEquiv`,
+`unimodularRealPointsSubgroup`, `integralSubgroup`, `unimodularIntegralSubgroup`,
+`realPointOfCocharacter`, and `unimodularCocharCone`) package `G(ℝ)^1`, `G(ℤ)^1`, and the
+cocharacter cone `A_t(λ₁, …, λ_r)` on top of these primitives.
+"""
+informal_solution = """
+Let `G ⊆ GL_{n, ℚ}` be a smooth, geometrically connected, reductive linear algebraic `ℚ`-group,
+`G(ℝ)^1 = ⋂_{χ ∈ X^*(G)_ℚ} ker(|χ_ℝ|)`, and `Γ = G(ℤ) = G(ℝ) ∩ GL_n(ℤ)` (which automatically lies
+in `G(ℝ)^1` because every `ℚ`-character takes bounded-denominator values on `Γ` and is therefore
+of absolute value `1` on `Γ`).
+
+1. **Reduction from `G` to `GL_n` via closed orbits (Borel–Harish-Chandra 1962, §6–§7)**:
+   By Chevalley's theorem, construct a finite-dimensional rational representation `ρ : G → GL(V)`
+   defined over `ℚ` and a vector `v ∈ V(ℤ)` whose stabilizer is `G` (or for reductive `G`, whose
+   `G`-orbit `G · v` is closed in `V`, using reductivity and Matsushima's criterion / invariant
+   theory). A `ℤ`-lattice `L ⊆ V(ℚ)` preserved by `Γ` forces `Γ · v` to be discrete in `V(ℝ)`,
+   hence closed.
+
+2. **Siegel sets for `GL_n` (Hermite–Minkowski reduction)**:
+   In `GL_n(ℝ)`, Iwasawa decomposition `GL_n(ℝ) = N · A · O(n)` and classical Hermite–Minkowski
+   reduction of positive-definite quadratic forms produce a standard Siegel set
+   `𝔖_{GL_n} = ω_N · A_t · O(n)` with `GL_n(ℤ) · 𝔖_{GL_n} = GL_n(ℝ)`.
+
+3. **Pullback to `G(ℝ)^1` via minimal parabolic `ℚ`-subgroups (Borel 1969, Théorème 13.1;
+   Platonov–Rapinchuk 1994, Theorem 4.15)**:
+   Choose a minimal parabolic `ℚ`-subgroup `P ⊆ G` with unipotent radical `U = R_u(P)` and Levi
+   subgroup `Z_G(S)` for a maximal `ℚ`-split torus `S ⊆ P`, together with a maximal compact
+   subgroup `K₀ ⊆ G(ℝ)` adapted to `S` (so `G(ℝ) = P(ℝ) · K₀` and `K₀ ⊆ G(ℝ)^1`). Write
+   `S = S' · A_G` up to isogeny where `A_G` is the maximal `ℚ`-split central torus and
+   `S' = (S ∩ [G, G])^∘ ⊆ G^1`, and decompose `Z_G(S)(ℝ) = M(ℝ) · S(ℝ)^∘` with `M ⊆ G^1`
+   `ℚ`-anisotropic. By closed-orbit reduction from `GL_n`, the double coset space
+   `Γ \\ G(ℚ) / P(ℚ)` is finite (choose representatives `C ⊆ G(ℚ)`, and project each `c ∈ C` to
+   `c₁ ∈ G(ℝ)^1` modulo the central factor `A_G(ℝ)^∘`), and there exists a compact subset
+   `ω₀ ⊆ U(ℝ) · M(ℝ)` and a threshold `c > 0` such that
+   `G(ℝ)^1 = Γ · (C₁ · ω₀) · A'_c · K₀`, where
+   `A'_c = { a ∈ S'(ℝ)^∘ : α(a) ≥ c for all simple ℚ-roots α ∈ Δ(S', P) }`.
+
+4. **Cocharacter cone realization and finite Haar measure**:
+   Let `Δ(S', P) = {α₁, …, α_r}` be the simple `ℚ`-roots of `S'` in `P` (with `r = dim S'`).
+   Since `Δ` is a `ℚ`-basis of `X^*(S') ⊗ ℚ`, choose a positive integer `N` so that the scaled
+   negative dual basis `λ_j = -N ϖ_j^∨` lies in `X_*(S') ⊆ X_*(G)`. Each `λ_j` lands in
+   `[G, G] ⊆ G^1`, and `(u₁, …, u_r) ↦ ∏_j λ_j(u_j)` maps `(0, t]^r` onto `A'_{t^{-N}}`. Setting
+   `K = C₁ · ω₀` (compact as a finite union of translates of `ω₀`) and `ω = K₀` (compact) gives
+   `Γ · (K · A_t(λ) · ω) = G(ℝ)^1`. In Iwasawa coordinates `u · m · a · k` on `G(ℝ)^1`, the Haar
+   measure is proportional to `δ_P(a)^{-1} du dm da dk`, where `δ_P(a) = ∏_{α ∈ Φ^+(S', U)}
+   α(a)^{dim 𝔤_α}` has strictly positive exponent on every simple root `α_i`. Since
+   `α_i(∏_j λ_j(u_j)) = u_i^{-N}`, the integral over `u ∈ (0, t]^r` factorizes into convergent
+   integrals `∫_0^t u_i^{N c_i - 1} du_i < ∞` (`c_i > 0`), yielding `μ₁(K · A_t(λ) · ω) < ∞`.
+"""
