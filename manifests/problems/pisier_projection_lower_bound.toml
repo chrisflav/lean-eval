@@ -1,0 +1,54 @@
+id = "pisier_projection_lower_bound"
+title = "Pisier's square-root projection lower bound"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.PisierProjection"
+holes = ["pisier_projection_lower_bound"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "G. Pisier, \"Counterexamples to a conjecture of Grothendieck\", Acta Math. 151 (1983), 181–208, DOI: 10.1007/BF02393206; monograph exposition in G. Pisier, Factorization of Linear Operators and Geometry of Banach Spaces, CBMS Regional Conference Series in Mathematics 60, AMS, 1986, Ch. 10, DOI: 10.1090/cbms/060, ISBN 978-0-8218-0710-1."
+notes = """
+Formalizes Pisier's existence theorem for an infinite-dimensional separable real Banach space X whose
+finite-rank continuous linear projections P : X →L[ℝ] X all satisfy ‖P‖ ≥ δ * √(rank P) for a
+uniform constant δ > 0. The statement uses purely canonical Mathlib definitions (`NormedAddCommGroup`,
+`NormedSpace`, `CompleteSpace`, `TopologicalSpace.SeparableSpace`, `FiniteDimensional`,
+`ContinuousLinearMap`, `IsIdempotentElem`, `LinearMap.range`, `Module.finrank`, and `Real.sqrt`),
+with no custom helper definitions or TauCeti imports required. The `FiniteDimensional` hypothesis on
+the range of `P` ensures `Module.finrank` agrees with the true dimension and avoids the Mathlib
+infinite-dimensional `finrank = 0` convention; by Hahn–Banach every finite-dimensional subspace of X
+is complemented, so projections of every finite rank exist.
+"""
+informal_solution = """
+Construct a Pisier space X (Pisier 1983, Acta Math. 151, §3 / Theorem 3.2; CBMS 60, Ch. 10) by
+inductive amalgamation starting from any infinite-dimensional separable real Banach space X₀ of
+cotype 2. At each stage n, Pisier's embedding/amalgamation lemma (using Kashin-type Euclidean
+splittings and Gaussian estimates) constructs an isometric embedding Xₙ ↪ Xₙ₊₁ into a separable
+Banach space Xₙ₊₁ such that:
+1. the cotype-2 constant of Xₙ₊₁ remains uniformly bounded independently of n, and
+2. every tensor z ∈ Xₙ ⊗ Xₙ satisfies a uniform (rank-independent) projective-vs-injective tensor
+   norm bound ‖z‖_{Xₙ₊₁ ⊗_π Xₙ₊₁} ≤ C ‖z‖_{Xₙ ⊗_ε Xₙ}.
+
+Passing to the completion X = cl(⋃ₙ Xₙ) yields an infinite-dimensional separable real Banach space
+of cotype 2 on which the projective and injective tensor norms are equivalent: X ⊗̂_π X ≅ X ⊗̂_ε X
+with ‖z‖_{X ⊗_π X} ≤ C ‖z‖_{X ⊗_ε X} for all z ∈ X ⊗ X. This tensor-norm equivalence is strictly
+stronger than the Grothendieck Theorem (GT) property alone (for example, ℓ₁ has GT while
+ℓ₁ ⊗̂_π ℓ₁ ≇ ℓ₁ ⊗̂_ε ℓ₁); together with X having cotype 2, it implies both that:
+- X has the GT property: every bounded linear operator T : X → H into a Hilbert space H is
+  1-summing (and in particular 2-summing) with π₂(T) ≤ π₁(T) ≤ C_GT ‖T‖, and
+- the dual space X* also has cotype 2.
+
+Given such a space X, let P : X → X be any continuous idempotent projection with finite-dimensional
+range E = range(P) of dimension n:
+- By Garling–Gordon (1971), the 2-summing norm of the identity on any n-dimensional normed space E
+  satisfies π₂(id_E) = √n. Since E embeds isometrically into X and π₂ is an injective operator ideal,
+  √n = π₂(id_E) = π₂(P|_E) ≤ π₂(P).
+- Because both X* and X have cotype 2 and P has finite rank (hence is approximable), Pisier's
+  factorization theorem (CBMS 60, Theorem 4.1) factors P = B ∘ A through a Hilbert space H with
+  ‖A‖ ‖B‖ ≤ K ‖P‖ for a constant K depending only on the cotype-2 constants of X and X*.
+- By the GT property of X, π₂(A) ≤ C_GT ‖A‖, so
+  √n ≤ π₂(P) = π₂(B ∘ A) ≤ ‖B‖ π₂(A) ≤ C_GT ‖A‖ ‖B‖ ≤ C_GT K ‖P‖.
+Setting δ = (C_GT K)⁻¹ > 0 yields δ √n ≤ ‖P‖ for every finite-rank continuous projection P on X.
+"""
