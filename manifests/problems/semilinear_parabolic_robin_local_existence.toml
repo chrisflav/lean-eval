@@ -1,0 +1,59 @@
+id = "semilinear_parabolic_robin_local_existence"
+title = "Local Classical Existence for Semilinear Robin Reaction-Diffusion Systems"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.SemilinearParabolicRobinLocalExistence"
+holes = ["exists_local_classical_robin_system_solution"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "A. Lunardi, Analytic Semigroups and Optimal Regularity in Parabolic Problems, Birkhäuser (1995), Thm. 3.1.7, Cor. 3.1.21, Thm. 4.3.1, Thm. 7.1.2, Thm. 7.1.3 & Thm. 7.3.1, DOI: 10.1007/978-3-0348-9234-6, ISBN: 978-3-0348-9956-7; H. Amann, Global existence theorems for semilinear parabolic systems and their applications, J. Reine Angew. Math. 360 (1985), 47-83, DOI: 10.1515/crll.1985.360.47; H. Amann, Dynamic theory of quasilinear parabolic systems, Math. Z. 202(2) (1989), 219-250, DOI: 10.1007/BF01215256; H. B. Stewart, Trans. Amer. Math. Soc. 199 (1974), 141-162, DOI: 10.1090/S0002-9947-1974-0358067-4, and 259(1) (1980), 299-310, DOI: 10.1090/S0002-9947-1980-0561838-5; P. Quittner and P. Souplet, Superlinear Parabolic Problems, Birkhäuser (2007/2019), Prop. 48.4, Prop. 48.5, Thm. 51.7 & Prop. 51.40, DOI: 10.1007/978-3-7643-8442-5"
+notes = """
+Standalone formalization of uniform short-time classical existence for weakly coupled m-component
+semilinear reaction-diffusion systems ∂ₜuᵢ - dᵢ Δ uᵢ = Fᵢ(x, u) on bounded C² Euclidean domains
+Ω ⊆ ℝⁿ (n ≥ 1) with general componentwise homogeneous linear Robin-Dirichlet-Neumann boundary
+conditions αᵢ uᵢ + βᵢ ⟨∇uᵢ, ν⟩ = 0 ((αᵢ, βᵢ) ≠ (0, 0)).
+
+Uses Mathlib's EuclideanSpace, ContDiffOn, gradient, Laplacian.laplacian, HasDerivAt, HolderOnWith,
+and LipschitzOnWith directly, together with four concise local definitions:
+- IsC2BoundedDomain: bounded nonempty open set with local C² boundary-flattening diffeomorphisms.
+- IsOuterUnitNormal: intrinsic outward unit normal via a local C¹ defining function.
+- IsAdmissibleParabolicReactionOn: spatial α-Hölder regularity (α > 0) on closure Ω and uniform
+  local Lipschitz regularity in the state variable on compact boxes [-R, R]^m.
+- IsClassicalRobinSystemSolutionOn: classical solution on [0, T) with C([0, T) × closure Ω)
+  continuity, C¹(closure Ω) spatial regularity and pointwise Robin-Dirichlet-Neumann boundary
+  condition on (0, T), interior C² regularity, pointwise PDE satisfaction, and local-in-time
+  uniform bounds on ∂ₜu and Δu over Ω.
+"""
+informal_solution = """
+Work in the Banach space X = C(closure Ω; ℝᵐ) equipped with the supremum norm. On a bounded C²
+domain Ω ⊆ ℝⁿ, each componentwise elliptic operator Aᵢ = dᵢ Δ with domain
+D(Aᵢ) = {v ∈ ⋂_{p < ∞} W^{2,p}(Ω) : Δv ∈ C(closure Ω), αᵢ v + βᵢ ∂_ν v = 0 on ∂Ω}
+is sectorial in C(closure Ω) by the L^∞ resolvent estimates of Stewart (1974 for Dirichlet, 1980
+for general oblique/Robin boundary conditions) and Lunardi (1995, Thm. 3.1.7, Cor. 3.1.21), hence
+generates an analytic semigroup Tᵢ(t) = e^{t Aᵢ} on C(closure Ω). Note that closure(D(Aᵢ)) equals
+C(closure Ω) when βᵢ ≠ 0 and C₀(closure Ω) = {v ∈ C(closure Ω) : v|_{∂Ω} = 0} when βᵢ = 0; thus
+the Dirichlet compatibility assumption places u₀ in closure(D(A)), ensuring that t ↦ T(t) u₀ is
+strongly continuous at t = 0.
+
+Since ‖T(t)‖_{L(X)} ≤ M on [0, 1] for a constant M ≥ 1 depending only on (Ω, d, α, β), set
+R₁ = M R + 1. By admissibility of F and compactness of closure Ω, F is uniformly bounded by some
+K and uniformly L-Lipschitz in the state variable on closure Ω × [-R₁, R₁]^m. Choosing
+δ = min(1, 1 / (M (K + 1)), 1 / (2 M (L + 1))) > 0 (independent of u₀), the Duhamel operator
+(Φ u)(t) = T(t) u₀ + ∫₀ᵗ T(t - s) F(·, u(s)) ds is a strict contraction on the closed ball of
+radius R₁ in C([0, δ]; X), yielding a unique mild solution u ∈ C([0, δ]; X).
+
+Standard analytic semigroup smoothing shows that u is Hölder continuous in time with values in X
+on every subinterval [η, δ] (η > 0), whence t ↦ F(·, u(t)) ∈ C^θ([η, δ]; X) for every θ ∈ (0, 1).
+By Lunardi's optimal regularity theorem for non-densely defined sectorial operators (Thm. 4.3.1),
+u ∈ C¹([2η, δ]; X) ∩ C([2η, δ]; D(A)) for every η ∈ (0, δ/2) and satisfies u'(t) = A u(t) + F(·, u(t))
+on (0, δ). By Sobolev embedding W^{2,p}(Ω) ↪ C^{1, 1-n/p}(closure Ω) (p > n), u(t, ·) ∈ C¹(closure Ω)
+and satisfies αᵢ uᵢ + βᵢ ⟨∇uᵢ, ν⟩ = 0 pointwise on ∂Ω, while u ∈ C¹([t-ε, t+ε]; X) ∩ C([t-ε, t+ε]; D(A))
+gives the uniform bounds on ∂ₜu and Δu over [t-ε, t+ε] × Ω. Finally, since u is jointly Hölder
+continuous in (t, x) on compact time subintervals and F is spatially α-Hölder and locally Lipschitz
+in state, (t, x) ↦ F(x, u(t, x)) is locally jointly Hölder continuous on (0, δ) × Ω; interior
+parabolic Schauder regularity then gives u ∈ C^{1+γ/2, 2+γ}_{loc}((0, δ) × Ω), ensuring C²
+regularity in Ω and pointwise satisfaction of the PDE.
+"""
