@@ -1,0 +1,44 @@
+id = "osin_two_conjugacy_classes_embedding"
+title = "Osin's two-conjugacy-class embedding theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.GroupTheory.OsinTwoConjugacyClassesEmbedding"
+holes = ["osin_two_conjugacy_classes_embedding"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Denis Osin, Small cancellations over relatively hyperbolic groups and embedding theorems, Annals of Mathematics (2) 172 (2010), no. 1, 1–39, Corollary 1.2 (from Theorem 1.1), DOI: 10.4007/annals.2010.172.1."
+notes = """
+Every countable torsion-free group H embeds into a 2-generated torsion-free group G
+with exactly two conjugacy classes. Formalized with zero new definitions on top of
+Mathlib using `Group`, `Countable`, `IsMulTorsionFree`, `MonoidHom`,
+`Function.Injective`, `Subgroup.closure`, `ConjClasses`, and `Nat.card`. Because
+`Nat.card` returns `0` for infinite types, `Nat.card (ConjClasses G) = 2` characterizes
+groups having exactly two conjugacy classes (equivalently, nontrivial groups in which
+every two non-identity elements are conjugate). The statement is universe-polymorphic
+in `u` (which is equivalent to `Type 0` via `ULift` since `H` is countable).
+"""
+informal_solution = """
+Construct G as the direct limit of a sequence of relatively hyperbolic groups
+G_0 -> G_1 -> G_2 -> ... starting from a free product G_0 = H * F_2 (or H * Z * F_2
+when H is trivial, so that H embeds in a nontrivial torsion-free group). At each
+inductive step, given a pair of nontrivial elements u, v in G_n (or a generator to be
+expressed in terms of the two chosen generators a, b of F_2), one uses Osin's
+small-cancellation quotient theorem over relatively hyperbolic groups (generalizing
+Ol'shanskii's small-cancellation theory for hyperbolic groups to groups hyperbolic
+relative to a collection of peripheral subgroups). Specifically, enumerating all pairs
+of nontrivial elements and all elements of the intermediate groups, one inductively
+passes to small-cancellation quotients G_{n+1} of G_n that remain torsion-free and
+hyperbolic relative to a suitable peripheral collection while:
+(1) preserving injectivity on the image of H (and avoiding introducing torsion, using
+    elementary-subgroup and malnormality properties of loxodromic elements),
+(2) adjoining small-cancellation relations conjugating u to v via long small-cancellation
+    words in the two fixed generators, and
+(3) adjoining relations expressing each element of the countable group as a word in the
+    fixed pair of generators {a, b}.
+Passing to the direct limit G = lim_{->} G_n yields a 2-generated torsion-free group
+into which H embeds and in which any two non-identity elements are conjugate, so G has
+exactly two conjugacy classes.
+"""
