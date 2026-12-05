@@ -1,0 +1,39 @@
+id = "guralnick_maroti_commutator_bound"
+title = "Guralnick–Maróti Derived-Subgroup Bound for n-BFC Groups"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.GroupTheory.GuralnickMarotiCommutatorBound"
+holes = ["guralnick_maroti_commutator_bound"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "R. M. Guralnick and A. Maróti, Average dimension of fixed point spaces with applications, Advances in Mathematics 226 (2011), no. 1, 298–308, Theorem 1.8, doi:10.1016/j.aim.2010.06.023."
+notes = """
+Formalizes Theorem 1.8 of Guralnick and Maróti (2011) on the order of the derived subgroup of an
+n-BFC group. Uses Mathlib's `ConjClasses.carrier`, `Set.Finite`, `Set.ncard`, `commutator`,
+`Nat.card`, and `Real.logb`, together with a single local predicate `IsNBFC` asserting that every
+conjugacy class is finite of cardinality at most `n`. Both finiteness in `IsNBFC` and
+`Finite ↥(commutator G)` in the conclusion are stated explicitly to avoid `Set.ncard` and
+`Nat.card` totalizing infinite sets to `0`. The hypothesis `1 < n` is necessary because for
+`n = 1` every `1`-BFC group is abelian with `|[G, G]| = 1 = 1 ^ ((7 + log₂ 1) / 2)`.
+"""
+informal_solution = """
+First, by B. H. Neumann's theorem (1954), any n-BFC group G has finite derived subgroup [G, G].
+Picking finitely many commutators generating [G, G] yields a finitely generated n-BFC subgroup
+H ≤ G with [H, H] = [G, G]. Since H is finitely generated and every element centralizer has index
+at most n, the center Z(H) has finite index in H and is therefore finitely generated abelian.
+Factoring out a finite-index torsion-free subgroup N ≤ Z(H) disjoint from the finite subgroup
+[H, H] produces a finite n-BFC quotient H / N with derived subgroup isomorphic to [G, G], reducing
+the quantitative bound to finite n-BFC groups.
+
+For finite groups, Guralnick and Maróti prove a sharp upper bound on the average dimension of
+fixed-point spaces for finite groups acting linearly on finite-dimensional vector spaces without
+trivial composition factors (resolving a conjecture of P. M. Neumann, using minimal counterexample
+reductions and the classification of finite simple groups for almost simple constituents). Applying
+this fixed-point bound to conjugation actions on normal abelian sections and combining it with the
+structural reductions of Neumann–Vaughan-Lee (1977) and Segal–Shalev (1999) (relating |G'| to the
+Fitting subgroup, nilpotent / p-group commutator bounds of Vaughan-Lee, and conjugacy class sizes)
+yields |[G, G]| < n ^ ((7 + log₂ n) / 2) for all n > 1.
+"""
