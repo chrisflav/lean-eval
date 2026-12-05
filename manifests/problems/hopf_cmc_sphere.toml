@@ -1,0 +1,56 @@
+id = "hopf_cmc_sphere"
+title = "Hopf's Theorem for Constant-Mean-Curvature Spheres"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Geometry.HopfCMCSphere"
+holes = ["hopf_cmc_sphere"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "H. Hopf, 'Über Flächen mit einer Relation zwischen den Hauptkrümmungen. Meinem Lehrer Erhard Schmidt in Verehrung und Freundschaft zum 75. Geburtstag gewidmet', Mathematische Nachrichten 4 (1951), 232-249, doi:10.1002/mana.3210040122; H. Hopf, 'Differential Geometry in the Large', Lecture Notes in Math. 1000, Springer-Verlag (1983), Chapter VI, Theorem 2.1, ISBN 978-3-540-12004-9"
+notes = """
+Formalizes Hopf's 1951 sphere rigidity theorem for immersed constant-mean-curvature surfaces in
+Euclidean 3-space: every C^2 isometric immersion f : M -> R^3 of a compact, Hausdorff, simply
+connected, boundaryless 2-manifold M whose mean curvature vector has constant norm is injective
+and maps onto a round Euclidean sphere Metric.sphere p r with r > 0.
+
+All underlying definitions are reused directly from Mathlib and TauCeti with no custom helper
+definitions: SimplyConnectedSpace, CompactSpace, T2Space, ChartedSpace, IsManifold,
+ModelWithCorners.Boundaryless, Bundle.RiemannianBundle, CovariantDerivative.leviCivitaConnection,
+TauCeti.immersionMeanCurvatureVector, and Metric.sphere. The isometric-immersion hypothesis
+hmetric ties the RiemannianBundle on M to the pullback of the Euclidean inner product (which
+automatically makes f an immersion and induces a C^1 metric on M), and simple connectivity of M
+guarantees nonemptiness, connectedness, and existence of a global C^1 unit normal field so that
+constancy of ‖H_vec‖ is equivalent to constancy of the signed scalar mean curvature.
+"""
+informal_solution = """
+Let f : M -> R^3 be a C^2 isometric immersion of a compact, Hausdorff, simply connected,
+boundaryless 2-manifold M with constant mean curvature. First, since M is simply connected, M is
+connected and orientable, so f admits a global C^1 unit normal field N : M -> S^2, and the
+continuous scalar mean curvature H = <H_vec, N> is constant on M. Locally, after a rigid motion,
+the surface is a C^2 graph solving the uniformly elliptic quasilinear constant-mean-curvature PDE
+div(grad u / sqrt(1 + |grad u|^2)) = 2 H; by elliptic bootstrap (Schauder regularity) f is C^infty
+and real-analytic.
+
+Equip M with the oriented conformal structure induced by its pullback metric (via isothermal
+coordinates, which exist locally by Korn-Lichtenstein / Ahlfors-Bers), making M a compact simply
+connected Riemann surface. In a local isothermal coordinate z = x + i y with metric lambda^2 |dz|^2
+and second fundamental form L dx^2 + 2 M dx dy + N dy^2, the Codazzi equations show that the Hopf
+quadratic differential Phi = ((L - N)/2 - i M) dz^2 is holomorphic because H is constant. By the
+uniformization theorem (or Riemann-Roch / Poincare-Hopf index theorem on M homeomorphic to S^2),
+every global holomorphic quadratic differential on a compact simply connected Riemann surface
+vanishes identically. Hence Phi = 0 everywhere, meaning L = N and M = 0 in every isothermal chart,
+so every point of M is umbilic and the shape operator satisfies S = H * id everywhere.
+
+By compactness of M, the function x |-> ‖f(x)‖^2 attains a maximum at some point x_0, where both
+principal curvatures have the same nonzero sign, forcing H != 0. Since dN = -H df (or dN = H df
+depending on sign convention) and M is connected, the map x |-> f(x) + H^{-1} N(x) is constant,
+equal to some center p in R^3, so ‖f(x) - p‖ = |H|^{-1} =: r > 0 for all x in M. Thus f maps M
+into the round sphere S(p, r). Because f is an immersion between boundaryless 2-manifolds, it is
+a local diffeomorphism and hence an open map; since M is compact and nonempty while S(p, r) is
+Hausdorff and connected, f : M -> S(p, r) is a surjective local homeomorphism, hence a covering
+map. Finally, since S(p, r) is simply connected and M is connected, this covering map is a
+homeomorphism, so f is injective with Set.range f = Metric.sphere p r.
+"""
