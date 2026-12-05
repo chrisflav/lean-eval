@@ -1,0 +1,54 @@
+id = "dipierro_savin_valdinoci_cont_implies_diff"
+title = "Continuity Implies Differentiability for Planar Nonlocal Minimal Graphs"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Geometry.DipierroSavinValdinociContImpliesDiff"
+holes = ["dipierro_savin_valdinoci_cont_implies_diff"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "S. Dipierro, O. Savin, and E. Valdinoci, 'Nonlocal minimal graphs in the plane are generically sticky', Comm. Math. Phys. 376 (2020), 2005–2063, Theorem 1.2, DOI: 10.1007/s00220-020-03771-8."
+notes = """
+Formalizes Theorem 1.2 ("Continuity implies differentiability") of Dipierro, Savin, and Valdinoci
+(2020) for two-dimensional nonlocal `s`-minimal graphs (`0 < s < 1`).
+
+Built purely on Mathlib's `WithLp 2 (ℝ × ℝ)` Euclidean plane, canonical Haar/Lebesgue measure
+`volume` (`Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace`), `ContDiffOn`, `derivWithin`,
+and `HolderOnWith`, using five concise local definitions: the nonlocal interaction functional
+`nonlocalInteraction`, localized fractional `s`-perimeter `fractionalPerimeter`, fractional
+minimizers on bounded domains `IsFractionalMinimizerOn`, local `s`-minimality on unbounded domains
+`IsFractionalLocallyMinimal`, and the `C^{1,α}` regularity predicate `IsC1AlphaOn`.
+"""
+informal_solution = """
+The proof follows Sections 2–5 of Dipierro–Savin–Valdinoci (2020, Comm. Math. Phys. 376,
+Theorem 1.2), building on the boundary barrier analysis of Dipierro–Savin–Valdinoci (2017,
+J. Funct. Anal. 272):
+
+1. **Normalization and blow-up at the boundary point:** By translation invariance, assume
+   `u(0) = 0`. Since `u ∈ C^{1,α}([-h, 0])`, rescaling the subgraph `E = {x₂ < u(x₁)}` by
+   `E_r = r⁻¹ E` around `(0, 0)` converges in `{x₁ < 0}` to the half-plane
+   `{x₁ < 0, x₂ < u'(0⁻) x₁}`. Compactness of locally `s`-minimal sets produces blow-up cones in
+   `{x₁ > 0}` with this half-plane exterior datum.
+
+2. **Exclusion of vertical tangency and slope continuity:** Using explicit nonlocal minimal
+   barriers near the boundary `{x₁ = 0}` together with the assumption that `u` is continuous at
+   `0` (matching left and right limits, hence no boundary jump/stickiness), one rules out vertical
+   blow-ups and corners, showing that the unique tangent cone at `(0, 0)` is the full half-plane
+   `{x₂ < u'(0⁻) x₁}`. Thus `u` is differentiable at `0` with `u'(0⁺) = u'(0⁻)` and becomes
+   arbitrarily flat at small scales.
+
+3. **Boundary improvement of flatness and `C^{1,η}` regularity:** In the flat regime near `(0, 0)`,
+   an iterative boundary improvement-of-flatness argument compares dyadic rescalings of `u` with
+   solutions of the linearized fractional Dirichlet problem `(-Δ)^{(1+s)/2} w = 0` in `(0, 1)`.
+   Because continuity/flatness kills the singular boundary mode `x_+^{(1+s)/2}`, the linearized
+   profile expands to order `x_+^{1 + (1+s)/2}`, while the exterior datum contributes error
+   `O(r^{1+α})`. Iterating across scales yields `C^{1,η}` regularity on `[-h/2, δ]` for every
+   `η ∈ (0, min α ((1 + s) / 2))`.
+
+4. **Gluing across `[-h, 1/2]`:** Combining this boundary `C^{1,η}` estimate near `0` with the
+   assumed `C^{1,α}` regularity on `[-h, 0]` (`η < α`) and interior smoothness of planar nonlocal
+   minimal graphs on `(0, 1)` (Barrios–Figalli–Valdinoci 2014; Cabré–Cozzi 2019) yields
+   `u ∈ C^{1,η}([-h, 1/2])`.
+"""
