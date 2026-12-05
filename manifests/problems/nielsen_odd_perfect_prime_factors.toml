@@ -1,0 +1,23 @@
+id = "nielsen_odd_perfect_prime_factors"
+title = "Nielsen's prime-factor lower bound for odd perfect numbers"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.NielsenOddPerfect"
+holes = ["nielsen_odd_perfect_prime_factors"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "P. P. Nielsen, 'Odd perfect numbers, Diophantine equations, and upper bounds', Math. Comp. 84 (2015), no. 295, 2549–2567, DOI: 10.1090/S0025-5718-2015-02941-X."
+notes = """
+Formalizes Pace P. Nielsen's theorem (2015) that every odd perfect number has at least 10 distinct prime factors, using only standard Mathlib definitions (`Odd`, `Nat.Perfect`, `Nat.primeFactors`, and `Finset.card`) with no custom helper definitions or TauCeti dependencies. In Mathlib, `n.Perfect` is defined as `∑ i ∈ n.properDivisors, i = n ∧ 0 < n`, so `n` is automatically positive and `n.primeFactors` is the exact finite set of distinct prime divisors of `n`. Both hypotheses are sharp: even perfect numbers such as `6` and `28` have `2` distinct prime factors, while the odd abundant number `945 = 3^3 * 5 * 7` satisfies `σ₁(945) > 2 * 945` and has only `3` distinct prime factors.
+"""
+informal_solution = """
+Suppose `n` is an odd perfect number, so `σ(n) = 2n`. By Euler's theorem, `n = q^e m^2` where `q` is a prime with `q ≡ e ≡ 1 (mod 4)` (the special prime) and `gcd(q, m) = 1`. Because `σ` is multiplicative, `2 q^e m^2 = σ(q^e) ∏_{p | m} σ(p^{2 a_p})`, and for every prime power `p^a || n`, the odd prime divisors of `σ(p^a) = ∏_{d | a+1, d > 1} Φ_d(p)` must divide `n`.
+
+To rule out `ω(n) ≤ 9` (building on Nielsen's 2007 proof of `ω(n) ≥ 9` and earlier work of Pomerance, Chein, and Hagis), Nielsen (2015) combines three ingredients:
+1. **Abundancy inequalities and prime-size bounds**: For a fixed count `k = ω(n) ≤ 9`, the condition `∏_{p | n} p/(p - 1) > σ(n)/n = 2` together with upper bounds on partial abundancy products forces strong upper bounds on the smallest prime factors of `n` (for instance `3 | n`, since `3 ∤ n` already forces `ω(n) ≥ 12` by Nielsen 2007) and restricts which sets of primes can occur.
+2. **Factor-chain and cyclotomic/Diophantine analysis**: Expanding `σ(p^a)` into cyclotomic factors `Φ_d(p)` and applying Bang–Zsigmondy primitive-divisor theorems, quadratic reciprocity, and results on classical Diophantine equations (such as Ljunggren–Nagell and Catalan/Mihăilescu equations) produces forced prime divisors ("factor chains") and bounds on the exponents `a` whenever a prime power `p^a || n` is assumed.
+3. **Computer-assisted branch-and-bound tree search**: Organizing the remaining possibilities for the prime-power components of `n` with `ω(n) ≤ 9` into a finite case-splitting tree—pruning branches whenever the abundancy index exceeds `2` (producing an abundant proper divisor), falls strictly below `2` even with maximal remaining primes, violates `2`-adic or modular constraints from `σ(n) = 2n`, or forces a tenth distinct prime factor—exhaustively eliminates every branch with `ω(n) ≤ 9`. Hence every odd perfect number satisfies `ω(n) ≥ 10`.
+"""
