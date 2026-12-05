@@ -1,0 +1,48 @@
+id = "shiffman_analytic_set_removability"
+title = "Shiffman's Metric Removability Theorem for Complex-Analytic Sets"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Geometry.ShiffmanAnalyticSetRemovability"
+holes = ["shiffman_isPureDimComplexAnalyticSetIn_closure_inter"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "B. Shiffman, On the removal of singularities of analytic sets, Michigan Math. J. 15 (1968), no. 1, 111–120, DOI: 10.1307/mmj/1028999912; E. M. Chirka, Complex Analytic Sets, Mathematics and Its Applications (Soviet Series) 46, Kluwer Academic Publishers, 1989, ISBN 978-0-7923-0234-6, DOI: 10.1007/978-94-009-2366-9"
+notes = """
+Formalizes Shiffman's metric removability theorem for pure k-dimensional complex-analytic subsets
+(k ≥ 1) across relatively closed obstacles of vanishing (2k - 1)-dimensional Hausdorff measure on a
+Hausdorff complex C^ω manifold M modeled on E ≃L[ℂ] (Fin n → ℂ).
+
+Reuses `TauCeti.IsMAnalyticSubmanifold` from `TauCeti.Geometry.Manifold.AnalyticSubmanifold.Basic`
+for complex-analytic submanifolds and Mathlib's `MeasureTheory.Measure.hausdorffMeasure` (`μH[d]`)
+for Hausdorff measure. Six lightweight local definitions (`ComplexAnalyticAt`,
+`MComplexAnalyticAt`, `IsMComplexAnalyticSetIn`, `complexAnalyticRegLocus`,
+`IsPureDimComplexAnalyticSetIn`, and `IsChartHausdorffNull`) define complex-analytic sets, pure
+k-dimensionality via density of the k-dimensional regular locus, and intrinsic chart Hausdorff
+nullity.
+"""
+informal_solution = """
+Because complex-analyticity at each point x ∈ U is local and the k-dimensional regular locus of A
+in U \\ S is contained in the k-dimensional regular locus of (closure A) ∩ U in U (so density of
+the regular locus transfers automatically to the relative closure once analyticity is shown), the
+problem reduces via a holomorphic coordinate chart around a point x ∈ S ∩ U to an open set
+U ⊆ ℂⁿ, a relatively closed subset S ⊂ U with ℋ^{2k-1}(S) = 0, and a pure k-dimensional
+complex-analytic set A ⊂ U \\ S.
+
+Using the vanishing of ℋ^{2k-1}(S) together with Hausdorff measure projection/slicing bounds, one
+chooses complex linear coordinates z = (z', z'') ∈ ℂᵏ × ℂ^{n-k} around x = 0 and a polydisc
+Δ = Δ' × Δ'' ⋐ U such that (closure A) ∩ (closure Δ' × ∂Δ'') = ∅ and the projection E' = π(S ∩ Δ)
+satisfies ℋ^{2k-1}(E') = 0 in Δ' ⊆ ℂᵏ. Since ℋ^{2k-1}(E') = 0, Δ' \\ E' is connected and every
+bounded holomorphic function on Δ' \\ E' extends holomorphically across E' (by slicing with
+complex lines and applying Painlevé's removable-singularity theorem).
+
+Over Δ' \\ E', the proper projection π : A ∩ π⁻¹(Δ' \\ E') → Δ' \\ E' is a branched analytic cover
+of finite constant multiplicity m. The elementary symmetric functions of the fiber coordinates
+(and of linear combinations thereof) are bounded holomorphic functions on Δ' \\ E', hence extend
+holomorphically across E' to all of Δ'. The resulting Weierstrass polynomials define a pure
+k-dimensional complex-analytic set Ã ⊂ Δ extending A over Δ' \\ E'. Since no k-dimensional
+analytic component can project into E' (as ℋ^{2k-1}(E') = 0), Ã coincides with (closure A) ∩ Δ,
+proving that (closure A) ∩ U is complex-analytic of pure dimension k in U.
+"""
