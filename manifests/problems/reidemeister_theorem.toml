@@ -1,0 +1,59 @@
+id = "reidemeister_theorem"
+title = "Reidemeister's polygonal diagram theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.KnotTheory.ReidemeisterTheorem"
+holes = ["combinatoriallyEquivalent_iff_reidemeisterEquiv"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "K. Reidemeister, 'Elementare Begründung der Knotentheorie', Abh. Math. Sem. Univ. Hamburg 5 (1927), 24–32, DOI: 10.1007/bf02952507; J. W. Alexander and G. B. Briggs, 'On types of knotted curves', Ann. of Math. (2) 28 (1926/27), 562–586, DOI: 10.2307/1968399; W. B. R. Lickorish, 'An Introduction to Knot Theory', Springer GTM 175 (1997), Chapter 1, DOI: 10.1007/978-1-4612-0691-0, ISBN 0-387-98254-X."
+notes = """
+Reidemeister's foundational theorem for polygonal knots in oriented 3-dimensional real affine space:
+two simple closed polygons `p₁, p₂` are combinatorially equivalent (related by Δ-moves, edge
+subdivisions, cyclic vertex relabellings, and their inverses) if and only if the oriented
+planar-diagram (PD) codes read from any regular projections of `p₁` and `p₂` along nonzero viewing
+directions `d₁, d₂` are Reidemeister equivalent.
+
+All definitions are taken directly from TauCeti (`177c994b`) with no local helper definitions:
+`TauCeti.SimplePolygon`, `TauCeti.SimplePolygon.CombinatoriallyEquivalent`,
+`Polygon.projAlong`, `Polygon.IsRegularProjection`, `Polygon.gaussCode`,
+`TauCeti.BasedOrientedGaussCode.toOrientedPDCode`, and `TauCeti.OrientedPDCode.ReidemeisterEquiv`.
+The fixed basis `b : Module.Basis (Fin 3) ℝ V` fixes the 3-space orientation used to read crossing
+signs for both diagrams, and `d₁ ≠ 0`, `d₂ ≠ 0` rule out the degenerate injective projection along
+the zero vector.
+"""
+informal_solution = """
+Forward direction (combinatorial equivalence implies Reidemeister equivalence):
+First, an orientation-preserving affine automorphism carrying the ray of `d₁` to the ray of `d₂`
+is connected to the identity in `SO(3)` (with respect to the inner product for which `b` is
+orthonormal), hence can be approximated by a finite sequence of Δ-moves on `p₁`, while transporting
+the regular projection along `d₁` to a regular projection along `d₂` with the identical Gauss code
+and oriented PD-code. This reduces to a single viewing direction `d₁ = d₂ = d`.
+For a chain of elementary moves (cyclic relabellings, edge subdivisions, and Δ-moves and their
+inverses) between `p₁` and `p₂`, perturb the intermediate vertices slightly by small Δ-moves so
+that every intermediate polygon and every move triangle is in general position with respect to `d`.
+Cyclic relabelling shifts the basepoint of the Gauss code and relabels the PD-code, and edge
+subdivision leaves the Gauss code unchanged. Subdividing each Δ-move triangle into sufficiently
+small sub-triangles ensures that the projection of each sub-triangle meets the projected diagram in
+one of finitely many elementary local configurations: no crossing (unchanged Gauss code), a single
+strand sliding across the triangle (unchanged Gauss code), a new kink on an arc or crossing-free
+circle (Reidemeister I), a strand passing over or under an edge to create or cancel a pair of
+crossings (Reidemeister II), or an edge sliding across a crossing (Reidemeister III).
+
+Converse direction (Reidemeister equivalence implies combinatorial equivalence):
+Since the oriented PD-codes of regular projections of simple polygons are connected planar 1-component
+diagrams, every intermediate oriented PD-code along a chain of generating moves in
+`OrientedPDCode.ReidemeisterEquiv` is also planar with a single component (so moves involving two
+components or non-planar clasps never occur). Each planar 1-component oriented PD-code can be
+realized as the regular projection along a fixed direction `d` of a simple polygon in `P`, uniquely
+up to combinatorial equivalence: two simple polygons with isomorphic planar oriented PD-codes have
+isotopic planar immersions in `S²` (via PL Schoenflies / Alexander's trick, with arcs pulled past
+infinity realized by Δ-moves in 3-space) and matching over/under height order at crossings, hence
+are related by Δ-moves. Finally, each generating Reidemeister move (code relabelling, crossing-slot
+rotation, Reidemeister I kink / crossing-free kink, Reidemeister II clasp, and Reidemeister III
+triangle move) is directly realized on a polygonal realization by a finite sequence of local
+Δ-moves and subdivisions.
+"""
