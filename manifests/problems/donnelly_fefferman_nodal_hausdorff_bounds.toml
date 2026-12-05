@@ -1,0 +1,34 @@
+id = "donnelly_fefferman_nodal_hausdorff_bounds"
+title = "Donnelly–Fefferman nodal volume bounds on real-analytic Riemannian manifolds"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.DonnellyFeffermanNodalBounds"
+holes = ["donnelly_fefferman_nodal_hausdorff_bounds"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "H. Donnelly and C. Fefferman, *Nodal sets of eigenfunctions on Riemannian manifolds*, Invent. Math. 93 (1988), no. 1, 161–183, Theorem 1.2, doi:10.1007/BF01393691, MR0943927."
+notes = """
+On any compact, connected, boundaryless real-analytic Riemannian manifold `(M, g)` of dimension `m ≥ 1`, equipped with its intrinsic Riemannian distance, there exist constants `c₁, c₂ > 0` depending only on `(M, g)` such that every nonzero smooth Laplace–Beltrami eigenfunction `-Δ_g u = λ u` with `λ > 0` satisfies `c₁ √λ ≤ ℋ^{m-1}({u = 0}) ≤ c₂ √λ`.
+
+The statement uses only canonical Mathlib and TauCeti definitions with no local helper definitions:
+- `IsManifold I ω M`, `BoundarylessManifold I M`, `CompactSpace M`, and `ConnectedSpace M` from Mathlib encode a compact, connected, boundaryless real-analytic (`C^ω`) manifold of dimension `m = Module.finrank ℝ E ≥ 1`;
+- `Bundle.RiemannianBundle`, `IsContMDiffRiemannianBundle I ω E ...`, and `IsRiemannianManifold I M` from Mathlib encode a real-analytic Riemannian metric on `TM` whose intrinsic path-length distance agrees with the ambient `MetricSpace M`;
+- `TauCeti.Manifold.laplaceBeltrami` from `TauCeti.Geometry.Manifold.Riemannian.Laplacian` defines the Laplace–Beltrami operator `Δ_g = div ∘ grad` (negative semidefinite, so `-laplaceBeltrami I u x = lam * u x` with `lam > 0`);
+- `MeasureTheory.Measure.hausdorffMeasure` (`μH[(m : ℝ) - 1]`) from Mathlib gives the `(m - 1)`-dimensional Hausdorff measure with respect to the intrinsic Riemannian metric (which coincides with counting measure when `m = 1`, and differs from the ball-normalized Hausdorff measure only by a dimensional constant absorbed into `c₁, c₂`).
+"""
+informal_solution = """
+Let `(M, g)` be a compact, connected, boundaryless real-analytic Riemannian manifold of dimension `m ≥ 1`, and let `u` be a nonzero smooth eigenfunction of `-Δ_g` with eigenvalue `λ > 0`.
+
+1. **One-dimensional case (`m = 1`).** A compact connected boundaryless 1-manifold `(M, g)` is isometric to a circle `ℝ / Lℤ` of circumference `L > 0`. Every nonzero eigenfunction of `-d²/ds²` with eigenvalue `λ > 0` has `√λ = 2πk / L` for some integer `k ≥ 1` and takes the form `A cos(2πks/L + φ)` (`A ≠ 0`), which has exactly `2k = (L/π) √λ` zeros; hence `μH[0]({u = 0}) = (L/π) √λ`.
+
+2. **Doubling index and Carleman estimates (`m ≥ 2`).** For `m ≥ 2`, lift `u` to the harmonic function `v(x, t) = u(x) e^{√λ t}` on `M × ℝ` (or work directly with `(Δ_g + λ) u = 0`). Using weighted `L²` Carleman estimates for the Laplace–Beltrami operator on small geodesic balls (Donnelly–Fefferman, §§2–4), one establishes a sharp frequency-controlled doubling inequality: there exists `C > 0` depending only on `(M, g)` such that for all `p ∈ M` and small radii `r > 0`,
+   `sup_{B(p, 2r)} |u| ≤ e^{C √λ} sup_{B(p, r)} |u|`
+   (equivalently, the local vanishing order and Almgren frequency are bounded by `O(√λ)`).
+
+3. **Real-analyticity, complexification, and the upper bound.** Since `(M, g)` is real-analytic, by elliptic regularity `u` is real-analytic and extends holomorphically to a uniform complex neighborhood (Grauert tube / polydiscs in local analytic charts) of fixed radius depending only on `(M, g)`, with `sup` norm controlled by `e^{C' √λ}` times the real `L^∞` norm (via Bergman/Cauchy estimates for the elliptic operator). Applying Jensen's formula / one-dimensional complex zero-count bounds along complexified lines in each chart, and integrating over directions via Crofton's integral-geometric formula, yields the local upper bound `ℋ^{m-1}({u = 0} ∩ B(p, r)) ≤ C'' r^{m-1} √λ` on balls of fixed radius, and summing over a finite cover gives `ℋ^{m-1}({u = 0}) ≤ c₂ √λ`.
+
+4. **Lower bound.** Partition `M` into a grid of small geodesic balls (or cubes) of scale `δ / √λ` (with `δ` small depending only on `(M, g)`). Because `u` is a `λ`-eigenfunction, `u` must vanish in every ball of radius `C₀ / √λ` (by first Dirichlet eigenvalue comparison). On the other hand, using the doubling bound and a covering/pigeonhole argument (Donnelly–Fefferman, §§5–7), on a positive proportion of scale-`λ^{-1/2}` balls the doubling index is bounded by an absolute constant `O(1)` independent of `λ`. On each such good ball `B` of radius `~ λ^{-1/2}`, rescaling `B` to unit size yields a solution of an elliptic equation with controlled doubling and a zero near the center; elliptic Harnack and relative isoperimetric inequalities give a uniform lower bound `ℋ^{m-1}({u = 0} ∩ B) ≥ c' (λ^{-1/2})^{m-1}`. Summing over the `≳ (√λ)^m` disjoint good balls yields `ℋ^{m-1}({u = 0}) ≥ c₁ √λ`.
+"""
