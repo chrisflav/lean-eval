@@ -1,0 +1,32 @@
+id = "jain_sah_sawhney_smallest_singular_value"
+title = "Jain–Sah–Sawhney smallest singular value tail bound for discrete random matrices"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Probability.JainSahSawhneySmallestSingularValue"
+holes = ["jain_sah_sawhney_smallest_singular_value"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "V. Jain, A. Sah, and M. Sawhney, 'Singularity of discrete random matrices', Geometric and Functional Analysis 31(5) (2021), 1160–1218, Theorem 1.4, DOI: 10.1007/s00039-021-00580-6 (arXiv:2010.06554)."
+notes = """
+Formalizes the smallest singular value lower-tail bound for discrete i.i.d. random matrices from Theorem 1.4 of V. Jain, A. Sah, and M. Sawhney (2021): for any Borel probability measure `μ` on `ℝ` supported on a finite subset `S ⊆ ℝ` (`μ (S : Set ℝ)ᶜ = 0`) with maximum point mass `|μ|_∞ = maxPointMass μ < 1`, there exists `C > 0` depending only on `μ` such that for every `ε > 0` there exists `N ≥ 1` such that for every `n ≥ N`, every probability space `(Ω, P)`, every `n × n` random matrix `M` with mutually independent entries each having law `μ`, and every `t ≥ 0`, `P(σ_min(M) ≤ t / √n) ≤ C * t + (1 + ε)^n * |μ|_∞^n`.
+
+Reuses canonical Mathlib and TauCeti definitions:
+- `LinearMap.minimalStretch` from `TauCeti.Analysis.InnerProductSpace.SingularValues.Least` applied to `Matrix.toEuclideanLin (M ω)` for the smallest singular value `σ_min(M) = σ_n(M) = min_{‖v‖₂ = 1} ‖M v‖₂` (genuine since `1 ≤ N ≤ n` ensures `EuclideanSpace ℝ (Fin n)` is nontrivial and `Real.sqrt n > 0`);
+- `ProbabilityTheory.iIndepFun` and `ProbabilityTheory.HasLaw` from Mathlib to specify mutually independent entries with common law `μ`;
+- `MeasureTheory.Measure.real` for real-valued event probabilities.
+
+Defines a single concise local helper:
+- `maxPointMass μ`: `⨆ a : ℝ, μ.real {a}`, well-behaved without `iSup` default traps because `ℝ` is nonempty and `0 ≤ μ.real {a} ≤ 1` for a probability measure `μ`.
+"""
+informal_solution = """
+1. **Decomposition into compressible and incompressible vectors**: Fix parameters `δ, ρ > 0` depending only on the entry law `μ` (which is bounded and non-degenerate since it is finitely supported with `|μ|_∞ < 1`, hence sub-Gaussian with positive variance), and split the unit sphere `S^(n-1) = Comp(δ, ρ) ∪ Incomp(δ, ρ)` into vectors close to `δ n`-sparse vectors and incompressible vectors.
+
+2. **Invertibility via distance on incompressible vectors**: By Rudelson–Vershynin's invertibility-via-distance reduction, `P(∃ x ∈ Incomp(δ, ρ), ‖M x‖₂ ≤ t / √n)` is bounded by `(δ n)⁻¹ ∑_{j=1}^n P(dist(X_j, H_j) ≤ t / ρ)`, where `X_j` is the `j`-th row (or column) of `M` and `H_j` is the span of the remaining `n - 1` rows. Conditioning on `H_j` and letting `u_j ∈ H_j^⊥ ∩ S^(n-1)` be a unit normal reduces the problem to small-ball estimates for `⟨X_j, u_j⟩`.
+
+3. **Inversion of randomness and anti-concentration threshold**: Following Tikhomirov's inversion-of-randomness framework as extended to arbitrary finitely supported discrete laws by Jain, Sah, and Sawhney (2021), define the anti-concentration threshold of a unit vector `u` via the Lévy concentration function `L(⟨X, u⟩, s)` (or a multi-scale discrete/Fourier threshold adapted to the support `S` of `μ`). Using an integer-lattice discretization of the sphere at dyadic scales, a double-counting / randomized-rounding argument shows that the probability that a random `(n - 1) × n` matrix `M'` admits a unit kernel vector with unusually large anti-concentration (threshold below `((1 + ε/2) |μ|_∞)^(-n)`) is at most `((1 + ε) |μ|_∞)^n` for `n ≥ N(μ, ε)`.
+
+4. **Combining the regimes**: For unstructured normals `u_j` whose threshold exceeds `((1 + ε/2) |μ|_∞)^(-n)`, Esseen's inequality gives `P(|⟨X_j, u_j⟩| ≤ t / ρ | H_j) ≤ C₁(μ) t + C₂(μ) ((1 + ε/2) |μ|_∞)^n`, where `C₁(μ)` depends only on `μ` and not on `ε`. On the compressible vectors `Comp(δ, ρ)`, net arguments combined with sharp single-vector anti-concentration (handling zero-row/sparse patterns via the bound `sup_a μ({a}) = |μ|_∞` and higher-support vectors via strict drop in concentration) show that for a small `c(μ, ε) > 0`, `P(∃ x ∈ Comp(δ, ρ), ‖M x‖₂ ≤ c(μ, ε) √n) ≤ (1/2) ((1 + ε) |μ|_∞)^n` for large `n`. For `t ≥ c(μ, ε) n` and `n` large enough that `C t ≥ 1`, the bound is trivial; for `t < c(μ, ε) n`, combining the compressible and incompressible bounds yields `P(σ_min(M) ≤ t / √n) ≤ C t + (1 + ε)^n |μ|_∞^n`.
+"""
