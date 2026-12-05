@@ -1,0 +1,34 @@
+id = "yulmukhametov_subharmonic_approximation"
+title = "Yulmukhametov's Subharmonic Approximation Theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Analysis.YulmukhametovSubharmonicApproximation"
+holes = ["yulmukhametov_subharmonic_approximation"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "R. S. Yulmukhametov, \"Approximation of subharmonic functions\", Analysis Mathematica 11 (1985), no. 3, 257–282, DOI: 10.1007/BF01907421; R. S. Yulmukhametov, \"Approximation of subharmonic functions\", Matematicheskii Sbornik (N.S.) 124(166) (1984), no. 3(7), 393–415 (English transl. in Mathematics of the USSR-Sbornik 52 (1985), no. 2, 387–406, DOI: 10.1070/SM1985v052n02ABEH002896); Yurii Lyubarskii and Eugenia Malinnikova, \"On approximation of subharmonic functions\", Journal d'Analyse Mathématique 83 (2001), 121–149, DOI: 10.1007/BF02790259."
+notes = """
+Formalizes R. S. Yulmukhametov's (1985) theorem on approximating any subharmonic function `u : ℂ → EReal` of finite growth order at most `ρ` (not identically `-∞`) by the logarithm of the modulus of a single entire function `F : ℂ → ℂ` up to `C_β * log ‖w‖` outside a countable union of open discs with exterior tail radius sum `o(R ^ (ρ - β))` for every `β > ρ`.
+
+Uses Mathlib's `Differentiable ℂ`, `UpperSemicontinuous`, `circleMap`, `MeasureTheory.lintegral`, `Summable`, `Metric.ball`, `Filter.Tendsto`, and `EReal`. Note that `TauCeti.SubharmonicOn` is restricted to continuous real-valued functions, whereas Yulmukhametov's theorem applies to general upper semicontinuous `EReal`-valued subharmonic functions (which may take the value `-∞`, such as logarithmic potentials).
+
+Local helper definitions:
+- `IsSubharmonic`: `EReal`-valued subharmonicity on `ℂ` via `u < ⊤`, `UpperSemicontinuous u`, and the `[0, ∞]` circle-deficit inequality `(2π)⁻¹ ∫⁻_{0}^{2π} (M - u(circleMap z r θ))⁺ ≤ (M - u z)⁺` for every `r > 0` and real upper bound `M` on `sphere z r`.
+- `SubharmonicOrderLe`: finite growth order `≤ ρ` (`0 ≤ ρ` and `∀ ε > 0, ∃ C, ∀ z, u z ≤ C + ‖z‖ ^ (ρ + ε)`).
+- `IsTailRadiusLittleO`: nonnegative summable radii `(r j)` with `(∑' j : {j // R < ‖z j‖}, r j) / R ^ γ → 0` as `R → +∞` (explicitly requiring `Summable r` to avoid `tsum` default-to-zero totalization).
+- `HasYulmukhametovApprox`: existence of `C > 0` and an `o(R ^ (ρ - β))` open-disc covering outside which `1 < ‖w‖`, `⊥ < u w < ⊤`, `F w ≠ 0`, and `|Real.log ‖F w‖ - (u w).toReal| ≤ C * Real.log ‖w‖`.
+"""
+informal_solution = """
+Let `u : ℂ → [-∞, ∞)` be a subharmonic function not identically `-∞` of finite growth order at most `ρ ≥ 0`.
+
+1. **Riesz measure and growth control:** By the Riesz decomposition theorem, `u` has a locally finite nonnegative Borel Riesz measure `μ = (1 / 2π) Δu` on `ℂ`. Using Jensen's formula and the upper bound `u(z) ≤ C_ε + |z|^(ρ + ε)`, the total Riesz mass satisfies `μ(B(0, R)) = O(R^(ρ + ε))` for every `ε > 0`.
+2. **Atomization (discretization) of the Riesz measure:** Partition the plane (starting from a dyadic annulus decomposition and refining into curvilinear rectangles/cells via Yulmukhametov's measure-splitting lemma) into cells `Q_k` of controlled geometry (bounded aspect ratio / diameter relative to distance and local mass) such that each cell carries unit Riesz mass `μ(Q_k) = 1` (up to an integer total mass normalization near the origin). In each cell `Q_k`, place a single point mass at the barycenter `a_k = ∫_{Q_k} ζ dμ(ζ)`.
+3. **Construction of the entire function `F`:** Form the Weierstrass–Hadamard canonical product `G(z)` of genus `p = ⌊ρ⌋` with zero sequence `{a_k}`. Because `u(z) - log |G(z)|` has Riesz measure `μ - ∑_k δ_{a_k}`, which has zero net mass and zero first moment on every cell `Q_k`, the global Riesz representation leaves a harmonic function `h` of growth order at most `ρ` (hence the real part of a complex polynomial `P` of degree at most `p`). Setting `F(z) = exp(P(z)) · G(z)` produces a single entire function independent of `β`.
+4. **Far-field dipole cancellation and Cartan exceptional set:** Outside a neighborhood of each cell `Q_k`, the cancellation of total mass and barycenter yields the quadratic kernel decay
+   `|∫_{Q_k} log |w - ζ| dμ(ζ) - log |w - a_k|| ≲ (diam Q_k)^2 / |w - a_k|^2`.
+   Summing over all cells `Q_k` at distance comparable to or larger than `diam Q_k` from `w` yields a global far-field error bounded by `O(log |w|)`. For the remaining nearby cells (where `|w - a_k|` is comparable to `diam Q_k`), the local discrepancy between `∫_{Q_k} log |w - ζ| dμ(ζ)` and `log |w - a_k|` exceeds `C_β log |w|` only on a small set controlled by the Boutroux–Cartan lemma: for each cell `Q_k` in the annulus `R < |z| ≤ 2R`, the bad set is covered by open discs whose sum of radii is at most `O(R^(-c C_β))`.
+5. **Tail radius estimate:** Since the annulus `R < |z| ≤ 2R` contains `O(R^(ρ + ε))` cells, choosing `C_β` sufficiently large relative to `β` and `ρ` makes the sum of radii of all exceptional discs with centers outside `B(0, R)` at most `O(R^(ρ + ε - c C_β)) = o(R^(ρ - β))` as `R → ∞`. Covering the compact unit ball `{|w| ≤ 1}` (and any finite-radius exceptions) by a single disc `B(0, R₀)` completes the covering `(z_j, r_j)` with summable radii and `o(R^(ρ - β))` tail sum.
+"""
