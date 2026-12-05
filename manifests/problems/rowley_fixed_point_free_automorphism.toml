@@ -1,0 +1,56 @@
+id = "rowley_fixed_point_free_automorphism"
+title = "Rowley's fixed-point-free automorphism theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.GroupTheory.RowleyFixedPointFree"
+holes = ["isSolvable_of_fixedPointFree_mulAut"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "P. Rowley, Finite groups admitting a fixed-point-free automorphism group, Journal of Algebra 174 (1995), no. 2, 724-727, DOI: 10.1006/jabr.1995.1148."
+notes = """
+Every finite group G admitting a fixed-point-free automorphism α ∈ Aut(G) is solvable.
+
+Stated directly using canonical Mathlib definitions with zero custom helper definitions:
+`MulAut G`, `MonoidHom.FixedPointFree` (defined as `∀ g, α g = g → g = 1` in
+`Mathlib.GroupTheory.FixedPointFree`), `Group.IsSolvable` (`Mathlib.GroupTheory.Solvable`),
+and `Finite`. No order or coprimality restriction on `α` is assumed. The finiteness hypothesis
+is sharp (swapping the two generators of `FreeGroup (Fin 2)` is a fixed-point-free involution
+on a non-solvable infinite group), and bijectivity of `α` is sharp (the trivial endomorphism
+is fixed-point-free on every group).
+"""
+informal_solution = """
+First reduce to finite non-abelian simple groups. Suppose G is a finite non-solvable group of
+minimal order admitting a fixed-point-free automorphism α ∈ Aut(G). For any finite group H with
+a fixed-point-free automorphism β, the map h ↦ h⁻¹ β(h) is injective and hence surjective on H.
+Consequently, if N ⊴ G is a proper nontrivial α-invariant normal subgroup, then α restricts to
+a fixed-point-free automorphism of N and also induces a fixed-point-free automorphism on G / N
+(if g⁻¹ α(g) ∈ N, choose n ∈ N with n⁻¹ α(n) = g⁻¹ α(g), giving α(g n⁻¹) = g n⁻¹ and hence
+g = n ∈ N). By minimality of |G|, both N and G / N would be solvable, contradicting that G is
+non-solvable. Thus G is α-simple, hence characteristically simple and isomorphic to a direct
+product S₁ × ⋯ × Sₖ of copies of a finite non-abelian simple group S permuted transitively in
+a single k-cycle by α. Then αᵏ restricts to a fixed-point-free automorphism of S₁: if s ∈ S₁ is
+fixed by αᵏ, then s · α(s) · ⋯ · αᵏ⁻¹(s) is fixed by α, forcing s = 1.
+
+It remains to show that no finite non-abelian simple group S admits a fixed-point-free
+automorphism α. If αᵐ = conj(g) ∈ Inn(S), then conj(α(g)) = α ∘ conj(g) ∘ α⁻¹ = αᵐ = conj(g),
+so α(g) = g because Z(S) = 1, hence g = 1 and αᵐ = 1. In particular, |α| equals the order of
+the class of α in Out(S), and α cannot have order 1 (since S ≠ 1) or order 2 (by Burnside's
+lemma, a finite group with a fixed-point-free involution is abelian, contradicting that S is
+non-abelian). By the Classification of Finite Simple Groups:
+1. For all alternating groups Aₙ (n ≥ 5), all 26 sporadic simple groups, and the Tits group
+   ²F₄(2)', Out(S) has exponent dividing 2 (trivial, C₂, or C₂ × C₂ for A₆), so α² ∈ Inn(S),
+   yielding an immediate contradiction.
+2. Every remaining finite simple group S is a group of Lie type in some defining characteristic
+   p with a split BN-pair (B, N) where U ∈ Syl_p(S) and B = N_S(U). Using surjectivity of
+   x ↦ x⁻¹ α(x) on finite subgroups, α stabilizes a unique Sylow p-subgroup U of S: if α(P) =
+   g P g⁻¹ for P ∈ Syl_p(S), taking x ∈ S with x⁻¹ α(x) = g⁻¹ yields an α-invariant conjugate
+   U = x P x⁻¹, and uniqueness follows by applying the same surjectivity inside N_S(U). On the
+   other hand, the set Ω = {U' ∈ Syl_p(S) : U ∩ U' = 1} of Sylow p-subgroups opposite to U is
+   nonempty, α-invariant, and forms a single U-orbit under conjugation by the Bruhat
+   decomposition B w₀ B = U w₀ B. Applying surjectivity of v ↦ v⁻¹ α(v) inside the finite
+   α-invariant subgroup U produces an α-invariant U₁ ∈ Ω. Since U ≠ 1 and U ∩ U₁ = 1, we have
+   U₁ ≠ U, contradicting the uniqueness of the α-invariant Sylow p-subgroup of S.
+"""
