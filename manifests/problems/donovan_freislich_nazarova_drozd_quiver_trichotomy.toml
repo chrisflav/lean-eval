@@ -1,0 +1,88 @@
+id = "donovan_freislich_nazarova_drozd_quiver_trichotomy"
+title = "Donovan-Freislich-Nazarova-Drozd Quiver Representation Trichotomy"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.RepresentationTheory.QuiverRepresentationTrichotomy"
+holes = ["donovanFreislichNazarovaDrozd_quiver_trichotomy"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "P. Donovan and M. R. Freislich, The Representation Theory of Finite Graphs and Associated Algebras, Carleton Mathematical Lecture Notes 5, Carleton University, 1973; L. A. Nazarova, Representations of quivers of infinite type, Math. USSR Izv. 7 (1973), 749-792, DOI: 10.1070/IM1973v007n04ABEH001975; Yu. A. Drozd, Tame and wild matrix problems, in Representation Theory II, Lecture Notes in Mathematics 832, Springer, 1980, 242-258, DOI: 10.1007/BFb0088467; W. W. Crawley-Boevey, On tame algebras and BOCS's, Proc. London Math. Soc. (3) 56 (1988), 451-483, DOI: 10.1112/plms/s3-56.3.451"
+notes = """
+Formalizes the Donovan-Freislich-Nazarova-Drozd trichotomy classifying the representation type of
+any connected finite quiver `Q` over an algebraically closed field `k` in terms of its underlying
+undirected multigraph:
+1. `Q` has tame representation type over `k` if and only if `Q` is a Euclidean (simply-laced affine
+   Dynkin) quiver (`Ãₙ` for `n ≥ 0`, `D̃ₙ` for `n ≥ 4`, `Ẽ₆`, `Ẽ₇`, `Ẽ₈`);
+2. `Q` has wild representation type over `k` if and only if `Q` is neither Dynkin nor Euclidean;
+3. `Q` is not simultaneously at most tame and wild over `k`.
+
+Uses canonical Mathlib and TauCeti definitions throughout:
+- `TauCeti.QuiverRep`, `TauCeti.IsFinDim`, `TauCeti.dimVector`, and `TauCeti.IsFiniteRepType`
+  for quiver representations, pointwise finite-dimensionality, dimension vectors, and finite
+  representation type,
+- `CategoryTheory.Indecomposable`, `CategoryTheory.Skeleton`, and `CategoryTheory.fromSkeleton`
+  for isomorphism classes of indecomposable representations,
+- `FreeAlgebra k (Fin 2)` for the two-generator free algebra `k⟨X, Y⟩`,
+- `TauCeti.Quiver.underlyingGraph` for the underlying simple graph of `Q`,
+- `TauCeti.DynkinType` and `TauCeti.diagramGraph` for simply-laced finite Dynkin diagrams, and
+- `TauCeti.AffineDynkinType` for simply-laced affine Dynkin diagrams.
+
+Local helper definitions define one-parameter polynomial representation families
+(`OneParamRepFamily`, `entry`, `evalArrow`, `specialize`), the Crawley-Boevey / Drozd tameness
+predicates (`IsAtMostTameQuiver`, `IsTameQuiver`), representation embeddings and wildness
+(`IsRepresentationEmbedding`, `IsWildQuiver`), and the combinatorial quiver classes
+(`IsDynkinQuiver`, `IsEuclideanQuiver`).
+"""
+informal_solution = """
+Let `Q` be a connected finite quiver over an algebraically closed field `k`. By Gabriel's theorem
+(already available in TauCeti), `Q` has finite representation type if and only if `Q` is a
+simply-laced Dynkin quiver (`Aₙ`, `Dₙ`, `E₆`, `E₇`, `E₈`), in which case `Q` is at most tame (with
+zero `1`-parameter families needed) and not wild.
+
+1. **Tameness of Euclidean quivers (Donovan-Freislich 1973, Nazarova 1973)**:
+   Every Euclidean quiver `Q` (`Ãₙ` for `n ≥ 0`, `D̃ₙ` for `n ≥ 4`, `Ẽ₆`, `Ẽ₇`, `Ẽ₈`) has a positive
+   semidefinite (not positive definite) Tits quadratic form with radical spanned by a positive
+   null root `δ`, so `Q` does not have finite representation type.
+   - For `Ã₀` (one-loop quiver, `kQ ≅ k[X]`), Jordan normal form over `k = k̄` classifies every
+     indecomposable of dimension `m` into the single polynomial family `J_m(X)`.
+   - For oriented cycles `Ãₙ` (`n ≥ 1`), every finite-dimensional indecomposable is either a
+     nilpotent string module (finitely many per dimension vector) or a band module of dimension
+     `m δ` parameterized by a single polynomial family with one arrow equal to `J_m(X)` and all
+     others the identity.
+   - For acyclic Euclidean quivers (`Ãₙ` non-cyclic, `D̃ₙ`, `Ẽ₆`, `Ẽ₇`, `Ẽ₈`), Bernstein-Gelfand-
+     Ponomarev reflection functors, Auslander-Reiten theory, and defect analysis partition the
+     indecomposables into preprojective, preinjective, and regular components. For every dimension
+     vector `d` not a multiple of `δ`, there are finitely many indecomposables of dimension `d`;
+     for `d = m δ`, all but finitely many indecomposables (those in the at most three
+     non-homogeneous tubes) belong to the homogeneous tubes `𝒯_λ` (`λ ∈ ℙ¹(k) ∖ S`), which are
+     covered by a single polynomial `1`-parameter family over `k[X]`.
+
+2. **Wildness of non-Dynkin, non-Euclidean connected quivers**:
+   If a connected finite quiver `Q` is neither Dynkin nor Euclidean, its Tits form is indefinite,
+   and `Q` contains a minimal wild subquiver (the two-loop quiver, the `3`-Kronecker quiver, the
+   one-loop quiver extended by one edge, the double edge extended by one edge, or a one-vertex
+   extension of a graphical Euclidean quiver, or an unoriented/oriented cycle with an extra edge).
+   Explicit exact representation embeddings from `mod k⟨X, Y⟩` into each minimal wild quiver (via
+   Ringel's embeddings, Brenner's shift-and-column embeddings, and reflection functors) extend by
+   zero to a representation embedding `ModuleCat (FreeAlgebra k (Fin 2)) ⥤ QuiverRep k Q`.
+
+3. **Mutual exclusivity of tame and wild (Drozd 1980, Crawley-Boevey 1988)**:
+   - No Euclidean quiver admits a representation embedding `F : mod k⟨X, Y⟩ → rep_k(Q)`: the
+     trivial `1`-dimensional `k⟨X, Y⟩`-module `M₀` admits infinitely many pairwise non-isomorphic
+     indecomposable self-extensions `0 → M₀ → E_λ → M₀ → 0` (`λ ∈ k`), which `F` would carry to
+     infinitely many pairwise non-isomorphic indecomposable self-extensions of `F(M₀)` in
+     `rep_k(Q)`. However, over any Euclidean quiver every indecomposable representation `N` has
+     only finitely many isomorphism classes of indecomposable self-extensions (none if
+     preprojective or preinjective; at most finitely many inside the unique tube or generalized
+     eigenspace containing `N` if regular or cyclic).
+   - Conversely, no wild connected quiver `Q` is at most tame: a minimal wild quiver admits a
+     `2`-parameter algebraic family of pairwise non-isomorphic indecomposables of a fixed dimension
+     vector `d` whose `GL(d)`-saturation in the affine variety `Rep(Q, d)` has dimension strictly
+     larger than that of any finite union of `GL(d)`-saturations of `1`-parameter polynomial
+     families and finitely many points. Since `k` is algebraically closed (hence infinite),
+     finitely many `1`-parameter families cannot cover all but finitely many isomorphism classes
+     of dimension vector `d`.
+"""
