@@ -1,0 +1,64 @@
+id = "sheffer_szabo_zahl_complex_curve_incidences"
+title = "Sheffer–Szabó–Zahl complex algebraic plane-curve incidence bound"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.ShefferSzaboZahlComplexCurveIncidences"
+holes = ["sheffer_szabo_zahl_complex_irr_curve_incidences"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "A. Sheffer, E. Szabó, and J. Zahl, \"Point-Curve Incidences in the Complex Plane\", Combinatorica 38 (2018), no. 2, 487–499, DOI: 10.1007/s00493-016-3441-7"
+notes = """
+Formalizes the k = 2 (planar 2-degrees-of-freedom) case of the Sheffer–Szabó–Zahl complex
+point–curve incidence theorem (Theorem 1.3 of Sheffer–Szabó–Zahl, Combinatorica 2018), extending
+the Pach–Sharir O(|P|^{2/3} |𝒞|^{2/3} + |P| + |𝒞|) bound from ℝ² to ℂ² up to an arbitrary ε > 0
+loss in the exponent of |P|.
+
+Uses Mathlib's `MvPolynomial.zeroLocus`, `MvPolynomial.totalDegree`, `Irreducible`, and `Real.rpow`,
+together with three local definitions:
+- `curveIncidences`: counts point–curve incidence pairs `(p, C) ∈ P ×ˢ 𝒞` with `p ∈ C`.
+- `HasCompleteBipartiteIncidences`: existence of a `K_{s, t}` subconfiguration in the incidence
+  graph.
+- `IsIrreduciblePlaneCurveDegLe`: affine zero locus in `K²` of an irreducible bivariate polynomial
+  of total degree at most `d`.
+
+Because curves in `𝒞 : Finset (Set (Fin 2 → ℂ))` are distinct irreducible complex plane curves of
+degree at most `d`, Bézout's theorem ensures any two distinct curves meet in at most `d²` points,
+while `¬ HasCompleteBipartiteIncidences P 𝒞 2 M` ensures at most `M - 1` curves pass through any
+two distinct points of `P`. Edge cases (`d = 0`, `M ≤ 1`, empty `P` or `𝒞`) hold unconditionally.
+"""
+informal_solution = """
+Identify ℂ² with ℝ⁴ so that each irreducible complex algebraic curve γ ⊂ ℂ² of degree at most d
+becomes a 2-dimensional real algebraic variety in ℝ⁴ of bounded degree. For a given ε > 0, apply
+polynomial partitioning in ℝ⁴ at a sufficiently large constant degree r = r(ε, d, M) to obtain a
+real polynomial f ∈ ℝ[x₁, x₂, x₃, x₄] of degree at most r whose zero set Z(f) partitions ℝ⁴ into
+O(r⁴) open cells, each containing O(|P| / r⁴) points of P.
+
+1. **Incidences inside the cells:** By Bézout's theorem / Milnor–Thom bounds, each complex curve γ
+   not contained in Z(f) intersects at most O_d(r²) cells (as a 2-real-dimensional variety meeting
+   a degree-r real hypersurface). Applying induction on |P| (or combining Kővári–Sós–Turán in small
+   cells with recursion on the subproblems in each cell) yields the O(|P|^{2/3 + ε} |𝒞|^{2/3} +
+   |P| + |𝒞|) contribution from incidences away from Z(f), with the ε loss absorbing the constant
+   factor from r-ary recursion.
+
+2. **Incidences on the partitioning hypersurface Z(f):** Split the curves into those not contained
+   in Z(f) and those completely contained in Z(f).
+   - If γ ⊄ Z(f), then γ ∩ Z(f) is a real algebraic curve (1-dimensional) inside γ, or a finite set
+     of points; applying lower-dimensional / planar incidence bounds (or a second real partitioning
+     within the real 3-fold Z(f)) controls these incidences.
+   - The crucial obstacle over ℂ is bounding incidences with curves γ ⊂ Z(f). Sheffer, Szabó, and
+     Zahl prove a key structure lemma using algebraic geometry and differential geometry (including
+     Levi-form / complex tangent plane analysis and the Picard–Lindelöf uniqueness theorem): an
+     irreducible real hypersurface Z(f) ⊂ ℝ⁴ ≅ ℂ² either contains only O_r(1) complex algebraic
+     curves, or is foliated by a 1-real-parameter family of complex curves (a Levi-flat / ruled
+     hypersurface) such that through a generic point of Z(f) at most O_r(1) such complex curves
+     pass. In the latter case, incidences between points on Z(f) and curves contained in Z(f) are
+     bounded linearly by O_{r, d, M}(|P| + |𝒞|) (after handling the lower-dimensional singular/
+     exceptional locus inductively).
+
+Combining the cell incidences, transverse-to-Z(f) incidences, and contained-in-Z(f) incidences and
+choosing r sufficiently large relative to ε yields I(P, 𝒞) ≤ C(d, M, ε) (|P|^{2/3 + ε} |𝒞|^{2/3} +
+|P| + |𝒞|).
+"""
