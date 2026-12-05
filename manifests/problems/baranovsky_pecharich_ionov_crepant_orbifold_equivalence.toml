@@ -1,0 +1,56 @@
+id = "baranovsky_pecharich_ionov_crepant_orbifold_equivalence"
+title = "Crepant Toric Orbifold Equivalence for Matrix Factorizations"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.RingTheory.CrepantToricOrbifoldEquivalence"
+holes = ["baranovskyPecharich_ionov_crepant_orbifold_equivalence"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Y. Kawamata, Log Crepant Birational Maps and Derived Categories, J. Math. Sci. Univ. Tokyo 12 (2005), 211–231; V. Baranovsky and J. Pecharich, On equivalences of derived and singular categories, Cent. Eur. J. Math. 8 (2010), 1–14, doi:10.2478/s11533-009-0063-y; D. Orlov, Formal completions and idempotent completions of triangulated categories of singularities, Adv. Math. 226 (2011), 206–217, doi:10.1016/j.aim.2010.06.016; D. Orlov, Matrix factorizations for nonaffine LG-models, Math. Ann. 353 (2012), 95–108, doi:10.1007/s00208-011-0676-x; A. Ionov, McKay correspondence and orbifold equivalence, J. Pure Appl. Algebra 227 (2023), 107297, doi:10.1016/j.jpaa.2022.107297."
+notes = """
+This formalization states the crepant toric orbifold equivalence for matrix factorizations of
+isolated singularities.
+
+It reuses TauCeti's `TauCeti.MatrixFactorization` and `TauCeti.MatrixFactorization.HomotopyCategory`
+(built via `TauCeti.MorphismIdeal`), `MvPolynomial.rescale` / `MvPolynomial.rescaleEquiv`, and
+Mathlib's `CategoryTheory.Idempotents.Karoubi` and `MvPolynomial.pderiv`.
+
+Local helper definitions provide:
+- `EquivariantMatrixFactorization`, its preadditive category structure, the two-sided ideal
+  `equivariantNullHomotopic` of equivariantly null-homotopic morphisms, and the quotient
+  `EquivariantMatrixFactorization.HomotopyCategory`;
+- `diagRescaleAction`, the `G`-action on `ℂ[x₁, …, xₙ]` by diagonal coordinate rescalings;
+- `invMonomialLattice`, `dualRayLattice`, `CrepantToricFan` (smooth unimodular cones with junior
+  rays covering `ℚ_{≥ 0}^n` and a strictly upper-convex piecewise-linear support function), and the
+  canonical chart pullback `CrepantToricFan.chartPullback`.
+"""
+informal_solution = """
+Let `G ⊂ SL_n(ℂ)` be a finite abelian subgroup acting diagonally on `ℂ^n` via `χ`, and let
+`π : Y → ℂ^n // G` be the smooth projective crepant toric resolution determined by the fan `F`,
+covered by smooth affine charts `U_α ≅ 𝔸^n_ℂ`. Let `f ∈ ℂ[x₁, …, xₙ]^G` satisfy `f(0) = 0` with an
+isolated critical point at `0`, and let `W_Y : Y → 𝔸^1` be the pullback of `f`, whose restriction
+to `U_α` is `F.chartPullback α f`.
+
+1. By Kawamata's derived McKay correspondence for toric crepant resolutions of abelian quotient
+   singularities (Kawamata 2005, Theorem 4.2), there is a Fourier–Mukai equivalence
+   `D^b(Coh(Y)) ≃ D^b(Coh([ℂ^n / G]))` with kernel supported on the fiber product
+   `Y ×_{ℂ^n // G} [ℂ^n / G] ⊆ Y ×_{𝔸^1} [ℂ^n / G]`.
+2. By the Baranovsky–Pecharich descent theorem for Fourier–Mukai equivalences over `𝔸^1`
+   (Baranovsky–Pecharich 2010), this induces an equivalence of triangulated singularity categories
+   of the zero fibers, `D_sg(Y_0) ≃ D_sg([f^{-1}(0) / G])`, where `Y_0 = W_Y^{-1}(0)`.
+3. Since `W_Y` has no critical points on `U_α` for `α ≠ α₀` and a unique critical point at `0` on
+   `U_{α₀}` (with `W_Y(0) = 0` because `f(0) = 0` and all rays are nonnegative and invertible),
+   the singular locus of `Y_0` is `{0} ⊂ U_{α₀}`. By Orlov's localization and formal completion
+   theorem (Orlov 2011, 2012), restriction induces an equivalence on idempotent completions
+   `Karoubi(D_sg(Y_0)) ≃ Karoubi(D_sg(Y_0 ∩ U_{α₀}))`.
+4. Finally, by Orlov's equivalence between matrix factorizations and singularity categories on
+   smooth affine charts and global quotient stacks of smooth affine varieties by finite groups
+   (Orlov 2004, 2012; see also Ionov 2023), `HMF(ℂ[x], F.chartPullback α₀ f) ≃ D_sg(Y_0 ∩ U_{α₀})`
+   and `HMF^G(ℂ[x], f) ≃ D_sg([f^{-1}(0) / G])`. Composing these equivalences after taking Karoubi
+   envelopes yields `Karoubi(HMF(ℂ[x], F.chartPullback α₀ f)) ≃ Karoubi(HMF^G(ℂ[x], f))`.
+   (In the degenerate case `n = 0`, `G` is trivial and `f = 0`, so both sides are directly
+   equivalent.)
+"""
