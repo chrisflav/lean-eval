@@ -1,0 +1,77 @@
+id = "orponen_shmerkin_wang_radial_proj_two_set"
+title = "Orponen–Shmerkin–Wang Higher-Dimensional Two-Set Radial Projection Theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.MeasureTheory.OrponenShmerkinWangRadialProjTwoSet"
+holes = ["orponen_shmerkin_wang_radialProj_twoSet"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "T. Orponen, P. Shmerkin, and H. Wang, 'Kaufman and Falconer estimates for radial projections and a continuum version of Beck's theorem', Geom. Funct. Anal. 34 (2024), no. 1, 164–201, https://doi.org/10.1007/s00039-024-00660-3 (arXiv:2209.00348); combined with Marstrand–Mattila orthogonal projection in P. Mattila, 'Geometry of Sets and Measures in Euclidean Spaces', Cambridge Studies in Advanced Mathematics 44, Cambridge University Press, Cambridge, 1995, ISBN 0-521-46576-1, https://doi.org/10.1017/cbo9780511623813, Ch. 9."
+notes = """
+Standalone LeanEval formalization of the unified higher-dimensional two-set radial projection
+theorem of Orponen–Shmerkin–Wang (2024), combined with Marstrand–Mattila orthogonal projection
+(Mattila 1995, Ch. 9). It unifies both the Orponen–Shmerkin–Wang small-set bound (resolving the
+Liu–Orponen conjecture when dim_H Y ≤ k < dim_H X, yielding sup_{x ∈ X} dim_H π^x(Y) ≥ dim_H Y)
+and the higher-dimensional Falconer-type large-set bound (when dim_H Y > k, yielding
+sup_{x ∈ X} dim_H π^x(Y) ≥ min(dim_H X + dim_H Y - k, k)).
+
+The formalization uses Mathlib's canonical `EuclideanSpace ℝ (Fin d)`, its Borel `MeasurableSpace`
+instance (`MeasurableSet` means Borel measurability), `Metric.sphere 0 1`, `dimH`, `ENNReal.ofReal`,
+and `ENNReal.toReal`, together with two short local definitions `radialProj` and `radialProjSet`
+(neither Mathlib nor TauCeti defines spherical radial projection sets for Hausdorff dimension).
+Because `dimH X ≤ d < ⊤` and `dimH Y ≤ d < ⊤` in `EuclideanSpace ℝ (Fin d)`, `(dimH X).toReal`
+and `(dimH Y).toReal` are exact real numbers in `[0, d]` without `⊤`-truncation, and the strict
+hypothesis `(k : ℝ≥0∞) < max (dimH X) (dimH Y)` guarantees that the expression inside
+`ENNReal.ofReal` is always nonnegative. Both `X.Nonempty` and the strict inequality
+`(k : ℝ≥0∞) < max (dimH X) (dimH Y)` are sharp (failing respectively for `X = ∅` and for
+`X = Y` equal to a `k`-dimensional linear subspace).
+"""
+informal_solution = """
+Let 1 ≤ k < d, let X, Y ⊆ ℝ^d be Borel sets with X nonempty and max(dim_H X, dim_H Y) > k, and
+write s = dim_H X ∈ [0, d] and t = dim_H Y ∈ [0, d]. We show
+sup_{x ∈ X} dim_H π^x(Y \\ {x}) ≥ min(s + t - k, t, k).
+
+1. Planar base case (d = 2, k = 1; Orponen–Shmerkin–Wang 2024). By Frostman's lemma, restrict
+   to compact Frostman subsets of X and Y supporting s'- and t'-Frostman probability measures with
+   s' < s and t' < t arbitrarily close to s and t (and max(s', t') > 1). Orponen, Shmerkin, and
+   Wang combine the Orponen–Shmerkin ε-improvement for Furstenberg sets and orthogonal projections,
+   a planar point-tube incidence estimate (building on Fu–Ren), and a multi-scale bootstrapping
+   scheme (upgrading an initial radial projection lower bound iteratively through discretized
+   Frostman measures and dual Furstenberg estimates) to establish sharp planar Kaufman- and
+   Falconer-type radial projection bounds: if max(s, t) > 1, then
+   sup_{x ∈ X} dim_H π^x(Y \\ {x}) ≥ min(s + t - 1, t, 1)
+   (when t ≤ 1 < s, the exceptional set {x : dim_H π^x(Y) < t} has dimension ≤ 1, so some
+   x ∈ X achieves dim_H π^x(Y) ≥ t; when t > 1, for every u < min(s + t - 1, 1) the exceptional
+   set {x : dim_H π^x(Y) < u} has dimension ≤ max(1 + u - t, 0) < s).
+
+2. Codimension-1 higher-dimensional case (d = k + 1 ≥ 3; Orponen–Shmerkin–Wang 2024,
+   higher-dimensions section). Assume first t ∈ (k, k + 1]. If s ≤ k - 1, then s + t - k ≤ t - 1,
+   and for any single x ∈ X the elementary radial-cone bound dim_H(Y \\ {x}) ≤ dim_H π^x(Y \\ {x})
+   + 1 already yields dim_H π^x(Y \\ {x}) ≥ t - 1 ≥ s + t - k. If s > k - 1, then slicing X and Y
+   by generic affine 2-planes P ∈ A(k + 1, 2) via Marstrand–Mattila slicing yields intersections
+   X ∩ P of dimension s - (k - 1) > 0 and Y ∩ P of dimension t - (k - 1) > 1; applying the planar
+   theorem inside P gives dim_H(π^x(Y) ∩ S(V)) ≥ min(s + t - 2k + 1, 1) for a positive measure
+   set of 2-planes x + V through x, and spherical Marstrand slicing over great circles S(V) ⊆ S^k
+   adds k - 1 to yield dim_H π^x(Y \\ {x}) ≥ min(s + t - k, k).
+   If instead t ≤ k < s: when t = 0 the bound is trivial; when t ∈ (k - 1, k], the same 2-plane
+   slicing gives dim_H(X ∩ P) = s - (k - 1) > 1 and dim_H(Y ∩ P) = t - (k - 1) ∈ (0, 1], so the
+   planar theorem plus spherical slicing gives dim_H π^x(Y \\ {x}) ≥ t; when 0 < t ≤ k - 1, setting
+   m = ⌈t⌉ ∈ {1, ..., k - 1} and applying step 3 to project onto a generic (m + 1)-plane reduces
+   to the previous case since s > k ≥ m + 1 > m ≥ t.
+
+3. Reduction from general 1 ≤ k < d to codimension 1 (d' = k + 1) via Marstrand–Mattila orthogonal
+   projections (Mattila 1995, Ch. 9). If t ≥ k + 1, then for any x ∈ X the elementary cone bound
+   already gives dim_H π^x(Y \\ {x}) ≥ t - 1 ≥ k ≥ min(s + t - k, t, k). Otherwise t < k + 1.
+   Extracting compact subsets K_X ⊆ X and K_Y ⊆ Y of dimensions arbitrarily close to s and t,
+   Marstrand–Mattila's orthogonal projection theorem gives a (k + 1)-dimensional subspace
+   V ∈ G(d, k + 1) such that dim_H P_V(K_X) = min(dim_H K_X, k + 1) and
+   dim_H P_V(K_Y) = min(dim_H K_Y, k + 1) = dim_H K_Y. For every x ∈ K_X, the radial projection
+   π^{P_V(x)}_V(P_V(K_Y) \\ {P_V(x)}) is the image of π^x(K_Y \\ {x}) \\ V^⊥ under the locally
+   Lipschitz normalization map u ↦ P_V(u) / ‖P_V(u)‖, so
+   dim_H π^{P_V(x)}_V(P_V(K_Y) \\ {P_V(x)}) ≤ dim_H π^x(Y \\ {x}).
+   Applying Step 2 in V ≅ ℝ^{k + 1} and taking the supremum over compact approximations yields
+   sup_{x ∈ X} dim_H π^x(Y \\ {x}) ≥ min(s + t - k, t, k).
+"""
