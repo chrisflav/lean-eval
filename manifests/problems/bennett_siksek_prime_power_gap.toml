@@ -1,0 +1,25 @@
+id = "bennett_siksek_prime_power_gap"
+title = "Bennett–Siksek classification of prime-power gaps x² + q^α = y^k (q < 100)"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.NumberTheory.BennettSiksekPrimePowerGap"
+holes = ["bennett_siksek_prime_power_gap"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "M. A. Bennett and S. Siksek, Differences between perfect powers: prime power gaps, Algebra & Number Theory 17 (2023), no. 10, 1789–1846, Theorem 1, DOI: 10.2140/ant.2023.17.1789"
+notes = """
+Formalizes Theorem 1 of Bennett and Siksek (2023), classifying all positive integer solutions to the generalized Lebesgue–Nagell equation `x ^ 2 + q ^ α = y ^ k` with `q < 100` prime, `q ∤ x` (which for `q` prime and `α, k ≥ 1` is equivalent to `gcd(x, y) = 1`), `α ≥ 1`, and `k ≥ 3`.
+
+Uses standard Mathlib primitives (`Nat.Prime`, `Finset`) and defines a single local 58-element `Finset (ℕ × ℕ × ℕ × ℕ)`, `bennettSiksekTable`, containing all valid quadruples `(q, α, y, k)` (including all power reparametrizations `y ^ k = (y') ^ k'` with `k' ≥ 3`, corresponding to 38 distinct perfect-power values `y ^ k`, the largest being `1405096 ^ 2 + 97 ^ 2 = 12545 ^ 3`).
+"""
+informal_solution = """
+The proof by Bennett and Siksek combines classical algebraic number theory, Diophantine approximation, and the modular method via Galois representations attached to Frey–Hellegouarch elliptic curves:
+
+1. **Reduction to small and prime exponents `k`**: Writing `k` as a multiple of `3`, `4`, or an odd prime `p ≥ 5` reduces the problem to solving `x^2 + q^α = y^k` for `k = 3`, `k = 4`, and prime `k = p ≥ 5`.
+2. **Small exponents (`k = 3, 4`) and fixed exponents**: For `k = 3`, the equation reduces to finitely many `S`-integral point problems on Mordell curves `Y^2 = X^3 - q^r` (`0 ≤ r < 6`, `S = {q}`), solved using elliptic curve ranks, linear forms in elliptic logarithms, and Chabauty/Thue–Mahler techniques. For `k = 4`, elementary factorization over `ℤ` (for odd `q`, forcing `y^2 - x = 1` and `2 y^2 = q^α + 1`) and known results on Lucas/Pell equations resolve all cases.
+3. **Factorization in `ℚ(√(-q))` and primitive divisors**: When `p ≥ 5` is prime and `y` is odd (or `q ≢ 7 (mod 8)`), factoring `x^2 + q^α = y^p` in `ℚ(√(-q))` (or `ℚ(i)` when `α` is even) leads to Lucas sequences whose primitive divisors are controlled by the Bilu–Hanrot–Voutier Primitive Divisor Theorem, bounding `p` (typically `p ≤ 13` or in relation to the class number of `ℚ(√(-q))`). The remaining small prime exponents reduce to Thue–Mahler equations and `S`-unit equations, solved using Baker–Wüstholz/Matveev complex and Bugeaud–Laurent `p`-adic linear forms in logarithms combined with LLL lattice reduction.
+4. **Even `y` (`q ≡ 7 (mod 8)`) and the modular method**: When `q ∈ {7, 23, 31, 47, 71, 79}` and `y` is even, the primitive divisor theorem does not immediately eliminate large prime exponents `p`. Bennett and Siksek construct Frey–Hellegouarch elliptic curves over `ℚ` (and totally real fields), apply Wiles's modularity theorem and Ribet's level-lowering theorem to attach the mod-`p` Galois representation to weight-`2` newforms of explicit levels, and eliminate all non-trivial newforms via trace-of-Frobenius sieving, image-of-inertia arguments, and `p`-adic/archimedean logarithmic bounds.
+"""
