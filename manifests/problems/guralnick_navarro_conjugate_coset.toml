@@ -1,0 +1,26 @@
+id = "guralnick_navarro_conjugate_coset"
+title = "Guralnick–Navarro solvability theorem for conjugate cosets"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.GroupTheory.GuralnickNavarroConjugateCoset"
+holes = ["isSolvable_of_forall_mem_isConj_mul"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "R. M. Guralnick and G. Navarro, Squaring a conjugacy class and cosets of normal subgroups, Proc. Amer. Math. Soc. 144 (2016), no. 5, 1939–1945, https://doi.org/10.1090/proc/12874."
+notes = """
+If N is a normal subgroup of a finite group G and x in G satisfies that every element x * n (n in N) is conjugate to x in G (equivalently, the coset xN is contained in a single conjugacy class of G), then N is solvable.
+
+Stated with zero local definitions using only canonical Mathlib definitions: `Group`, `Finite`, `Subgroup`, `Subgroup.Normal`, `IsConj`, and `Group.IsSolvable`. This theorem also generalizes Rowley's 1995 theorem that every finite group admitting a fixed-point-free automorphism is solvable (via the semidirect product K ⋊ ⟨α⟩), and its proof in the literature relies on the Classification of Finite Simple Groups.
+"""
+informal_solution = """
+Suppose (G, N, x) is a minimal counterexample (minimizing |G| + |N|).
+
+1. Reduction to a minimal normal subgroup: The hypothesis that x is G-conjugate to x * n for all n in N is inherited by every subgroup M <= N and by every quotient G / K (K normal in G). If 1 < M < N with M normal in G, then both M and N / M would be solvable by minimality, making N solvable. Hence N is a non-solvable minimal normal subgroup of G, so N is a direct product S_1 x ... x S_t of copies of a non-abelian finite simple group S transitively permuted by G. Since C_G(N) intersects N trivially, passing to G / C_G(N) preserves N up to isomorphism and the hypothesis, so by minimality C_G(N) = 1 and G embeds into Aut(N) = Aut(S) wr S_t.
+
+2. Reduction to an almost simple group: Let k be the length of the <x>-orbit of S_1 among {S_1, ..., S_t}, and set z = x^k, which normalizes S_1, ..., S_k. For any s in S_1, the element (x * s)^k = z * (x^{-(k-1)} s x^{k-1}) * ... * (x^{-1} s x) * s permutes {S_1, ..., S_t} identically to z, agrees with z on every z-fixed factor outside {S_1, ..., S_k}, and acts on each S_1, ..., S_k by an automorphism Aut(S)-conjugate to z|_{S_1} * inn(s). Because x * s is G-conjugate to x, (x * s)^k is G-conjugate to z; comparing the multisets of Aut(S)-conjugacy classes on the z-fixed factors shows that z|_{S_1} * inn(s) is Aut(S)-conjugate to z|_{S_1} for every s in S_1. Thus (Aut(S), S, alpha) with alpha = z|_{S_1} satisfies that the entire coset alpha * S lies in a single Aut(S)-conjugacy class.
+
+3. Character characterization and CFSG elimination: Equivalently, by orbit-stabilizer on xN and column orthogonality, xN subset x^G holds if and only if |C_G(x)| = |C_{G/N}(xN)|, if and only if chi(x) = 0 for every irreducible complex character chi of G with N not contained in ker(chi). (When x is a p-element, this forces p to divide chi(1) for all such chi, yielding a normal p-complement in N via Thompson's theorem without CFSG.) For the almost simple group A = Aut(S) with non-abelian finite simple socle S, alpha cannot lie in S (else 1 in alpha * S forces S = 1), all elements of alpha * S are A-conjugate (in particular of equal order), and |C_A(alpha)| = |C_{A/S}(alpha * S)| <= |Out(S)|. Using the Classification of Finite Simple Groups (checking alternating groups, sporadic groups, and finite simple groups of Lie type), no non-abelian finite simple group S admits an automorphism alpha in Aut(S) whose coset alpha * S is contained in a single Aut(S)-conjugacy class, giving a contradiction.
+"""
