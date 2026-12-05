@@ -1,0 +1,40 @@
+id = "thomassen_modulo_factor"
+title = "Thomassen's modulo-2k graph factor theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Combinatorics.ThomassenModuloFactor"
+holes = ["thomassen_modulo_factor"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "Carsten Thomassen, \"Graph factors modulo k\", Journal of Combinatorial Theory, Series B 106 (2014), 174–177, DOI: 10.1016/j.jctb.2014.01.002."
+notes = """
+Formalizes Thomassen's modulo-2k graph factor theorem using only canonical Mathlib definitions
+(`SimpleGraph`, `SimpleGraph.IsEdgeConnected`, `SimpleGraph.neighborSet`, `Nat.card`,
+`Set.ncard`, `Even`, `Nat.ModEq`), with no local helper definitions or TauCeti dependencies.
+Using `[Finite V]` and `(H.neighborSet v).ncard` avoids carrying extra `Fintype` or
+`DecidableRel H.Adj` data in the existentially quantified spanning subgraph `H ≤ G`.
+"""
+informal_solution = """
+Let G be a finite (12k - 7)-edge-connected simple graph on an even number of vertices (if V is
+empty, take H = G). Choose a bipartition (A, B) of V maximizing the number of edges between A
+and B, and let G_0 <= G be the spanning bipartite subgraph with edge set E_G(A, B). For any
+nonempty proper vertex subset S, swapping the partition sides inside S does not increase the
+cut size, which implies 2 |E_{G_0}(S, S^c)| >= |E_G(S, S^c)| >= 12k - 7, and hence
+|E_{G_0}(S, S^c)| >= ceil((12k - 7) / 2) = 6k - 3 = 3(2k) - 3. Thus G_0 is a (3m - 3)-edge-
+connected spanning bipartite subgraph for m = 2k.
+
+For a bipartite graph G_0 = (A, B) and a function f : V -> Z/mZ satisfying
+sum_{v in A} f(v) = sum_{v in B} f(v) (mod m), a spanning subgraph H <= G_0 with
+d_H(v) = f(v) (mod m) corresponds bijectively to an orientation D of G_0 (orienting edges of H
+from A to B and edges of G_0 \\ H from B to A) whose out-degrees satisfy d_D^+(v) = f(v) (mod m)
+for v in A and d_D^+(v) = d_{G_0}(v) - f(v) (mod m) for v in B. Thomassen (2014) proves, via
+the inductive lifting/contraction and pre-oriented boundary method of Lovasz, Thomassen, Wu,
+and Zhang (2013, J. Combin. Theory Ser. B 103, 587-598), that every (3m - 3)-edge-connected
+graph admits such an out-degree modulo-m orientation whenever the boundary sum matches |E|
+modulo m. Applying this to G_0 with m = 2k and constant f(v) = k—where the compatibility
+condition k(|A| - |B|) = 0 (mod 2k) holds precisely because |V| = |A| + |B| is even—produces
+the desired spanning subgraph H <= G_0 <= G.
+"""
