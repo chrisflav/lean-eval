@@ -1,0 +1,58 @@
+id = "medvedev_scanlon_invariant_hypersurface_param"
+title = "Medvedev-Scanlon-Pakovich Invariant Hypersurface Parametrization Theorem"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.Dynamics.MedvedevScanlonInvariantHypersurface"
+holes = ["medvedev_scanlon_invariant_hypersurface_param"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "A. Medvedev and T. Scanlon, Invariant varieties for polynomial dynamical systems, Ann. of Math. (2) 179 (2014), no. 1, 81-177, Theorem 2.30, Proposition 2.34, and Theorem 6.24 (doi:10.4007/annals.2014.179.1.2); F. Pakovich, Polynomial semiconjugacies, decompositions of iterations, and invariant curves, Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) 17 (2017), no. 4, 1417-1446, Theorem 1.1 (doi:10.2422/2036-2145.201507_006)"
+notes = """
+Formalizes the Medvedev-Scanlon-Pakovich polynomial semi-conjugacy parametrization theorem for
+irreducible invariant hypersurfaces of split polynomial self-maps `(X^d, g_1, ..., g_n)` over an
+algebraically closed field of characteristic zero, where each `g_i` has degree `d >= 2` and is a
+positive compositional iterate of a disintegrated polynomial.
+
+Uses Mathlib's `Polynomial`, `Polynomial.Chebyshev.C`, `MvPolynomial`, `MvPolynomial.vars`,
+`Irreducible`, and `IsAlgClosed`, together with six short self-contained local helper definitions:
+`IsLinearlyConjugate`, `IsDisintegrated`, `IsIterateOfDisintegrated`, `HasCommonIterate`,
+`dynPullback`, and `IsInvariantHypersurface`.
+"""
+informal_solution = """
+Work over an algebraically closed field K of characteristic zero. First, by Ritt's theory of
+polynomial decompositions and ramification (or model theory of ACFA_0 as in Medvedev-Scanlon 2014,
+Theorem 2.30), every positive iterate of a disintegrated polynomial is again disintegrated, and in
+a split polynomial dynamical system (X^d, g_1, ..., g_n) the monomial coordinate X^d (associated to
+the algebraic torus G_m) is orthogonal to the disintegrated coordinates g_1, ..., g_n, while the
+disintegrated coordinates satisfy binary disintegration: any irreducible invariant subvariety of
+A^{n+1} is a product of an X^d-invariant subvariety of A^1 and an irreducible component of an
+intersection of coordinate hyperplanes and invariant curves in pairs of tail coordinates.
+
+Because V(P) is an irreducible hypersurface (codimension 1) and P involves at least two variables
+(2 <= |vars(P)|), V(P) cannot be a coordinate hyperplane, so P must be independent of X_0 and
+depend on precisely two distinct tail variables X_{i+1}, X_{j+1}, cutting out an irreducible
+(g_i, g_j)-invariant plane curve C = V(P) in A^2 that projects dominantly to both axes.
+
+Let C~ be the normalization of the projective closure of C in P^1 x P^1, with coordinate projections
+pi_1, pi_2 : C~ -> P^1 and lifted endomorphism phi~ : C~ -> C~ of degree d >= 2 satisfying
+g_i o pi_1 = pi_1 o phi~ and g_j o pi_2 = pi_2 o phi~. By Riemann-Hurwitz, C~ has genus <= 1;
+genus 1 is impossible because phi~ would be unramified whereas g_i is totally ramified at infinity.
+Hence C~ is isomorphic to P^1. Since g_i^{-1}(infty) = {infty}, the finite fiber
+S = pi_1^{-1}(infty) is completely invariant under phi~, so Riemann-Hurwitz forces |S| <= 2. If
+|S| = 2, then phi~ is conjugate to c t^{+-d} and orbifold Riemann-Hurwitz forces g_i to be linearly
+conjugate to X^d or +-C_d, contradicting disintegratedness. Thus |S| = 1, and similarly
+|pi_2^{-1}(infty)| = 1 with the same unique completely invariant point (else phi~ would be
+conjugate to c t^d and again g_i would be special). Placing this point at infinity turns phi~,
+pi_1, pi_2 into polynomials h, u, v in K[X] with deg(u), deg(v) >= 1, g_i o u = u o h,
+g_j o v = v o h, and P(u, v) = 0.
+
+Finally, if g_i and g_j share a common positive iterate, then equal degrees imply F := g_i^{[m]} =
+g_j^{[m]} for some m >= 1, where F is disintegrated and C is (F, F)-invariant. By Medvedev-Scanlon
+(2014, Theorem 6.24), every irreducible (F, F)-invariant curve projecting dominantly to both axes
+is a graph y = Q(x) or x = Q(y) of a non-constant polynomial Q in K[X]. By (g_i, g_j)-invariance,
+Q intertwines g_i and g_j, yielding the parametrization (u, v, h) = (X, Q, g_i) or (Q, X, g_j),
+for which one of deg(u), deg(v) is 1 and hence divides the other.
+"""
