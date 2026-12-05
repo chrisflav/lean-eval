@@ -1,0 +1,44 @@
+id = "elsv_hurwitz_hodge_formula"
+title = "Ekedahl-Lando-Shapiro-Vainshtein (ELSV) Hurwitz-Hodge Formula"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.AlgebraicGeometry.ElsvHurwitzHodgeFormula"
+holes = ["elsv_hurwitz_hodge_formula"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "T. Ekedahl, S. Lando, M. Shapiro, and A. Vainshtein, Hurwitz numbers and intersections on moduli spaces of curves, Invent. Math. 146 (2001), 297-327, Theorem 1.1, DOI: 10.1007/s002220100164; T. Graber and R. Vakil, Hodge integrals and Hurwitz numbers via virtual localization, Compos. Math. 135 (2003), 25-36, DOI: 10.1023/A:1021791611677"
+notes = """
+Formalizes the Ekedahl-Lando-Shapiro-Vainshtein (ELSV) formula relating ordered-branch-point
+simple Hurwitz numbers $H_{g,\\mu}$ to linear Hodge integrals over $\\overline{\\mathcal{M}}_{g,n}$.
+Uses only Mathlib primitives together with concise, self-contained local definitions:
+`ramificationNumber`, `MonodromyFactorization`, `simpleHurwitzNumber`, and `hurwitzPoleFactor`
+for the Hurwitz monodromy count; `sortedSubmultiset` and `wittenKontsevichPsi` for the
+Witten-Kontsevich $\\psi$-class intersection numbers via the DVV Virasoro recursion; and
+`linearHodgeIntegral`, `linearHodgeIntegralFun`, `elsvHodgeIntegral`, and `elsvRhs` for linear
+Hodge integrals via Mumford's Grothendieck-Riemann-Roch formula and Newton's identity.
+"""
+informal_solution = """
+There are two classical proofs in the literature:
+1. Virtual localization (Graber-Vakil 2003, following the original geometric approach of
+   Ekedahl-Lando-Shapiro-Vainshtein 2001): Consider the moduli space of relative stable maps
+   $\\overline{\\mathcal{M}}_{g,0}(\\mathbb{P}^1, \\mu)$ of degree $d = \\sum \\mu_i$ with ramification
+   profile $\\mu$ over $\\infty$, equipped with the branch morphism to $\\mathrm{Sym}^r(\\mathbb{P}^1)$
+   and the natural $\\mathbb{C}^*$-action on $\\mathbb{P}^1$. Applying Atiyah-Bott virtual
+   localization to the branch morphism produces a sum over fixed-point loci; choosing the
+   equivariant lift appropriately isolates a single contributing fixed locus isomorphic (up to
+   automorphisms) to $\\overline{\\mathcal{M}}_{g,n}$, whose Euler class of the virtual normal
+   bundle yields the pole prefactor $\\prod \\mu_i^{\\mu_i}/\\mu_i!$ and the linear Hodge integral
+   $\\int_{\\overline{\\mathcal{M}}_{g,n}} \\Lambda_g^\\vee(1) \\prod (1 - \\mu_i \\psi_i)^{-1}$.
+2. Cut-and-join and topological recursion (Kazarian 2009; Eynard-Mulase-Safnuk 2011;
+   Dunin-Barkowski-Kazarian-Orantin-Shadrin-Spitz 2015): On the Hurwitz side, the simple Hurwitz
+   numbers satisfy Goulden-Jackson's cut-and-join partial differential equation (equivalently the
+   Bouchard-Marino / Eynard-Orantin topological recursion on the Lambert spectral curve
+   $x = y e^{-y}$), which uniquely determines all $H_{g,\\mu}$ from the unstable/base cases. On the
+   Hodge integral side, applying Mumford's GRR differential operators (Faber-Pandharipande's
+   Hodge integral equations) to the Witten-Kontsevich tau-function (determined by the DVV Virasoro
+   constraints) transforms the Virasoro constraints via the Lambert change of variables into the
+   same cut-and-join / topological recursion equations with matching initial conditions.
+"""
