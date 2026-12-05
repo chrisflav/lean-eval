@@ -1,0 +1,49 @@
+id = "faber_pandharipande_lambda_g_integral"
+title = "Faber–Pandharipande λ_g-Theorem for Linear Hodge Integrals"
+group = "formalization-evaluation"
+status = "draft"
+visible = true
+statement_revision = 1
+tags = []
+module = "LeanEval.AlgebraicGeometry.FaberPandharipandeLambdaG"
+holes = ["faber_pandharipande_lambda_g_integral"]
+supported_configurations = ["latest"]
+submitter = "Christian Merten"
+source = "C. Faber and R. Pandharipande, 'Hodge integrals, partition matrices, and the λ_g conjecture', Annals of Mathematics (2) 157 (2003), 97–124, Theorem 1 (DOI: 10.4007/annals.2003.157.97); C. Faber and R. Pandharipande, 'Hodge integrals and Gromov–Witten theory', Inventiones mathematicae 139 (2000), 173–199, Theorem 2 (DOI: 10.1007/s002229900028)"
+notes = """
+States the Faber–Pandharipande λ_g-theorem evaluating the top linear Hodge integrals
+∫_{M̄_{g,n}} ψ_1^{b_1} ⋯ ψ_n^{b_n} λ_g = multinomial(2g - 3 + n; b_1, ..., b_n) * C_g^{FP}
+for all g, n ∈ ℕ with 2g + n > 2 and ∑_i b_i = 2g - 3 + n, where C_0^{FP} = 1 and
+C_g^{FP} = ((2^{2g-1} - 1) / 2^{2g-1}) * |B_{2g}| / (2g)! for g ≥ 1.
+
+Uses Mathlib's `bernoulli'`, `Nat.multinomial`, `Nat.doubleFactorial`, `Multiset`, and `Finset`.
+Local helper definitions:
+- `sortedSubmultiset`: canonical ordered marked-point bipartitions of a multiset of exponents.
+- `wittenKontsevichPsi`: higher-genus ψ-class intersection numbers ⟨τ_{d_1} ⋯ τ_{d_n}⟩_g ∈ ℚ
+  defined constructively by well-founded recursion via the Dijkgraaf–Verlinde–Verlinde (DVV)
+  Virasoro recursion (uniquely characterizing ψ-integrals by the Witten–Kontsevich theorem).
+- `linearHodgeIntegral` and `linearHodgeIntegralFun`: constructive linear Hodge integrals
+  ∫_{M̄_{g,n}} ψ_1^{b_1} ⋯ ψ_n^{b_n} λ_k ∈ ℚ defined recursively in k from `wittenKontsevichPsi`
+  via Mumford's Grothendieck–Riemann–Roch formula for ch_{2m+1}(𝔼) and Newton's identities.
+- `faberPandharipandeLambdaGConst`: the Bernoulli constant C_g^{FP}.
+"""
+informal_solution = """
+Faber and Pandharipande first proved the one-point case (n = 1, b_1 = 2g - 2) in Invent. Math.
+139 (2000), Theorem 2, by evaluating the degree-1 Gromov–Witten potential of P^1 via virtual
+localization on the moduli space of stable maps M̄_{g,0}(P^1, 1) and relating the generating series
+of ∫_{M̄_{g,1}} ψ_1^{2g-2} λ_g to (t/2) / sin(t/2).
+
+In Ann. of Math. 157 (2003), Theorem 1, Faber and Pandharipande proved the general n-point λ_g
+formula by virtual localization on moduli spaces of stable maps to P^1 (relative/rubber maps),
+which produces a system of linear relations among the numbers ∫_{M̄_{g,n}} ψ_1^{b_1} ⋯ ψ_n^{b_n} λ_g
+governed by a partition matrix M_{g,n} indexed by partitions of 2g - 3 + n. They prove that the
+multinomial formula satisfies all localization relations and establish that the partition matrix
+has full rank (equivalently, nonvanishing determinant), uniquely pinning down every λ_g-integral.
+
+Alternatively, the theorem can be deduced purely combinatorially/algebraically from the
+Ekedahl–Lando–Shapiro–Vainshtein (ELSV) formula relating simple Hurwitz numbers to linear Hodge
+integrals together with the cut-and-join / Okounkov–Pandharipande Gromov–Witten–Hurwitz
+correspondence, or from the KdV/Virasoro characterization of `wittenKontsevichPsi` combined with
+Mumford's GRR differential operator (Givental's quantization / Faber–Pandharipande's Hodge
+generating function identities).
+"""
